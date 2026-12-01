@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 ALGORITHM = Path(__file__).resolve().parents[1]
-ROOT = ALGORITHM.parent.parent
+ROOT = ALGORITHM.parents[2]
 DATASET = ALGORITHM.parent / "dataset" / "S01"
 SOURCE = ROOT / "apps" / "public" / "scene" / "S01"
 RESULTS = ALGORITHM / "results"

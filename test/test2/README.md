@@ -1,6 +1,6 @@
 # 研究点二 · 面向三维场景的工艺路径规划
 
-给定已搭建的数字孪生工作站和生产订单，算法先确定**物料沿途经过哪些设备**，再确定**上游将物料送到什么位置，下游才能接着取走或加工**。交付物是设备路径和带坐标系、参考物体与求解证据的工艺点表。研究点三接收这两项结果，由 Agent 生成行为 DSL 并验证程序鲁棒性。[研究点二任务基线](docs/问题.md) · [研究点三任务基线](../test3/docs/研究.md)
+给定已搭建的数字孪生工作站和生产订单，算法先确定**物料沿途经过哪些设备**，再确定**上游将物料送到什么位置，下游才能接着取走或加工**。交付物是设备路径和带坐标系、参考物体与求解证据的工艺点表。研究点三接收这两项结果，由 Agent 生成行为 DSL 并验证程序鲁棒性。[研究点二方法路线](docs/研究点二方法路线_基于双视角场景图的工艺路线规划与工艺点求解.md) · [研究点三任务基线](../test3/docs/研究.md)
 
 ## 算法架构
 
@@ -48,12 +48,12 @@
 以下 PowerShell 命令从仓库根目录开始。复用已有的 Python 3.11 虚拟环境即可。第二阶段整场回放使用工作台本地安装的 Node.js 依赖。
 
 ```powershell
-cd test2/algorithm
+cd test/test2/algorithm
 if (-not (Test-Path .venv/Scripts/python.exe)) { uv venv --python 3.11 .venv }
 .\.venv\Scripts\Activate.ps1
 uv pip install -r requirements.txt
 # 首次使用，且 apps/node_modules 尚未安装时执行
-npm --prefix ../../apps ci
+npm --prefix ../../../apps ci
 ```
 
 **复现保存的实验（离线）。** 下列第一条检查双图请求，第二条使用已保存的设备路线和真实千问点位需求，重新求点、回放并出图。默认输出到 `algorithm/results/S01-<时间戳>/`，终端会打印实际路径。

@@ -204,7 +204,7 @@ def main():
         parser.error("--timeout / VLM_TIMEOUT_SECONDS must be positive")
     sending = args.send or bool(args.endpoint)
     if (sending or args.request_out) and not args.model:
-        parser.error("Set VLM_MODEL in test2/algorithm/.env or use --model")
+        parser.error("Set VLM_MODEL in test/test2/algorithm/.env or use --model")
     if args.plan_out and not sending:
         parser.error("--plan-out requires --send or --endpoint")
     if sending:
@@ -212,10 +212,10 @@ def main():
         if not endpoint:
             base_url = os.getenv("VLM_BASE_URL", "").strip().rstrip("/")
             if not base_url:
-                parser.error("Set VLM_BASE_URL in test2/algorithm/.env or use --endpoint")
+                parser.error("Set VLM_BASE_URL in test/test2/algorithm/.env or use --endpoint")
             endpoint = base_url + "/chat/completions"
         if (urlsplit(endpoint).hostname or "").endswith(".aliyuncs.com") and not os.getenv("VLM_API_KEY"):
-            parser.error("Fill in the Alibaba Cloud Model Studio API key as VLM_API_KEY in test2/algorithm/.env")
+            parser.error("Fill in the Alibaba Cloud Model Studio API key as VLM_API_KEY in test/test2/algorithm/.env")
     scene, request = make_request(args.dataset, args.task, args.model, stream=not args.no_stream)
     if args.request_out:
         args.request_out.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")

@@ -7,15 +7,19 @@
 | 研究方向 | 当前进展与要解决的问题 |
 | --- | --- |
 | 异构设备建模与行为 DSL | 第一阶段已基本完成。工作台已有十类设备模板、`ac-declarative/0.4` 工艺语言，以及从工艺编译到物理反馈的执行链。已接入仿真的示例包括 S01、S02、S04、S06、S07、S11。 |
-| 二 · 面向三维场景的工艺路径规划 | 第一阶段结合订单、双视角、设备能力与连接确定物料沿途设备、分支与依赖；第二阶段解析或求解上下游共同可用的工艺点。S01 已产出设备路线、点表和参考程序下的回放证据。入口见 [test2/README.md](test2/README.md)，验收口径见[任务基线](test2/docs/问题.md)。 |
-| 三 · Agent 生成工艺 DSL 与程序鲁棒性验证 | 接收订单、设备路线、点位与契约，由 Agent 选择 behavior、绑定参数并生成确定性 DSL，再对固定版本的生成程序进行正常、扰动和边界回放，以独立任务书及物理回执评价交付和受控停止。开发目标与验收依据见[任务基线](test3/docs/研究.md)。 |
+| 二 · 面向三维场景的工艺路径规划 | 第一阶段结合订单、双视角、设备能力与连接确定物料沿途设备、分支与依赖；第二阶段解析或求解上下游共同可用的工艺点。S01 已产出设备路线、点表和参考程序下的回放证据。入口见 [研究点二 README](test/test2/README.md)，验收口径见[两阶段方法路线](test/test2/docs/研究点二方法路线_基于双视角场景图的工艺路线规划与工艺点求解.md)。 |
+| 三 · Agent 生成工艺 DSL 与程序鲁棒性验证 | 接收订单、设备路线、点位与契约，由 Agent 选择 behavior、绑定参数并生成确定性 DSL，再对固定版本的生成程序进行正常、扰动和边界回放，以独立任务书及物理回执评价交付和受控停止。开发目标与验收依据见[任务基线](test/test3/docs/研究.md)。 |
 
 ## 初次阅读顺序
 
-1. **先读两份公开规范。** [设备契约规范](apps/public/specs/device-contract.md)规定设备如何声明参数、空间接口、信号、行为及前置、持续、完成条件，第 6 节列出十个模板的准确路径。[工艺 DSL 规范](apps/public/specs/dsl.md)说明工艺如何选择设备、传入本次目标、组合顺序或并发工步，以及如何用独立任务书验收。维护工作台时以这两份规范及其链接的当前发布实例为起点。`test1/docs/` 与 `test1/dsl_new/` 用于追溯规范来源和早期语言版本。
-2. **再看设备模板与实现。** 从[设备类型目录](apps/src/devices/catalog.json)找到类型。以转台为例，依次看[契约模板](apps/src/devices/rotary_table/contract.json)中的 `rotate_to_station`、[行为脚本](apps/src/devices/rotary_table/behavior.ts)中的分度与到位判定、[工厂入口](apps/src/devices/rotary_table/index.ts)如何创建运动对象和驱动。[设备注册表](apps/src/devices/registry.ts)负责查找类型模块及匹配已发布的行为签名。托盘按拥有承载属性的物料建模。
-3. **从一份现有场景理解实例与工艺。** 打开 [S11 场景清单](apps/public/scene/S11/scene.json)，跟随 `devices` 找到[转台实例 T1](apps/public/scene/S11/device/T1.json)，再沿 `contract_ref` 看到[这个型号实际发布的转台契约](apps/public/scene/S11/contracts/rotary_table.json)。在[工艺脚本](apps/public/scene/S11/process.py)中找 `index_to_robot`：每件先由 H1 搬上工装，T1 接受 180° 的绝对目标角，R1 加工并退回，T1 正向转回 0°，再由 H1 搬走。[任务书](apps/public/scene/S11/task-spec.json)独立规定四件物料如何交付、用哪个工具和工件接口核验加工。对照其他工艺可看 [S01 并发分拣](apps/public/scene/S01/process.py)、[S04 双臂交接](apps/public/scene/S04/process.py)和 [S07 轨道升降仓储](apps/public/scene/S07/process.py)。
-4. **最后沿同一个工步读执行链。** 跟踪 S11 的 `T1.rotate_to_station(angleTag=quantity(180, '°'))`，查明目标在哪里给出，哪个模块使设备运动，哪条反馈允许下一步开始。
+1. **先读两份公开规范。** [设备契约规范](apps/public/specs/device-contract.md)规定设备如何声明参数、空间接口、信号、行为及前置、持续、完成条件，第 6 节列出十个模板的准确路径。[工艺 DSL 规范](apps/public/specs/dsl.md)说明工艺如何选择设备、传入本次目标、组合顺序或并发工步，以及如何用独立任务书验收。维护工作台时以这两份规范及其链接的当前发布实例为起点。`test/test1/docs/` 与 `test/test1/dsl_new/` 用于追溯规范来源和早期语言版本。
+2. **必读研究总览、相关 README 和对应源码。** 先读 [test/README.md](test/README.md) 确认研究点与进展，再按所涉方向阅读：
+   - 契约与 DSL：读[研究原型 README](test/test1/dsl_new/README.md)，对读[声明式前端](test/test1/dsl_new/tools/declarative_frontend.py)、[契约校验器](test/test1/dsl_new/asset_contracts/tools/validate_device_specs.py)和工作台现行规范。
+   - 三维工艺路径：读[研究点二 README](test/test2/README.md)和[数据集 README](test/test2/dataset/README.md)，沿[阶段一](test/test2/algorithm/src/stage1.py)、[阶段二](test/test2/algorithm/src/stage2.py)读到对应的[求点](test/test2/algorithm/src/sorting_points.py)或[回放实现](test/test2/algorithm/src/stage2_replay.py)。核对进展时同时查看相应测试与保存的结果。
+   - Agent 生成 DSL 与鲁棒性验证：读[研究点三任务基线](test/test3/docs/研究.md)，对读上游点表、[任务书](apps/public/scene/S01/task-spec.json)与[工作台验收源码](apps/tests/assembly/s01-integration.test.ts)。当前 S01 回放使用参考程序，研究点三另需生成程序自己的验证证据。
+3. **再看设备模板与实现。** 从[设备类型目录](apps/src/devices/catalog.json)找到类型。以转台为例，依次看[契约模板](apps/src/devices/rotary_table/contract.json)中的 `rotate_to_station`、[行为脚本](apps/src/devices/rotary_table/behavior.ts)中的分度与到位判定、[工厂入口](apps/src/devices/rotary_table/index.ts)如何创建运动对象和驱动。[设备注册表](apps/src/devices/registry.ts)负责查找类型模块及匹配已发布的行为签名。托盘按拥有承载属性的物料建模。
+4. **从一份现有场景理解实例与工艺。** 打开 [S11 场景清单](apps/public/scene/S11/scene.json)，跟随 `devices` 找到[转台实例 T1](apps/public/scene/S11/device/T1.json)，再沿 `contract_ref` 看到[这个型号实际发布的转台契约](apps/public/scene/S11/contracts/rotary_table.json)。在[工艺脚本](apps/public/scene/S11/process.py)中找 `index_to_robot`：每件先由 H1 搬上工装，T1 接受 180° 的绝对目标角，R1 加工并退回，T1 正向转回 0°，再由 H1 搬走。[任务书](apps/public/scene/S11/task-spec.json)独立规定四件物料如何交付、用哪个工具和工件接口核验加工。对照其他工艺可看 [S01 并发分拣](apps/public/scene/S01/process.py)、[S04 双臂交接](apps/public/scene/S04/process.py)和 [S07 轨道升降仓储](apps/public/scene/S07/process.py)。
+5. **最后沿同一个工步读执行链。** 跟踪 S11 的 `T1.rotate_to_station(angleTag=quantity(180, '°'))`，查明目标在哪里给出，哪个模块使设备运动，哪条反馈允许下一步开始。
 
 | 执行阶段 | S11 的阅读入口与观察点 |
 | --- | --- |

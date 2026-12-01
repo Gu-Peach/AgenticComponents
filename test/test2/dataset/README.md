@@ -63,6 +63,6 @@ C1 与 C2 的接缝在输入中表示如下。第一阶段用它理解物料会�
 ## 两阶段如何使用这些输入
 
 1. **路线规划**使用订单、两个 `image` 的实际 PNG 字节、设备类型与能力、初态、槽位、端口接缝和驱动组。候选停位与实例的点位目录留给第二阶段。输出 `routes[]`，每段含 `id, subject, devices, after`，可附订单指定的 `destination`；可选 `unresolved[]` 记录缺少的路线信息。每个设备 ID 都应是本场实例，每个前序 ID 都应存在，依赖应无环。[可用的第一阶段输出](../algorithm/results/S01-stage1/S01-route.json)
-2. **点位求解**额外接收上述路线及工作台 S01 源场景。读取 `scene.json` 引用的设备实例、发布契约、GLB 及 `.generated/scene.bundle.json`，获得具名点的数值、参考系、支承、槽内物料几何、关节链和工具参数。最终点统一在 `scene_world_m` 中给出，长度单位为米。保存的 `intent.json` 可用于离线复现；其中 `input_sha256` 与订单、路线和场景观测绑定。候选搜索默认隐藏参考分拣坐标。[工作台源场景](../../apps/public/scene/S01/) · [点位需求示例](../algorithm/results/S01-stage2/intent.json)
+2. **点位求解**额外接收上述路线及工作台 S01 源场景。读取 `scene.json` 引用的设备实例、发布契约、GLB 及 `.generated/scene.bundle.json`，获得具名点的数值、参考系、支承、槽内物料几何、关节链和工具参数。最终点统一在 `scene_world_m` 中给出，长度单位为米。保存的 `intent.json` 可用于离线复现；其中 `input_sha256` 与订单、路线和场景观测绑定。候选搜索默认隐藏参考分拣坐标。[工作台源场景](../../../apps/public/scene/S01/) · [点位需求示例](../algorithm/results/S01-stage2/intent.json)
 
 要重建观测，在 `test2/algorithm` 下运行 `python -B -X utf8 src/prepare_scene.py`。这会重建 S01 的场景 JSON 与两张图，订单清单由数据集作者维护。模型配置位于 `algorithm/.env`。[完整启动说明](../README.md#启动算法)
