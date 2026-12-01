@@ -7,10 +7,10 @@
   "source_hashes": {
     "process.py": "87cf001815af985229fa8d71cff97b306f6cd3c94a50d22eec61868cc7bf8429",
     "task-spec.json": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712",
-    "scene.json": "db7ac6db73ee3518a151a072db349697b599de5ed1c55e51d3e6474d0f2c3e4c",
-    "device/C1.json": "fc04244b6963368b0d41bb65444856175bd7b196b30451d361fd34d657d4e222",
+    "scene.json": "4c0541bb92195c4c7486f8c3ea4b981e315807b779aaa323dc9c861edb8dccd6",
+    "device/C1.json": "0e19806bd25c1fa6609530851b4437b0c1674e7e2700ede8cd9612a643df2470",
     "contracts/conveyor.json": "fa6a0069a627912c87be1912d9b8fd7a7844f61336626febdb1bc8a2b79557af",
-    "device/C2.json": "368f23c2c559d5b16a349eb38a2e6c6cf653045e209113fc7a80df0d882a9db3",
+    "device/C2.json": "63ef550cabca7c695785c3b0d96875c43c9793c228d311dd8bfcf60401cc62b2",
     "device/C3.json": "3ca7ddd76d610f3f8cded117d97e761d3e7d04eea877be51d6740f7944a1864e",
     "device/C4.json": "02ab13c46cd4fc99907eb562cc0066bc734d4f94e441c10b7a75f99f4dd4d7f3",
     "device/R1.json": "11c9d223920493f3e053fb59efd1c7c03b8d35598f1202554c3c840270892e4f",
@@ -900,6 +900,7 @@
       },
       "locations": {
         "C1.entry": {
+          "interface_id": "end_negative_x",
           "frame": "scene_world_m",
           "position": [
             2.669077602466976,
@@ -910,6 +911,7 @@
           "owner": "C1"
         },
         "C1.exit": {
+          "interface_id": "end_positive_x",
           "frame": "scene_world_m",
           "position": [
             0.6680775037660931,
@@ -5116,6 +5118,7 @@
       "position_targets": {
         "C1.entry": {
           "reference": "carrier_origin",
+          "interface_id": "end_negative_x",
           "frame": "scene_world_m",
           "position": [
             2.669077602466976,
@@ -5127,6 +5130,7 @@
         },
         "C1.exit": {
           "reference": "carrier_origin",
+          "interface_id": "end_positive_x",
           "frame": "scene_world_m",
           "position": [
             0.6680775037660931,
@@ -5228,6 +5232,7 @@
       },
       "locations": {
         "C2.entry": {
+          "interface_id": "end_negative_x",
           "frame": "scene_world_m",
           "position": [
             0.6680735455364649,
@@ -5238,6 +5243,7 @@
           "owner": "C2"
         },
         "C2.exit": {
+          "interface_id": "end_positive_x",
           "frame": "scene_world_m",
           "position": [
             -1.3329265531644179,
@@ -9444,6 +9450,7 @@
       "position_targets": {
         "C2.entry": {
           "reference": "carrier_origin",
+          "interface_id": "end_negative_x",
           "frame": "scene_world_m",
           "position": [
             0.6680735455364649,
@@ -9455,6 +9462,7 @@
         },
         "C2.exit": {
           "reference": "carrier_origin",
+          "interface_id": "end_positive_x",
           "frame": "scene_world_m",
           "position": [
             -1.3329265531644179,
@@ -90668,6 +90676,19 @@
         "C4.exit"
       ],
       "status": "pending_adapter"
+    }
+  ],
+  "connections": [
+    {
+      "id": "C1-C2",
+      "a": {
+        "instanceId": "C1",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C2",
+        "interfaceId": "end_negative_x"
+      }
     }
   ]
 }

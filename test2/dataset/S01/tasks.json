@@ -1,0 +1,16 @@
+[
+  {
+    "task_id": "S01-sort-001",
+    "scene_id": "S01",
+    "instruction": "连续处理三盘来料，每盘有六件灰色 A 类件和六件棕色 B 类件。每盘只在分拣区停靠一次。将灰件分拣并交付到 C4.exit，将棕件分拣并交付到 C3.exit，每件只交付一次。每盘清空后从 C2.exit 送出。请给出满盘、两类工件和空盘依次经过的设备，并说明共用的来料段、分流去向及路径段之间的依赖。同样的路径只写一盘，供三盘复用。",
+    "requirements": {
+      "pallet_count": 3,
+      "items_per_pallet": {"A": 6, "B": 6},
+      "delivery_targets": {"A": "C4.exit", "B": "C3.exit"},
+      "deliveries_per_item": 1,
+      "sorting_stops_per_pallet": 1,
+      "empty_pallet_target": "C2.exit",
+      "handler_selection": "planner"
+    }
+  }
+]

@@ -3,10 +3,11 @@ import { it, expect } from "vitest";
 import { compileSceneRuntime } from "../../src/domain/runtime/compileSceneRuntime";
 import { assembleSceneRuntime } from "../../src/runtime/assembly/SceneRuntimeAssembler";
 import { sceneFixture } from "./fixtures";
+import { RobotKinematics } from "../../src/runtime/kinematics/RobotKinematics";
 import type { EnvironmentReceipt } from "../../src/runtime/engine/FiniteBatchLifecycle";
 
 it("completes all three pallets and 36 deliveries with actual parallel robot execution", async () => {
-  const { bundle, bytes, goal } = sceneFixture();
+  const { bundle, bytes, goal } = sceneFixture("S01", process.env.AC_S01_REPLAY_ROOT);
   const compiled = compileSceneRuntime(bundle, bytes, goal, "validation");
   const { program } = await assembleSceneRuntime(
     "integration-scene",
@@ -59,6 +60,14 @@ it("completes all three pallets and 36 deliveries with actual parallel robot exe
     robotClear: Record<string, boolean>;
   };
   const report = {
+    ...(process.env.AC_S01_REPLAY_ROOT && {
+      sortingTarget: bundle.sorting_station?.position_m,
+      fkProbes: Object.fromEntries([...compiled.robots].map(([id, robot]) => {
+        const fk = new RobotKinematics(robot);
+        return [id, [[0, 0, 0, 0, 0, 0], [.2, -.15, .25, .1, -.2, .3]].map(q =>
+          ({ q, tcp: fk.forward(q).tcp.position }))];
+      })),
+    }),
     conditionMode: last.conditions?.mode,
     conditionComparisons: last.conditions?.comparisons,
     conditionMismatches: last.conditions?.mismatches,

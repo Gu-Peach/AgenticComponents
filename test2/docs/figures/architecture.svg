@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="364" viewBox="0 0 1030 364" role="img" aria-labelledby="title desc">
+  <title id="title">研究点二 · 三维场景工艺路径规划</title>
+  <desc id="desc">订单、双视角和设备关系进入第一阶段，输出设备路径。第二阶段结合路径与现场几何，解析具名点、求解新点并回放验证。设备路径与工艺点共同交给研究点三。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8z" fill="#526b76"/></marker>
+  </defs>
+  <style>
+    text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#183646}
+    .title{font-size:24px;font-weight:bold}.head{font-size:18px;font-weight:bold}.body{font-size:15px}
+    .line{fill:none;stroke:#526b76;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <rect width="1030" height="364" rx="14" fill="#f3f6f6"/>
+  <text x="24" y="39" class="title">从车间布局和订单，到设备路线和工艺点</text>
+  <g stroke="#c8d6d8" fill="#fff">
+    <rect x="24" y="69" width="210" height="100" rx="9"/>
+    <rect x="24" y="212" width="210" height="110" rx="9"/>
+    <rect x="274" y="69" width="240" height="100" rx="9" fill="#e8f1f8" stroke="#8db1ca"/>
+    <rect x="552" y="69" width="202" height="100" rx="9"/>
+    <rect x="274" y="212" width="480" height="110" rx="9" fill="#e5f3ef" stroke="#85b6a7"/>
+    <rect x="800" y="133" width="206" height="128" rx="9"/>
+  </g>
+  <g class="line"><path d="M234 119h36"/><path d="M514 119h34"/><path d="M234 267h36"/>
+    <path d="M650 169v39"/><path d="M754 118h21v50h21"/><path d="M754 267h21v-38h21"/></g>
+  <g class="head">
+    <text x="40" y="97">场景与订单</text><text x="40" y="242">订单约束与现场几何</text>
+    <text x="290" y="97">阶段一 · 选沿途设备</text><text x="568" y="97">设备路径</text>
+    <text x="290" y="242">阶段二 · 确定各路径段的工艺点</text><text x="816" y="163">交给研究点三</text>
+  </g>
+  <g class="body">
+    <text x="40" y="128">带实例标签的双视角图</text><text x="40" y="152">物料、设备能力、物理连接</text>
+    <text x="290" y="128">从订单终态向上游回溯</text><text x="290" y="152">识别共享段、分支和汇合</text>
+    <text x="568" y="128">各类载荷的设备序列</text><text x="568" y="152">交付去向与前序依赖</text>
+    <text x="40" y="273">具名点、GLB、支承面</text><text x="40" y="297">关节链、工具和坐标系</text>
+    <text x="290" y="273">模型推导点位需求 → 引用已有点 / 搜索新停位</text>
+    <text x="290" y="297">工作空间采样 → 逐槽 IK → 候选仿真回放与点表</text>
+    <text x="816" y="196">Agent 绑定行为与参数</text><text x="816" y="221">生成 DSL</text>
+    <text x="816" y="246">验证生成程序的鲁棒性</text>
+  </g>
+</svg>

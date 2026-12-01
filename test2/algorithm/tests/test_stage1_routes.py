@@ -1,0 +1,38 @@
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from stage1 import DATASET, make_request, validate
+
+
+class DeviceRouteTests(unittest.TestCase):
+    def test_route_request_is_independent_of_candidate_stops(self):
+        scene, original = make_request(DATASET, "S01-sort-001", "offline")
+        tasks = json.loads((DATASET / "tasks.json").read_text(encoding="utf-8"))
+        scene["sorting_station"] = {"id": "sorting", "position_m": [1, 2, 3], "status": "candidate"}
+        scene["instances"]["C2"]["locations"].append("C2.proposed_stop")
+        with patch("stage1.read_json", side_effect=[scene, tasks]):
+            _, updated = make_request(DATASET, "S01-sort-001", "offline")
+        self.assertEqual(original, updated)
+
+    def test_shared_transport_and_branches_use_only_devices(self):
+        scene, request = make_request(DATASET, "S01-sort-001", "offline")
+        observed = json.loads(request["messages"][1]["content"][0]["text"])["scene"]
+        self.assertTrue(observed["skills"])
+        for skill in observed["skills"].values():
+            self.assertIn("capabilities", skill)
+            self.assertNotIn("behaviors", skill)
+        routes = [
+            {"id": "feed", "subject": "满盘", "devices": ["F1", "C1", "C2"], "after": []},
+            {"id": "a", "subject": "灰件", "devices": ["R1", "C4"], "after": ["feed"]},
+            {"id": "b", "subject": "棕件", "devices": ["R2", "C3"], "after": ["feed"]},
+            {"id": "exit", "subject": "空盘", "devices": ["C2"], "after": ["a", "b"]},
+        ]
+        validate({"routes": routes}, scene)
+        for change in ({"behavior": "transport_to_position"}, {"devices": ["Pallet"]},
+                       {"devices": ["unknown"]}, {"after": ["exit"]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate({"routes": [dict(routes[0], **change), *routes[1:]]}, scene)

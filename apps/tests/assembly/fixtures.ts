@@ -1,13 +1,15 @@
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { sceneBundleSchema } from "../../src/contracts/scene-package";
 export function sceneFixture(
   scene: "S01" | "S02" | "S04" | "S06" | "S11" = "S01",
+  root = "public/scene",
 ) {
-  const folder = `public/scene/${scene}`;
+  const folder = join(root, scene);
   const bundle = sceneBundleSchema.parse(
     JSON.parse(readFileSync(`${folder}/.generated/scene.bundle.json`, "utf8")),
   );
-  const model = readFileSync("public" + decodeURIComponent(bundle.model_url));
+  const model = readFileSync(join(root, decodeURIComponent(bundle.model_url).slice("/scene/".length)));
   const bytes = model.buffer.slice(
     model.byteOffset,
     model.byteOffset + model.byteLength,
