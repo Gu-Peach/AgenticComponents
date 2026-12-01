@@ -19,7 +19,7 @@ class CompactDevices(unittest.TestCase):
             shutil.copy2(contract,folder/'contracts'/contract.name)
             data=copy.deepcopy(self.device);mutation(data,folder)
             (folder/'device/R1.json').write_text(json.dumps(data),encoding='utf-8')
-            return load_scene_devices(folder,{**self.manifest,'devices':['device/R1.json']},self.gltf)
+            return load_scene_devices(folder,{**self.manifest,'devices':['device/R1.json'],'connections':[]},self.gltf)
     def test_compact_references_cannot_escape_package(self):
         def mutate(data,_):data['contract_ref']='../../../outside.json'
         with self.assertRaisesRegex(ValueError,'escapes'):self.load(mutate)

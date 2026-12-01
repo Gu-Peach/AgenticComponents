@@ -2,12 +2,47 @@
   "schema_version": "scene-device/0.2",
   "instance_id": "F1",
   "contract_ref": "../contracts/material_source_station.json",
+  "parameters": {
+    "product_spec": "Pallet",
+    "buffer_length_m": 1.2000000168892972,
+    "buffer_width_m": 0.5000000937314586
+  },
   "node_binding": {
-    "status": "unresolved"
+    "node": "Feeder_00hn",
+    "status": "bound",
+    "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07",
+    "geometry_nodes": [
+      "__Geometry___00fc"
+    ]
   },
   "locations": {
     "F1.work": {
-      "geometry_status": "pending_calibration"
+      "frame": "scene_world_m",
+      "position": [
+        0.1156509,
+        0.2,
+        0.7382925
+      ],
+      "reference": "carrier_origin"
+    }
+  },
+  "model": {
+    "surface": {
+      "frame": "scene_world_m",
+      "flow_axis": [
+        -1,
+        0,
+        0
+      ],
+      "candidate_support_height_m": 0.2,
+      "collision_proxy": {
+        "kind": "box_surface",
+        "status": "requires_contact_validation",
+        "thickness_m": 0.01
+      }
+    },
+    "calibration": {
+      "status": "pending"
     }
   }
 }

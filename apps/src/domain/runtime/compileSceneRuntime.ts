@@ -258,6 +258,8 @@ export function compileSceneRuntime(
     const feederEntries = new Map(
       manifest.loading.supplies.map((s) => [s.device, s.entryDevice]),
     );
+    if (manifest.sourceDevice !== manifest.entryDevice)
+      feederEntries.set(manifest.sourceDevice, manifest.entryDevice);
     warnings.push(
       "装载候选仿真采用输送支承代理与虚拟夹具。分层支承、机械臂可达性与满盘交付须依据实际运行反馈确认。",
     );
@@ -419,11 +421,33 @@ export function compileSceneRuntime(
   if (deliveries.some((d) => !receivers.has(d.target)))
     throw new Error("Material goal has no declared receiver");
   const outfeeds = [...new Set(deliveries.map((d) => locationOwner(d.target)))];
-  if (!bundle.sorting_station)
+  const layered = bundle.runtime_profile === "layered-unloading@1";
+  const categoryOrder = layered
+    ? z.array(z.string().min(1)).min(1).parse(
+        goalData.all.find((g) => g.kind === "category_deliveries")?.category_order,
+      )
+    : undefined;
+  if (categoryOrder) {
+    const categories = new Set(deliveries.map((d) => d.category));
+    if (categoryOrder.length !== categories.size || [...categories].some((c) => !categoryOrder.includes(c)))
+      throw new Error("Delivery order must cover each material category once");
+    for (const pallet of task.pallets) {
+      const slots = devices.get(pallet.id)!.locations;
+      for (const item of pallet.items) {
+        const support = slots[item.source]?.support_layer;
+        if (!support || support === item.category || (support !== "deck" && !categories.has(support)))
+          throw new Error("Invalid support layer at " + item.source);
+      }
+    }
+    if (!Object.values(devices.get(exitDevice)!.locations).some((loc) =>
+      loc.reference === "carrier_origin" && leaders.get(exitDevice)?.includes(loc.support_device ?? ""),
+    )) throw new Error("Layered unloading requires indexed carrier positions on the main line");
+  }
+  if (!bundle.sorting_station && !layered)
     throw new Error(
       "Carrier sorting profile requires a declared process point",
     );
-  if (mode === "run" && bundle.sorting_station.status === "candidate")
+  if (mode === "run" && (layered || bundle.sorting_station?.status === "candidate"))
     blockers.push(
       "Process point is a calibration candidate; select explicit validation mode",
     );
@@ -455,7 +479,7 @@ export function compileSceneRuntime(
     exitDevice,
     outfeeds,
     leaders,
-    goals: { ...goalData.expected, deliveries },
+    goals: { ...goalData.expected, deliveries, categoryOrder },
     readiness: { mode, warnings, blockers },
   };
 }
@@ -474,7 +498,7 @@ function compileDriveGroups(
           .filter(
             (c) =>
               group.members.includes(c.device) &&
-              c.behavior === "transport_to_position",
+              (c.behavior === "transport_to_position" || c.behavior === "transport_to_exit"),
           )
           .map((c) => c.device),
       ),

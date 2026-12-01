@@ -212,7 +212,10 @@ export function createLoadingDevices(
         members,
         eligible,
         targetLocations: config.targets,
-        supplySupports: supplies.map((s) => s.device + "/surface"),
+        supplySupports:
+          main && c.sourceDevice !== c.entryDevice
+            ? [c.sourceDevice + "/surface"]
+            : supplies.map((s) => s.device + "/surface"),
         palletExit: main ? config.exchange.exit : undefined,
         releasePallet: hooks.releasePallet,
       },

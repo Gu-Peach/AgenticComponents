@@ -2,16 +2,119 @@
   "schema_version": "scene-device/0.2",
   "instance_id": "R1",
   "contract_ref": "../contracts/robot_arm.json",
+  "parameters": {
+    "ik_position_tolerance_m": 0.005
+  },
   "node_binding": {
-    "status": "unresolved"
+    "status": "bound",
+    "node": "robot(center)",
+    "model_sha256": "29c4798f4385f29a5ca10c576ec2897f8d549ded504472f35dcd9d1bb9766f9f"
   },
   "locations": {
-    "R1.tool": {
-      "geometry_status": "pending_calibration"
-    },
     "R1.home": {
-      "geometry_status": "pending_calibration",
-      "role": "outside_all_shared_motion_zones"
+      "node": "mountplate_00In",
+      "frame": "flange_pose_scene_world_m",
+      "status": "rest_pose_only_clearance_unvalidated",
+      "reference": "robot_rest_pose"
+    }
+  },
+  "model": {
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "Axis_1_00Cn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_2_00Dn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_3_00En",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_4_00Fn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_5_00Gn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_6_00Hn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_00In",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        1,
+        0
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    },
+    "calibration": {
+      "status": "pending",
+      "source": "按本场六个关节及法兰的 GLB 局部系绑定，采用与 S01 同型的候选轴向与虚拟夹具。"
     }
   }
 }

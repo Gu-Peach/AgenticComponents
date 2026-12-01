@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { sceneBundleSchema } from "../../src/contracts/scene-package";
 export function sceneFixture(
-  scene: "S01" | "S02" | "S04" | "S06" | "S11" = "S01",
+  scene: "S01" | "S02" | "S04" | "S05" | "S06" | "S10" | "S11" = "S01",
   root = "public/scene",
 ) {
   const folder = join(root, scene);

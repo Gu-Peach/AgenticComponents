@@ -57,8 +57,8 @@ describe("scene packages", () => {
     const assets = await fetchSceneAssets(loading);
     expect(assets).toContainEqual(expect.objectContaining({ id: "Pallet" }));
     expect(assets.some((asset) => asset.id === "P01")).toBe(false);
-    expect(entries.find((e) => e.id === "S05")?.assets).toContainEqual({
-      id: "D1",
+    expect(entries.find((e) => e.id === "S08")?.assets).toContainEqual({
+      id: "MC1",
       type: "processing_station",
       name: "加工设备",
     });

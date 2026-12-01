@@ -177,7 +177,7 @@ class DeviceLibraryContracts(unittest.TestCase):
                     baseline.update((spec["extension_id"], b["id"]) for b in spec["definition"]["behaviors"])
         # The published baseline is 76 pairs. Three optional lift operations,
         # two editor observations and the joint command also predate this library.
-        self.assertEqual((len(baseline), calls), (76, 158))
+        self.assertEqual((len(baseline), calls), (76, 161))
         baseline.update({
             ("lift_table", "raise_transfer_chains"), ("lift_table", "lower_transfer_chains"),
             ("lift_table", "resume_lift"), ("workpiece", "observe_material"),

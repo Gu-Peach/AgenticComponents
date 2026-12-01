@@ -116,6 +116,7 @@ export interface CompiledSceneRuntime {
   outfeeds: string[];
   leaders: Map<string, string[]>;
   goals: {
+    categoryOrder?: string[];
     material_ids: string[];
     pallet_ids: string[];
     deliveries: { material: string; target: string; handler: string }[];

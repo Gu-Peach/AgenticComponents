@@ -132,10 +132,12 @@ def load_scene_devices(folder,manifest,gltf,published=None):
                     anchor[13]=support_bounds['max'][1]
                 position,_=relative_pose(geometry.world(root_index),anchor)
                 normalized={'id':slot['id'],'source_node':geometry.selector(index),'source_mesh_indices':geometry.meshes([index]),
-                    'source_world':geometry.geometry(index),'carrier_relative_position_m':position,'material_template':prefab['material_template'],
+                    'source_world':geometry.geometry(index),'carrier_relative_position_m':position,'material_template':slot.get('material_template',prefab['material_template']),
                     'appearance':{'semantic_category':slot['category'],'visual_variant':slot['variant']}}
                 slots.append(normalized)
                 device['locations'][instance+'.'+slot['id']]={'owner':instance,'frame':'carrier_local_m','position':position,'status':'measured_explicit_slot'}
+                if 'support_layer' in slot:
+                    device['locations'][instance+'.'+slot['id']]['support_layer']=slot['support_layer']
             device['prefab']={**prefab,'slots':slots};device['node_binding']['excluded_subtrees']=[s['source_node']['index'] for s in slots]
         for port in contract.get('interfaces',[]):
             if port['interface_id']=='mount_base' and root_index is not None:

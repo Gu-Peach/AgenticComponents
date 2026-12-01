@@ -48,6 +48,7 @@ import {
   sceneConditionReader,
   sceneConditionProviderIds,
   supportsSceneConditionBinding,
+  unloadingSlotExposed,
 } from "./SceneConditionBindings";
 import type { ConditionDiagnostics } from "@/contracts/condition-expression";
 
@@ -166,6 +167,7 @@ export async function assembleSceneRuntime(
     return compiled.bodyMap.get(s.bodyId)!;
   };
   const surface = (id: string) => id + "/surface";
+  const carrierLine = (id: string) => id === compiled.exitDevice;
   const allSupports = [
     ...compiled.physics.surfaces!.flatMap((s) => [s.id, ...(s.aliases ?? [])]),
     ...compiled.task.pallets.map((p) => body(p.id).id),
@@ -202,24 +204,21 @@ export async function assembleSceneRuntime(
         ? compiled.bundle.sorting_station!.position_m
         : location(target);
       const p = [...nominal] as Vec3;
-      // Named entry/exit ports are support boundaries. Stop the leading edge inside the support.
-      if (!target.startsWith("scene.")) {
+      // An exit port lies on the support boundary. Keep the load on the belt for handoff.
+      if (target === id + ".exit") {
         const half = Math.max(
           ...[...subjects.values()]
-            .filter(
-              (s) =>
-                carrier(s.id) === (compiled.leaders.get(id)?.length ?? 0) > 1,
-            )
+            .filter((s) => carrier(s.id) === carrierLine(id))
             .map((s) => Math.hypot(...body(s.id).size) / 2),
         );
-        p[0] -= flow[0] * (half + 0.025);
+        for (const axis of [0, 2]) p[axis] -= flow[axis] * (half + 0.025);
       }
       return {
         id: target,
         index: 1,
         position: p,
-        supportIds: [surface(id)],
-        ...(compiled.leaders.get(id)?.length === 1
+        supportIds: [surface(d.locations[target]?.support_device ?? id)],
+        ...(!carrierLine(id)
           ? { heightMode: "preserve_supported" as const }
           : {}),
       };
@@ -238,16 +237,22 @@ export async function assembleSceneRuntime(
     factories.register("conveyor@1.2.0", (id) => {
       const d = device(id),
         members = compiled.leaders.get(id) ?? [id],
-        group = members.length > 1;
+        carriesPallets = carrierLine(id);
       const selected = new Map(
         [...subjects]
-          .filter(([, s]) => carrier(s.id) === group)
+          .filter(([, s]) => carrier(s.id) === carriesPallets)
           .map(([key, value]) => [
             key,
-            group ? value : { ...value, referenceOffset: [0, 0, 0] as Vec3 },
+            carriesPallets ? value : { ...value, referenceOffset: [0, 0, 0] as Vec3 },
           ]),
       );
       const targets = [pointFor(id, id + ".exit")];
+      for (const [key, loc] of Object.entries(d.locations)) {
+        if (loc.reference !== "carrier_origin" || !loc.support_device) continue;
+        if (!members.includes(loc.support_device))
+          throw new Error("Indexed carrier target outside its drive group: " + key);
+        targets.push(pointFor(id, key));
+      }
       if (compiled.bundle.sorting_station?.support_device === id)
         targets.push(
           pointFor(id, "scene." + compiled.bundle.sorting_station.id),
@@ -281,7 +286,7 @@ export async function assembleSceneRuntime(
         })),
         subjects: selected,
         targets,
-        admissionSupportIds: group ? [surface(compiled.sourceDevice)] : [],
+        admissionSupportIds: carriesPallets ? [surface(compiled.sourceDevice)] : [],
         maxSpeed: speed,
         acceleration: speed / accel,
         deceleration: speed / decel,
@@ -324,7 +329,7 @@ export async function assembleSceneRuntime(
           );
           if (accepted) {
             const robot = robotHandoffs.get(load.id);
-            if (!robot || robot.receiver !== id)
+            if (!robot || !members.includes(robot.receiver))
               throw new Error("Output has no matching robot handoff");
             actualDeliveries[load.id] = {
               handler: robot.handler,
@@ -349,6 +354,10 @@ export async function assembleSceneRuntime(
           const p = (request.payload as { fields: Record<string, string> })
             .fields;
           if (!p) throw new Error("Robot payload fields missing");
+          const targetDevice = owner(p.target);
+          const destination = targetDevice.locations[p.target];
+          if (request.behavior === "move_to_pose" && destination.reference === "robot_rest_pose")
+            return getDeviceModule("robot_arm").homeAction(base, destination);
           if (request.behavior === "move_to_pose")
             return {
               scene: base,
@@ -361,7 +370,6 @@ export async function assembleSceneRuntime(
               ],
             };
           const load = body(p.material),
-            targetDevice = owner(p.target),
             support = supportBody(surface(targetDevice.instance_id));
           const pose = physics.readBody!(load.id);
           const grasp = pickGraspForDevice(
@@ -373,15 +381,17 @@ export async function assembleSceneRuntime(
               surface: { flow_axis: Vec3 };
             }
           ).surface.flow_axis;
-          const place = new Vector3(...location(p.target)).addScaledVector(
+          const place = new Vector3(...destination.position);
+          if (destination.reference !== "material_bottom_center") place.addScaledVector(
             new Vector3(...flow),
             Math.hypot(...load.size) + 0.02,
           );
           place.y =
             support.position[1] +
             support.size[1] / 2 +
-            load.size[1] / 2 +
-            0.008;
+            load.size[1] / 2;
+          // topPickAndPlace adds its own release clearance above the requested centre.
+          if (!destination.material_pose) place.y += 0.008;
           const scene = {
             ...base,
             physics: {
@@ -400,6 +410,12 @@ export async function assembleSceneRuntime(
             materialGraspFrames: grasp?.frames,
             placementCenter: place.toArray(),
           };
+          if (destination.material_pose) {
+            return getDeviceModule("robot_arm").topPickAndPlace(
+              scene, p.material, load, pose, place.toArray(),
+              destination.material_pose.orientation_quaternion, grasp,
+            );
+          }
           return getDeviceModule("robot_arm").pickAndPlaceOnBelt(
             scene,
             p.material,
@@ -544,6 +560,7 @@ export async function assembleSceneRuntime(
             ? body(src.instance_id).id
             : surface(src.instance_id);
           return (
+            unloadingSlotExposed(compiled, w, src.instance_id, p.source, id) &&
             load.supports.includes(support) &&
             !activeBodiesFrom(w).some(
               (b) =>
@@ -570,7 +587,7 @@ export async function assembleSceneRuntime(
         ].some((s) => state.supports.includes(s));
         if (!supported || Math.hypot(...state.pose!.velocity) > 0.03)
           return false;
-        if (config!.drives.length > 1) {
+        if (carrierLine(call.device)) {
           const p = activeCarrier(w);
           return (
             p?.id === subject.id &&
@@ -597,7 +614,7 @@ export async function assembleSceneRuntime(
       const sustained = (c: ConditionContext): Truth => {
         const w = world(c);
         if (!w) return undefined;
-        if (config && config.drives.length > 1) return allRobotsClear(w);
+        if (config && carrierLine(call.device)) return allRobotsClear(w);
         return (
           c.frame.samples[`${sceneId}/${call.device}/error`]?.value !== true
         );
@@ -871,6 +888,15 @@ export async function assembleSceneRuntime(
       if (!w) return undefined;
       return (
         environment.complete() &&
+        compiled.task.pallets.every((pallet) => {
+          const order = compiled.goals.categoryOrder;
+          if (!order) return true;
+          const categories = new Map(pallet.items.map((item) => [item.material, item.category!]));
+          const phases = w.receipts
+            .filter((r) => r.kind === "material_delivered" && categories.has(r.subjectId))
+            .map((r) => order.indexOf(categories.get(r.subjectId)!));
+          return phases.every((phase, i) => i === 0 || phase >= phases[i - 1]);
+        }) &&
         compiled.goals.deliveries.every(
           (goal) =>
             w.deliveries[goal.material]?.handler === goal.handler &&

@@ -58,7 +58,9 @@ def expand_prefabs(ir, authored):
             if name in devices:raise ValueError('Generated material identity collision')
             category=slot['appearance']['semantic_category']
             processing=material['contract']['type_specific_contract'].get('processing',{})
-            if category not in ('A','B') and (not isinstance(category,str) or category!=processing.get('initial_state')):
+            if not isinstance(category,str) or not category.strip() or (
+                category not in ('A','B') and category!=processing.get('initial_state')
+                and category!=material.get('material_category')):
                 raise ValueError('Work allocation is not confirmed')
             item=copy.deepcopy(material);item['instance_id']=name;item['asset_kind']='runtime_material';item['prototype_ref']=slot['material_template']
             item['subject_id']=(batch-1)*len(slots)+ordinal

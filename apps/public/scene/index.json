@@ -282,11 +282,66 @@
     },
     {
       "id": "S05",
-      "name": "S05：四件双机器人去毛刺闭环",
+      "name": "S05：三工位分层拆垛",
       "bundleUrl": "/scene/S05/.generated/scene.bundle.json",
-      "bundleSha256": "b521c2e6b5cfc010a4c7b2dfb23a0393da3a030edcbbe63ebd9028d36bcf2293",
-      "deviceCount": 9,
+      "bundleSha256": "f856592bbc9963aff1d5df51cba8922c397610b9e56cf82feb648dd813387af5",
+      "deviceCount": 18,
       "assets": [
+        {
+          "id": "C1",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C2",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C3",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C4",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C5",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "S1A",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "S1B",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "S2A",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "S2B",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "S3A",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "S3B",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
         {
           "id": "R1",
           "type": "robot_arm",
@@ -298,14 +353,9 @@
           "name": "机械臂：可组合动作与任务执行"
         },
         {
-          "id": "C1",
-          "type": "conveyor",
-          "name": "传送带：连续输送与可选分区积放"
-        },
-        {
-          "id": "D1",
-          "type": "processing_station",
-          "name": "加工设备"
+          "id": "R3",
+          "type": "robot_arm",
+          "name": "机械臂：可组合动作与任务执行"
         },
         {
           "id": "F1",
@@ -313,28 +363,23 @@
           "name": "出料口／物料源工位：按需生产与节拍出料"
         },
         {
-          "id": "M01",
+          "id": "Workpiece",
           "type": "workpiece",
           "name": "物料：被动对象与状态观测"
         },
         {
-          "id": "M02",
+          "id": "Cover",
           "type": "workpiece",
           "name": "物料：被动对象与状态观测"
         },
         {
-          "id": "M03",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M04",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
+          "id": "Pallet",
+          "type": "workpiece_carrier",
+          "name": "物料托盘／载具：槽位、承载与被动随动"
         }
       ],
-      "nodeCount": 423,
-      "blockerCount": 22
+      "nodeCount": 1102,
+      "blockerCount": 38
     },
     {
       "id": "S06",
@@ -567,99 +612,64 @@
     },
     {
       "id": "S10",
-      "name": "S10：三托盘各四件的批次码垛与换盘",
+      "name": "S10：双输送线单托盘九件装载",
       "bundleUrl": "/scene/S10/.generated/scene.bundle.json",
-      "bundleSha256": "1dd542dd4cc5b18fc168b28f628125f6d116512a47dd49bea8d201d29c4d4c91",
-      "deviceCount": 17,
+      "bundleSha256": "3b8d430ef2d0fc48d71ba6452c01c843fb35221838179ee6f6f27f5de7c49c24",
+      "deviceCount": 10,
       "assets": [
-        {
-          "id": "R1",
-          "type": "robot_arm",
-          "name": "机械臂：可组合动作与任务执行"
-        },
         {
           "id": "C1",
           "type": "conveyor",
           "name": "传送带：连续输送与可选分区积放"
         },
         {
-          "id": "P01",
+          "id": "C2",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C5",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C4",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "C3",
+          "type": "conveyor",
+          "name": "传送带：连续输送与可选分区积放"
+        },
+        {
+          "id": "F1",
+          "type": "material_source_station",
+          "name": "出料口／物料源工位：按需生产与节拍出料"
+        },
+        {
+          "id": "F2",
+          "type": "material_source_station",
+          "name": "出料口／物料源工位：按需生产与节拍出料"
+        },
+        {
+          "id": "R1",
+          "type": "robot_arm",
+          "name": "机械臂：可组合动作与任务执行"
+        },
+        {
+          "id": "Block",
+          "type": "workpiece",
+          "name": "物料：被动对象与状态观测"
+        },
+        {
+          "id": "Pallet",
           "type": "workpiece_carrier",
           "name": "物料托盘／载具：槽位、承载与被动随动"
-        },
-        {
-          "id": "P02",
-          "type": "workpiece_carrier",
-          "name": "物料托盘／载具：槽位、承载与被动随动"
-        },
-        {
-          "id": "P03",
-          "type": "workpiece_carrier",
-          "name": "物料托盘／载具：槽位、承载与被动随动"
-        },
-        {
-          "id": "M01_1",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M01_2",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M01_3",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M01_4",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M02_1",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M02_2",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M02_3",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M02_4",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M03_1",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M03_2",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M03_3",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
-        },
-        {
-          "id": "M03_4",
-          "type": "workpiece",
-          "name": "物料：被动对象与状态观测"
         }
       ],
       "nodeCount": 385,
-      "blockerCount": 34
+      "blockerCount": 19
     },
     {
       "id": "S11",

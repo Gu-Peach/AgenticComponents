@@ -121,9 +121,9 @@ describe("workpiece carrying profiles", () => {
     ).toThrow(/slot/i);
   });
 
-  it("retains unresolved S10 slot identities without supplying fictitious coordinates", () => {
+  it("retains legacy S10 slot identities without supplying fictitious coordinates", () => {
     const doc = JSON.parse(
-      readFileSync("public/scene/S10/device/P01.json", "utf8"),
+      readFileSync("public/scene/S10/legacy/three-pallet-four-item/device/P01.json", "utf8"),
     );
     const contract = JSON.parse(
       readFileSync("public/scene/S10/contracts/workpiece_carrier.json", "utf8"),

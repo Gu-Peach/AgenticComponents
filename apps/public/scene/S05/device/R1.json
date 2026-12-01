@@ -3,15 +3,113 @@
   "instance_id": "R1",
   "contract_ref": "../contracts/robot_arm.json",
   "node_binding": {
-    "status": "unresolved"
+    "node": "RobotController_01Bn",
+    "status": "bound",
+    "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "本场 GLB 六轴链与 S02 同型，沿用其局部正轴和候选无界关节。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "Axis_1_01En",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_2_01Fn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_3_01Gn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_4_01Hn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_5_01In",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_6_01Jn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_01Kn",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
   },
   "locations": {
-    "R1.tool": {
-      "geometry_status": "pending_calibration"
-    },
     "R1.home": {
-      "geometry_status": "pending_calibration",
-      "role": "outside_all_shared_motion_zones"
+      "node": "mountplate_01Kn",
+      "frame": "flange_pose_scene_world_m",
+      "reference": "robot_rest_pose",
+      "status": "rest_pose_only_clearance_unvalidated"
     }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.005
   }
 }

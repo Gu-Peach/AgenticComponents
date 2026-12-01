@@ -4,7 +4,7 @@
 
 | 研究点 | 当前进展 | 阅读入口 |
 | --- | --- | --- |
-| **一 · 异构设备建模与行为 DSL** | 基础建模与执行链已基本完成。工作台已有十类设备模板和 `ac-declarative/0.4`，S01、S02、S04、S06、S07、S11 已接入仿真。S07 的四件任务在第四件因带载净空不足受控停止。 | [声明式 DSL 研究原型](test1/dsl_new/README.md) · [工作台设备契约](../apps/public/specs/device-contract.md) · [工作台 DSL 规范](../apps/public/specs/dsl.md) |
+| **一 · 异构设备建模与行为 DSL** | 基础建模与执行链已基本完成。工作台已有十类设备模板和 `ac-declarative/0.4`，S01、S02、S04、S05、S06、S07、S10、S11 已接入仿真。S07 的四件任务在第四件因带载净空不足受控停止。 | [声明式 DSL 研究原型](test1/dsl_new/README.md) · [工作台设备契约](../apps/public/specs/device-contract.md) · [工作台 DSL 规范](../apps/public/specs/dsl.md) |
 | **二 · 面向三维场景的工艺路径规划** | S01 两阶段算法已实现。第一阶段根据订单、带设备标签的双视角图和物理连接确定沿途设备及分支依赖。第二阶段解析具名点，利用机械臂工作空间、逐槽逆运动学和回放求出两臂共用的托盘停位。 | [算法、数据集及运行方式](test2/README.md) · [设备路径](test2/algorithm/results/S01-stage1/S01-route.json) · [工艺点与截图](test2/algorithm/results/S01-stage2/截图索引.md) |
 | **三 · Agent 生成工艺 DSL 与程序鲁棒性验证** | 已确定任务基线和首个 S01 验收实验。待实现的是由 Agent 选择设备行为、绑定参数、生成确定性 DSL，并在固定程序版本上开展名义、扰动和边界测试。 | [研究任务、输入与验收口径](test3/docs/研究.md) |
 

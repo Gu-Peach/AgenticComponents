@@ -46,6 +46,7 @@ const supplySchema = z.object({
 });
 const exchangeSchema = z.object({
   kind: z.literal("external_pallet_exchange"),
+  source_device: name.optional(),
   entry: name,
   source: name,
 });
@@ -241,6 +242,14 @@ export function compileLoadingManifest(
   const leader = memberOwner.get(entryDevice)!;
   if (leader !== memberOwner.get(exitDevice))
     throw new Error("Pallet exchange requires one mainline drive group");
+  if (ex.source_device !== undefined) {
+    const feeder = devices.get(ex.source_device);
+    if (
+      feeder?.contract.device_type !== "material_source_station" ||
+      pallets.some((p) => feeder.parameters.product_spec !== p.prototype_ref)
+    )
+      throw new Error("Invalid empty pallet supply: " + ex.source_device);
+  }
   const exchange = { entry: ex.entry, exit: ex.source, leader };
   const supplies: LoadingConfig["supplies"] = env
     .filter((e) => e.kind === "finite_material_supply")
@@ -268,6 +277,7 @@ export function compileLoadingManifest(
     });
   if (
     !supplies.length ||
+    supplies.some((s) => s.device === ex.source_device) ||
     new Set(supplies.map((s) => s.device)).size !== supplies.length ||
     new Set([exchange.leader, ...supplies.map((s) => s.leader)]).size !==
       supplies.length + 1
@@ -421,7 +431,7 @@ export function compileLoadingManifest(
     subjectIds,
     entryDevice,
     exitDevice,
-    sourceDevice: entryDevice,
+    sourceDevice: ex.source_device ?? entryDevice,
     outfeeds: [exitDevice],
     goals: {
       material_ids: goal.expected.material_ids,

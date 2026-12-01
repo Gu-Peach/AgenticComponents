@@ -2,50 +2,208 @@
   "schema_version": "ac-flow-task/0.2",
   "id": "batch_goal",
   "scene_id": "S05",
-  "description": "四件双机器人去毛刺闭环",
+  "description": "一盘按上层 A、盖板、下层 B 三个阶段全部交付，随后空托盘退出主线。",
   "expected": {
     "material_ids": [
-      "M01",
-      "M02",
-      "M03",
-      "M04"
+      "M01_01",
+      "M01_02",
+      "M01_03",
+      "M01_04",
+      "M01_05",
+      "M01_06",
+      "M01_07",
+      "M01_08",
+      "M01_09",
+      "M01_10",
+      "M01_11",
+      "M01_12",
+      "M01_13",
+      "M01_14",
+      "M01_15",
+      "M01_16",
+      "M01_17",
+      "M01_18",
+      "M01_19",
+      "M01_20",
+      "M01_21",
+      "M01_22",
+      "M01_23",
+      "M01_24",
+      "M01_25"
     ],
-    "material_count": 4,
-    "pallet_ids": [],
-    "pallet_count": 0
+    "material_count": 25,
+    "pallet_ids": [
+      "P01"
+    ],
+    "pallet_count": 1
   },
   "all": [
     {
-      "kind": "all_delivered_once",
+      "kind": "category_deliveries",
       "items": [
         {
-          "material": "M01",
-          "target": "C1.exit"
+          "material": "M01_01",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
         },
         {
-          "material": "M02",
-          "target": "C1.exit"
+          "material": "M01_02",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
         },
         {
-          "material": "M03",
-          "target": "C1.exit"
+          "material": "M01_03",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
         },
         {
-          "material": "M04",
-          "target": "C1.exit"
+          "material": "M01_04",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_05",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_06",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_07",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_08",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_09",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_10",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_11",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_12",
+          "category": "A",
+          "target": "S1B.exit",
+          "handler": "R1"
+        },
+        {
+          "material": "M01_13",
+          "category": "cover",
+          "target": "S2B.exit",
+          "handler": "R2"
+        },
+        {
+          "material": "M01_14",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_15",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_16",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_17",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_18",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_19",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_20",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_21",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_22",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_23",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_24",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
+        },
+        {
+          "material": "M01_25",
+          "category": "B",
+          "target": "S3B.exit",
+          "handler": "R3"
         }
       ],
-      "evidence": "actual_target_handoff_before_external_departure"
+      "category_order": [
+        "A",
+        "cover",
+        "B"
+      ]
     },
     {
-      "kind": "required_operations",
-      "recipes": {
-        "deburr": {
-          "station": "D1",
-          "evidence": "request_material_recipe_matching_operation_record"
-        }
-      },
-      "rule": "each_job_declared_recipe_or_all_route_recipes"
+      "kind": "all_pallets_empty_and_exited",
+      "ids": [
+        "P01"
+      ],
+      "line": "C5"
     },
     {
       "kind": "tools_empty"
@@ -61,64 +219,6 @@
     },
     {
       "kind": "operations_released"
-    },
-    {
-      "kind": "operation_counts",
-      "items": [
-        {
-          "material": "M01",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 1
-        },
-        {
-          "material": "M02",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 1
-        },
-        {
-          "material": "M03",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 1
-        },
-        {
-          "material": "M04",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 2
-        }
-      ]
-    },
-    {
-      "kind": "operation_counts",
-      "items": [
-        {
-          "material": "M01",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 1
-        },
-        {
-          "material": "M02",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 1
-        },
-        {
-          "material": "M03",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 1
-        },
-        {
-          "material": "M04",
-          "station": "D1",
-          "recipe": "deburr",
-          "count": 2
-        }
-      ]
     }
   ]
 }

@@ -60,6 +60,20 @@ export interface SceneConditionWorld {
   };
 }
 type World = SceneConditionWorld;
+/** A plate or part can leave its slot once every load it supports has left the carrier. */
+export function unloadingSlotExposed(
+  compiled: CompiledSceneRuntime, world: World, carrierId: string, source: unknown, material: string,
+) {
+  if (compiled.bundle.runtime_profile !== "layered-unloading@1") return true;
+  const pallet = compiled.task.pallets.find((p) => p.id === carrierId);
+  const item = pallet?.items.find((i) => i.material === material);
+  if (!pallet || !item || !("source" in item) || item.source !== source) return false;
+  const slots = compiled.devices.get(carrierId)!.locations;
+  return pallet.items.every((other) =>
+    !("source" in other) || slots[other.source].support_layer !== item.category ||
+    world.bodies[other.material + "/body"]?.supports.includes(carrierId + "/body") === false,
+  );
+}
 interface RobotObservation {
   q: number[];
   qdot: number[];
@@ -410,6 +424,7 @@ export function sceneConditionReader(
                 : src.instance_id + "/surface";
         return (
           settled(w) &&
+          unloadingSlotExposed(compiled, w, src.instance_id, resolved.source, subjectId) &&
           s.supports.includes(support) &&
           [...configs.values()]
             .filter((p) => p.drives.some((d) => d.device === src.instance_id))
@@ -511,7 +526,6 @@ export function sceneConditionReader(
             base = compiled.robots.get(deviceId)!,
             w = world();
           if (
-            (compiled.loading || compiled.machining) &&
             location.reference === "robot_rest_pose"
           ) {
             sources.add("kinematic-preflight/GLB-rest");
@@ -667,7 +681,8 @@ export function sceneConditionReader(
           return good(
             supported(w) &&
               settled(w) &&
-              Math.abs(s.pose!.position[0] - target.position[0]) <=
+              Math.abs(new Vector3(...s.pose!.position).sub(new Vector3(...target.position))
+                .dot(new Vector3(...config!.drives[0].flow))) <=
                 config!.positionTolerance,
           );
         }

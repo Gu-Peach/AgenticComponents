@@ -117,10 +117,11 @@ export async function assembleLoadingRuntime(
         drive: devices.configs.get(
           machining?.leader ?? loading!.exchange.leader,
         )!,
-        entrySupport:
-          (machining ? compiled.sourceDevice : compiled.entryDevice) +
-          "/surface",
-        entryDrive: machining ? compiled.entryDevice + "/surface" : undefined,
+        entrySupport: compiled.sourceDevice + "/surface",
+        entryDrive:
+          compiled.sourceDevice !== compiled.entryDevice
+            ? compiled.entryDevice + "/surface"
+            : undefined,
         exit: machining?.exitTarget ?? loading!.exchange.exit,
         workpoint: machining
           ? {

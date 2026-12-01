@@ -8,8 +8,8 @@
   "display_name": "物料：被动对象与状态观测",
   "asset": {
     "model_format": "glb",
-    "model_key": "../Closed Conveyor Loop/PM Closed Conveyor Loop.centered.glb",
-    "sha256": "0ab1f8e1a746a08d1dd0a30f92a1a79354b5482b1e9bd038226486590bb5f718"
+    "model_key": "../Coordinated Robotic Transfer Unit/Coordinated Robotic Transfer Unit.glb",
+    "sha256": "30370e9a08f95df30feac2f6fc92cfce6fa6ec291f3a015d244580135845738e"
   },
   "params_schema": {
     "mass_kg": {
@@ -657,27 +657,59 @@
     "process_geometry": {
       "regions": [
         {
-          "region_id": "grasp_surface",
+          "region_id": "head",
           "placement_rule": "top_center_from_geometry"
         },
         {
-          "region_id": "bottom",
+          "region_id": "tail",
           "placement_rule": "bottom_center_from_geometry"
         }
       ]
     },
     "grasping": {
       "allowed_grasp_regions": [
-        "grasp_surface"
+        "head",
+        "tail"
       ],
-      "preferred_grasp": "top",
-      "frame_source": "process_geometry"
+      "preferred_grasp": "head",
+      "frame_source": "material_local_m",
+      "frames": {
+        "head": {
+          "position_m": [
+            0,
+            0.21499999519437551,
+            0
+          ],
+          "approach_axis": [
+            0,
+            -1,
+            0
+          ],
+          "reference": "cap_top_center"
+        },
+        "tail": {
+          "position_m": [
+            0,
+            0,
+            0
+          ],
+          "approach_axis": [
+            0,
+            1,
+            0
+          ],
+          "reference": "base_center"
+        }
+      }
     },
     "placement": {
       "stable_regions": [
-        "bottom"
+        "tail"
       ],
-      "can_stack_param": "can_stack"
+      "can_stack_param": "can_stack",
+      "candidate_contact_regions": [
+        "head"
+      ]
     },
     "movement_role": "passive_subject"
   },

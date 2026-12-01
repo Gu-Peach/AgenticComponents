@@ -1,0 +1,93 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "C5",
+  "contract_ref": "../contracts/conveyor.json",
+  "node_binding": {
+    "node": "Conveyor_#13_00Yn",
+    "status": "bound",
+    "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07",
+    "geometry_nodes": [
+      "__Geometry___00Wc"
+    ]
+  },
+  "model": {
+    "surface": {
+      "frame": "scene_world_m",
+      "flow_axis": [
+        -1,
+        0,
+        0
+      ],
+      "candidate_support_height_m": 0.2,
+      "collision_proxy": {
+        "kind": "box_surface",
+        "status": "requires_contact_validation",
+        "thickness_m": 0.01
+      }
+    },
+    "calibration": {
+      "status": "pending"
+    }
+  },
+  "parameters": {
+    "speed_mps": 0.3,
+    "length_m": 2.0010000235230923,
+    "width_m": 0.9259999640434984,
+    "surface_height_m": 0.2,
+    "capacity": 1,
+    "resume_threshold": 0
+  },
+  "locations": {
+    "C5.entry": {
+      "frame": "scene_world_m",
+      "position": [
+        -8.4097919,
+        0.2,
+        0.7382925
+      ],
+      "interface_id": "end_negative_x"
+    },
+    "C5.exit": {
+      "frame": "scene_world_m",
+      "position": [
+        -10.410792,
+        0.2,
+        0.7382925
+      ],
+      "interface_id": "end_positive_x"
+    },
+    "C5.station1": {
+      "frame": "scene_world_m",
+      "position": [
+        -4.0607916,
+        0.2,
+        0.7382925
+      ],
+      "reference": "carrier_origin",
+      "support_device": "C2",
+      "source_node": "Process_Node_#2_00dn"
+    },
+    "C5.station2": {
+      "frame": "scene_world_m",
+      "position": [
+        -6.0617915,
+        0.2,
+        0.7382925
+      ],
+      "reference": "carrier_origin",
+      "support_device": "C3",
+      "source_node": "Process_Node_#3_00Un"
+    },
+    "C5.station3": {
+      "frame": "scene_world_m",
+      "position": [
+        -8.0627914,
+        0.2,
+        0.7382925
+      ],
+      "reference": "carrier_origin",
+      "support_device": "C4",
+      "source_node": "Process_Node_#4_00Dn"
+    }
+  }
+}

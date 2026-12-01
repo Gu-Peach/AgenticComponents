@@ -148,7 +148,7 @@
 | `storage_rack` 仓储柜 | `apps/src/devices/storage_rack/contract.json` | `rows`、`columns`、`capacity_per_cell` | `reserve_cell`、`store_to_cell`、`release_from_cell`、`cancel_cell_reservation`、`query_cell_state` 描述库位服务。实际搬运由设备执行，服务按物理交接结果提交库存。S07 由升降台交接调用库存服务。 |
 | `human_operator` 人物 | `apps/src/devices/human_operator/contract.json` | `travel_speed_mps`、`lift_height_m` | `carry_material` 载荷明确物料、来源、目标和抓取接口，手部到位后吸附，移动到目标、释放并确认支承与撤离。 |
 
-保留旧 `workpiece_carrier` 的发布格式和槽位名，导入准备阶段可映射为 `workpiece` 的承载能力。S05、S08、S09、S12 另有四份 `processing_station` 文件，均为 `ExperimentalAssetContract`。它们可作为现有包中的实验声明被读取，涉及这些设备的动作保留实验阻塞，不能据此套用 S06 已实现的 `machine_tool` 工厂。[S02 托盘实例](../scene/S02/device/Pallet.json) · [S06 标准机床](../scene/S06/contracts/machine_tool.json) · [S05 实验加工设备](../scene/S05/contracts/processing_station.json)
+保留旧 `workpiece_carrier` 的发布格式和槽位名，导入准备阶段可映射为 `workpiece` 的承载能力。S08、S09、S12 另有三份 `processing_station` 文件，均为 `ExperimentalAssetContract`。它们可作为现有包中的实验声明被读取，涉及这些设备的动作保留实验阻塞，不能据此套用 S06 已实现的 `machine_tool` 工厂。[S02 托盘实例](../scene/S02/device/Pallet.json) · [S06 标准机床](../scene/S06/contracts/machine_tool.json) · [S08 实验加工设备](../scene/S08/contracts/processing_station.json)
 
 ## 7. 从实例到运行验收
 
