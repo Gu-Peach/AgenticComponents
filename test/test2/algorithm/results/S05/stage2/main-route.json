@@ -1,0 +1,55 @@
+{
+  "scene_id": "S05",
+  "result_sha256": "c3b8d370655bba2718a20a30b6141826248b554507aadd6029fc90a90778fd61",
+  "route_sha256": "98db459b2174bfa57056c4e5a409a4bfbe1bb52a727351b13e170e40591dc324",
+  "highlights": [
+    "MC1.work",
+    "C3.station"
+  ],
+  "notes": [
+    "候选取件段选了 C1.entry。登记工位 C3.station 由 C2 支承，取件与停盘绑定仍需核对。"
+  ],
+  "flows": [
+    {
+      "label": "满盘来料",
+      "routes": [
+        "r01_pallet_in"
+      ],
+      "paths": [
+        [
+          "F1.work",
+          "C1.entry"
+        ]
+      ]
+    },
+    {
+      "label": "逐件加工并回原槽 · R1",
+      "routes": [
+        "r02_process_cycle"
+      ],
+      "paths": [
+        [
+          "C1.entry",
+          "MC1.work",
+          "C1.entry"
+        ]
+      ]
+    },
+    {
+      "label": "整盘出线",
+      "routes": [
+        "r01_pallet_in",
+        "r03_pallet_out"
+      ],
+      "paths": [
+        [
+          "C1.entry",
+          "C1.exit",
+          "C2.entry",
+          "C3.station",
+          "C3.exit"
+        ]
+      ]
+    }
+  ]
+}

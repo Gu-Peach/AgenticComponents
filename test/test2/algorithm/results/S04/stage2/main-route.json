@@ -1,0 +1,74 @@
+{
+  "scene_id": "S04",
+  "result_sha256": "e83a86fa89903ffbc61fb8eee97c23af8cc9aacc88b690b567338d5bb4b2c5af",
+  "route_sha256": "a7cdfc5a0e547d843f00805dd54047a56ff21328bf541852f958d48a2092a323",
+  "highlights": [
+    "C5.station1",
+    "C5.station2",
+    "C5.station3"
+  ],
+  "notes": [
+    "按上层 A 件、盖板、下层 B 件依次拆垛。三条支路取完后，空盘退出。"
+  ],
+  "flows": [
+    {
+      "label": "托盘主线",
+      "routes": [
+        "seg01",
+        "seg02",
+        "seg03",
+        "seg04",
+        "seg05"
+      ],
+      "paths": [
+        [
+          "F1.work",
+          "C1.entry",
+          "C5.station1",
+          "C5.station2",
+          "C5.station3",
+          "C5.exit"
+        ]
+      ]
+    },
+    {
+      "label": "A 件 · R1",
+      "routes": [
+        "seg02"
+      ],
+      "paths": [
+        [
+          "C5.station1",
+          "S1A.place",
+          "S1B.exit"
+        ]
+      ]
+    },
+    {
+      "label": "盖板 · R2",
+      "routes": [
+        "seg03"
+      ],
+      "paths": [
+        [
+          "C5.station2",
+          "S2A.place",
+          "S2B.exit"
+        ]
+      ]
+    },
+    {
+      "label": "B 件 · R3",
+      "routes": [
+        "seg04"
+      ],
+      "paths": [
+        [
+          "C5.station3",
+          "S3A.place",
+          "S3B.exit"
+        ]
+      ]
+    }
+  ]
+}

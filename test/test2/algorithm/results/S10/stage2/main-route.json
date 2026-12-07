@@ -1,0 +1,41 @@
+{
+  "scene_id": "S10",
+  "result_sha256": "7f627d6c44c8ee977b69cc723686194fe575c4e4f3c1975da5e36ede64950927",
+  "route_sha256": "4c2d4c2afd6cd25d9ee9849821875fbe68bae061b9914c3dd212696333747621",
+  "highlights": [
+    "Bin.part13@initial",
+    "C1.place"
+  ],
+  "notes": [
+    "以一个料箱槽位示例。R1 对箱中 12 件活塞逐件抓放，料箱留在原位。"
+  ],
+  "flows": [
+    {
+      "label": "从箱抓放 · R1",
+      "routes": [
+        "seg-r1-pick-place"
+      ],
+      "paths": [
+        [
+          "Bin.part13@initial",
+          "C1.place"
+        ]
+      ]
+    },
+    {
+      "label": "输送交付",
+      "routes": [
+        "seg-r1-pick-place",
+        "seg-convey-outfeed"
+      ],
+      "paths": [
+        [
+          "C1.place",
+          "C1.exit",
+          "C2.entry",
+          "C2.exit"
+        ]
+      ]
+    }
+  ]
+}

@@ -31,7 +31,12 @@ for (const dir of (await readdir(root, { withFileTypes: true }))
   .sort((a, b) => a.name.localeCompare(b.name))) {
   const folder = path.join(root, dir.name),
     schemaPath = path.join(folder, "schema.json");
-  const bytes = await readFile(schemaPath);
+  // A schema identifies a DeviceSpec package among the static asset folders.
+  const bytes = await readFile(schemaPath).catch((error) => {
+    if (error.code === "ENOENT") return undefined;
+    throw error;
+  });
+  if (bytes === undefined) continue;
   const s = JSON.parse(bytes.toString("utf8"));
   if (
     !s.device_spec_id ||

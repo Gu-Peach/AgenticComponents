@@ -130,20 +130,13 @@ def group_text(points):
     return ids, description.get(points[0]["id"], "已登记的空间位置")
 
 
-def draw_page(rgb, selected, phase, view, camera, path, stop, route_text):
-    canvas = Image.new("RGB", (WIDTH+430, HEIGHT), "white")
-    canvas.paste(Image.fromarray(rgb), (0, 0))
-    d = ImageDraw.Draw(canvas)
-    titlefont, bodyfont, detail = label_font(25, True), label_font(16), label_font(14)
-    d.text((22, 13), phase_title(phase), font=titlefont, fill=INK)
-    d.text((24, 48), "S01   /   " + ("俯视" if view=="top" else "斜视") + "    ·    " + route_text, font=bodyfont, fill=INK)
-    groups = cluster_marks(selected, camera)
+def draw_numbered_marks(d, groups, detail, avoid=None):
     boxes, marks, captions = [], [], []
     # Do not cover another point's anchor with a label when many slots are adjacent.
     anchors = np.array([g["xy"] for g in groups])
     for i, g in enumerate(groups, 1):
         pts = g["points"]
-        color = PALETTE["solved" if any(p["role"] == "solved" for p in pts) else pts[0]["role"]]
+        color = g.get("color") or PALETTE["solved" if any(p["role"] == "solved" for p in pts) else pts[0]["role"]]
         x, y = np.round(g["xy"]).astype(int)
         choices = []
         for distance in (24, 42, 65, 90, 120):
@@ -154,17 +147,31 @@ def draw_page(rgb, selected, phase, view, camera, path, stop, route_text):
                 overlap = sum(box[0] < r+3 and box[2] > l-3 and box[1] < b+3 and box[3] > t-3
                               for l,t,r,b in boxes)
                 covers = ((abs(anchors[:,0]-cx) < 16) & (abs(anchors[:,1]-cy) < 13)).sum()
-                choices.append((overlap*500 + covers*60 + distance, box, (cx,cy)))
+                ink = 0 if avoid is None else np.count_nonzero(avoid[box[1]:box[3], box[0]:box[2]])
+                choices.append((overlap*500 + covers*60 + ink + distance, box, (cx,cy)))
         _, box, center = min(choices)
         boxes.append(box)
         d.line([(x,y),center], fill="white", width=4)
         d.line([(x,y),center], fill=color, width=2)
         d.ellipse((x-4,y-4,x+4,y+4), fill=color, outline="white", width=1)
-        captions.append((box, center, color, i))
-        marks.append({"label": i, "anchor_px": [int(x),int(y)], "points": [p["id"] for p in pts]})
+        number = g.get("label", i)
+        captions.append((box, center, color, number))
+        marks.append({"label": number, "anchor_px": [int(x),int(y)], "points": [p["id"] for p in pts]})
     for box, center, color, number in captions:
         d.rounded_rectangle(box, radius=4, fill=color, outline="white")
         d.text(center, f"{number:02d}", font=detail, anchor="mm", fill="white")
+    return marks
+
+
+def draw_page(rgb, selected, phase, view, camera, path, stop, route_text):
+    canvas = Image.new("RGB", (WIDTH+430, HEIGHT), "white")
+    canvas.paste(Image.fromarray(rgb), (0, 0))
+    d = ImageDraw.Draw(canvas)
+    titlefont, bodyfont, detail = label_font(25, True), label_font(16), label_font(14)
+    d.text((22, 13), phase_title(phase), font=titlefont, fill=INK)
+    d.text((24, 48), "S01   /   " + ("俯视" if view=="top" else "斜视") + "    ·    " + route_text, font=bodyfont, fill=INK)
+    groups = cluster_marks(selected, camera)
+    marks = draw_numbered_marks(d, groups, detail)
     left = WIDTH+20
     d.text((left,17), "点位索引", font=titlefont, fill=INK)
     d.text((left,57), "同一视线重叠的点共用标记号", font=detail, fill="#526671")
@@ -372,9 +379,12 @@ def render_search_views(folder, source, cell, search):
 
 def write_gallery(folder, views):
     content = ["# S01 工艺点截图", "", "蓝色为已有具名点，红色为新求停位，绿色为派生位置。"
-               "两条分拣支路共用同一次停靠。视图展示规划位置，机器人保持模型静止姿态。", "",
-               "![整盘分拣俯视图](views/overview-top.png)", "",
-               "| 阶段 | 俯视 | 斜视 |", "| --- | --- | --- |"]
+               "两条分拣支路共用同一次停靠。视图展示规划位置，机器人保持模型静止姿态。", ""]
+    if any(v["phase"] == "main-route" for v in views):
+        content.extend(["[打开主路线俯视图](views/main-route-top.png)", "",
+                        "![满盘来料与两臂分流](views/main-route-top.png)", ""])
+    content.extend(["![整盘分拣俯视图](views/overview-top.png)", "",
+                    "| 阶段 | 俯视 | 斜视 |", "| --- | --- | --- |"])
     for phase in sorted({v["phase"] for v in views if v["phase"] != "main-route"}):
         content.append(f"| {phase_title(phase)} | [俯视](views/{phase}-top.png) | "
                        f"[斜视](views/{phase}-oblique.png) |")

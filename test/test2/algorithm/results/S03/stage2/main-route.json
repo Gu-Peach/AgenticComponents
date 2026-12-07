@@ -1,0 +1,54 @@
+{
+  "scene_id": "S03",
+  "result_sha256": "1ee716029a65c5c12ff9e716c41c99d7790b30196e5159aebaeb5238199cc5f3",
+  "route_sha256": "7a2d36638169c2a68e3b6cf68b1129506f6f6263f8412b54ddd22b79efbd39ac",
+  "highlights": [
+    "R1.handoff"
+  ],
+  "notes": [
+    "四件瓶体复用。候选点表用 R1.handoff 表示双臂交接，瓶头、瓶尾的抓取帧见点位总览。"
+  ],
+  "flows": [
+    {
+      "label": "直立来料",
+      "routes": [
+        "seg-produce",
+        "seg-c1-upright"
+      ],
+      "paths": [
+        [
+          "S.work",
+          "C1.entry",
+          "R1.handoff"
+        ]
+      ]
+    },
+    {
+      "label": "双臂交接 · R1 / R2",
+      "routes": [
+        "seg-r1-pick",
+        "seg-flip-handoff"
+      ],
+      "paths": [
+        [
+          "R1.handoff"
+        ]
+      ]
+    },
+    {
+      "label": "倒置出线 · R2",
+      "routes": [
+        "seg-flip-handoff",
+        "seg-r2-place",
+        "seg-c2-deliver"
+      ],
+      "paths": [
+        [
+          "R1.handoff",
+          "C2.entry",
+          "C2.exit"
+        ]
+      ]
+    }
+  ]
+}

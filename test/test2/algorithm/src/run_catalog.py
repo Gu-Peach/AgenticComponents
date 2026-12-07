@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 from dotenv import load_dotenv
 from project_paths import ALGORITHM, DATASET, RESULTS, SOURCE
+from result_views import write_gallery, write_point_views, write_route
 from stage1 import fingerprint, make_request, read_json, send_request, strings_in, validate
 
 
@@ -72,6 +73,7 @@ def run_one(scene_id, stage, root):
              "messages_sha256": signature, "plan_sha256": fingerprint(plan), "attempts": tries,
              "views_sha256": {v["image"]: hashlib.sha256((dataset / v["image"]).read_bytes()).hexdigest()
                               for v in scene["views"]}})
+        write_route(folder / stage, read_json(SOURCE.parent / scene_id / "scene.json"), plan)
     elif scene_id == "S01":
         from stage2 import run
         folder.mkdir(parents=True, exist_ok=True)
@@ -97,15 +99,25 @@ def main():
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
-    failures = []
+    failures, completed = [], []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         runs = {pool.submit(run_one, s, args.stage, args.out): s for s in dict.fromkeys(args.scenes)}
         for run in as_completed(runs):
             try:
                 run.result()
+                completed.append(runs[run])
             except Exception as exc:
                 failures.append(f"{runs[run]}: {exc}")
                 print(failures[-1], flush=True)
+    if args.stage == "stage2":
+        # Render large triangle meshes one scene at a time, after the parallel model calls.
+        for scene_id in sorted(set(completed) - {"S01"}):
+            source, folder = SOURCE.parent / scene_id, args.out / scene_id / "stage2"
+            try:
+                write_point_views(folder, source, read_json(source / "scene.json"), read_json(folder / "result.json"))
+            except Exception as exc:
+                failures.append(f"{scene_id} views: {exc}")
+        write_gallery(args.out)
     if failures:
         raise SystemExit("\n".join(failures))
 

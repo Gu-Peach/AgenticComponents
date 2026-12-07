@@ -1,0 +1,75 @@
+{
+  "scene_id": "S11",
+  "result_sha256": "cf1f15075787cff9e0ec4f2c3ff8f37ae340c1fbe0682fdb6782e3a674e39476",
+  "route_sha256": "2e8fed36d3cec588610f5792bfbb96d4ee66230cd5a1c638bcbe00d57eabb4f8",
+  "highlights": [
+    "T1.first",
+    "T1.second"
+  ],
+  "notes": [
+    "以首套车门及左右支架为例。十套复用分度、两道加工和出线流程。"
+  ],
+  "flows": [
+    {
+      "label": "门体上料 · H1",
+      "routes": [
+        "S11-01-load"
+      ],
+      "paths": [
+        [
+          "DoorRack.Door01",
+          "T1.load"
+        ]
+      ]
+    },
+    {
+      "label": "支架上料 · H1",
+      "routes": [
+        "S11-01-load"
+      ],
+      "paths": [
+        [
+          "BraceRack.Left01",
+          "T1.load"
+        ],
+        [
+          "BraceRack.Right01",
+          "T1.load"
+        ]
+      ]
+    },
+    {
+      "label": "分度焊接 · R1 / R2",
+      "routes": [
+        "S11-01-load",
+        "S11-01-weld0",
+        "S11-01-weld1",
+        "S11-01-unload"
+      ],
+      "paths": [
+        [
+          "T1.load",
+          "T1.first",
+          "T1.second",
+          "T1.unload"
+        ]
+      ]
+    },
+    {
+      "label": "卸料交付 · R3",
+      "routes": [
+        "S11-01-unload",
+        "S11-01-deliver"
+      ],
+      "paths": [
+        [
+          "T1.unload",
+          "C1.place",
+          "C1.exit",
+          "C2.entry",
+          "C2.exit"
+        ]
+      ]
+    }
+  ]
+}

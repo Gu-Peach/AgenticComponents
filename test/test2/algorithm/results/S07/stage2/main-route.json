@@ -1,0 +1,65 @@
+{
+  "scene_id": "S07",
+  "result_sha256": "f2b5bdf485cbd2920c38e8336221b895bbfc73e98112f4bf938e37e1a1cf7fcd",
+  "route_sha256": "e14bba3b6727abe97c1028464f8572dd4bc4ab028c9c6a1d7aca9dcb519b53f7",
+  "highlights": [
+    "C2.pick",
+    "C3.load"
+  ],
+  "notes": [
+    "九件方料逐件入同一托盘。C3.load 是装盘工位的托盘原点。"
+  ],
+  "flows": [
+    {
+      "label": "空盘进站",
+      "routes": [
+        "S07-01"
+      ],
+      "paths": [
+        [
+          "C5.entry",
+          "C4.entry",
+          "C3.load"
+        ]
+      ]
+    },
+    {
+      "label": "方料来料",
+      "routes": [
+        "S07-02"
+      ],
+      "paths": [
+        [
+          "C1.entry",
+          "C2.entry",
+          "C2.pick"
+        ]
+      ]
+    },
+    {
+      "label": "抓取装盘 · R1",
+      "routes": [
+        "S07-01",
+        "S07-03"
+      ],
+      "paths": [
+        [
+          "C2.pick",
+          "C3.load"
+        ]
+      ]
+    },
+    {
+      "label": "满盘出线",
+      "routes": [
+        "S07-04"
+      ],
+      "paths": [
+        [
+          "C3.load",
+          "C3.exit"
+        ]
+      ]
+    }
+  ]
+}

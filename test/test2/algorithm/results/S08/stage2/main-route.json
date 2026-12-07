@@ -1,0 +1,50 @@
+{
+  "scene_id": "S08",
+  "result_sha256": "8e24578ba7748fe9a95693c5280f9ae053b63cb28a57235a5a551c52da897637",
+  "route_sha256": "209c63c54744b35ab915f3dee28db713bb3e88ceb571f5c68d58d223ecf5fb59",
+  "highlights": [
+    "T1.slot1@180deg"
+  ],
+  "notes": [
+    "每件在 180° 工位由 R1 焊接，再随工装正向分度回到 0°。四件复用同一循环。"
+  ],
+  "flows": [
+    {
+      "label": "人员上料 · H1",
+      "routes": [
+        "S08-M01"
+      ],
+      "paths": [
+        [
+          "F1.work",
+          "T1.slot1@0deg"
+        ]
+      ]
+    },
+    {
+      "label": "带件分度 · T1",
+      "routes": [
+        "S08-M01"
+      ],
+      "paths": [
+        [
+          "T1.slot1@0deg",
+          "T1.slot1@180deg"
+        ]
+      ]
+    },
+    {
+      "label": "回位并交付 · H1",
+      "routes": [
+        "S08-M01"
+      ],
+      "paths": [
+        [
+          "T1.slot1@180deg",
+          "T1.slot1@0deg",
+          "F1.work"
+        ]
+      ]
+    }
+  ]
+}

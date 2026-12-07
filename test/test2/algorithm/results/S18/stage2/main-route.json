@@ -1,0 +1,91 @@
+{
+  "scene_id": "S18",
+  "result_sha256": "271b1b1de9d201abf50ace98351ef77e9326e15c31205a9bcfd672dc371ac9c1",
+  "route_sha256": "8ed3e1b121f6013e596bae1080154f8f7b0ba88a8c59ca598f6688e498bc5aa8",
+  "highlights": [
+    "Lane1.load",
+    "Lane2.load"
+  ],
+  "notes": [
+    "箱件支路只标本轮选出的装载工位。候选抓箱起点 Lane1Out、Lane2Out 缺少世界坐标。四盘分别停在指定车位。"
+  ],
+  "flows": [
+    {
+      "label": "空盘分线",
+      "routes": [
+        "p02_p03_p04_pallet_feed"
+      ],
+      "paths": [
+        [
+          "Infeed.source",
+          "Infeed.receive",
+          "Transfer.near"
+        ],
+        [
+          "Infeed.source",
+          "Infeed.receive",
+          "Transfer.far"
+        ]
+      ]
+    },
+    {
+      "label": "两线待装工位",
+      "routes": [
+        "r1_box_to_lane1",
+        "r2_box_to_lane2"
+      ],
+      "paths": [
+        [
+          "Lane1.load"
+        ],
+        [
+          "Lane2.load"
+        ]
+      ]
+    },
+    {
+      "label": "满盘并线",
+      "routes": [
+        "p01_full_exit",
+        "p02_full_exit"
+      ],
+      "paths": [
+        [
+          "Return.near",
+          "Return.out"
+        ],
+        [
+          "Return.far",
+          "Return.out"
+        ]
+      ]
+    },
+    {
+      "label": "满盘停车",
+      "routes": [
+        "p01_full_exit",
+        "p02_full_exit",
+        "p03_full_exit",
+        "p04_full_exit"
+      ],
+      "paths": [
+        [
+          "Return.out",
+          "End.park01"
+        ],
+        [
+          "Return.out",
+          "End.park02"
+        ],
+        [
+          "Return.out",
+          "End.park03"
+        ],
+        [
+          "Return.out",
+          "End.park04"
+        ]
+      ]
+    }
+  ]
+}

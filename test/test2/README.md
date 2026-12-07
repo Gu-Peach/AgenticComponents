@@ -4,6 +4,8 @@
 
 S01–S18 已各完成一份订单的两阶段规划。点击汇总表中的数字可查看各场景的路线、点表和回放终态。本轮共生成 174 段路线、667 条工艺点记录。S01 将求出的停位用于回放，S02–S18 另行运行工作台参考程序作为对照。[18 场实验结果与已知路线偏差](algorithm/results/README.md)
 
+**[查看 S01–S18 的主路线图、设备路线图和工艺点双视图](algorithm/results/结果视图.md)**。每个场景的 `stage2/views/main-route-top.png` 用箭头标出关键工位间的物料流向。`stage1/device-route.svg` 展示各段设备顺序，`stage2/截图索引.md` 可查工艺点及图上编号。
+
 ## 算法架构
 
 ![两阶段算法架构及其与研究点三的接口](docs/figures/architecture.svg)
@@ -75,6 +77,8 @@ if ($LASTEXITCODE -eq 0) {
     python -B -X utf8 src/run_catalog.py stage2 $scenes --out $runDir
 }
 ```
+
+批量规划结束后，打开新结果目录下的 `结果视图.md` 即可看图。已有结果可用 `python -B -X utf8 src/result_views.py` 离线重绘 S02–S18 并更新图册，指定单场可加场景 ID，例如 `S03`。这些场景的 `stage2/main-route.json` 记录主图展示的物料分支、来源路线段和主要点 ID。路线与点表的哈希均匹配时可复用这份选点，新结果则按本轮绑定自动取点。红色点号标出关键工位，箭头概括物料在工位间的流向。S01 的主路线与各阶段状态图由其专用求解器在回放时生成。
 
 **重新运行参考程序对照。** S01 的物理回放包含在共享停位求解中。对 S02–S18，以下命令单独运行工作台发布的参考 DSL，保存独立任务书的验收终态。之后可对新一轮产物运行 `python -B -X utf8 src/verify_catalog.py --results $runDir`。
 

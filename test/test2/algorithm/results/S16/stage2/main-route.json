@@ -1,0 +1,125 @@
+{
+  "scene_id": "S16",
+  "result_sha256": "ce06afd71a05bdf0794804049b2dd72924c02185510040eccaa1cc6194060208",
+  "route_sha256": "5462a154b74db0724d38c02110b56b8c3d49adea88309a97a60e6dccc5f50f9c",
+  "highlights": [
+    "Gate.stop",
+    "WrapDeck.wrap"
+  ],
+  "notes": [
+    "南北各以首个装盘位为例，第二装盘位复用该侧工序。候选末端到 End.receive，缺少订单出口 End.exit。"
+  ],
+  "flows": [
+    {
+      "label": "空盘进线",
+      "routes": [
+        "R01"
+      ],
+      "paths": [
+        [
+          "Supply.pickup",
+          "Main.entry",
+          "Gate.stop"
+        ]
+      ]
+    },
+    {
+      "label": "南北分盘",
+      "routes": [
+        "R02",
+        "R04"
+      ],
+      "paths": [
+        [
+          "Gate.stop",
+          "BayN1.load"
+        ],
+        [
+          "Gate.stop",
+          "BayS1.load"
+        ]
+      ]
+    },
+    {
+      "label": "北侧箱与垫板",
+      "routes": [
+        "R06",
+        "R08"
+      ],
+      "paths": [
+        [
+          "FeedN.out",
+          "BufferN1.pick",
+          "BayN1.load"
+        ],
+        [
+          "PadsN.top",
+          "BayN1.load"
+        ]
+      ]
+    },
+    {
+      "label": "南侧箱与垫板",
+      "routes": [
+        "R10",
+        "R12"
+      ],
+      "paths": [
+        [
+          "FeedS.out",
+          "BufferS1.pick",
+          "BayS1.load"
+        ],
+        [
+          "PadsS.top",
+          "BayS1.load"
+        ]
+      ]
+    },
+    {
+      "label": "满盘缠膜",
+      "routes": [
+        "R14",
+        "R16"
+      ],
+      "paths": [
+        [
+          "BayN1.load",
+          "WrapDeck.wrap"
+        ],
+        [
+          "BayS1.load",
+          "WrapDeck.wrap"
+        ]
+      ]
+    },
+    {
+      "label": "转向与横移",
+      "routes": [
+        "R14",
+        "R18"
+      ],
+      "paths": [
+        [
+          "WrapDeck.wrap",
+          "TurnDeck.turn",
+          "RailDeck.receive",
+          "Rail.send",
+          "Pickup.fork"
+        ]
+      ]
+    },
+    {
+      "label": "叉车交接",
+      "routes": [
+        "R22"
+      ],
+      "paths": [
+        [
+          "Pickup.fork",
+          "End.receive"
+        ]
+      ]
+    }
+  ]
+}
