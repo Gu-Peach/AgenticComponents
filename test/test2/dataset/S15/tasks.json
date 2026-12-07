@@ -1,0 +1,46 @@
+[
+  {
+    "task_id": "S15-order-001",
+    "scene_id": "S15",
+    "instruction": "车身停靠，吸盘机械臂装上车顶架，两台焊接机械臂并行点焊后总成出线。",
+    "requirements": {
+      "expected": {
+        "material_ids": [
+          "Shell",
+          "Roof"
+        ],
+        "material_count": 2,
+        "pallet_ids": [],
+        "pallet_count": 0
+      },
+      "all": [
+        {
+          "kind": "welded_assembly_delivered",
+          "root": "Shell",
+          "member": "Roof",
+          "loader": "R1",
+          "station": "C2.dock",
+          "receiver": "C2.exit",
+          "operations": [
+            {
+              "robot": "R2",
+              "point": "infeed_seam",
+              "tool": "electrode"
+            },
+            {
+              "robot": "R3",
+              "point": "outfeed_seam",
+              "tool": "electrode"
+            }
+          ]
+        },
+        {
+          "kind": "concurrent_processing"
+        },
+        {
+          "kind": "arms_home_at_departure"
+        }
+      ]
+    }
+  }
+]

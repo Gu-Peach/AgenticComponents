@@ -1,0 +1,715 @@
+{
+  "scene_id": "S09",
+  "task_id": "S09-order-001",
+  "input_sha256": "4619278d898cb92843501d8781173ee755d5c27b20af73c59a0e4fc4450c4530",
+  "model_sha256": "7e31a03e90b6c1177dec888c834c63f614ea49ea66b5c0041512d6e363dcd543",
+  "source_hashes": {
+    "process.py": "f057c606773e89ee0160a2fdac23cfa58774b101962dd9951f17fce9db0312d5",
+    "task-spec.json": "ed21dd675adda6e6bd4d1eb583d7216eee2ef484c5bca3f94c3d9856737e8bfd",
+    "scene.json": "5727346989f0454b57f360abeff1b1e1494ef636873acec7cdbb8afd3f08ff4a",
+    "device/Spacer.json": "c99adfb7f15d692653eeefc35eb7ec4e5f2539d0283d78f7bc805b90ed9f7a7e",
+    "contracts/workpiece.json": "88df06c7c3bc4d41a0bf7d2911b567904b6b5d5b84e6e6b496b0424e48620a1f",
+    "device/Bin1.json": "f3f53dfdbdebc86430d918df813a976a82aebc22840d4819f02f97736d22b72c",
+    "contracts/material_source_station.json": "c0665b39ffdfab94cc170a2d02045effdbadf3a50761004781340fa291132f0a",
+    "device/Disc.json": "81caf73487704fbdd537dcb92abc6d6a6b096b28fc75b40384d04d856079a3d7",
+    "device/Bin2.json": "2a79a1cb5e43c472405e28fc306caceffcf9dae3a86ee0eb4575f552c1121f57",
+    "device/Wheel.json": "a9749379dd45656ae112685d30166bda3bc7cda963a905da8d99c118d903162d",
+    "device/Feed.json": "ee41e36e9c0fba27353e9e0ce61089852fb27b3a45628dcc64d5048520dd59f1",
+    "device/Gear.json": "f8d08fb2a465ec3d2307d44cc73cff1db81540817911f10d8669a25f6c60bd95",
+    "contracts/gear.json": "d099d0ad1c1ca07a5d73e4827deb132317d06571325743cb8bcda75216d276ce",
+    "device/Bin3.json": "b287a356e1f664780ed17a8d1c7523cf52ec5ea82793f3da63f97e8980fa75c3",
+    "device/Bench.json": "410c84536e359d31801e452b6324dd25987e43ce059afea521e36e6a41f5ce40",
+    "device/Stand.json": "cdb4eef4a617a19932968914f2e574ba8ea20f0e8acc3abf18aa03960f2e673a",
+    "device/Fastener.json": "7d7632b63314321d2724cd1ead7d86568205fd11b1fddd0bd23d3d6b6e9bf783",
+    "device/H1.json": "d1f5ccd0fa70ff5cb845ddc4f929dbae883107fffc4391adb781b99b02726c24",
+    "contracts/human_operator.json": "74276c5c90e8cc2bf40ed5a4bfe4dcde3e9954ed6f3f2b3ba0162d068a490030",
+    "device/R1.json": "3015e99207a7048f5e22c6eb311ab5c9e94e53b5a44edc790282833c104157ec",
+    "contracts/robot_arm.json": "4e17acaafc2e834dd42e831a244e2a49f100d0cd44778159ad80f983ee757780",
+    "device/C1.json": "819daaeb8ede92f7060b48dc6b530f71c7901db810296b1988bc399e1c96c41b",
+    "contracts/conveyor.json": "3f6c552effe2e917429252cf6f5d2919310bb10128d3ccd6c3162bca2bddb9b8",
+    "device/Transfer.json": "1052728cf28836d31c5e098e12e24ee770c73e886012742ff94c7efc363350a4",
+    "device/C2.json": "8a4b75fc25ff17d33e8253651a6ba6c9472318537b7b58109a33051ae8a9f5cb"
+  },
+  "unit": "m",
+  "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
+  "points": [
+    {
+      "id": "Feed.stock",
+      "frame": "scene_world_m",
+      "owner": "Feed",
+      "position_m": [
+        0.2951668,
+        0.7003232,
+        3.5403965
+      ],
+      "source": "Feed/locations/Feed.stock",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.entry",
+      "frame": "scene_world_m",
+      "owner": "C1",
+      "position_m": [
+        0.1619322,
+        0.7,
+        3.5403965
+      ],
+      "source": "C1/locations/C1.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.pick",
+      "frame": "scene_world_m",
+      "mesh_center_node": "Mesh_09Zg",
+      "position_tolerance_m": 0.001,
+      "speed_tolerance_mps": 0.002,
+      "support_device": "Transfer",
+      "reference": "mating_point",
+      "owner": "C1",
+      "position_m": [
+        -2.191546553745866,
+        0.6999999843537872,
+        3.5403966903686523
+      ],
+      "source": "C1/locations/C1.pick",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Transfer.exit",
+      "frame": "scene_world_m",
+      "owner": "Transfer",
+      "position_m": [
+        -2.4425465,
+        0.7,
+        3.5403967
+      ],
+      "source": "Transfer/locations/Transfer.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Bin1.stock",
+      "frame": "scene_world_m",
+      "owner": "Bin1",
+      "position_m": [
+        -1.0910663,
+        0.8748861,
+        1.8903299
+      ],
+      "source": "Bin1/locations/Bin1.stock",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Spacer/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.0348861
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "Spacer",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Spacer/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "H1/interface/hand",
+      "owner": "H1",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0.005268146982747525,
+        0.7104844476897586,
+        0.2653434688320012
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "H1/contract/interfaces/hand"
+    },
+    {
+      "id": "Bench.spacer",
+      "frame": "scene_world_m",
+      "material_pose": {
+        "orientation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "reference": "mating_point",
+      "owner": "Bench",
+      "position_m": [
+        -2.1680598,
+        0.84,
+        2.4842796
+      ],
+      "source": "Bench/locations/Bench.spacer",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Spacer/process_points/mate",
+      "position_m": [
+        0,
+        0,
+        -7.66e-05
+      ],
+      "approach_axis": [
+        0,
+        0,
+        1
+      ],
+      "owner": "Spacer",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Spacer/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "Bin2.stock",
+      "frame": "scene_world_m",
+      "owner": "Bin2",
+      "position_m": [
+        -0.910226,
+        0.8357223,
+        0.8471218
+      ],
+      "source": "Bin2/locations/Bin2.stock",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Disc/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.005
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "Disc",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Disc/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "Bench.disc",
+      "frame": "scene_world_m",
+      "material_pose": {
+        "orientation_quaternion": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "reference": "mating_point",
+      "owner": "Bench",
+      "position_m": [
+        -2.1680598,
+        0.8749627,
+        2.4842796
+      ],
+      "source": "Bench/locations/Bench.disc",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Disc/process_points/mate",
+      "position_m": [
+        0,
+        0,
+        -0.0
+      ],
+      "approach_axis": [
+        0,
+        0,
+        1
+      ],
+      "owner": "Disc",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Disc/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "Wheel/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.1996768
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "Wheel",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Wheel/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "Bench.wheel",
+      "frame": "scene_world_m",
+      "material_pose": {
+        "orientation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "reference": "mating_point",
+      "owner": "Bench",
+      "position_m": [
+        -2.1680598,
+        0.8799627,
+        2.4842796
+      ],
+      "source": "Bench/locations/Bench.wheel",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Wheel/process_points/mate",
+      "position_m": [
+        0,
+        0,
+        0.0003232
+      ],
+      "approach_axis": [
+        0,
+        0,
+        1
+      ],
+      "owner": "Wheel",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Wheel/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "Bin3.stock",
+      "frame": "scene_world_m",
+      "owner": "Bin3",
+      "position_m": [
+        -1.3322832,
+        0.8800995,
+        -0.2775187
+      ],
+      "source": "Bin3/locations/Bin3.stock",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Gear/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.0400996
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "Gear",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Gear/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "Bench.gear",
+      "frame": "scene_world_m",
+      "material_pose": {
+        "orientation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "reference": "mating_point",
+      "owner": "Bench",
+      "position_m": [
+        -2.1680598,
+        1.0793163,
+        2.4842796
+      ],
+      "source": "Bench/locations/Bench.gear",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Gear/process_points/mate",
+      "position_m": [
+        0,
+        0,
+        -9.96e-05
+      ],
+      "approach_axis": [
+        0,
+        0,
+        1
+      ],
+      "owner": "Gear",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Gear/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "Stand.coupling",
+      "frame": "scene_world_m",
+      "owner": "Stand",
+      "position_m": [
+        -2.8341327,
+        1.0189467,
+        2.8250873
+      ],
+      "source": "Stand/locations/Stand.coupling",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R1/interface/fastener",
+      "owner": "R1",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "method": "local_interface",
+      "source": "R1/contract/interfaces/fastener"
+    },
+    {
+      "id": "Gear/interface/grip",
+      "owner": "Gear",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0,
+        0,
+        0.0400996
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "method": "local_interface",
+      "source": "Gear/contract/interfaces/grip"
+    },
+    {
+      "id": "C2.entry",
+      "frame": "scene_world_m",
+      "owner": "C2",
+      "position_m": [
+        -2.6925466,
+        0.7,
+        3.5403967
+      ],
+      "source": "C2/locations/C2.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.exit",
+      "frame": "scene_world_m",
+      "owner": "C2",
+      "position_m": [
+        -4.2970253,
+        0.7,
+        3.5403967
+      ],
+      "source": "C2/locations/C2.exit",
+      "method": "registered",
+      "calibration": "declared"
+    }
+  ],
+  "segments": [
+    {
+      "route": "R1-wheel-infeed",
+      "uses": [
+        {
+          "purpose": "Wheel 新件起始位（Feed 料仓出料）",
+          "point_ids": [
+            "Feed.stock"
+          ]
+        },
+        {
+          "purpose": "C1 传送带入口，Wheel 由 Feed 转入",
+          "point_ids": [
+            "C1.entry"
+          ]
+        },
+        {
+          "purpose": "C1 上 Transfer 可抓取交接位（support_device=Transfer）",
+          "point_ids": [
+            "C1.pick"
+          ]
+        },
+        {
+          "purpose": "Transfer 保持 Wheel 至 R1 取件",
+          "point_ids": [
+            "Transfer.exit"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "R2-spacer-load",
+      "uses": [
+        {
+          "purpose": "Spacer 来源：Bin1 静止料仓位",
+          "point_ids": [
+            "Bin1.stock"
+          ]
+        },
+        {
+          "purpose": "Spacer 抓取接口（局部，需由 Bin1.stock 变换到世界）",
+          "point_ids": [
+            "Spacer/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "H1 手部参考（人工操作者）",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置目标：Bench 上 Spacer 装配位",
+          "point_ids": [
+            "Bench.spacer"
+          ]
+        },
+        {
+          "purpose": "Spacer 与 Bench 的配合几何点（局部，由 Bench.spacer 变换）",
+          "point_ids": [
+            "Spacer/process_points/mate"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "R3-disc-load",
+      "uses": [
+        {
+          "purpose": "Disc 来源：Bin2 静止料仓位",
+          "point_ids": [
+            "Bin2.stock"
+          ]
+        },
+        {
+          "purpose": "Disc 抓取接口（局部，需由 Bin2.stock 变换）",
+          "point_ids": [
+            "Disc/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "H1 手部参考",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置目标：Bench 上 Disc 装配位",
+          "point_ids": [
+            "Bench.disc"
+          ]
+        },
+        {
+          "purpose": "Disc 与 Bench 的配合几何点（局部，由 Bench.disc 变换）",
+          "point_ids": [
+            "Disc/process_points/mate"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "R4-wheel-place",
+      "uses": [
+        {
+          "purpose": "Wheel 来源：Transfer 末端保持位（R1-wheel-infeed 产出）",
+          "point_ids": [
+            "Transfer.exit"
+          ]
+        },
+        {
+          "purpose": "Wheel 抓取接口（局部，由 Transfer.exit 变换到世界）",
+          "point_ids": [
+            "Wheel/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "放置目标：Bench 上 Wheel 装配位",
+          "point_ids": [
+            "Bench.wheel"
+          ]
+        },
+        {
+          "purpose": "Wheel 与 Bench/Disc 栈的配合几何点（局部，由 Bench.wheel 变换）",
+          "point_ids": [
+            "Wheel/process_points/mate"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "R5-gear-load",
+      "uses": [
+        {
+          "purpose": "Gear 来源：Bin3 静止料仓位",
+          "point_ids": [
+            "Bin3.stock"
+          ]
+        },
+        {
+          "purpose": "Gear 抓取接口（局部，需由 Bin3.stock 变换）",
+          "point_ids": [
+            "Gear/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "H1 手部参考",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置目标：Bench 上 Gear 装配位",
+          "point_ids": [
+            "Bench.gear"
+          ]
+        },
+        {
+          "purpose": "Gear 与 Bench 栈的配合几何点（局部，由 Bench.gear 变换）",
+          "point_ids": [
+            "Gear/process_points/mate"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "R6-fasten",
+      "uses": [
+        {
+          "purpose": "Fastener 取刀位（Stand 刀架上的工具停靠点）",
+          "point_ids": [
+            "Stand.coupling"
+          ]
+        },
+        {
+          "purpose": "R1 末端快换接口（与 Fastener 耦合）",
+          "point_ids": [
+            "R1/interface/fastener"
+          ]
+        },
+        {
+          "purpose": "加固目标：已置于 Bench 上的 Gear 配合接口（局部，由 Bench.gear 变换）",
+          "point_ids": [
+            "Gear/interface/grip"
+          ]
+        },
+        {
+          "purpose": "Gear 世界位姿（加固动作的参考框架）",
+          "point_ids": [
+            "Bench.gear"
+          ]
+        }
+      ],
+      "unresolved": [
+        "Fastener 与 Gear/interface/grip 的实际加工姿态（拧紧方向、行程）未标定；需确认工具轴与 Gear 配合法向一致"
+      ]
+    },
+    {
+      "route": "R7-tool-return",
+      "uses": [
+        {
+          "purpose": "R1 仍持有 Fastener，需归还",
+          "point_ids": [
+            "R1/interface/fastener"
+          ]
+        },
+        {
+          "purpose": "归还目标：Stand 刀架耦合位",
+          "point_ids": [
+            "Stand.coupling"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "R8-deliver",
+      "uses": [
+        {
+          "purpose": "整件（含 Spacer/Disc/Wheel/Gear/Fastener）当前位于 Bench",
+          "point_ids": [
+            "Bench.wheel"
+          ]
+        },
+        {
+          "purpose": "Wheel 抓取接口（局部，由 Bench.wheel 变换）用于 R1 抓取整件",
+          "point_ids": [
+            "Wheel/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "C2 传送带入口，整件放上输送线",
+          "point_ids": [
+            "C2.entry"
+          ]
+        },
+        {
+          "purpose": "C2 出口：装配成品交付点（订单指定终点）",
+          "point_ids": [
+            "C2.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "整件含多层已装配零件，单一 Wheel/grasping/grip 是否足以稳定抓取整件存疑；若需专用夹具或组合抓取路径需补充"
+      ]
+    }
+  ],
+  "stage1_unresolved": []
+}

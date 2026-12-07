@@ -1,0 +1,198 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 2,
+  "input_sha256": "3c8139c6342f47505f2c85544eb4355377acbfb84ff2f47ac333c5db8da44fe2",
+  "intent": {
+    "segments": [
+      {
+        "route": "R1",
+        "uses": [
+          {
+            "purpose": "托盘P01从进料口经P1、P2输送至升降台停靠位",
+            "refs": [
+              "P1.entry",
+              "P1.end",
+              "P2.entry",
+              "P2.end",
+              "Deck.entry",
+              "Deck.dock"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FPallet进料起点无已标定抓取点"
+        ]
+      },
+      {
+        "route": "R2",
+        "uses": [
+          {
+            "purpose": "第一组纸箱M01_01~M01_04从进料口经C1~C4输送至滚筒凑齐",
+            "refs": [
+              "C1.entry",
+              "C1.end",
+              "C2.entry",
+              "C2.end",
+              "C3.entry",
+              "C3.end",
+              "C4.entry",
+              "C4.end",
+              "Roller.entry",
+              "Roller.col1",
+              "Roller.col2",
+              "Roller.col3",
+              "Roller.col4"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FBox进料起点无已标定抓取点"
+        ]
+      },
+      {
+        "route": "R3",
+        "uses": [
+          {
+            "purpose": "Push执行机构将第一排4件从Roller横推至Deck托盘槽位",
+            "refs": [
+              "Push.home",
+              "Roller.col1",
+              "Roller.col2",
+              "Roller.col3",
+              "Roller.col4",
+              "Deck.dock",
+              "Pallet.slot1",
+              "Pallet.slot2",
+              "Pallet.slot3",
+              "Pallet.slot4"
+            ]
+          }
+        ],
+        "unresolved": [
+          "L1停靠支撑位无已标定，无法确认Push执行期间的辅助支承位姿"
+        ]
+      },
+      {
+        "route": "R4",
+        "uses": [
+          {
+            "purpose": "第二组纸箱M01_05~M01_08从进料口经C1~C4输送至滚筒凑齐",
+            "refs": [
+              "C1.entry",
+              "C1.end",
+              "C2.entry",
+              "C2.end",
+              "C3.entry",
+              "C3.end",
+              "C4.entry",
+              "C4.end",
+              "Roller.entry",
+              "Roller.col1",
+              "Roller.col2",
+              "Roller.col3",
+              "Roller.col4"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FBox进料起点无已标定抓取点"
+        ]
+      },
+      {
+        "route": "R5",
+        "uses": [
+          {
+            "purpose": "Push执行机构将第二排4件从Roller横推至Deck托盘槽位",
+            "refs": [
+              "Push.home",
+              "Roller.col1",
+              "Roller.col2",
+              "Roller.col3",
+              "Roller.col4",
+              "Deck.dock",
+              "Pallet.slot5",
+              "Pallet.slot6",
+              "Pallet.slot7",
+              "Pallet.slot8"
+            ]
+          }
+        ],
+        "unresolved": [
+          "L1停靠支撑位无已标定，无法确认Push执行期间的辅助支承位姿"
+        ]
+      },
+      {
+        "route": "R6",
+        "uses": [
+          {
+            "purpose": "第三组纸箱M01_09~M01_12从进料口经C1~C4输送至滚筒凑齐",
+            "refs": [
+              "C1.entry",
+              "C1.end",
+              "C2.entry",
+              "C2.end",
+              "C3.entry",
+              "C3.end",
+              "C4.entry",
+              "C4.end",
+              "Roller.entry",
+              "Roller.col1",
+              "Roller.col2",
+              "Roller.col3",
+              "Roller.col4"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FBox进料起点无已标定抓取点"
+        ]
+      },
+      {
+        "route": "R7",
+        "uses": [
+          {
+            "purpose": "Push执行机构将第三排4件从Roller横推至Deck托盘槽位",
+            "refs": [
+              "Push.home",
+              "Roller.col1",
+              "Roller.col2",
+              "Roller.col3",
+              "Roller.col4",
+              "Deck.dock",
+              "Pallet.slot9",
+              "Pallet.slot10",
+              "Pallet.slot11",
+              "Pallet.slot12"
+            ]
+          }
+        ],
+        "unresolved": [
+          "L1停靠支撑位无已标定，无法确认Push执行期间的辅助支承位姿"
+        ]
+      },
+      {
+        "route": "R8",
+        "uses": [
+          {
+            "purpose": "满盘P01从Deck.exit送出，经Out1、Turn、Out2、Out3至Out4出口",
+            "refs": [
+              "Deck.exit",
+              "Out1.entry",
+              "Out1.end",
+              "Turn.entry",
+              "Turn.end",
+              "Out2.entry",
+              "Out2.end",
+              "Out3.entry",
+              "Out3.end",
+              "Out4.entry",
+              "Out4.end",
+              "Out4.exit"
+            ]
+          }
+        ],
+        "unresolved": []
+      }
+    ]
+  }
+}

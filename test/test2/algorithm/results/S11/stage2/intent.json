@@ -1,0 +1,1819 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 1,
+  "input_sha256": "bd235aa94dc034556e5d7e6df4dfef6147213bc9fc52b56477d0e9696212c98d",
+  "intent": {
+    "segments": [
+      {
+        "route": "S11-01-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door01"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door01/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left01"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left01/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right01"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right01/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-01-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door01/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-01-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left01/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-01-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-01-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-02-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door02"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door02/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left02"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left02/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right02"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right02/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-02-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door02/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-02-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left02/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-02-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-02-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-03-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door03"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door03/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left03"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left03/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right03"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right03/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-03-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door03/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-03-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left03/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-03-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-03-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-04-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door04"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door04/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left04"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left04/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right04"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right04/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-04-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door04/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-04-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left04/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-04-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-04-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-05-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door05"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door05/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left05"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left05/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right05"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right05/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-05-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door05/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-05-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left05/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-05-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-05-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-06-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door06"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door06/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left06"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left06/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right06"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right06/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-06-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door06/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-06-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left06/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-06-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-06-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-07-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door07"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door07/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left07"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left07/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right07"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right07/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-07-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door07/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-07-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left07/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-07-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-07-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-08-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door08"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door08/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left08"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left08/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right08"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right08/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-08-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door08/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-08-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left08/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-08-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-08-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-09-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door09"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door09/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left09"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left09/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right09"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right09/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-09-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door09/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-09-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left09/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-09-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-09-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      },
+      {
+        "route": "S11-10-load",
+        "uses": [
+          {
+            "purpose": "H1 手接口用于抓取门体与支架",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "门体在料架上的库存位",
+            "refs": [
+              "DoorRack.Door10"
+            ]
+          },
+          {
+            "purpose": "门体抓取点",
+            "refs": [
+              "Door10/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "左支架库存位",
+            "refs": [
+              "BraceRack.Left10"
+            ]
+          },
+          {
+            "purpose": "左支架抓取点",
+            "refs": [
+              "Left10/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "右支架库存位",
+            "refs": [
+              "BraceRack.Right10"
+            ]
+          },
+          {
+            "purpose": "右支架抓取点",
+            "refs": [
+              "Right10/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "装夹工位固定夹具位置",
+            "refs": [
+              "T1.load"
+            ]
+          },
+          {
+            "purpose": "夹具槽位接口",
+            "refs": [
+              "T1/interface/slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "夹具仅定义 slot1，左/右支架的放置位置或第二、第三槽位未标定",
+          "H1 从 DoorRack/BraceRack 到 T1.load 的自由路径需避障求解",
+          "三个零件的放置顺序和夹具内互不干涉姿态未确定"
+        ]
+      },
+      {
+        "route": "S11-10-weld0",
+        "uses": [
+          {
+            "purpose": "T1 转位至第一焊接工位",
+            "refs": [
+              "T1.first"
+            ]
+          },
+          {
+            "purpose": "R1 焊枪接口",
+            "refs": [
+              "R1/interface/torch"
+            ]
+          },
+          {
+            "purpose": "门体焊接加工点",
+            "refs": [
+              "Door10/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 load 至 first 的转位角度/分度未显式给出",
+          "R1 从 home 到 T1.first 工作空间的自由路径需避障求解",
+          "夹具上已放置的左/右支架与 R1 焊枪的可达性和碰撞需验证"
+        ]
+      },
+      {
+        "route": "S11-10-weld1",
+        "uses": [
+          {
+            "purpose": "T1 转位至第二焊接工位",
+            "refs": [
+              "T1.second"
+            ]
+          },
+          {
+            "purpose": "R2 焊枪接口",
+            "refs": [
+              "R2/interface/torch"
+            ]
+          },
+          {
+            "purpose": "左支架焊接加工点",
+            "refs": [
+              "Left10/interface/work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 first 至 second 的转位量未显式标定",
+          "R2 进刀路径及与门体已焊区域的碰撞检查未求解",
+          "右支架在第二工位的可及性和干涉需验证"
+        ]
+      },
+      {
+        "route": "S11-10-unload",
+        "uses": [
+          {
+            "purpose": "T1 转位至卸料工位",
+            "refs": [
+              "T1.unload"
+            ]
+          },
+          {
+            "purpose": "R3 吸附/夹持末端接口",
+            "refs": [
+              "R3/interface/pad"
+            ]
+          },
+          {
+            "purpose": "输送线入口落位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "总成在输送带上的放置参考",
+            "refs": [
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R3 抓取焊成总成的位姿点未在目录中标定（无 assembly 级 grip 接口）",
+          "T1.unload 至 C1.place 的交接路径需求解",
+          "夹具释放机构动作与 R3 取件时序约束未定义"
+        ]
+      },
+      {
+        "route": "S11-10-deliver",
+        "uses": [
+          {
+            "purpose": "C1 输送带出口",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "C2 输送带入口",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "最终交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "C1 与 C2 之间皮带接驳高度差和间隙几何未标定，需确认是否存在机械手或滑板交接",
+          "驱动当前静止，启动时序和速度匹配未求解"
+        ]
+      }
+    ]
+  }
+}

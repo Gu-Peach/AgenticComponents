@@ -1,8 +1,6 @@
 """Resolve S01 route points, search a single two-arm pallet stop and save labeled scene views."""
 import argparse
 from datetime import datetime
-import hashlib
-import json
 import os
 from pathlib import Path
 import sys
@@ -12,14 +10,10 @@ from dotenv import load_dotenv
 from prepare_scene import DATASET, SOURCE, read_json
 from sorting_points import SortingCell
 from point_views import render_point_views, render_search_views, write_gallery
-from stage1 import validate
+from stage1 import fingerprint, validate
 from stage2_intent import infer, check_intent
 from stage2_replay import replay, write_json
 from project_paths import ALGORITHM, RESULTS, S01_ROUTE
-
-
-def fingerprint(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def run(args, output):
@@ -129,7 +123,7 @@ def main():
         parser.error("--replay-budget must be positive")
     if not np.isfinite(args.probe_offset) or args.probe_offset < 0:
         parser.error("--probe-offset must be finite and nonnegative")
-    output = args.out or RESULTS/("S01-"+datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
+    output = args.out or RESULTS/"S01"/"runs"/datetime.now().strftime("%Y%m%d-%H%M%S-%f")/"stage2"
     output = output.resolve()
     if output.exists():
         parser.error(f"Choose a new result directory: {output}")

@@ -1,0 +1,73 @@
+{
+  "routes": [
+    {
+      "id": "R14-infeed",
+      "subject": "M01–M06 毛坯由 F1 产出、经 C1 输送至 R1 取料位",
+      "devices": [
+        "F1",
+        "C1",
+        "R1"
+      ],
+      "after": []
+    },
+    {
+      "id": "R14-load-mc2",
+      "subject": "M01,M03,M05 由 R1 从 C1 取毛坯装入 MC2 加工；同批内每件完工先取出再装下一件（finished_unloads_first）",
+      "devices": [
+        "R1",
+        "MC2"
+      ],
+      "after": [
+        "R14-infeed"
+      ]
+    },
+    {
+      "id": "R14-load-mc1",
+      "subject": "M02,M04,M06 由 R1 从 C1 取毛坯装入 MC1 加工；同批内每件完工先取出再装下一件（finished_unloads_first）",
+      "devices": [
+        "R1",
+        "MC1"
+      ],
+      "after": [
+        "R14-infeed"
+      ]
+    },
+    {
+      "id": "R14-unload-mc2",
+      "subject": "M01,M03,M05 完工件由 R1 从 MC2 取出放至 C2",
+      "devices": [
+        "R1",
+        "MC2",
+        "C2"
+      ],
+      "after": [
+        "R14-load-mc2"
+      ]
+    },
+    {
+      "id": "R14-unload-mc1",
+      "subject": "M02,M04,M06 完工件由 R1 从 MC1 取出放至 C2",
+      "devices": [
+        "R1",
+        "MC1",
+        "C2"
+      ],
+      "after": [
+        "R14-load-mc1"
+      ]
+    },
+    {
+      "id": "R14-outfeed",
+      "subject": "全部完工件经 C2 输送至出口交付",
+      "devices": [
+        "C2"
+      ],
+      "after": [
+        "R14-unload-mc2",
+        "R14-unload-mc1"
+      ],
+      "destination": "C2.exit"
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,655 @@
+{
+  "scene_id": "S05",
+  "model_sha256": "8524e75af80d00a1a4a3fad32e20cb840ec95defb61a820a54145dd7424346c2",
+  "description": "S05 初态模型，双视角标签对应同一组实例。",
+  "instances": {
+    "C1": {
+      "instance_id": "C1",
+      "device_type": "conveyor",
+      "node_name": "Conveyor_00Jn",
+      "binding_name": "Conveyor_00Jn",
+      "asset_kind": "device",
+      "locations": [
+        "C1.entry",
+        "C1.exit"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "C2": {
+      "instance_id": "C2",
+      "device_type": "conveyor",
+      "node_name": "Conveyor_#2_001n",
+      "binding_name": "Conveyor_#2_001n",
+      "asset_kind": "device",
+      "locations": [
+        "C2.entry",
+        "C2.exit"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "C3": {
+      "instance_id": "C3",
+      "device_type": "conveyor",
+      "node_name": "Conveyor_#4_000n",
+      "binding_name": "Conveyor_#4_000n",
+      "asset_kind": "device",
+      "locations": [
+        "C3.entry",
+        "C3.exit",
+        "C3.station"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "R1": {
+      "instance_id": "R1",
+      "device_type": "robot_arm",
+      "node_name": "RobotController_00bn",
+      "binding_name": "RobotController_00bn",
+      "asset_kind": "device",
+      "locations": [
+        "R1.home"
+      ],
+      "skill_ref": "standard.robot_arm"
+    },
+    "F1": {
+      "instance_id": "F1",
+      "device_type": "material_source_station",
+      "node_name": "__Geometry___006c",
+      "binding_name": "__Geometry___006c",
+      "asset_kind": "device",
+      "locations": [
+        "F1.work"
+      ],
+      "skill_ref": "standard.material_source_station"
+    },
+    "MC1": {
+      "instance_id": "MC1",
+      "device_type": "machine_tool",
+      "node_name": "Parametric_Vertical_Mill_00Kn",
+      "binding_name": "Parametric_Vertical_Mill_00Kn",
+      "asset_kind": "device",
+      "locations": [
+        "MC1.work"
+      ],
+      "skill_ref": "standard.machine_tool"
+    },
+    "Pallet": {
+      "instance_id": "Pallet",
+      "device_type": "workpiece_carrier",
+      "node_name": "AssemblyBaseComponent_007n",
+      "binding_name": "AssemblyBaseComponent_007n",
+      "asset_kind": "carrier_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece_carrier"
+    },
+    "Workpiece": {
+      "instance_id": "Workpiece",
+      "device_type": "workpiece",
+      "node_name": "Lathe_Comp_1_00nn",
+      "binding_name": "Lathe_Comp_1_00nn",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece"
+    },
+    "Finished": {
+      "instance_id": "Finished",
+      "device_type": "workpiece",
+      "node_name": "Lathe_Comp_3_004n",
+      "binding_name": "Lathe_Comp_3_004n",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece"
+    }
+  },
+  "skills": {
+    "standard.conveyor": {
+      "device_type": "conveyor",
+      "behaviors": {
+        "accept_material": {
+          "name": "接收物料",
+          "requires": [
+            "入口可用、容量含预留仍有余量、物料类型和尺寸兼容、交接授权有效"
+          ],
+          "completion": [
+            "物料确实进入入口区，提交归属与占用"
+          ]
+        },
+        "move_by_distance": {
+          "name": "定距输送并停稳",
+          "requires": [
+            "整带连续模式、定距与位置观测模块有效，距离速度合法，载荷快照及目标标定有效，设备实际停稳",
+            "相关机械臂退位、夹具已空、入口供盘或排空状态成立、出口清空且参与载荷与目标空间获准"
+          ],
+          "completion": [
+            "本次请求的表面行程达到目标距离且实际停稳，参与载荷的身份、实际目标位置与支承均确认；仅编码器到数不算完成"
+          ]
+        },
+        "transport_to_exit": {
+          "name": "运输至出口",
+          "requires": [
+            "目标物料已被接收、方向及路径有效、所经分区允许推进",
+            "遇阻塞等待"
+          ],
+          "completion": [
+            "指定物料到达出口交接区并发布 part_ready；不等同于已交给下游"
+          ]
+        },
+        "release_material": {
+          "name": "出口交接",
+          "requires": [
+            "出口有指定物料、许可有效、下游容量已预留、放行间隔满足"
+          ],
+          "completion": [
+            "物料离开本设备且下游确认接收，释放本设备占用"
+          ]
+        },
+        "start_conveying": {
+          "name": "连续运行",
+          "requires": [
+            "运行许可和速度设定有效",
+            "允许空转",
+            "启用积放时服从各区门控"
+          ],
+          "completion": [
+            "持续发布实际速度；无单次 done，停止由 stop_conveying 判断"
+          ]
+        },
+        "set_speed": {
+          "name": "调整速度",
+          "requires": [
+            "只有一个速度来源、数值有限且在允许范围、运行模式有效"
+          ],
+          "completion": [
+            "实际速度在允许误差内达到新设定；受阻或禁用时不伪报到速"
+          ]
+        },
+        "stop_conveying": {
+          "name": "受控停止",
+          "requires": [
+            "适用于运行中或已静止状态",
+            "按配置执行减速",
+            "保留仍在带上的物料"
+          ],
+          "completion": [
+            "实际表面速度低于静止容差；已静止可幂等完成"
+          ]
+        },
+        "reverse_conveying": {
+          "name": "反转",
+          "requires": [
+            "设备和工艺允许反向",
+            "若为积放模式",
+            "其规则必须支持反向"
+          ],
+          "completion": [
+            "先减速至零，再达到反向速度；第一版单向积放拒绝该请求"
+          ]
+        },
+        "transport_to_position": {
+          "name": "输送指定载荷至目标点并停稳",
+          "requires": [
+            "指定主体的位置目标、支承、互锁及本次请求证据"
+          ],
+          "completion": [
+            "指定主体的位置目标、支承、互锁及本次请求证据"
+          ]
+        }
+      }
+    },
+    "standard.robot_arm": {
+      "device_type": "robot_arm",
+      "behaviors": {
+        "execute_job": {
+          "name": "执行预定义任务",
+          "requires": [
+            "设备可接受、未暂停接单、任务编号及参数有效、资源获准"
+          ],
+          "completion": [
+            "选定任务的必需子行为均成功，终态满足契约后报告本次 done"
+          ]
+        },
+        "pick_and_place": {
+          "name": "抓放",
+          "requires": [
+            "设备空闲、取料点有指定工件、夹具为空、未暂停接单、目标及资源合法"
+          ],
+          "completion": [
+            "取料、移动、放置等子行为完成；实际物料交接成立"
+          ]
+        },
+        "move_to_pose": {
+          "name": "移动",
+          "requires": [
+            "目标位置／姿态及关节限制合法、有可执行路径、使能有效"
+          ],
+          "completion": [
+            "实际 TCP 位置、所需姿态和速度满足阈值；IK 未收敛不算完成"
+          ]
+        },
+        "grip": {
+          "name": "抓取",
+          "requires": [
+            "指定工件存在且归属本任务、夹具为空、物料和载荷兼容、接近／接触条件满足"
+          ],
+          "completion": [
+            "实际持有关系建立，holding_material 为真"
+          ]
+        },
+        "release": {
+          "name": "放置释放",
+          "requires": [
+            "当前持有指定物料、目标容量已预留、姿态及释放条件满足"
+          ],
+          "completion": [
+            "工件与目标完成有效交接；夹具命令置零本身不足以证明成功"
+          ]
+        },
+        "wait_time": {
+          "name": "定时等待",
+          "requires": [
+            "时长合法且等待策略已配置"
+          ],
+          "completion": [
+            "按仿真时间达到有效等待时长；失能保持时按约定冻结计时"
+          ]
+        },
+        "wait_signal": {
+          "name": "等待外部信号",
+          "requires": [
+            "信号已绑定且类型正确、期望值和超时策略明确"
+          ],
+          "completion": [
+            "实际信号满足期望；超时走失败分支"
+          ]
+        },
+        "set_output": {
+          "name": "设置任务输出",
+          "requires": [
+            "输出已绑定、取值合法且由本任务拥有写入权"
+          ],
+          "completion": [
+            "输出提交成功，状态按声明规则保持或清除"
+          ]
+        },
+        "pause_pick_intake": {
+          "name": "暂停接收抓取",
+          "requires": [
+            "适用于当前接单模式",
+            "不改变在途动作阶段"
+          ],
+          "completion": [
+            "阻止新抓取被接受；不宣称机械臂已经停稳"
+          ]
+        },
+        "resume_pick_intake": {
+          "name": "恢复接收抓取",
+          "requires": [
+            "暂停锁存允许解除、没有冲突暂停输入"
+          ],
+          "completion": [
+            "允许新的抓取请求，原任务不重复执行"
+          ]
+        },
+        "hold_motion": {
+          "name": "暂停在途运动",
+          "requires": [
+            "设备具有减速保持实现",
+            "当前任务、工件和资源继续保留"
+          ],
+          "completion": [
+            "运动减速至保持状态，任务仍未终止"
+          ]
+        },
+        "resume_motion": {
+          "name": "恢复在途运动",
+          "requires": [
+            "原任务有效、资源仍获准、故障条件已解除"
+          ],
+          "completion": [
+            "继续原阶段，不重复已经完成的 grip/release"
+          ]
+        }
+      }
+    },
+    "standard.material_source_station": {
+      "device_type": "material_source_station",
+      "behaviors": {
+        "produce_material": {
+          "name": "生产物料",
+          "requires": [
+            "生产许可有效、未暂停、产品及参数合法、缓冲容量含预留足够",
+            "按需为新请求",
+            "节拍为计时到期"
+          ],
+          "completion": [
+            "实际生成成功，更新缓冲数量并且仅计数一次；不是仅发出 spawn 请求"
+          ]
+        },
+        "present_material": {
+          "name": "呈现",
+          "requires": [
+            "缓冲区有指定物料、出口空间可用、交接授权和可配置下游联锁有效"
+          ],
+          "completion": [
+            "物料到达出口并可取，更新 material_available；取走后再释放相应占用"
+          ]
+        },
+        "pause_production": {
+          "name": "暂停生产",
+          "requires": [
+            "适用于有无在途任务",
+            "拒绝新请求",
+            "保留已接受任务和预留"
+          ],
+          "completion": [
+            "停止周期推进，不删除已有物料，也不把暂停当作生产完成"
+          ]
+        },
+        "resume_production": {
+          "name": "恢复生产",
+          "requires": [
+            "原任务或生产模式有效、设备无阻止恢复的故障、资源状态允许"
+          ],
+          "completion": [
+            "继续保留的周期；重复恢复不新建同一生产任务"
+          ]
+        }
+      }
+    },
+    "standard.machine_tool": {
+      "device_type": "machine_tool",
+      "behaviors": {
+        "machine_material": {
+          "name": "加工指定物料",
+          "requires": [
+            "指定毛坯在加工点稳定支承，机床空闲，机械臂空手且已归位。",
+            "本请求独占机床、工位、物料及必要的机械臂互锁资源。"
+          ],
+          "completion": [
+            "同一物料完成加工周期，实际状态已成为 finished，并仍由加工点支承。"
+          ]
+        }
+      }
+    },
+    "standard.workpiece_carrier": {
+      "device_type": "workpiece_carrier",
+      "behaviors": {
+        "reserve_carrier_slot": {
+          "name": "预留槽位",
+          "requires": [
+            "槽位有效且可用、物料类型兼容、任务身份有效",
+            "累计预留不超容量"
+          ],
+          "completion": [
+            "原子建立带任务身份的槽位预留；不增加实际 load_count"
+          ]
+        },
+        "cancel_carrier_reservation": {
+          "name": "取消槽位预留",
+          "requires": [
+            "预留属于本任务、物料尚未交接到该槽位"
+          ],
+          "completion": [
+            "删除指定未完成预留，不把真实装载清空"
+          ]
+        },
+        "confirm_load": {
+          "name": "确认装载",
+          "requires": [
+            "槽位可用或为本任务预留、无物料归属冲突、类型和声明载荷上限满足"
+          ],
+          "completion": [
+            "物料实际位于槽位并完成交接，预留转占用，增加 load_count"
+          ]
+        }
+      }
+    },
+    "standard.workpiece": {
+      "device_type": "workpiece",
+      "behaviors": {}
+    }
+  },
+  "slots": [
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00An",
+      "binding_name": "Lathe_Comp_1_00An",
+      "material_template": "Workpiece",
+      "slot_id": "slot1",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00Bn",
+      "binding_name": "Lathe_Comp_1_00Bn",
+      "material_template": "Workpiece",
+      "slot_id": "slot2",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00Cn",
+      "binding_name": "Lathe_Comp_1_00Cn",
+      "material_template": "Workpiece",
+      "slot_id": "slot3",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00Dn",
+      "binding_name": "Lathe_Comp_1_00Dn",
+      "material_template": "Workpiece",
+      "slot_id": "slot4",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00En",
+      "binding_name": "Lathe_Comp_1_00En",
+      "material_template": "Workpiece",
+      "slot_id": "slot5",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00Fn",
+      "binding_name": "Lathe_Comp_1_00Fn",
+      "material_template": "Workpiece",
+      "slot_id": "slot6",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00Gn",
+      "binding_name": "Lathe_Comp_1_00Gn",
+      "material_template": "Workpiece",
+      "slot_id": "slot7",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00Hn",
+      "binding_name": "Lathe_Comp_1_00Hn",
+      "material_template": "Workpiece",
+      "slot_id": "slot8",
+      "carrier": "Pallet"
+    },
+    {
+      "category": "raw",
+      "variant": "raw",
+      "node_name": "Lathe_Comp_1_00In",
+      "binding_name": "Lathe_Comp_1_00In",
+      "material_template": "Workpiece",
+      "slot_id": "slot9",
+      "carrier": "Pallet"
+    }
+  ],
+  "initial": {
+    "existing_carrier": "P01",
+    "carrier_template": "Pallet",
+    "placement": "from_glb"
+  },
+  "environment": [
+    {
+      "kind": "finite_loaded_carrier_supply",
+      "carrier_template": "Pallet",
+      "source_device": "F1",
+      "target": "C1.entry"
+    },
+    {
+      "kind": "loaded_carrier_takeaway",
+      "source": "C3.exit"
+    }
+  ],
+  "connections": [],
+  "drive_groups": {
+    "mainline": {
+      "members": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "mode": "coupled_motion"
+    }
+  },
+  "views": [
+    {
+      "view": "top",
+      "image": "top.png",
+      "width": 1462,
+      "height": 730,
+      "camera_direction_from_target": [
+        0,
+        1,
+        0
+      ],
+      "visible": [
+        {
+          "instance_id": "C1",
+          "anchor_px": [
+            688,
+            130
+          ],
+          "visible_pixels": 9156
+        },
+        {
+          "instance_id": "C2",
+          "anchor_px": [
+            496,
+            130
+          ],
+          "visible_pixels": 9829
+        },
+        {
+          "instance_id": "C3",
+          "anchor_px": [
+            273,
+            130
+          ],
+          "visible_pixels": 9912
+        },
+        {
+          "instance_id": "R1",
+          "anchor_px": [
+            540,
+            261
+          ],
+          "visible_pixels": 7581
+        },
+        {
+          "instance_id": "F1",
+          "anchor_px": [
+            923,
+            130
+          ],
+          "visible_pixels": 416
+        },
+        {
+          "instance_id": "MC1",
+          "anchor_px": [
+            557,
+            506
+          ],
+          "visible_pixels": 85320
+        },
+        {
+          "instance_id": "Pallet",
+          "anchor_px": [
+            850,
+            135
+          ],
+          "visible_pixels": 8111
+        }
+      ]
+    },
+    {
+      "view": "oblique",
+      "image": "oblique.png",
+      "width": 1462,
+      "height": 730,
+      "camera_direction_from_target": [
+        0.6,
+        0.23,
+        1
+      ],
+      "visible": [
+        {
+          "instance_id": "C1",
+          "anchor_px": [
+            748,
+            451
+          ],
+          "visible_pixels": 9282
+        },
+        {
+          "instance_id": "C2",
+          "anchor_px": [
+            631,
+            426
+          ],
+          "visible_pixels": 1139
+        },
+        {
+          "instance_id": "R1",
+          "anchor_px": [
+            344,
+            191
+          ],
+          "visible_pixels": 1
+        },
+        {
+          "instance_id": "F1",
+          "anchor_px": [
+            966,
+            488
+          ],
+          "visible_pixels": 4997
+        },
+        {
+          "instance_id": "MC1",
+          "anchor_px": [
+            342,
+            364
+          ],
+          "visible_pixels": 219468
+        },
+        {
+          "instance_id": "Pallet",
+          "anchor_px": [
+            956,
+            459
+          ],
+          "visible_pixels": 5887
+        }
+      ]
+    }
+  ]
+}

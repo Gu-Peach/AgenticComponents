@@ -1,0 +1,830 @@
+{
+  "scene_id": "S13",
+  "task_id": "S13-order-001",
+  "input_sha256": "3c8139c6342f47505f2c85544eb4355377acbfb84ff2f47ac333c5db8da44fe2",
+  "model_sha256": "18e64785aa5ed268c5539671765dea14a1162689c63102b7208311fbb7de5c4a",
+  "source_hashes": {
+    "process.py": "decf3b5864c0e778b40d820945931782e15214da8c46f8a9fc842d21d9764d7c",
+    "task-spec.json": "c4242b661be50c50f2f268e507dbaa63acc4283429d4e73bad8441e7c67aeaa4",
+    "scene.json": "9c6e597e0f412e825b3334565fef3a5d393185a35b51540492d13ffddc0e1afd",
+    "device/C1.json": "082e88d2fd11de3d294cae050c7da0708c4c42bbff9f490fd7f084cf8092cbd9",
+    "contracts/conveyor.json": "c52255d4a7417e7e41a3d611629eb3fa88df5bcb38d1aabfcedae9a3888e68be",
+    "device/C2.json": "4995202d24aa6a5d66f022205a8e384daac5ac4b54e7fc6f62cad6f6bbff3e0a",
+    "device/C3.json": "4698f092244f56ac17ac17bb46c2cba9fdb0c04aeadbfaa476fce05667534129",
+    "device/C4.json": "55c9f207cfb754a8855e83b9ac78b7478a692c255a0204cd2843250f26852d1e",
+    "device/Roller.json": "818ea529f5a36acb5973aa9f82f973c04b31e406f689fb49fe96b550edd3f851",
+    "device/P1.json": "2314f3c61c8c68d7c5f9578fe98c62b9585c4b5284eb0e1d5b5091d641ef891d",
+    "device/P2.json": "b5919aa54ceb0c02bcc47b541e68181da151294de537e8065cd625f7094e2b15",
+    "device/Deck.json": "d8dd14fb4bdbd02f6f03b8dbf401b22705cf8eeff0d01c6420106029f79418a7",
+    "device/Out1.json": "49897ab6cae49c42ab0d00b6c05f816ffad7074e183c6469c77c95c18bde313f",
+    "device/Turn.json": "be0379599e74405389e20be014baeb3850d57089ebc4e6f88819f16292d4fb64",
+    "device/Out2.json": "507d57be66ab125b138d912ee2bcc36266ed28a99f5b58c8d2b3154f4d22839f",
+    "device/Out3.json": "680373e88c413ea55c82c957072e5a8dec21d18126dfc3b7e6a742974b4daa09",
+    "device/Out4.json": "f60b6daaff5005e8fbdffc2e0afc49a6fb057cfecf1fcf6adb26fcd581ea64ce",
+    "device/FBox.json": "d6f1f492638e0d77492d77f526f7c0c73545784f9c9c6a40fa603545ad4b665d",
+    "contracts/material_source_station.json": "83e99b3d577b232b631fdb7c6263af8e20da78d1fd91010001598406ddb455df",
+    "device/FPallet.json": "8eb4c834303194aa143e80cbdb1e6e11fdeb49e25ea5b1f4aebacc0882f54135",
+    "device/Box.json": "4fbb679b46e2237ae460b659cc4b0d9e25031f8e45c795c9036d531215c7c8da",
+    "contracts/workpiece.json": "116116d1ffd69d49fa14627aeda06a99f16238c1c36e5786593d0f9bb1941649",
+    "device/Pallet.json": "3066ce261a79a5bfd14fa4e23cd81451ee0bdaced13119d354cebb379bf712dd",
+    "contracts/workpiece_carrier.json": "64fe2230175164de5163974ab2c08080b7452a8326e698e0e7f1f589fe6304ed",
+    "device/L1.json": "5c827771bb4b7a88d53be7c6472f619e2a8bd3039c6b6785fb59fb6ff0be9645",
+    "contracts/lift_table.json": "8fdd88bf59842656d021171a8e4618d3f6068adcbd979b0bf159f6b5c6c4c116",
+    "device/Push.json": "82bda971b6d929c9202d45d64efc60025ca0e827095ffb767608ca79ecb6c612",
+    "contracts/linear_rail.json": "6fb08e131e7b96b835d2c702492ed4d9f5306f7e73c2e79c120eae7e6c36f463"
+  },
+  "unit": "m",
+  "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
+  "points": [
+    {
+      "id": "P1.entry",
+      "frame": "scene_world_m",
+      "owner": "P1",
+      "position_m": [
+        -13.43,
+        1.17,
+        -1.05
+      ],
+      "source": "P1/locations/P1.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "P1.end",
+      "frame": "scene_world_m",
+      "owner": "P1",
+      "position_m": [
+        -10.73,
+        1.17,
+        -1.05
+      ],
+      "source": "P1/locations/P1.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "P2.entry",
+      "frame": "scene_world_m",
+      "owner": "P2",
+      "position_m": [
+        -10.73,
+        1.17,
+        -1.05
+      ],
+      "source": "P2/locations/P2.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "P2.end",
+      "frame": "scene_world_m",
+      "owner": "P2",
+      "position_m": [
+        -7.229,
+        1.17,
+        -1.05
+      ],
+      "source": "P2/locations/P2.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Deck.entry",
+      "frame": "scene_world_m",
+      "owner": "Deck",
+      "position_m": [
+        -7.15,
+        1.14,
+        -1.05
+      ],
+      "source": "Deck/locations/Deck.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Deck.dock",
+      "frame": "scene_world_m",
+      "owner": "Deck",
+      "position_m": [
+        -6.55,
+        1.159,
+        -1.05
+      ],
+      "source": "Deck/locations/Deck.dock",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.entry",
+      "frame": "scene_world_m",
+      "owner": "C1",
+      "position_m": [
+        3.2,
+        1.12,
+        -0.1
+      ],
+      "source": "C1/locations/C1.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.end",
+      "frame": "scene_world_m",
+      "owner": "C1",
+      "position_m": [
+        0,
+        1.12,
+        -0.1
+      ],
+      "source": "C1/locations/C1.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.entry",
+      "frame": "scene_world_m",
+      "owner": "C2",
+      "position_m": [
+        0,
+        1.12,
+        -0.1
+      ],
+      "source": "C2/locations/C2.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.end",
+      "frame": "scene_world_m",
+      "owner": "C2",
+      "position_m": [
+        -1.5,
+        1.12,
+        -0.1
+      ],
+      "source": "C2/locations/C2.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C3.entry",
+      "frame": "scene_world_m",
+      "owner": "C3",
+      "position_m": [
+        -1.5,
+        1.05,
+        -0.1
+      ],
+      "source": "C3/locations/C3.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C3.end",
+      "frame": "scene_world_m",
+      "owner": "C3",
+      "position_m": [
+        -5.001,
+        1.05,
+        -0.1
+      ],
+      "source": "C3/locations/C3.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C4.entry",
+      "frame": "scene_world_m",
+      "owner": "C4",
+      "position_m": [
+        -5.001,
+        1.05,
+        -0.1
+      ],
+      "source": "C4/locations/C4.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C4.end",
+      "frame": "scene_world_m",
+      "owner": "C4",
+      "position_m": [
+        -5.702,
+        1.05,
+        -0.1
+      ],
+      "source": "C4/locations/C4.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Roller.entry",
+      "frame": "scene_world_m",
+      "owner": "Roller",
+      "position_m": [
+        -5.702,
+        1.045,
+        -0.072
+      ],
+      "source": "Roller/locations/Roller.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Roller.col1",
+      "frame": "scene_world_m",
+      "owner": "Roller",
+      "position_m": [
+        -6.9985,
+        1.045,
+        -0.1
+      ],
+      "source": "Roller/locations/Roller.col1",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Roller.col2",
+      "frame": "scene_world_m",
+      "owner": "Roller",
+      "position_m": [
+        -6.6995,
+        1.045,
+        -0.1
+      ],
+      "source": "Roller/locations/Roller.col2",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Roller.col3",
+      "frame": "scene_world_m",
+      "owner": "Roller",
+      "position_m": [
+        -6.4005,
+        1.045,
+        -0.1
+      ],
+      "source": "Roller/locations/Roller.col3",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Roller.col4",
+      "frame": "scene_world_m",
+      "owner": "Roller",
+      "position_m": [
+        -6.1015,
+        1.045,
+        -0.1
+      ],
+      "source": "Roller/locations/Roller.col4",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Push.home",
+      "frame": "scene_world_m",
+      "owner": "Push",
+      "position_m": [
+        -6.658318519592285,
+        1.0129523277282715,
+        0.11388820409774802
+      ],
+      "source": "Push/locations/Push.home",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot1",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        -0.4485,
+        0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot1",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot2",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        -0.1495,
+        0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot2",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot3",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        0.1495,
+        0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot3",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot4",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        0.4485,
+        0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot4",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot5",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        -0.4485,
+        0,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot5",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot6",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        -0.1495,
+        0,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot6",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot7",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        0.1495,
+        0,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot7",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot8",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        0.4485,
+        0,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot8",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot9",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        -0.4485,
+        -0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot9",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot10",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        -0.1495,
+        -0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot10",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot11",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        0.1495,
+        -0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot11",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Pallet.slot12",
+      "frame": "carrier_local_m",
+      "support_layer": "deck",
+      "reference": "material_bottom_center",
+      "owner": "Pallet",
+      "position_m": [
+        0.4485,
+        -0.3,
+        0.12499999720603272
+      ],
+      "source": "Pallet/locations/Pallet.slot12",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Deck.exit",
+      "frame": "scene_world_m",
+      "support_device": "Out4",
+      "reference": "pallet_bottom_center",
+      "owner": "Deck",
+      "position_m": [
+        4.81,
+        1.1,
+        -3.552
+      ],
+      "source": "Deck/locations/Deck.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out1.entry",
+      "frame": "scene_world_m",
+      "owner": "Out1",
+      "position_m": [
+        -5.826,
+        1.104,
+        -1.05
+      ],
+      "source": "Out1/locations/Out1.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out1.end",
+      "frame": "scene_world_m",
+      "owner": "Out1",
+      "position_m": [
+        -4.575,
+        1.104,
+        -1.05
+      ],
+      "source": "Out1/locations/Out1.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Turn.entry",
+      "frame": "scene_world_m",
+      "owner": "Turn",
+      "position_m": [
+        -4.575,
+        1.1,
+        -1.0371057587920685
+      ],
+      "source": "Turn/locations/Turn.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Turn.end",
+      "frame": "scene_world_m",
+      "owner": "Turn",
+      "position_m": [
+        -3.202,
+        1.1,
+        -1.405
+      ],
+      "source": "Turn/locations/Turn.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out2.entry",
+      "frame": "scene_world_m",
+      "owner": "Out2",
+      "position_m": [
+        -3.202,
+        1.1,
+        -1.405
+      ],
+      "source": "Out2/locations/Out2.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out2.end",
+      "frame": "scene_world_m",
+      "owner": "Out2",
+      "position_m": [
+        -0.30325659530650606,
+        1.1,
+        -2.181715954352665
+      ],
+      "source": "Out2/locations/Out2.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out3.entry",
+      "frame": "scene_world_m",
+      "owner": "Out3",
+      "position_m": [
+        -0.30325659530650606,
+        1.1,
+        -2.181715954352665
+      ],
+      "source": "Out3/locations/Out3.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out3.end",
+      "frame": "scene_world_m",
+      "owner": "Out3",
+      "position_m": [
+        2.595486809386988,
+        1.1,
+        -2.9584319087053297
+      ],
+      "source": "Out3/locations/Out3.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out4.entry",
+      "frame": "scene_world_m",
+      "owner": "Out4",
+      "position_m": [
+        2.595486809386988,
+        1.1,
+        -2.9584319087053297
+      ],
+      "source": "Out4/locations/Out4.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out4.end",
+      "frame": "scene_world_m",
+      "owner": "Out4",
+      "position_m": [
+        5.494230214080481,
+        1.1,
+        -3.7351478630579944
+      ],
+      "source": "Out4/locations/Out4.end",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Out4.exit",
+      "frame": "scene_world_m",
+      "owner": "Out4",
+      "position_m": [
+        4.81,
+        1.1,
+        -3.552
+      ],
+      "source": "Out4/locations/Out4.exit",
+      "method": "registered",
+      "calibration": "declared"
+    }
+  ],
+  "segments": [
+    {
+      "route": "R1",
+      "uses": [
+        {
+          "purpose": "托盘P01从进料口经P1、P2输送至升降台停靠位",
+          "point_ids": [
+            "P1.entry",
+            "P1.end",
+            "P2.entry",
+            "P2.end",
+            "Deck.entry",
+            "Deck.dock"
+          ]
+        }
+      ],
+      "unresolved": [
+        "FPallet进料起点无已标定抓取点"
+      ]
+    },
+    {
+      "route": "R2",
+      "uses": [
+        {
+          "purpose": "第一组纸箱M01_01~M01_04从进料口经C1~C4输送至滚筒凑齐",
+          "point_ids": [
+            "C1.entry",
+            "C1.end",
+            "C2.entry",
+            "C2.end",
+            "C3.entry",
+            "C3.end",
+            "C4.entry",
+            "C4.end",
+            "Roller.entry",
+            "Roller.col1",
+            "Roller.col2",
+            "Roller.col3",
+            "Roller.col4"
+          ]
+        }
+      ],
+      "unresolved": [
+        "FBox进料起点无已标定抓取点"
+      ]
+    },
+    {
+      "route": "R3",
+      "uses": [
+        {
+          "purpose": "Push执行机构将第一排4件从Roller横推至Deck托盘槽位",
+          "point_ids": [
+            "Push.home",
+            "Roller.col1",
+            "Roller.col2",
+            "Roller.col3",
+            "Roller.col4",
+            "Deck.dock",
+            "Pallet.slot1",
+            "Pallet.slot2",
+            "Pallet.slot3",
+            "Pallet.slot4"
+          ]
+        }
+      ],
+      "unresolved": [
+        "L1停靠支撑位无已标定，无法确认Push执行期间的辅助支承位姿"
+      ]
+    },
+    {
+      "route": "R4",
+      "uses": [
+        {
+          "purpose": "第二组纸箱M01_05~M01_08从进料口经C1~C4输送至滚筒凑齐",
+          "point_ids": [
+            "C1.entry",
+            "C1.end",
+            "C2.entry",
+            "C2.end",
+            "C3.entry",
+            "C3.end",
+            "C4.entry",
+            "C4.end",
+            "Roller.entry",
+            "Roller.col1",
+            "Roller.col2",
+            "Roller.col3",
+            "Roller.col4"
+          ]
+        }
+      ],
+      "unresolved": [
+        "FBox进料起点无已标定抓取点"
+      ]
+    },
+    {
+      "route": "R5",
+      "uses": [
+        {
+          "purpose": "Push执行机构将第二排4件从Roller横推至Deck托盘槽位",
+          "point_ids": [
+            "Push.home",
+            "Roller.col1",
+            "Roller.col2",
+            "Roller.col3",
+            "Roller.col4",
+            "Deck.dock",
+            "Pallet.slot5",
+            "Pallet.slot6",
+            "Pallet.slot7",
+            "Pallet.slot8"
+          ]
+        }
+      ],
+      "unresolved": [
+        "L1停靠支撑位无已标定，无法确认Push执行期间的辅助支承位姿"
+      ]
+    },
+    {
+      "route": "R6",
+      "uses": [
+        {
+          "purpose": "第三组纸箱M01_09~M01_12从进料口经C1~C4输送至滚筒凑齐",
+          "point_ids": [
+            "C1.entry",
+            "C1.end",
+            "C2.entry",
+            "C2.end",
+            "C3.entry",
+            "C3.end",
+            "C4.entry",
+            "C4.end",
+            "Roller.entry",
+            "Roller.col1",
+            "Roller.col2",
+            "Roller.col3",
+            "Roller.col4"
+          ]
+        }
+      ],
+      "unresolved": [
+        "FBox进料起点无已标定抓取点"
+      ]
+    },
+    {
+      "route": "R7",
+      "uses": [
+        {
+          "purpose": "Push执行机构将第三排4件从Roller横推至Deck托盘槽位",
+          "point_ids": [
+            "Push.home",
+            "Roller.col1",
+            "Roller.col2",
+            "Roller.col3",
+            "Roller.col4",
+            "Deck.dock",
+            "Pallet.slot9",
+            "Pallet.slot10",
+            "Pallet.slot11",
+            "Pallet.slot12"
+          ]
+        }
+      ],
+      "unresolved": [
+        "L1停靠支撑位无已标定，无法确认Push执行期间的辅助支承位姿"
+      ]
+    },
+    {
+      "route": "R8",
+      "uses": [
+        {
+          "purpose": "满盘P01从Deck.exit送出，经Out1、Turn、Out2、Out3至Out4出口",
+          "point_ids": [
+            "Deck.exit",
+            "Out1.entry",
+            "Out1.end",
+            "Turn.entry",
+            "Turn.end",
+            "Out2.entry",
+            "Out2.end",
+            "Out3.entry",
+            "Out3.end",
+            "Out4.entry",
+            "Out4.end",
+            "Out4.exit"
+          ]
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "stage1_unresolved": []
+}

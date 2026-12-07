@@ -1,0 +1,458 @@
+{
+  "scene_id": "S08",
+  "task_id": "S08-order-001",
+  "input_sha256": "f3937df69ef799e395265255168624539f5ff080e71a76fc4e9921a3c91ddb30",
+  "model_sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11",
+  "source_hashes": {
+    "process.py": "4b416615e2f96edb0df87a894db6e04e145172a8446de3b54faa3acece45bbf1",
+    "task-spec.json": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0",
+    "scene.json": "1549cbbee98897b51b141bff18769ea9b3214a96fd14a7b3581b099dfffe06fb",
+    "device/H1.json": "30417ae84d4daed52eedd1bdb18375fca81f4cfc2e0f0d62ba37c5f0df02195d",
+    "contracts/human_operator.json": "192288357560d9199e75ca5fb51c7f963cfc841df749c0fbfe0e5f2cedd75120",
+    "device/T1.json": "3fd48de4f59e7b000abeea1a080a43362e1168e02024a6819802e770189bc8fd",
+    "contracts/rotary_table.json": "3b5acb54c4ad58a2bf5034076ea51e9c0918ba209e7f96626f5c8c838565c292",
+    "device/R1.json": "984d17b50b12b109a11fc6591718572118e82a9fc36aa12ea8ea66bcfc168c53",
+    "contracts/robot_arm.json": "9599b08af90796ef8a2ea2c9b30ce6978bf57da5aeb79f9d5743ce2907ffe6b0",
+    "device/F1.json": "1cfbb6ac290bfa9af51d73e51683813b61793881334163b0422cae4bf852f9ac",
+    "contracts/material_source_station.json": "0433d0018b7d56bc992d164527e3c3b423047ef43cb9ab30104194983838c32d",
+    "device/Workpiece.json": "2641a77bb1b13377129a1d1a3ae081ab0f1232086e31d193d668ac7bd2e8d9df",
+    "contracts/workpiece.json": "4da459332746bb12143e8eec8f51e9a941b46c47006dfac8a5fd8d2d48f9d5e6"
+  },
+  "unit": "m",
+  "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
+  "points": [
+    {
+      "id": "F1.work",
+      "frame": "scene_world_m",
+      "reference": "material_bottom_center_on_trolley",
+      "owner": "F1",
+      "position_m": [
+        -3.3452296623781557,
+        0.9076874339352372,
+        0.03706913486979957
+      ],
+      "source": "F1/locations/F1.work",
+      "method": "registered",
+      "calibration": "mesh_bound_candidate"
+    },
+    {
+      "id": "Workpiece/grasping/handle",
+      "position_m": [
+        -0.006725,
+        0.0574991,
+        0.0153417
+      ],
+      "approach_axis": [
+        0,
+        -1,
+        0
+      ],
+      "reference": "mesh_038g_top_face",
+      "owner": "Workpiece",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Workpiece/contract/type_specific_contract/grasping/frames/handle"
+    },
+    {
+      "id": "H1/interface/hand",
+      "owner": "H1",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0.005268146982747525,
+        0.7104844476897586,
+        0.2653434688320012
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "H1/contract/interfaces/hand"
+    },
+    {
+      "id": "T1/interface/slot1",
+      "owner": "T1",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0.47999998927116394,
+        0.7000002513825834,
+        -4.1962931823791294e-08
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "T1/contract/interfaces/slot1"
+    },
+    {
+      "id": "Workpiece/interface/base",
+      "owner": "Workpiece",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        -0.03413228912355848,
+        -1.1359534729526999e-06,
+        -0.02038335754610543
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "Workpiece/contract/interfaces/base"
+    },
+    {
+      "id": "T1.slot1@0deg",
+      "owner": "T1",
+      "frame": "scene_world_m",
+      "position_m": [
+        -0.47999998927116394,
+        0.7000002513825834,
+        4.1962931823791294e-08
+      ],
+      "reference": "fixture_top_center",
+      "angle_deg": 0,
+      "method": "indexed_fixture",
+      "source": "T1.slot1"
+    },
+    {
+      "id": "T1.slot1@180deg",
+      "owner": "T1",
+      "frame": "scene_world_m",
+      "position_m": [
+        0.47999998927116394,
+        0.7000002513825834,
+        -4.196293176501019e-08
+      ],
+      "reference": "fixture_top_center",
+      "angle_deg": 180,
+      "method": "indexed_fixture",
+      "source": "T1.slot1"
+    },
+    {
+      "id": "R1.home",
+      "frame": "flange_pose_scene_world_m",
+      "reference": "robot_rest_pose",
+      "owner": "R1",
+      "rotation_quaternion": [
+        0.999999999999918,
+        -3.4724735769490237e-07,
+        1.7284034250109974e-07,
+        -1.1712320033401481e-07
+      ],
+      "position_m": [
+        1.1994819980829505,
+        1.6962895735532728,
+        -0.08804869412423674
+      ],
+      "source": "R1/locations/R1.home",
+      "method": "registered",
+      "calibration": "candidate_rest_pose"
+    },
+    {
+      "id": "R1/interface/torch",
+      "owner": "R1",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "R1/contract/interfaces/torch"
+    },
+    {
+      "id": "Workpiece/interface/weld",
+      "owner": "Workpiece",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0.1423738,
+        0.109999,
+        -0.1180373
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "Workpiece/contract/interfaces/weld"
+    }
+  ],
+  "segments": [
+    {
+      "route": "S08-M01",
+      "uses": [
+        {
+          "purpose": "人员从叉车上料：M01 起始位置及抓取界面",
+          "point_ids": [
+            "F1.work",
+            "Workpiece/grasping/handle"
+          ]
+        },
+        {
+          "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/interface/base"
+          ]
+        },
+        {
+          "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+          "point_ids": [
+            "T1.slot1@0deg",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+          "point_ids": [
+            "R1.home",
+            "R1/interface/torch",
+            "Workpiece/interface/weld",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "再次正向分度 180→0：第二次分度使工件回到上料/取料姿态",
+          "point_ids": [
+            "T1.slot1@180deg",
+            "T1.slot1@0deg"
+          ]
+        },
+        {
+          "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/grasping/handle",
+            "H1/interface/hand",
+            "F1.work"
+          ]
+        }
+      ],
+      "unresolved": [
+        "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+      ]
+    },
+    {
+      "route": "S08-M02",
+      "uses": [
+        {
+          "purpose": "人员从叉车上料：M02 起始位置及抓取界面",
+          "point_ids": [
+            "F1.work",
+            "Workpiece/grasping/handle"
+          ]
+        },
+        {
+          "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/interface/base"
+          ]
+        },
+        {
+          "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+          "point_ids": [
+            "T1.slot1@0deg",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+          "point_ids": [
+            "R1.home",
+            "R1/interface/torch",
+            "Workpiece/interface/weld",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "再次正向分度 180→0：第二次分度使工件回到取料姿态",
+          "point_ids": [
+            "T1.slot1@180deg",
+            "T1.slot1@0deg"
+          ]
+        },
+        {
+          "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/grasping/handle",
+            "H1/interface/hand",
+            "F1.work"
+          ]
+        }
+      ],
+      "unresolved": [
+        "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+      ]
+    },
+    {
+      "route": "S08-M03",
+      "uses": [
+        {
+          "purpose": "人员从叉车上料：M03 起始位置及抓取界面",
+          "point_ids": [
+            "F1.work",
+            "Workpiece/grasping/handle"
+          ]
+        },
+        {
+          "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/interface/base"
+          ]
+        },
+        {
+          "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+          "point_ids": [
+            "T1.slot1@0deg",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+          "point_ids": [
+            "R1.home",
+            "R1/interface/torch",
+            "Workpiece/interface/weld",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "再次正向分度 180→0：第二次分度使工件回到取料姿态",
+          "point_ids": [
+            "T1.slot1@180deg",
+            "T1.slot1@0deg"
+          ]
+        },
+        {
+          "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/grasping/handle",
+            "H1/interface/hand",
+            "F1.work"
+          ]
+        }
+      ],
+      "unresolved": [
+        "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+      ]
+    },
+    {
+      "route": "S08-M04",
+      "uses": [
+        {
+          "purpose": "人员从叉车上料：M04 起始位置及抓取界面",
+          "point_ids": [
+            "F1.work",
+            "Workpiece/grasping/handle"
+          ]
+        },
+        {
+          "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+          "point_ids": [
+            "H1/interface/hand"
+          ]
+        },
+        {
+          "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/interface/base"
+          ]
+        },
+        {
+          "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+          "point_ids": [
+            "T1.slot1@0deg",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+          "point_ids": [
+            "R1.home",
+            "R1/interface/torch",
+            "Workpiece/interface/weld",
+            "T1.slot1@180deg"
+          ]
+        },
+        {
+          "purpose": "再次正向分度 180→0：第二次分度使工件回到取料姿态",
+          "point_ids": [
+            "T1.slot1@180deg",
+            "T1.slot1@0deg"
+          ]
+        },
+        {
+          "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+          "point_ids": [
+            "T1/interface/slot1",
+            "Workpiece/grasping/handle",
+            "H1/interface/hand",
+            "F1.work"
+          ]
+        }
+      ],
+      "unresolved": [
+        "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+      ]
+    }
+  ],
+  "stage1_unresolved": []
+}

@@ -1,0 +1,337 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 1,
+  "input_sha256": "7aefa6ec7468c04a9ded98fd0d2b6eb371a7abc6a7290932bc539d28a66878b3",
+  "intent": {
+    "segments": [
+      {
+        "route": "in-M01",
+        "uses": [
+          {
+            "purpose": "M01 原材料在供料器 F1 的输出位姿",
+            "refs": [
+              "F1.output"
+            ]
+          },
+          {
+            "purpose": "C1 输送线入口，接收 F1 料件",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "C1 输送线出口，T1 在此抓取",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "T1 转移工具的参考位姿，连接 C1 出口与 L1 工位",
+            "refs": [
+              "T1.home"
+            ]
+          },
+          {
+            "purpose": "L1 上料器作业位，将 M01 放入 STORE 对应槽位",
+            "refs": [
+              "L1.work"
+            ]
+          },
+          {
+            "purpose": "M01 入库目标槽位",
+            "refs": [
+              "STORE.slot1"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 从 C1.exit 抓取和向 L1.work 放置的精确位姿需由 T1 运动学解算；T1.home 仅为工具参考点，非最终抓取/放置位姿"
+        ]
+      },
+      {
+        "route": "in-M02",
+        "uses": [
+          {
+            "purpose": "M02 原材料在供料器 F1 的输出位姿",
+            "refs": [
+              "F1.output"
+            ]
+          },
+          {
+            "purpose": "C1 输送线入口，接收 F1 料件",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "C1 输送线出口，T1 在此抓取",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "T1 转移工具的参考位姿，连接 C1 出口与 L1 工位",
+            "refs": [
+              "T1.home"
+            ]
+          },
+          {
+            "purpose": "L1 上料器作业位，将 M02 放入 STORE 对应槽位",
+            "refs": [
+              "L1.work"
+            ]
+          },
+          {
+            "purpose": "M02 入库目标槽位",
+            "refs": [
+              "STORE.slot2"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 抓取/放置位姿同上，需运动学求解；与 in-M01 共享设备，须确认无空间干涉"
+        ]
+      },
+      {
+        "route": "in-M03",
+        "uses": [
+          {
+            "purpose": "M03 原材料在供料器 F1 的输出位姿",
+            "refs": [
+              "F1.output"
+            ]
+          },
+          {
+            "purpose": "C1 输送线入口，接收 F1 料件",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "C1 输送线出口，T1 在此抓取",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "T1 转移工具的参考位姿，连接 C1 出口与 L1 工位",
+            "refs": [
+              "T1.home"
+            ]
+          },
+          {
+            "purpose": "L1 上料器作业位，将 M03 放入 STORE 对应槽位",
+            "refs": [
+              "L1.work"
+            ]
+          },
+          {
+            "purpose": "M03 入库目标槽位",
+            "refs": [
+              "STORE.slot3"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 抓取/放置位姿需运动学求解；与 in-M01/M02 共享设备路径"
+        ]
+      },
+      {
+        "route": "in-M04",
+        "uses": [
+          {
+            "purpose": "M04 原材料在供料器 F1 的输出位姿",
+            "refs": [
+              "F1.output"
+            ]
+          },
+          {
+            "purpose": "C1 输送线入口，接收 F1 料件",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "C1 输送线出口，T1 在此抓取",
+            "refs": [
+              "C1.exit"
+            ]
+          },
+          {
+            "purpose": "T1 转移工具的参考位姿，连接 C1 出口与 L1 工位",
+            "refs": [
+              "T1.home"
+            ]
+          },
+          {
+            "purpose": "L1 上料器作业位，将 M04 放入 STORE 对应槽位",
+            "refs": [
+              "L1.work"
+            ]
+          },
+          {
+            "purpose": "M04 入库目标槽位",
+            "refs": [
+              "STORE.slot4"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T1 抓取/放置位姿需运动学求解；与 in-M01/M02/M03 共享设备路径"
+        ]
+      },
+      {
+        "route": "out-M01",
+        "uses": [
+          {
+            "purpose": "M01 出库源位，L2 从 STORE 取出",
+            "refs": [
+              "STORE.slot1"
+            ]
+          },
+          {
+            "purpose": "L2 下料器作业位，从 STORE 取出料件并交接给 T2",
+            "refs": [
+              "L2.work"
+            ]
+          },
+          {
+            "purpose": "T2 转移工具的参考位姿，连接 L2 工位与 C2 入口",
+            "refs": [
+              "T2.home"
+            ]
+          },
+          {
+            "purpose": "C2 输送线入口，接收 T2 放置的料件",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "C2 输送线出口，订单最终交付目标",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T2 从 L2.work 抓取和向 C2.entry 放置的精确位姿需运动学求解；T2.home 仅为参考点"
+        ]
+      },
+      {
+        "route": "out-M02",
+        "uses": [
+          {
+            "purpose": "M02 出库源位，L2 从 STORE 取出",
+            "refs": [
+              "STORE.slot2"
+            ]
+          },
+          {
+            "purpose": "L2 下料器作业位，从 STORE 取出料件并交接给 T2",
+            "refs": [
+              "L2.work"
+            ]
+          },
+          {
+            "purpose": "T2 转移工具的参考位姿，连接 L2 工位与 C2 入口",
+            "refs": [
+              "T2.home"
+            ]
+          },
+          {
+            "purpose": "C2 输送线入口，接收 T2 放置的料件",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "C2 输送线出口，订单最终交付目标",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T2 抓取/放置位姿需运动学求解；与 out-M01 共享设备，须确认时序无冲突"
+        ]
+      },
+      {
+        "route": "out-M03",
+        "uses": [
+          {
+            "purpose": "M03 出库源位，L2 从 STORE 取出",
+            "refs": [
+              "STORE.slot3"
+            ]
+          },
+          {
+            "purpose": "L2 下料器作业位，从 STORE 取出料件并交接给 T2",
+            "refs": [
+              "L2.work"
+            ]
+          },
+          {
+            "purpose": "T2 转移工具的参考位姿，连接 L2 工位与 C2 入口",
+            "refs": [
+              "T2.home"
+            ]
+          },
+          {
+            "purpose": "C2 输送线入口，接收 T2 放置的料件",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "C2 输送线出口，订单最终交付目标",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T2 抓取/放置位姿需运动学求解；与 out-M01/M02 共享设备"
+        ]
+      },
+      {
+        "route": "out-M04",
+        "uses": [
+          {
+            "purpose": "M04 出库源位，L2 从 STORE 取出",
+            "refs": [
+              "STORE.slot4"
+            ]
+          },
+          {
+            "purpose": "L2 下料器作业位，从 STORE 取出料件并交接给 T2",
+            "refs": [
+              "L2.work"
+            ]
+          },
+          {
+            "purpose": "T2 转移工具的参考位姿，连接 L2 工位与 C2 入口",
+            "refs": [
+              "T2.home"
+            ]
+          },
+          {
+            "purpose": "C2 输送线入口，接收 T2 放置的料件",
+            "refs": [
+              "C2.entry"
+            ]
+          },
+          {
+            "purpose": "C2 输送线出口，订单最终交付目标",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "T2 抓取/放置位姿需运动学求解；与 out-M01/M02/M03 共享设备；out-M04 依赖 in-M04 完成后才能开始"
+        ]
+      }
+    ]
+  }
+}

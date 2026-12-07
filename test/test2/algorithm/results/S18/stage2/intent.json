@@ -1,0 +1,242 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 2,
+  "input_sha256": "ce9c161770742bc4d2e0020a5cac4b460529ffda0cacaabd8946d681294f781b",
+  "intent": {
+    "segments": [
+      {
+        "route": "r1_box_to_lane1",
+        "uses": [
+          {
+            "purpose": "R1侧来料箱(M01/M03批次)由FBox上线经belt线输送至Lane1入口停靠，纯输送无抓握，全部驱动最终停止",
+            "refs": [
+              "Lane1.load"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FBox上料口无已标定世界点位，无法指定箱子初始抓取/释放位姿",
+          "Lane1Out(箱子停止后的世界位姿)未在目录中标定，下游r1_pick_place需该位姿才能完成Box/grasping/grip的全局求解"
+        ]
+      },
+      {
+        "route": "r2_box_to_lane2",
+        "uses": [
+          {
+            "purpose": "R2侧来料箱(M02/M04批次)由FBox上线经belt线输送至Lane2入口停靠，纯输送无抓握，全部驱动最终停止",
+            "refs": [
+              "Lane2.load"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FBox上料口无已标定世界点位",
+          "Lane2Out(箱子停止后的世界位姿)未在目录中标定，下游r2_pick_place需该位姿"
+        ]
+      },
+      {
+        "route": "r1_pick_place_p01",
+        "uses": [
+          {
+            "purpose": "R1从home出发至Lane1Out逐件抓取箱子(M01_01→M01_06)",
+            "refs": [
+              "R1.home",
+              "Box/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "R1将6件箱交替(与R2并行)经Infeed/Transfer位姿放入P01托盘六槽位；P01托盘位姿无标定，使用载具局部槽位组",
+            "refs": [
+              "Pallet.slot1",
+              "Pallet.slot2",
+              "Pallet.slot3",
+              "Pallet.slot4",
+              "Pallet.slot5",
+              "Pallet.slot6"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Lane1Out处箱子世界位姿未标定，Box/grasping/grip(material_local)无法变换至世界系",
+          "P01托盘在装载位无已知全局位姿，Pallet.slot1-6为carrier_local，需后续标定",
+          "R1从Lane1Out至P01的中间路径(经Infeed/Transfer区域)存在与R2协同可达性冲突风险"
+        ]
+      },
+      {
+        "route": "r2_pick_place_p02",
+        "uses": [
+          {
+            "purpose": "R2从home出发至Lane2Out逐件抓取箱子(M02_01→M02_06)",
+            "refs": [
+              "R2.home",
+              "Box/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "R2将6件箱交替(与R1并行)经Infeed/Transfer位姿放入P02托盘六槽位；P02托盘位姿无标定，使用载具局部槽位组",
+            "refs": [
+              "Pallet.slot1",
+              "Pallet.slot2",
+              "Pallet.slot3",
+              "Pallet.slot4",
+              "Pallet.slot5",
+              "Pallet.slot6"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Lane2Out处箱子世界位姿未标定",
+          "P02托盘在装载位无已知全局位姿",
+          "R2与R1在Transfer区域存在共享空间，需协同路径规划"
+        ]
+      },
+      {
+        "route": "r1_pick_place_p03",
+        "uses": [
+          {
+            "purpose": "R1从home出发至Lane1Out逐件抓取箱子(M03_01→M03_06)，需P03托盘已就位",
+            "refs": [
+              "R1.home",
+              "Box/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "R1将6件箱放入P03托盘六槽位(第二循环)；P03托盘由p02_p03_p04_pallet_feed送至装载位，位姿无标定",
+            "refs": [
+              "Pallet.slot1",
+              "Pallet.slot2",
+              "Pallet.slot3",
+              "Pallet.slot4",
+              "Pallet.slot5",
+              "Pallet.slot6"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Lane1Out世界位姿未标定",
+          "P03托盘装载位无已知全局位姿",
+          "P03需P01满载出口(r1_pick_place_p01完成且p01_full_exit执行)后方可送入装载位，时序约束"
+        ]
+      },
+      {
+        "route": "r2_pick_place_p04",
+        "uses": [
+          {
+            "purpose": "R2从home出发至Lane2Out逐件抓取箱子(M04_01→M04_06)，需P04托盘已就位",
+            "refs": [
+              "R2.home",
+              "Box/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "R2将6件箱放入P04托盘六槽位(第二循环)；P04托盘由p02_p03_p04_pallet_feed送至装载位，位姿无标定",
+            "refs": [
+              "Pallet.slot1",
+              "Pallet.slot2",
+              "Pallet.slot3",
+              "Pallet.slot4",
+              "Pallet.slot5",
+              "Pallet.slot6"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Lane2Out世界位姿未标定",
+          "P04托盘装载位无已知全局位姿",
+          "P04需P02满载出口后方可送入装载位，时序约束"
+        ]
+      },
+      {
+        "route": "p01_full_exit",
+        "uses": [
+          {
+            "purpose": "P01满载后由Return线送出，经Ramp/Bend/EntryEnd/Rollers至End.park01卡车侧停放",
+            "refs": [
+              "Return.near",
+              "Return.far",
+              "Return.out",
+              "End.park01"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Ramp、Bend、EntryEnd、Rollers各段无目录标定点，仅能引用Return.near→Return.out及最终End.park01",
+          "P01从装载位(Transfer区域)到Return.near的转运位姿未标定"
+        ]
+      },
+      {
+        "route": "p02_full_exit",
+        "uses": [
+          {
+            "purpose": "P02满载后由Return线送出至End.park02卡车侧停放",
+            "refs": [
+              "Return.near",
+              "Return.far",
+              "Return.out",
+              "End.park02"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Ramp、Bend、EntryEnd、Rollers段无标定点",
+          "P02从装载位到Return.near的转运位姿未标定"
+        ]
+      },
+      {
+        "route": "p03_full_exit",
+        "uses": [
+          {
+            "purpose": "P03满载后由Return线送出至End.park03卡车侧停放",
+            "refs": [
+              "Return.near",
+              "Return.far",
+              "Return.out",
+              "End.park03"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Ramp、Bend、EntryEnd、Rollers段无标定点",
+          "P03从装载位到Return.near的转运位姿未标定"
+        ]
+      },
+      {
+        "route": "p04_full_exit",
+        "uses": [
+          {
+            "purpose": "P04满载后由Return线送出至End.park04卡车侧停放",
+            "refs": [
+              "Return.near",
+              "Return.far",
+              "Return.out",
+              "End.park04"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Ramp、Bend、EntryEnd、Rollers段无标定点",
+          "P04从装载位到Return.near的转运位姿未标定"
+        ]
+      },
+      {
+        "route": "p02_p03_p04_pallet_feed",
+        "uses": [
+          {
+            "purpose": "空托盘P02/P03/P04由FPallet上料经Infeed送至装载接收位，再经Transfer就位供机器人放置工件",
+            "refs": [
+              "Infeed.source",
+              "Infeed.receive",
+              "Transfer.near",
+              "Transfer.far"
+            ]
+          }
+        ],
+        "unresolved": [
+          "FPallet上料口无标定世界点位",
+          "Transfer.near/far为托盘在装载位的停靠区域参考点，但托盘最终精确位姿仍未标定",
+          "P02/P03/P04三盘交替送入的时序与共享Transfer区域的冲突需路径规划确认"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 1,
+  "input_sha256": "3e47f2ab3ba8fdf6d2d52ab42fe457463557389c42f6ad96d905b79ecda63aba",
+  "intent": {
+    "segments": [
+      {
+        "route": "seg-r1-pick-place",
+        "uses": [
+          {
+            "purpose": "R1逐件从P01料箱槽位抓取活塞（12件，料箱在初始位不动）",
+            "refs": [
+              "Bin:piston@initial",
+              "Piston/grasping/grip",
+              "R1.home",
+              "C1.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Bin:piston@initial 为组级引用，R1实际执行时需逐槽位展开为Bin.part2~Bin.part13并叠加Piston/grasping/grip局部偏置以得到每件的抓取世界位姿；若机器人控制器不支持组级下发则需运行时逐槽解析"
+        ]
+      },
+      {
+        "route": "seg-convey-outfeed",
+        "uses": [
+          {
+            "purpose": "C1将工件经出口与C2入口耦合交接，输送至C2出口后停稳",
+            "refs": [
+              "C1.exit",
+              "C2.entry",
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": []
+      }
+    ]
+  }
+}

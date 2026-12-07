@@ -1,0 +1,299 @@
+{
+  "routes": [
+    {
+      "id": "R01",
+      "subject": "空托盘 P01–P08 从供料堆叠经分配器送出至码垛工位",
+      "devices": [
+        "Supply",
+        "Dispenser",
+        "Main",
+        "Gate"
+      ],
+      "after": []
+    },
+    {
+      "id": "R02",
+      "subject": "空托盘经 Gate 分流至北侧码垛位 BayN1",
+      "devices": [
+        "Gate",
+        "BayN1"
+      ],
+      "after": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R03",
+      "subject": "空托盘经 Gate 分流至北侧码垛位 BayN2",
+      "devices": [
+        "Gate",
+        "BayN2"
+      ],
+      "after": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R04",
+      "subject": "空托盘经 Gate 分流至南侧码垛位 BayS1",
+      "devices": [
+        "Gate",
+        "BayS1"
+      ],
+      "after": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R05",
+      "subject": "空托盘经 Gate 分流至南侧码垛位 BayS2",
+      "devices": [
+        "Gate",
+        "BayS2"
+      ],
+      "after": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R06",
+      "subject": "北侧料盒 FeedN→InN→BranchN11/BranchN12→BufferN1，ArmN 每次取 4 盒码放至 BayN1 托盘（层 1 四组、层 2 四组、层 3 四组）",
+      "devices": [
+        "FeedN",
+        "InN",
+        "BranchN11",
+        "BranchN12",
+        "BufferN1",
+        "ArmN",
+        "BayN1"
+      ],
+      "after": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R07",
+      "subject": "北侧料盒 FeedN→InN→BranchN21/BranchN22→BufferN2，ArmN 每次取 4 盒码放至 BayN2 托盘",
+      "devices": [
+        "FeedN",
+        "InN",
+        "BranchN21",
+        "BranchN22",
+        "BufferN2",
+        "ArmN",
+        "BayN2"
+      ],
+      "after": [
+        "R03"
+      ]
+    },
+    {
+      "id": "R08",
+      "subject": "北侧垫板 PadsN→ArmN 取放至 BayN1 层间（层 1 后、层 2 后各一张）",
+      "devices": [
+        "PadsN",
+        "ArmN",
+        "BayN1"
+      ],
+      "after": [
+        "R06"
+      ]
+    },
+    {
+      "id": "R09",
+      "subject": "北侧垫板 PadsN→ArmN 取放至 BayN2 层间",
+      "devices": [
+        "PadsN",
+        "ArmN",
+        "BayN2"
+      ],
+      "after": [
+        "R07"
+      ]
+    },
+    {
+      "id": "R10",
+      "subject": "南侧料盒 FeedS→InS→BranchS11/BranchS12→BufferS1，ArmS 每次取 4 盒码放至 BayS1 托盘",
+      "devices": [
+        "FeedS",
+        "InS",
+        "BranchS11",
+        "BranchS12",
+        "BufferS1",
+        "ArmS",
+        "BayS1"
+      ],
+      "after": [
+        "R04"
+      ]
+    },
+    {
+      "id": "R11",
+      "subject": "南侧料盒 FeedS→InS→BranchS21/BranchS22→BufferS2，ArmS 每次取 4 盒码放至 BayS2 托盘",
+      "devices": [
+        "FeedS",
+        "InS",
+        "BranchS21",
+        "BranchS22",
+        "BufferS2",
+        "ArmS",
+        "BayS2"
+      ],
+      "after": [
+        "R05"
+      ]
+    },
+    {
+      "id": "R12",
+      "subject": "南侧垫板 PadsS→ArmS 取放至 BayS1 层间",
+      "devices": [
+        "PadsS",
+        "ArmS",
+        "BayS1"
+      ],
+      "after": [
+        "R10"
+      ]
+    },
+    {
+      "id": "R13",
+      "subject": "南侧垫板 PadsS→ArmS 取放至 BayS2 层间",
+      "devices": [
+        "PadsS",
+        "ArmS",
+        "BayS2"
+      ],
+      "after": [
+        "R11"
+      ]
+    },
+    {
+      "id": "R14",
+      "subject": "满盘 BayN1→WrapDeck→Wrap 缠膜",
+      "devices": [
+        "BayN1",
+        "WrapDeck",
+        "Wrap"
+      ],
+      "after": [
+        "R08"
+      ]
+    },
+    {
+      "id": "R15",
+      "subject": "满盘 BayN2→WrapDeck→Wrap 缠膜",
+      "devices": [
+        "BayN2",
+        "WrapDeck",
+        "Wrap"
+      ],
+      "after": [
+        "R09"
+      ]
+    },
+    {
+      "id": "R16",
+      "subject": "满盘 BayS1→WrapDeck→Wrap 缠膜",
+      "devices": [
+        "BayS1",
+        "WrapDeck",
+        "Wrap"
+      ],
+      "after": [
+        "R12"
+      ]
+    },
+    {
+      "id": "R17",
+      "subject": "满盘 BayS2→WrapDeck→Wrap 缠膜",
+      "devices": [
+        "BayS2",
+        "WrapDeck",
+        "Wrap"
+      ],
+      "after": [
+        "R13"
+      ]
+    },
+    {
+      "id": "R18",
+      "subject": "缠膜后托盘 Wrap→Through→TurnDeck→Turn→RailDeck→Rail→Pickup 至交付暂存",
+      "devices": [
+        "Wrap",
+        "Through",
+        "TurnDeck",
+        "Turn",
+        "RailDeck",
+        "Rail",
+        "Pickup"
+      ],
+      "after": [
+        "R14"
+      ]
+    },
+    {
+      "id": "R19",
+      "subject": "缠膜后托盘（BayN2 批次）经同一交付路径",
+      "devices": [
+        "Wrap",
+        "Through",
+        "TurnDeck",
+        "Turn",
+        "RailDeck",
+        "Rail",
+        "Pickup"
+      ],
+      "after": [
+        "R15"
+      ]
+    },
+    {
+      "id": "R20",
+      "subject": "缠膜后托盘（BayS1 批次）经同一交付路径",
+      "devices": [
+        "Wrap",
+        "Through",
+        "TurnDeck",
+        "Turn",
+        "RailDeck",
+        "Rail",
+        "Pickup"
+      ],
+      "after": [
+        "R16"
+      ]
+    },
+    {
+      "id": "R21",
+      "subject": "缠膜后托盘（BayS2 批次）经同一交付路径",
+      "devices": [
+        "Wrap",
+        "Through",
+        "TurnDeck",
+        "Turn",
+        "RailDeck",
+        "Rail",
+        "Pickup"
+      ],
+      "after": [
+        "R17"
+      ]
+    },
+    {
+      "id": "R22",
+      "subject": "叉车 Fork 从 Pickup 取缠膜托盘交付至 End",
+      "devices": [
+        "Fork",
+        "End"
+      ],
+      "after": [
+        "R18"
+      ],
+      "destination": "End.exit"
+    }
+  ],
+  "unresolved": [
+    "connections 字段为空，设备间物理连接需从图像推断；Wrap 后到 Through 的衔接、Pickup 到 Fork 取货点的具体路径基于位置关系假设",
+    "北侧两组 Branch（BranchN11/12 与 BranchN21/22）与 FeedN/InN 的精确分流逻辑（哪些盒走哪条支路）需依据实际订单分配确认"
+  ]
+}

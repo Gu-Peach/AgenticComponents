@@ -1,0 +1,249 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 1,
+  "input_sha256": "f3937df69ef799e395265255168624539f5ff080e71a76fc4e9921a3c91ddb30",
+  "intent": {
+    "segments": [
+      {
+        "route": "S08-M01",
+        "uses": [
+          {
+            "purpose": "人员从叉车上料：M01 起始位置及抓取界面",
+            "refs": [
+              "F1.work",
+              "Workpiece/grasping/handle"
+            ]
+          },
+          {
+            "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/interface/base"
+            ]
+          },
+          {
+            "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+            "refs": [
+              "T1.slot1@0deg",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+            "refs": [
+              "R1.home",
+              "R1/interface/torch",
+              "Workpiece/interface/weld",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "再次正向分度 180→0：第二次分度使工件回到上料/取料姿态",
+            "refs": [
+              "T1.slot1@180deg",
+              "T1.slot1@0deg"
+            ]
+          },
+          {
+            "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/grasping/handle",
+              "H1/interface/hand",
+              "F1.work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+        ]
+      },
+      {
+        "route": "S08-M02",
+        "uses": [
+          {
+            "purpose": "人员从叉车上料：M02 起始位置及抓取界面",
+            "refs": [
+              "F1.work",
+              "Workpiece/grasping/handle"
+            ]
+          },
+          {
+            "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/interface/base"
+            ]
+          },
+          {
+            "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+            "refs": [
+              "T1.slot1@0deg",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+            "refs": [
+              "R1.home",
+              "R1/interface/torch",
+              "Workpiece/interface/weld",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "再次正向分度 180→0：第二次分度使工件回到取料姿态",
+            "refs": [
+              "T1.slot1@180deg",
+              "T1.slot1@0deg"
+            ]
+          },
+          {
+            "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/grasping/handle",
+              "H1/interface/hand",
+              "F1.work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+        ]
+      },
+      {
+        "route": "S08-M03",
+        "uses": [
+          {
+            "purpose": "人员从叉车上料：M03 起始位置及抓取界面",
+            "refs": [
+              "F1.work",
+              "Workpiece/grasping/handle"
+            ]
+          },
+          {
+            "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/interface/base"
+            ]
+          },
+          {
+            "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+            "refs": [
+              "T1.slot1@0deg",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+            "refs": [
+              "R1.home",
+              "R1/interface/torch",
+              "Workpiece/interface/weld",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "再次正向分度 180→0：第二次分度使工件回到取料姿态",
+            "refs": [
+              "T1.slot1@180deg",
+              "T1.slot1@0deg"
+            ]
+          },
+          {
+            "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/grasping/handle",
+              "H1/interface/hand",
+              "F1.work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+        ]
+      },
+      {
+        "route": "S08-M04",
+        "uses": [
+          {
+            "purpose": "人员从叉车上料：M04 起始位置及抓取界面",
+            "refs": [
+              "F1.work",
+              "Workpiece/grasping/handle"
+            ]
+          },
+          {
+            "purpose": "人员交接：将工件递交至 H1 供后续放置到夹具",
+            "refs": [
+              "H1/interface/hand"
+            ]
+          },
+          {
+            "purpose": "放置到 T1 夹具槽位：工件底面与夹具接口对接",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/interface/base"
+            ]
+          },
+          {
+            "purpose": "带载正向分度 0→180：首次分度后工件到达焊接可达位",
+            "refs": [
+              "T1.slot1@0deg",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "焊枪对接加工：R1 从 home 接近，torch 接口与工件 weld 接口在分度位完成贴合",
+            "refs": [
+              "R1.home",
+              "R1/interface/torch",
+              "Workpiece/interface/weld",
+              "T1.slot1@180deg"
+            ]
+          },
+          {
+            "purpose": "再次正向分度 180→0：第二次分度使工件回到取料姿态",
+            "refs": [
+              "T1.slot1@180deg",
+              "T1.slot1@0deg"
+            ]
+          },
+          {
+            "purpose": "人员取件并送回叉车：从夹具取出，经 H1 交回 F1 目的位",
+            "refs": [
+              "T1/interface/slot1",
+              "Workpiece/grasping/handle",
+              "H1/interface/hand",
+              "F1.work"
+            ]
+          }
+        ],
+        "unresolved": [
+          "第二次正向分度目标为 360°≡0°，目录无 360deg 条目；以 T1.slot1@0deg 代表回到上料位，需确认分度方向及圈数语义是否与实际驱动器一致"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "routes": [
+    {
+      "id": "r01_pallet_in",
+      "subject": "P01 满盘（含 M01_01..M01_09 于 slot1..slot9）由 F1 供入并停稳于 C1 取放位",
+      "devices": [
+        "F1",
+        "C1"
+      ],
+      "after": []
+    },
+    {
+      "id": "r02_process_cycle",
+      "subject": "M01_01..M01_09 逐件由 R1 从 P01 原槽取至 MC1 加工一次再放回各自原槽；R1 单臂串行，按 slot1→slot9 顺序，9 件复用本段；取放期间托盘停稳于 C1 作临时支承",
+      "devices": [
+        "C1",
+        "R1",
+        "MC1"
+      ],
+      "after": [
+        "r01_pallet_in"
+      ]
+    },
+    {
+      "id": "r03_pallet_out",
+      "subject": "P01 九件全部加工并返回原槽、确认装载后整盘沿主线 C1→C2→C3 输送并从第三段出口出线",
+      "devices": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "after": [
+        "r02_process_cycle"
+      ],
+      "destination": "C3.exit"
+    }
+  ],
+  "unresolved": []
+}

@@ -1,0 +1,48 @@
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from catalog_points import geometry_catalog, resolve
+from prepare_scene import read_json
+from project_paths import DATASET, SOURCE
+
+
+def catalog(scene_id):
+    scene = read_json(DATASET.parent / scene_id / "scene.json")
+    return geometry_catalog(scene, SOURCE.parent / scene_id)
+
+
+class CatalogPointTests(unittest.TestCase):
+    def test_midpoint_and_separation_of_two_oriented_grasps(self):
+        p, _, _ = catalog("S03")
+        a, b = (np.array(p[f"Bottle/grasping/{k}@R1.handoff"]["position_m"]) for k in ("head", "tail"))
+        np.testing.assert_allclose((a+b)/2, p["R1.handoff"]["position_m"])
+        np.testing.assert_allclose(np.linalg.norm(a-b), np.linalg.norm(
+            np.subtract(p["Bottle/grasping/head"]["position_m"], p["Bottle/grasping/tail"]["position_m"])))
+
+    def test_stop_changes_world_slots_without_moving_local_slots(self):
+        points, groups, _ = catalog("S02")
+        for key in ("Pallet:lower", "Pallet:lower@C5.station1", "Pallet:lower@C5.station3"):
+            self.assertEqual(len(groups[key]), 12)
+        delta = np.subtract(points["C5.station3"]["position_m"], points["C5.station1"]["position_m"])
+        for first, last in zip(groups["Pallet:lower@C5.station1"], groups["Pallet:lower@C5.station3"]):
+            np.testing.assert_allclose(np.subtract(points[last]["position_m"], points[first]["position_m"]), delta)
+            self.assertEqual(points[points[first]["source"]]["frame"], "carrier_local_m")
+
+    def test_closed_contours_keep_last_waypoint_and_reject_unknown_refs(self):
+        points, groups, _ = catalog("S17")
+        plan = {"routes": [{"id": "cut"}]}
+        use = {"refs": list(groups), "purpose": "切割三种轮廓"}
+        intent = {"segments": [{"route": "cut", "uses": [use], "unresolved": []}]}
+        selected, bindings = resolve(plan, points, groups, intent)
+        self.assertEqual(len(selected), 12)
+        sequence = bindings[0]["uses"][0]["point_ids"]
+        self.assertEqual(len(sequence), 15)
+        for i in (0, 5, 10):
+            self.assertEqual(sequence[i], sequence[i + 4])
+        use["refs"] = ["invented.point"]
+        with self.assertRaisesRegex(ValueError, "Unknown point"):
+            resolve(plan, points, groups, intent)

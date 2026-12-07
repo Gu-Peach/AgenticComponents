@@ -1,0 +1,40 @@
+[
+  {
+    "task_id": "S14-order-001",
+    "scene_id": "S14",
+    "instruction": "连续六件，先第二台再第一台。两台可并行加工；完工件优先取出，经末端传送带交付。",
+    "requirements": {
+      "expected": {
+        "material_ids": [
+          "M01",
+          "M02",
+          "M03",
+          "M04",
+          "M05",
+          "M06"
+        ],
+        "material_count": 6,
+        "pallet_ids": [],
+        "pallet_count": 0
+      },
+      "all": [
+        {
+          "kind": "alternating_machine_deliveries",
+          "robot": "R1",
+          "stations": [
+            "MC2",
+            "MC1"
+          ],
+          "receiver": "C2.exit",
+          "finished_template": "Finished"
+        },
+        {
+          "kind": "overlapping_machine_cycles"
+        },
+        {
+          "kind": "finished_unloads_first"
+        }
+      ]
+    }
+  }
+]

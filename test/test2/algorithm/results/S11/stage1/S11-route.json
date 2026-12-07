@@ -1,0 +1,575 @@
+{
+  "routes": [
+    {
+      "id": "S11-01-load",
+      "subject": "第1套 Door01+Left01+Right01 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-01-weld0",
+      "subject": "第1套 T1 转至 first 工位 R1 焊 part0(Door01)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-01-load"
+      ]
+    },
+    {
+      "id": "S11-01-weld1",
+      "subject": "第1套 T1 转至 second 工位 R2 焊 part1(Left01)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-01-weld0"
+      ]
+    },
+    {
+      "id": "S11-01-unload",
+      "subject": "第1套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-01-weld1"
+      ]
+    },
+    {
+      "id": "S11-01-deliver",
+      "subject": "第1套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-01-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-02-load",
+      "subject": "第2套 Door02+Left02+Right02 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-02-weld0",
+      "subject": "第2套 T1 转至 first 工位 R1 焊 part0(Door02)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-02-load"
+      ]
+    },
+    {
+      "id": "S11-02-weld1",
+      "subject": "第2套 T1 转至 second 工位 R2 焊 part1(Left02)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-02-weld0"
+      ]
+    },
+    {
+      "id": "S11-02-unload",
+      "subject": "第2套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-02-weld1"
+      ]
+    },
+    {
+      "id": "S11-02-deliver",
+      "subject": "第2套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-02-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-03-load",
+      "subject": "第3套 Door03+Left03+Right03 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-03-weld0",
+      "subject": "第3套 T1 转至 first 工位 R1 焊 part0(Door03)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-03-load"
+      ]
+    },
+    {
+      "id": "S11-03-weld1",
+      "subject": "第3套 T1 转至 second 工位 R2 焊 part1(Left03)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-03-weld0"
+      ]
+    },
+    {
+      "id": "S11-03-unload",
+      "subject": "第3套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-03-weld1"
+      ]
+    },
+    {
+      "id": "S11-03-deliver",
+      "subject": "第3套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-03-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-04-load",
+      "subject": "第4套 Door04+Left04+Right04 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-04-weld0",
+      "subject": "第4套 T1 转至 first 工位 R1 焊 part0(Door04)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-04-load"
+      ]
+    },
+    {
+      "id": "S11-04-weld1",
+      "subject": "第4套 T1 转至 second 工位 R2 焊 part1(Left04)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-04-weld0"
+      ]
+    },
+    {
+      "id": "S11-04-unload",
+      "subject": "第4套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-04-weld1"
+      ]
+    },
+    {
+      "id": "S11-04-deliver",
+      "subject": "第4套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-04-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-05-load",
+      "subject": "第5套 Door05+Left05+Right05 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-05-weld0",
+      "subject": "第5套 T1 转至 first 工位 R1 焊 part0(Door05)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-05-load"
+      ]
+    },
+    {
+      "id": "S11-05-weld1",
+      "subject": "第5套 T1 转至 second 工位 R2 焊 part1(Left05)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-05-weld0"
+      ]
+    },
+    {
+      "id": "S11-05-unload",
+      "subject": "第5套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-05-weld1"
+      ]
+    },
+    {
+      "id": "S11-05-deliver",
+      "subject": "第5套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-05-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-06-load",
+      "subject": "第6套 Door06+Left06+Right06 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-06-weld0",
+      "subject": "第6套 T1 转至 first 工位 R1 焊 part0(Door06)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-06-load"
+      ]
+    },
+    {
+      "id": "S11-06-weld1",
+      "subject": "第6套 T1 转至 second 工位 R2 焊 part1(Left06)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-06-weld0"
+      ]
+    },
+    {
+      "id": "S11-06-unload",
+      "subject": "第6套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-06-weld1"
+      ]
+    },
+    {
+      "id": "S11-06-deliver",
+      "subject": "第6套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-06-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-07-load",
+      "subject": "第7套 Door07+Left07+Right07 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-07-weld0",
+      "subject": "第7套 T1 转至 first 工位 R1 焊 part0(Door07)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-07-load"
+      ]
+    },
+    {
+      "id": "S11-07-weld1",
+      "subject": "第7套 T1 转至 second 工位 R2 焊 part1(Left07)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-07-weld0"
+      ]
+    },
+    {
+      "id": "S11-07-unload",
+      "subject": "第7套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-07-weld1"
+      ]
+    },
+    {
+      "id": "S11-07-deliver",
+      "subject": "第7套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-07-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-08-load",
+      "subject": "第8套 Door08+Left08+Right08 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-08-weld0",
+      "subject": "第8套 T1 转至 first 工位 R1 焊 part0(Door08)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-08-load"
+      ]
+    },
+    {
+      "id": "S11-08-weld1",
+      "subject": "第8套 T1 转至 second 工位 R2 焊 part1(Left08)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-08-weld0"
+      ]
+    },
+    {
+      "id": "S11-08-unload",
+      "subject": "第8套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-08-weld1"
+      ]
+    },
+    {
+      "id": "S11-08-deliver",
+      "subject": "第8套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-08-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-09-load",
+      "subject": "第9套 Door09+Left09+Right09 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-09-weld0",
+      "subject": "第9套 T1 转至 first 工位 R1 焊 part0(Door09)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-09-load"
+      ]
+    },
+    {
+      "id": "S11-09-weld1",
+      "subject": "第9套 T1 转至 second 工位 R2 焊 part1(Left09)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-09-weld0"
+      ]
+    },
+    {
+      "id": "S11-09-unload",
+      "subject": "第9套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-09-weld1"
+      ]
+    },
+    {
+      "id": "S11-09-deliver",
+      "subject": "第9套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-09-unload"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "S11-10-load",
+      "subject": "第10套 Door10+Left10+Right10 由 H1 从 DoorRack/BraceRack 取放至 T1.load",
+      "devices": [
+        "DoorRack",
+        "BraceRack",
+        "H1",
+        "T1"
+      ],
+      "after": []
+    },
+    {
+      "id": "S11-10-weld0",
+      "subject": "第10套 T1 转至 first 工位 R1 焊 part0(Door10)",
+      "devices": [
+        "T1",
+        "R1"
+      ],
+      "after": [
+        "S11-10-load"
+      ]
+    },
+    {
+      "id": "S11-10-weld1",
+      "subject": "第10套 T1 转至 second 工位 R2 焊 part1(Left10)",
+      "devices": [
+        "T1",
+        "R2"
+      ],
+      "after": [
+        "S11-10-weld0"
+      ]
+    },
+    {
+      "id": "S11-10-unload",
+      "subject": "第10套 T1 转至 unload 工位 R3 卸至 C1",
+      "devices": [
+        "T1",
+        "R3",
+        "C1"
+      ],
+      "after": [
+        "S11-10-weld1"
+      ]
+    },
+    {
+      "id": "S11-10-deliver",
+      "subject": "第10套 C1→C2 输送至出口交付",
+      "devices": [
+        "C1",
+        "C2"
+      ],
+      "after": [
+        "S11-10-unload"
+      ],
+      "destination": "C2.exit"
+    }
+  ],
+  "unresolved": []
+}

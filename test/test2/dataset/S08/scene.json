@@ -1,0 +1,394 @@
+{
+  "scene_id": "S08",
+  "model_sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11",
+  "description": "S08 初态模型，双视角标签对应同一组实例。",
+  "instances": {
+    "H1": {
+      "instance_id": "H1",
+      "device_type": "human_operator",
+      "node_name": "Human",
+      "binding_name": "Human",
+      "asset_kind": "device",
+      "locations": [],
+      "skill_ref": "standard.human_operator"
+    },
+    "T1": {
+      "instance_id": "T1",
+      "device_type": "rotary_table",
+      "node_name": "Indexing Table(center)",
+      "binding_name": "Indexing_Table(center)",
+      "asset_kind": "device",
+      "locations": [
+        "T1.slot1"
+      ],
+      "skill_ref": "standard.rotary_table"
+    },
+    "R1": {
+      "instance_id": "R1",
+      "device_type": "robot_arm",
+      "node_name": "robot(ARC-2000i)",
+      "binding_name": "robot(ARC-2000i)",
+      "asset_kind": "device",
+      "locations": [
+        "R1.home"
+      ],
+      "skill_ref": "standard.robot_arm"
+    },
+    "F1": {
+      "instance_id": "F1",
+      "device_type": "material_source_station",
+      "node_name": "Pallet Trolley",
+      "binding_name": "Pallet_Trolley",
+      "asset_kind": "device",
+      "locations": [
+        "F1.work"
+      ],
+      "skill_ref": "standard.material_source_station"
+    },
+    "Workpiece": {
+      "instance_id": "Workpiece",
+      "device_type": "workpiece",
+      "node_name": "Workpiece",
+      "binding_name": "Workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece"
+    }
+  },
+  "skills": {
+    "standard.human_operator": {
+      "device_type": "human_operator",
+      "behaviors": {
+        "carry_material": {
+          "name": "吸附搬运",
+          "requires": [
+            "指定物料位于来源且已支承，目标可用，转台处于装卸位且机器人已退位。",
+            "请求已获得人员、物料与装卸位的互斥资源。"
+          ],
+          "completion": [
+            "同一物料在目标完成交接，人员已释放物料并撤离。"
+          ]
+        }
+      }
+    },
+    "standard.rotary_table": {
+      "device_type": "rotary_table",
+      "behaviors": {
+        "rotate_to_station": {
+          "name": "带载转位",
+          "requires": [
+            "本件已固定于唯一工装，转台静止，人员撤离，机器人退位。",
+            "请求已获得转台及其载荷的控制权。"
+          ],
+          "completion": [
+            "同件载荷仍在工装上，实际角度进入目标容差并停稳。"
+          ]
+        }
+      }
+    },
+    "standard.robot_arm": {
+      "device_type": "robot_arm",
+      "behaviors": {
+        "execute_job": {
+          "name": "执行预定义任务",
+          "requires": [
+            "设备可接受、未暂停接单、任务编号及参数有效、资源获准"
+          ],
+          "completion": [
+            "选定任务的必需子行为均成功，终态满足契约后报告本次 done"
+          ]
+        },
+        "pick_and_place": {
+          "name": "抓放",
+          "requires": [
+            "设备空闲、取料点有指定工件、夹具为空、未暂停接单、目标及资源合法"
+          ],
+          "completion": [
+            "取料、移动、放置等子行为完成；实际物料交接成立"
+          ]
+        },
+        "move_to_pose": {
+          "name": "移动",
+          "requires": [
+            "目标位置／姿态及关节限制合法、有可执行路径、使能有效"
+          ],
+          "completion": [
+            "实际 TCP 位置、所需姿态和速度满足阈值；IK 未收敛不算完成"
+          ]
+        },
+        "grip": {
+          "name": "抓取",
+          "requires": [
+            "指定工件存在且归属本任务、夹具为空、物料和载荷兼容、接近／接触条件满足"
+          ],
+          "completion": [
+            "实际持有关系建立，holding_material 为真"
+          ]
+        },
+        "release": {
+          "name": "放置释放",
+          "requires": [
+            "当前持有指定物料、目标容量已预留、姿态及释放条件满足"
+          ],
+          "completion": [
+            "工件与目标完成有效交接；夹具命令置零本身不足以证明成功"
+          ]
+        },
+        "wait_time": {
+          "name": "定时等待",
+          "requires": [
+            "时长合法且等待策略已配置"
+          ],
+          "completion": [
+            "按仿真时间达到有效等待时长；失能保持时按约定冻结计时"
+          ]
+        },
+        "wait_signal": {
+          "name": "等待外部信号",
+          "requires": [
+            "信号已绑定且类型正确、期望值和超时策略明确"
+          ],
+          "completion": [
+            "实际信号满足期望；超时走失败分支"
+          ]
+        },
+        "set_output": {
+          "name": "设置任务输出",
+          "requires": [
+            "输出已绑定、取值合法且由本任务拥有写入权"
+          ],
+          "completion": [
+            "输出提交成功，状态按声明规则保持或清除"
+          ]
+        },
+        "pause_pick_intake": {
+          "name": "暂停接收抓取",
+          "requires": [
+            "适用于当前接单模式",
+            "不改变在途动作阶段"
+          ],
+          "completion": [
+            "阻止新抓取被接受；不宣称机械臂已经停稳"
+          ]
+        },
+        "resume_pick_intake": {
+          "name": "恢复接收抓取",
+          "requires": [
+            "暂停锁存允许解除、没有冲突暂停输入"
+          ],
+          "completion": [
+            "允许新的抓取请求，原任务不重复执行"
+          ]
+        },
+        "hold_motion": {
+          "name": "暂停在途运动",
+          "requires": [
+            "设备具有减速保持实现",
+            "当前任务、工件和资源继续保留"
+          ],
+          "completion": [
+            "运动减速至保持状态，任务仍未终止"
+          ]
+        },
+        "resume_motion": {
+          "name": "恢复在途运动",
+          "requires": [
+            "原任务有效、资源仍获准、故障条件已解除"
+          ],
+          "completion": [
+            "继续原阶段，不重复已经完成的 grip/release"
+          ]
+        },
+        "pick_and_handoff": {
+          "name": "抓取并双臂交接",
+          "requires": [
+            "第一带停稳，瓶底有支承，供料位置、双臂可达性和两个夹持点兼容",
+            "原子预留同一物料、源和目标，双臂交接同时取得两台臂的控制权"
+          ],
+          "completion": [
+            "同一物料在交接位由接方指定夹持点持有，供方释放并退出交接区域"
+          ]
+        },
+        "place_held_material": {
+          "name": "放置已持有物料",
+          "requires": [
+            "本臂正从指定夹持点持有同一物料，目标带已停稳且接料空间空闲",
+            "原子预留同一物料、源和目标，双臂交接同时取得两台臂的控制权"
+          ],
+          "completion": [
+            "按目标姿态释放后，实际检测到持续支承及到位姿态，夹具退出放置区"
+          ]
+        },
+        "process_material": {
+          "name": "焊枪对接加工",
+          "requires": [
+            "工件处于加工侧且已固定，转台静止，人员撤离，工具与目标接口的工艺匹配。",
+            "加工请求获准独占机器人、物料和转台工装。"
+          ],
+          "completion": [
+            "同一工件在接口对准时完成加工周期并提交 finished，机械臂退位。"
+          ]
+        }
+      }
+    },
+    "standard.material_source_station": {
+      "device_type": "material_source_station",
+      "behaviors": {
+        "produce_material": {
+          "name": "生产物料",
+          "requires": [
+            "生产许可有效、未暂停、产品及参数合法、缓冲容量含预留足够",
+            "按需为新请求",
+            "节拍为计时到期"
+          ],
+          "completion": [
+            "实际生成成功，更新缓冲数量并且仅计数一次；不是仅发出 spawn 请求"
+          ]
+        },
+        "present_material": {
+          "name": "呈现",
+          "requires": [
+            "缓冲区有指定物料、出口空间可用、交接授权和可配置下游联锁有效"
+          ],
+          "completion": [
+            "物料到达出口并可取，更新 material_available；取走后再释放相应占用"
+          ]
+        },
+        "pause_production": {
+          "name": "暂停生产",
+          "requires": [
+            "适用于有无在途任务",
+            "拒绝新请求",
+            "保留已接受任务和预留"
+          ],
+          "completion": [
+            "停止周期推进，不删除已有物料，也不把暂停当作生产完成"
+          ]
+        },
+        "resume_production": {
+          "name": "恢复生产",
+          "requires": [
+            "原任务或生产模式有效、设备无阻止恢复的故障、资源状态允许"
+          ],
+          "completion": [
+            "继续保留的周期；重复恢复不新建同一生产任务"
+          ]
+        }
+      }
+    },
+    "standard.workpiece": {
+      "device_type": "workpiece",
+      "behaviors": {}
+    }
+  },
+  "slots": [],
+  "initial": {},
+  "environment": [
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F1",
+      "target": "F1.work",
+      "material_template": "Workpiece"
+    },
+    {
+      "kind": "material_takeaway",
+      "sources": [
+        "F1.work"
+      ]
+    }
+  ],
+  "connections": [],
+  "drive_groups": {},
+  "views": [
+    {
+      "view": "top",
+      "image": "top.png",
+      "width": 1462,
+      "height": 730,
+      "camera_direction_from_target": [
+        0,
+        1,
+        0
+      ],
+      "visible": [
+        {
+          "instance_id": "H1",
+          "anchor_px": [
+            337,
+            439
+          ],
+          "visible_pixels": 1996
+        },
+        {
+          "instance_id": "T1",
+          "anchor_px": [
+            628,
+            439
+          ],
+          "visible_pixels": 11455
+        },
+        {
+          "instance_id": "R1",
+          "anchor_px": [
+            863,
+            449
+          ],
+          "visible_pixels": 7563
+        },
+        {
+          "instance_id": "F1",
+          "anchor_px": [
+            178,
+            433
+          ],
+          "visible_pixels": 11908
+        }
+      ]
+    },
+    {
+      "view": "oblique",
+      "image": "oblique.png",
+      "width": 1462,
+      "height": 730,
+      "camera_direction_from_target": [
+        0.6,
+        0.23,
+        1
+      ],
+      "visible": [
+        {
+          "instance_id": "H1",
+          "anchor_px": [
+            295,
+            371
+          ],
+          "visible_pixels": 7682
+        },
+        {
+          "instance_id": "T1",
+          "anchor_px": [
+            542,
+            468
+          ],
+          "visible_pixels": 6753
+        },
+        {
+          "instance_id": "R1",
+          "anchor_px": [
+            731,
+            419
+          ],
+          "visible_pixels": 10101
+        },
+        {
+          "instance_id": "F1",
+          "anchor_px": [
+            169,
+            398
+          ],
+          "visible_pixels": 16621
+        }
+      ]
+    }
+  ]
+}

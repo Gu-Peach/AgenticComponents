@@ -1,0 +1,73 @@
+[
+  {
+    "task_id": "S08-order-001",
+    "scene_id": "S08",
+    "instruction": "四件依次由人员上料、带载正向分度、焊枪对接加工、再次正向分度、人员送回小车。",
+    "requirements": {
+      "expected": {
+        "material_ids": [
+          "M01",
+          "M02",
+          "M03",
+          "M04"
+        ],
+        "material_count": 4,
+        "pallet_ids": [],
+        "pallet_count": 0
+      },
+      "all": [
+        {
+          "kind": "all_delivered_once",
+          "items": [
+            {
+              "material": "M01",
+              "target": "F1.work"
+            },
+            {
+              "material": "M02",
+              "target": "F1.work"
+            },
+            {
+              "material": "M03",
+              "target": "F1.work"
+            },
+            {
+              "material": "M04",
+              "target": "F1.work"
+            }
+          ],
+          "evidence": "actual_target_handoff_before_external_departure"
+        },
+        {
+          "kind": "required_operations",
+          "recipes": {
+            "welding": {
+              "station": "R1",
+              "evidence": "matching_tool_workpiece_interfaces_and_operation_receipt",
+              "tool": "torch",
+              "interface": "weld",
+              "table": "T1",
+              "point": "T1.slot1"
+            }
+          },
+          "rule": "each_job_declared_recipe_or_all_route_recipes"
+        },
+        {
+          "kind": "tools_empty"
+        },
+        {
+          "kind": "drives_stopped"
+        },
+        {
+          "kind": "no_active_requests"
+        },
+        {
+          "kind": "no_pending_jobs"
+        },
+        {
+          "kind": "operations_released"
+        }
+      ]
+    }
+  }
+]

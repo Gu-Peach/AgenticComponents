@@ -1,4 +1,4 @@
-"""Orthographic observations of S01's static GLB. World coordinates are Y-up."""
+"""Orthographic observations of the static scene GLB. World coordinates are Y-up."""
 from io import BytesIO
 from pathlib import Path
 
@@ -48,8 +48,10 @@ def triangles(geometry, binary, owner_codes):
         node = geometry.nodes[index]
         world = np.array(geometry.world(index)).reshape(4, 4).T
         for prim in gltf["meshes"][node["mesh"]]["primitives"]:
+            if prim.get("mode") == 1:
+                continue  # CAD line overlays have no surface area in the depth/ID pass.
             if prim.get("mode", 4) != 4:
-                raise ValueError("S01 capture expects triangle primitives")
+                raise ValueError("Unsupported glTF surface primitive")
             color = colors[prim["material"]]
             if color is None:
                 continue
@@ -143,13 +145,16 @@ def visible_anchor(mask):
     return int(xs[k]), int(ys[k])
 
 
-def annotated_image(name, rgb, ids, names, instances):
-    canvas = Image.new("RGB", (WIDTH + 342, HEIGHT), "white")
+def annotated_image(name, rgb, ids, names, instances, scene_id):
+    count = np.count_nonzero(np.unique(ids) > 0)
+    rows = 9 if count <= 9 else 16
+    columns = max(1, (count + rows - 1) // rows)
+    canvas = Image.new("RGB", (WIDTH + 342 * columns, HEIGHT), "white")
     canvas.paste(Image.fromarray(rgb), (0, 0))
     draw = ImageDraw.Draw(canvas)
     ink, accent = "#183648", "#00796c"
     regular, small = font(19), font(16)
-    draw.text((26, 21), f"S01   /   {name.upper()}", font=font(25), fill=ink)
+    draw.text((26, 21), f"{scene_id}   /   {name.upper()}", font=font(25), fill=ink)
     draw.text((WIDTH + 20, 28), "Visible scene nodes", font=font(22), fill=ink)
     boxes, visible = [], []
     for code, key in enumerate(names, 1):
@@ -176,22 +181,30 @@ def annotated_image(name, rgb, ids, names, instances):
         draw.ellipse((px-3, py-3, px+3, py+3), fill=accent, outline="white")
         draw.rounded_rectangle(box, radius=5, fill=ink)
         draw.text((box[0]+9, box[1]+1), key, font=regular, fill="white")
-        y = 85 + 69 * len(visible)
-        draw.text((WIDTH+20, y), f"{key}   {instances[key]['device_type']}", font=regular, fill=ink)
-        draw.text((WIDTH+20, y+26), instances[key]["node_name"], font=small, fill=accent)
+        col, row = divmod(len(visible), rows)
+        x = WIDTH + 20 + col * 342
+        y = 85 + 69 * row if rows == 9 else 60 + 41 * row
+        draw.text((x, y), f"{key}   {instances[key]['device_type']}", font=regular, fill=ink)
+        label = instances[key]["node_name"]
+        if draw.textlength(label, font=small) > 315:
+            while draw.textlength(label + "…", font=small) > 315:
+                label = label[:-1]
+            label += "…"
+        draw.text((x, y + (26 if rows == 9 else 21)), label, font=small, fill=accent)
         visible.append({"instance_id": key, "anchor_px": [px, py],
                         "visible_pixels": int(mask.sum())})
     return canvas, visible
 
 
-def render_views(folder: Path, instances, geometry, binary, owners):
-    names = list(dict.fromkeys(owners.values()))
+def render_views(folder: Path, instances, geometry, binary, owners, scene_id):
+    owned_names = set(owners.values())
+    names = [key for key in instances if key in owned_names]
     codes = {name: i for i, name in enumerate(names, 1)}
     faces, colors, ids = triangles(geometry, binary, {n: codes[k] for n, k in owners.items()})
     views = []
     for name, direction in VIEWS.items():
         rgb, visible_ids = rasterize(project(faces, direction), colors, ids)
-        image, visible = annotated_image(name, rgb, visible_ids, names, instances)
+        image, visible = annotated_image(name, rgb, visible_ids, names, instances, scene_id)
         filename = f"{name}.png"
         image.save(folder / filename)
         views.append({"view": name, "image": filename, "width": image.width, "height": image.height,

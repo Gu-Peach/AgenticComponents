@@ -1,0 +1,192 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 1,
+  "input_sha256": "9754bfdb0922eee4b35283a6f08a24a7573918e6fcf4f35bb50c586d52b61fa8",
+  "intent": {
+    "segments": [
+      {
+        "route": "S17-r01-sheet-infeed",
+        "uses": [
+          {
+            "purpose": "板材从料架入口送至输送线",
+            "refs": [
+              "Feed.entry",
+              "Rail.feed"
+            ]
+          },
+          {
+            "purpose": "输送线将板材运送至切割台工位",
+            "refs": [
+              "Rail.table",
+              "C1.pick"
+            ]
+          },
+          {
+            "purpose": "板材在C3.cut定位装夹，使用板材配合面与夹紧点",
+            "refs": [
+              "C3.cut",
+              "Sheet/process_points/mate",
+              "Sheet/process_points/grip",
+              "Sheet/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "激光头沿A/B/C轮廓对板材执行切割，三组轮廓对应本批次5张板材的切线路径",
+            "refs": [
+              "Laser/interface/work",
+              "A:cut_contour@C3.cut",
+              "B:cut_contour@C3.cut",
+              "C:cut_contour@C3.cut"
+            ]
+          }
+        ],
+        "unresolved": [
+          "Lift与CutRail/Cross/Head无对应目录键，无法确认板材由Rail.table至C3.cut的抬升及横移路径",
+          "板材装夹后Sheet/process_points/mate与Sheet/process_points/grip的可达性和冲突需验证"
+        ]
+      },
+      {
+        "route": "S17-r02-skeleton",
+        "uses": [
+          {
+            "purpose": "R1从切割台C3.cut取出剩余骨架，需机器人参考位姿及骨架抓取",
+            "refs": [
+              "R1.home",
+              "C3.cut",
+              "Rail.waste",
+              "C2.drop",
+              "C2.exit"
+            ]
+          },
+          {
+            "purpose": "骨架经C2排废线到达废件出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "目录中无skeleton/grasping/grip或骨架专用抓取点，Sheet/grasping/grip针对整板轮廓，对切割后仅余框架的骨架可能不相容",
+          "骨架抓取位姿需根据剩余轮廓几何求解，当前无已标定点"
+        ]
+      },
+      {
+        "route": "S17-r03-A-to-BinA",
+        "uses": [
+          {
+            "purpose": "R1抓取C3.cut上已切出的A件放入BinA，通过角点确定A件位姿",
+            "refs": [
+              "R1.home",
+              "C3.cut",
+              "A/grasping/grip",
+              "A:cut_contour@C3.cut",
+              "A.corner1@C3.cut",
+              "A.corner2@C3.cut",
+              "A.corner3@C3.cut",
+              "A.corner4@C3.cut",
+              "BinA.load"
+            ]
+          }
+        ],
+        "unresolved": [
+          "5张板材依次切割后A件位于同一C3.cut锚定坐标系下，需确认每张板材加工时R1是否需要等待切割完成再进入，或存在时序冲突"
+        ]
+      },
+      {
+        "route": "S17-r04-B-to-BinB",
+        "uses": [
+          {
+            "purpose": "R1抓取C3.cut上已切出的B件放入BinB，通过角点确定B件位姿",
+            "refs": [
+              "R1.home",
+              "C3.cut",
+              "B/grasping/grip",
+              "B:cut_contour@C3.cut",
+              "B.corner1@C3.cut",
+              "B.corner2@C3.cut",
+              "B.corner3@C3.cut",
+              "B.corner4@C3.cut",
+              "BinB.load"
+            ]
+          }
+        ],
+        "unresolved": [
+          "同r03，A件取走后再取B件时C3.cut上仅剩B与骨架，需确认B件未被骨架约束或遮挡"
+        ]
+      },
+      {
+        "route": "S17-r05-C-to-BinC",
+        "uses": [
+          {
+            "purpose": "R1抓取C3.cut上已切出的C件放入BinC，通过角点确定C件位姿",
+            "refs": [
+              "R1.home",
+              "C3.cut",
+              "C/grasping/grip",
+              "C:cut_contour@C3.cut",
+              "C.corner1@C3.cut",
+              "C.corner2@C3.cut",
+              "C.corner3@C3.cut",
+              "C.corner4@C3.cut",
+              "BinC.load"
+            ]
+          }
+        ],
+        "unresolved": [
+          "同r03/r04，取C件前A与B已被移走，需确认骨架对C件无干涉"
+        ]
+      },
+      {
+        "route": "S17-r06-AGV-GA",
+        "uses": [
+          {
+            "purpose": "BinA满5件后AGV取走BinA整体送至出料端C4",
+            "refs": [
+              "BinA.pickup",
+              "AGV.unload",
+              "C4.drop",
+              "C4.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "AGV从BinA.pickup拾取BinA后运送至C4的路径无中间停靠点，避障及调度时序待求解"
+        ]
+      },
+      {
+        "route": "S17-r07-AGV-GB",
+        "uses": [
+          {
+            "purpose": "BinB满5件后AGV取走BinB整体送至出料端C4",
+            "refs": [
+              "BinB.pickup",
+              "AGV.unload",
+              "C4.drop",
+              "C4.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "同r06"
+        ]
+      },
+      {
+        "route": "S17-r08-AGV-GC",
+        "uses": [
+          {
+            "purpose": "BinC满5件后AGV取走BinC整体送至出料端C4",
+            "refs": [
+              "BinC.pickup",
+              "AGV.unload",
+              "C4.drop",
+              "C4.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "同r06"
+        ]
+      }
+    ]
+  }
+}

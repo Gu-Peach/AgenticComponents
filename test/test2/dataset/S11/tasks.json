@@ -1,0 +1,136 @@
+[
+  {
+    "task_id": "S11-order-001",
+    "scene_id": "S11",
+    "instruction": "按库存完成十套车门。每套依次装配门体及两种支架，R1 和 R2 分别在第二、第三工区加工，R3 在第四工区卸料至输送线。",
+    "requirements": {
+      "expected": {
+        "material_ids": [
+          "Door01",
+          "Left01",
+          "Right01",
+          "Door02",
+          "Left02",
+          "Right02",
+          "Door03",
+          "Left03",
+          "Right03",
+          "Door04",
+          "Left04",
+          "Right04",
+          "Door05",
+          "Left05",
+          "Right05",
+          "Door06",
+          "Left06",
+          "Right06",
+          "Door07",
+          "Left07",
+          "Right07",
+          "Door08",
+          "Left08",
+          "Right08",
+          "Door09",
+          "Left09",
+          "Right09",
+          "Door10",
+          "Left10",
+          "Right10"
+        ],
+        "material_count": 30,
+        "pallet_ids": [],
+        "pallet_count": 0
+      },
+      "all": [
+        {
+          "kind": "complete_assemblies",
+          "sets": [
+            [
+              "Door01",
+              "Left01",
+              "Right01"
+            ],
+            [
+              "Door02",
+              "Left02",
+              "Right02"
+            ],
+            [
+              "Door03",
+              "Left03",
+              "Right03"
+            ],
+            [
+              "Door04",
+              "Left04",
+              "Right04"
+            ],
+            [
+              "Door05",
+              "Left05",
+              "Right05"
+            ],
+            [
+              "Door06",
+              "Left06",
+              "Right06"
+            ],
+            [
+              "Door07",
+              "Left07",
+              "Right07"
+            ],
+            [
+              "Door08",
+              "Left08",
+              "Right08"
+            ],
+            [
+              "Door09",
+              "Left09",
+              "Right09"
+            ],
+            [
+              "Door10",
+              "Left10",
+              "Right10"
+            ]
+          ],
+          "operations": [
+            {
+              "robot": "R1",
+              "station": "T1.first",
+              "part": 0,
+              "tool": "torch",
+              "point": "work"
+            },
+            {
+              "robot": "R2",
+              "station": "T1.second",
+              "part": 1,
+              "tool": "torch",
+              "point": "work"
+            }
+          ],
+          "receiver": "C2.exit",
+          "handler": "R3",
+          "assembly_station": "T1.load",
+          "unload_station": "T1.unload",
+          "operator": "H1"
+        },
+        {
+          "kind": "overlapping_stations",
+          "participants": [
+            "H1",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "kind": "fixtures_empty_and_drives_stopped"
+        }
+      ]
+    }
+  }
+]

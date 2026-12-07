@@ -1,0 +1,409 @@
+{
+  "scene_id": "S15",
+  "task_id": "S15-order-001",
+  "input_sha256": "e8ca053f19223ccdaa55d589efb3319ad5390719fe5bbc954cbdde1c63ade153",
+  "model_sha256": "6d688f99e620ce94f3634315b6f2a6106bb321289878171ffcb49849f758517e",
+  "source_hashes": {
+    "process.py": "343d0b276f01757426dd4e000f810294c6f012d424e58fe2ccacd16622792aa3",
+    "task-spec.json": "c7f1854818160c02b998617756809e7b9e3735ae7d378a767f1a641df1f00fe1",
+    "scene.json": "89265cfd2085be33a56b6f5efc998230ee60304452d60f742dff4438b62c7e66",
+    "device/Shell.json": "ccfd6981719a86b857875ba3e1559f4145e14aeee49a15e826395605973757e5",
+    "contracts/workpiece.json": "0e68ca35192827aa17102a50d4ead9c862b5ff21bb34da0875a7555ad97d5adf",
+    "device/Roof.json": "0f8c62bb73c4f930f343aa51e040540313b9a359c46102c35769e8ed92e8e2fe",
+    "contracts/roof_panel.json": "cfbe6246a1f9179e050d074bd888f23d8588452f6d0c5c31a5bc2750aabc58e5",
+    "device/Rack.json": "de56b25c0ae6d0eab5adbd81ab3b6ecf492bf461668a20b2e8ae0cf92a5459cd",
+    "contracts/material_source_station.json": "b1cdd1e60dcbada564b9b8735a1c6b6726fbe94804030e4221d71cc99cb4716d",
+    "device/C1.json": "b9cb65097695cb283d354960cfa596f018a9a4cfa3c6d33f457e1cb01fa77bbb",
+    "contracts/conveyor.json": "f89c6de6545b231c0c191d88771f91e2670d9d6d3a693771291a5ee4522901a9",
+    "device/C2.json": "4c08122d1a810e315b799bbbfb558d8c0c93c043fd839c8cf2a23e024033fa39",
+    "device/C3.json": "9e489db8abc52afa4a75862565bb69f907fb7f90a12c3ab97faab6fd84765169",
+    "device/R1.json": "036a07ef4f9eef1a180440a2cffd44c9c2c3c721fd5971c813231fe42315fb24",
+    "contracts/robot_arm.json": "4be708ad9b9616711efa6b2389f5252db7d71a63805e938af817915cb8c8eb0e",
+    "device/R2.json": "55f351d0b69592c00a14c54bfc4811fc45134cad0f96329d816d9d93e4d63890",
+    "contracts/spot_gun.json": "4c0bae0fb3c9c29254f665cf08801eb0f4dff278690eef3c71edae4a993f328f",
+    "device/R3.json": "02548a2088486d5ac5064bab21cbe18f47b4d0ecabcc103c27e53bd5fb6c90bc"
+  },
+  "unit": "m",
+  "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
+  "points": [
+    {
+      "id": "C1.entry",
+      "frame": "scene_world_m",
+      "reference": "sledge_origin",
+      "support_device": "C1",
+      "owner": "C1",
+      "position_m": [
+        10.63500001,
+        0.39999999,
+        0.0
+      ],
+      "source": "C1/locations/C1.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.dock",
+      "frame": "scene_world_m",
+      "reference": "sledge_origin",
+      "source_marker": "Mesh_0yqg",
+      "support_device": "C2",
+      "owner": "C2",
+      "position_m": [
+        -1.398999974,
+        0.4,
+        0.0
+      ],
+      "source": "C2/locations/C2.dock",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R1.home",
+      "frame": "flange_pose_scene_world_m",
+      "rotation_quaternion": [
+        0.500000033,
+        -0.499999965,
+        0.500000005,
+        0.499999996
+      ],
+      "reference": "robot_rest_pose",
+      "owner": "R1",
+      "position_m": [
+        1.976785887,
+        3.35439128,
+        2.297809875
+      ],
+      "source": "R1/locations/R1.home",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Rack.pick",
+      "frame": "scene_world_m",
+      "reference": "roof_grasp_point",
+      "owner": "Rack",
+      "position_m": [
+        1.976785708,
+        2.474686987,
+        2.297810329
+      ],
+      "source": "Rack/locations/Rack.pick",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Roof/grasping/grip",
+      "position_m": [
+        -0.49805106,
+        -0.000165174,
+        1.774687003
+      ],
+      "approach_axis": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "owner": "Roof",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Roof/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "Roof/process_points/mate",
+      "position_m": [
+        -0.572891356,
+        4.749e-06,
+        1.620017
+      ],
+      "approach_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "owner": "Roof",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Roof/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "Shell/process_points/mate",
+      "position_m": [
+        -0.572891356,
+        4.749e-06,
+        1.620017
+      ],
+      "approach_axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "owner": "Shell",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Shell/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "R2.home",
+      "frame": "flange_pose_scene_world_m",
+      "rotation_quaternion": [
+        -0.449362662,
+        0.858564544,
+        -0.089173053,
+        0.230191852
+      ],
+      "reference": "robot_rest_pose",
+      "owner": "R2",
+      "position_m": [
+        -0.898637038,
+        2.411040985,
+        0.905576354
+      ],
+      "source": "R2/locations/R2.home",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R2/interface/electrode",
+      "owner": "R2",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "forward": [
+        0.901802005,
+        -0.432149277,
+        0.000383405
+      ],
+      "up": [
+        0.432149445,
+        0.90180165,
+        -0.000800083
+      ],
+      "method": "local_interface",
+      "source": "R2/contract/interfaces/electrode"
+    },
+    {
+      "id": "Roof/interface/infeed_seam",
+      "owner": "Roof",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        -1.039580919,
+        0.534525473,
+        1.684407
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        1,
+        0,
+        0
+      ],
+      "method": "local_interface",
+      "source": "Roof/contract/interfaces/infeed_seam"
+    },
+    {
+      "id": "R3.home",
+      "frame": "flange_pose_scene_world_m",
+      "rotation_quaternion": [
+        0.651271762,
+        -0.358161107,
+        0.418937785,
+        0.521590688
+      ],
+      "reference": "robot_rest_pose",
+      "owner": "R3",
+      "position_m": [
+        -1.178119831,
+        2.558981438,
+        1.0378182
+      ],
+      "source": "R3/locations/R3.home",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R3/interface/electrode",
+      "owner": "R3",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "forward": [
+        0.901802005,
+        -0.432149277,
+        0.000383405
+      ],
+      "up": [
+        0.432149445,
+        0.90180165,
+        -0.000800083
+      ],
+      "method": "local_interface",
+      "source": "R3/contract/interfaces/electrode"
+    },
+    {
+      "id": "Roof/interface/outfeed_seam",
+      "owner": "Roof",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        -0.061280919,
+        0.555424473,
+        1.677487
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "up": [
+        1,
+        0,
+        0
+      ],
+      "method": "local_interface",
+      "source": "Roof/contract/interfaces/outfeed_seam"
+    },
+    {
+      "id": "C2.exit",
+      "frame": "scene_world_m",
+      "reference": "sledge_origin",
+      "source_marker": "Sink_Process_00On",
+      "support_device": "C3",
+      "owner": "C2",
+      "position_m": [
+        -8.999999911,
+        0.4,
+        0.0
+      ],
+      "source": "C2/locations/C2.exit",
+      "method": "registered",
+      "calibration": "declared"
+    }
+  ],
+  "segments": [
+    {
+      "route": "seg1",
+      "uses": [
+        {
+          "purpose": "Shell 搭载于 C1 滑橇上从入口停靠位出发，经 C1→C2 输送线到达 C2.dock 停稳；纯输送段无抓取",
+          "point_ids": [
+            "C1.entry",
+            "C2.dock"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "route": "seg2",
+      "uses": [
+        {
+          "purpose": "R1 起始于自身停靠位",
+          "point_ids": [
+            "R1.home"
+          ]
+        },
+        {
+          "purpose": "R1 从 Rack 上指定抓取位吸持 Roof 本体",
+          "point_ids": [
+            "Rack.pick",
+            "Roof/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "R1 将 Roof 的 mate 接口对齐 Shell 的 mate 接口完成贴合；Shell 此时已停于 C2.dock",
+          "point_ids": [
+            "Roof/process_points/mate",
+            "Shell/process_points/mate"
+          ]
+        },
+        {
+          "purpose": "R1 放置完毕后回原位",
+          "point_ids": [
+            "R1.home"
+          ]
+        }
+      ],
+      "unresolved": [
+        "R1 从 Rack.pick 到 C2.dock 上方放置点的自由运动轨迹及避障未求解"
+      ]
+    },
+    {
+      "route": "seg3",
+      "uses": [
+        {
+          "purpose": "R2 起始于自身停靠位",
+          "point_ids": [
+            "R2.home"
+          ]
+        },
+        {
+          "purpose": "R2 使用点焊电极工具对总成 infeed_seam 执行点焊；电极尖端与焊缝接口的相对位姿需同步匹配",
+          "point_ids": [
+            "R2/interface/electrode",
+            "Roof/interface/infeed_seam"
+          ]
+        },
+        {
+          "purpose": "R2 焊接完成后回原以满足 arms_home_at_departure",
+          "point_ids": [
+            "R2.home"
+          ]
+        }
+      ],
+      "unresolved": [
+        "Roof/interface/infeed_seam 的世界位姿取决于 seg2 放置结果的最终贴合姿态，需几何派生",
+        "R2 与 R3 并发作业时的协同可达性与碰撞约束未求解"
+      ]
+    },
+    {
+      "route": "seg4",
+      "uses": [
+        {
+          "purpose": "R3 起始于自身停靠位",
+          "point_ids": [
+            "R3.home"
+          ]
+        },
+        {
+          "purpose": "R3 使用点焊电极工具对总成 outfeed_seam 执行点焊；电极尖端与焊缝接口的相对位姿需同步匹配",
+          "point_ids": [
+            "R3/interface/electrode",
+            "Roof/interface/outfeed_seam"
+          ]
+        },
+        {
+          "purpose": "R3 焊接完成后回原以满足 arms_home_at_departure",
+          "point_ids": [
+            "R3.home"
+          ]
+        }
+      ],
+      "unresolved": [
+        "Roof/interface/outfeed_seam 的世界位姿取决于 seg2 放置结果的最终贴合姿态，需几何派生",
+        "R3 与 R2 并发作业时的协同可达性与碰撞约束未求解"
+      ]
+    },
+    {
+      "route": "seg5",
+      "uses": [
+        {
+          "purpose": "焊合总成由 C2 停稳位启动，沿 C2 输送至 C2.exit 与下游 C3 完成交接出线",
+          "point_ids": [
+            "C2.dock",
+            "C2.exit"
+          ]
+        }
+      ],
+      "unresolved": []
+    }
+  ],
+  "stage1_unresolved": []
+}

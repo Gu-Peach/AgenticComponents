@@ -1,0 +1,90 @@
+{
+  "routes": [
+    {
+      "id": "R1-wheel-infeed",
+      "subject": "Wheel 新载荷产生：Feed 出料，经 C1→Transfer 入线（与人工装料并行）",
+      "devices": [
+        "Feed",
+        "C1",
+        "Transfer"
+      ],
+      "after": []
+    },
+    {
+      "id": "R2-spacer-load",
+      "subject": "H1 从 Bin1 取 Spacer 放置 Bench.spacer（装配层1）",
+      "devices": [
+        "Bin1",
+        "H1"
+      ],
+      "after": []
+    },
+    {
+      "id": "R3-disc-load",
+      "subject": "H1 从 Bin2 取 Disc 放置 Bench.disc（装配层2）",
+      "devices": [
+        "Bin2",
+        "H1"
+      ],
+      "after": [
+        "R2-spacer-load"
+      ]
+    },
+    {
+      "id": "R4-wheel-place",
+      "subject": "R1 从 Transfer 取 Wheel 放置 Bench.wheel（装配层3，需 Wheel 已到 Transfer 且 Disc 已就位）",
+      "devices": [
+        "Transfer",
+        "R1"
+      ],
+      "after": [
+        "R3-disc-load",
+        "R1-wheel-infeed"
+      ]
+    },
+    {
+      "id": "R5-gear-load",
+      "subject": "H1 从 Bin3 取 Gear 放置 Bench.gear（装配层4）",
+      "devices": [
+        "Bin3",
+        "H1"
+      ],
+      "after": [
+        "R4-wheel-place"
+      ]
+    },
+    {
+      "id": "R6-fasten",
+      "subject": "R1 从 Stand.rest 取 Fastener，对 Bench 上 Gear 执行加固",
+      "devices": [
+        "R1"
+      ],
+      "after": [
+        "R5-gear-load"
+      ]
+    },
+    {
+      "id": "R7-tool-return",
+      "subject": "R1 将 Fastener 归还 Stand.rest",
+      "devices": [
+        "R1"
+      ],
+      "after": [
+        "R6-fasten"
+      ]
+    },
+    {
+      "id": "R8-deliver",
+      "subject": "R1 将装配完成的 Wheel 放上 C2，C2 输送至出口交付",
+      "devices": [
+        "R1",
+        "C2"
+      ],
+      "after": [
+        "R7-tool-return"
+      ],
+      "destination": "C2.exit"
+    }
+  ],
+  "unresolved": []
+}

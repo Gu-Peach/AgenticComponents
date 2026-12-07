@@ -1,0 +1,148 @@
+[
+  {
+    "task_id": "S12-order-001",
+    "scene_id": "S12",
+    "instruction": "四路并发进料，经五个工区交付五套完整轮毂。",
+    "requirements": {
+      "expected": {
+        "material_count": 20,
+        "material_ids": [
+          "Spacer01",
+          "Disc01",
+          "Wheel01",
+          "Gear01",
+          "Spacer02",
+          "Disc02",
+          "Wheel02",
+          "Gear02",
+          "Spacer03",
+          "Disc03",
+          "Wheel03",
+          "Gear03",
+          "Spacer04",
+          "Disc04",
+          "Wheel04",
+          "Gear04",
+          "Spacer05",
+          "Disc05",
+          "Wheel05",
+          "Gear05"
+        ],
+        "pallet_count": 0,
+        "pallet_ids": []
+      },
+      "all": [
+        {
+          "kind": "complete_assemblies",
+          "sets": [
+            [
+              "Spacer01",
+              "Disc01",
+              "Wheel01",
+              "Gear01"
+            ],
+            [
+              "Spacer02",
+              "Disc02",
+              "Wheel02",
+              "Gear02"
+            ],
+            [
+              "Spacer03",
+              "Disc03",
+              "Wheel03",
+              "Gear03"
+            ],
+            [
+              "Spacer04",
+              "Disc04",
+              "Wheel04",
+              "Gear04"
+            ],
+            [
+              "Spacer05",
+              "Disc05",
+              "Wheel05",
+              "Gear05"
+            ]
+          ],
+          "operations": [
+            {
+              "robot": "R2",
+              "station": "T1.fasten",
+              "part": 3,
+              "tool": "fastener",
+              "point": "grip"
+            }
+          ],
+          "installation": [
+            {
+              "actor": "H1",
+              "station": "T1.load",
+              "part": 0,
+              "pickup": "C1.pick"
+            },
+            {
+              "actor": "H1",
+              "station": "T1.load",
+              "part": 1,
+              "pickup": "C2.pick"
+            },
+            {
+              "actor": "R1",
+              "station": "T1.wheel",
+              "part": 2,
+              "pickup": "C3.pick"
+            },
+            {
+              "actor": "H2",
+              "station": "T1.gear",
+              "part": 3,
+              "pickup": "C4.pick"
+            }
+          ],
+          "feeds": [
+            {
+              "source": "F1.out",
+              "pickup": "C1.pick",
+              "part": 0
+            },
+            {
+              "source": "F2.out",
+              "pickup": "C2.pick",
+              "part": 1
+            },
+            {
+              "source": "F3.out",
+              "pickup": "C3.pick",
+              "part": 2
+            },
+            {
+              "source": "F4.out",
+              "pickup": "C4.pick",
+              "part": 3
+            }
+          ],
+          "receiver": "C5.exit",
+          "handler": "R3",
+          "assembly_station": "T1.load",
+          "unload_station": "T1.unload",
+          "operator": "H1"
+        },
+        {
+          "kind": "overlapping_stations",
+          "participants": [
+            "H1",
+            "R1",
+            "H2",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "kind": "fixtures_empty_and_drives_stopped"
+        }
+      ]
+    }
+  }
+]

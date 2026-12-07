@@ -1,0 +1,801 @@
+{
+  "scene_id": "S17",
+  "task_id": "S17-order-001",
+  "input_sha256": "9754bfdb0922eee4b35283a6f08a24a7573918e6fcf4f35bb50c586d52b61fa8",
+  "model_sha256": "04fe2b90e6761176bf91216bd0fa38b0c2fce78d2bf527b987846b14840fcc13",
+  "source_hashes": {
+    "process.py": "259b8a63f8c0857990e9905d0c52ae37c4b2e974f929c7b8278f1c660c6aec15",
+    "task-spec.json": "db856a6dcb5d11a1fdd6361cc585ff29617807e595dff168e9f609b58de9dca3",
+    "scene.json": "5fbbdedd994a3969e3bf65c689dfefa400144a664c13a51449079116f11c5af1",
+    "device/Feed.json": "61f5b77907446a165c16b31d6b637a7810f9d8afc7064b57de13b00ead80e8d6",
+    "contracts/conveyor.json": "48cda50541325e564ccc137d86b8cb887d6e7d015e8ec5aa73751534b892b96f",
+    "device/C1.json": "3f08978beb6e4af6cbad1f199830b0c747d16b1177e39c44b2d70f346ae6726e",
+    "device/C2.json": "9112a0371d916fcd24f13d0ea76b7f921f4584a518c69936594c3618758fe99f",
+    "device/WasteEnd.json": "47847555f61f930b09dc756e918a7d286b391e313049b82cfcef1ed8bfab1665",
+    "device/C3.json": "be8bdde084e72ae02b25f4e51d3d07fcd8f3e9d2871938d489aad047b484afca",
+    "device/C4.json": "f8919bcebb640899d51bba89b5a74fa872e47ac7f7553aa865d3f8a72c44b778",
+    "device/OutputMid.json": "75d477e4f39544393ed7a85676127042e4ed280e900e950fe3bc0f3cc1d56c7b",
+    "device/OutputEnd.json": "406530214a5427e642cc8577cc7a4d825d8d3adf1d244fae95db8a92c4a65569",
+    "device/Rail.json": "05c2a43181fdefc431b9a35c97e517284f80515c6cfa7843a30e9155f4e5797b",
+    "contracts/linear_rail.json": "9bd835447742518a492026a0d99b37f0cec5eac7903afe50ee67390dce361a34",
+    "device/Lift.json": "98bbfa719a1e30109bb3daa195c2c31db1915f6a3fbc85cdbf93ef2efd4043f5",
+    "contracts/lift_table.json": "00de277571bc269b7a604b124dd476855bc31ffc4b37ef2a8f1f8c912857608e",
+    "device/CutRail.json": "9568c9f3faaeba9c5c6c35c2bb2ac4437b7d5a328a4068901a829ad5116c269b",
+    "device/Cross.json": "74501d2d12c1257436b68bd30c25e8b96393c52d2cf762bb8fc410228822d075",
+    "device/Head.json": "2fe0a352f114208c6c91a0c435e62cef71f0d8d3db8152b2c2b88f729d7c4d27",
+    "device/Laser.json": "9b396102ed57990d152e6b9c939d00dd7c59a11454c43ab9dc7656541b438b13",
+    "contracts/machine_tool.json": "879756c2854c492e9cec01faec44fcc00316bbd3284b949dd413367d4e5641a2",
+    "device/Sheet.json": "87aa872ba9fbdf888625d634a647bad166345476840c4af0e4fcf6972495289f",
+    "contracts/workpiece.json": "6a6b9565651e2514a5019075493de55084f18ebacce95cb8c805dd48911b76df",
+    "device/A.json": "42d81b63cd3d63cec01c272f5556465cff0bce395781ee717ce40df9fb3cb90e",
+    "device/B.json": "443fe9389e7af33433b9fe983fb54551b1b4b6a399b10bb1d057ce90b8e86549",
+    "device/C.json": "23adbcd7b6f2aa03201bbc797038316e561bc2f5019e12275735bc579eb9259c",
+    "device/R1.json": "f870a9126b73d2effe0e9ac6f5bd5e3521c5157b87938ee766eed74160bf5a8c",
+    "contracts/robot_arm.json": "aa09e5b96ba614289c74915ce6cd40a2f7ee5529ec3cb224f8f2eaae493cfe9e",
+    "device/BinA.json": "e7900b6d70efa05c854c684a8872e4a03e9a230dc50a479d17847940f2ed6b4d",
+    "contracts/storage_rack.json": "53d7ee4552b6039091aa136c0431d115438dd4fdc6fac29c6066f42cebffc797",
+    "device/BinB.json": "09aad8f7141ccc4e36f08a8eddb622e54428221b52b9fc92c5ffc8e0dab6e808",
+    "device/BinC.json": "71379d94e8636cfd0ea3f2e4aff6349b48a9d347bd2ca2e62f0a4d324d5a5367",
+    "device/AGV.json": "0779546c51af8ab2ddea05fa90f1dc435f9278e82d9f0d3c0fee590c1ded4c41",
+    "contracts/agv.json": "16a9254375125f3a287708db97ff42d9a3f6f54d6184ee35c99c8ee19f410e8d"
+  },
+  "unit": "m",
+  "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
+  "points": [
+    {
+      "id": "Feed.entry",
+      "frame": "scene_world_m",
+      "owner": "Feed",
+      "position_m": [
+        -3.38307518,
+        1,
+        2.28271484
+      ],
+      "source": "Feed/locations/Feed.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Rail.feed",
+      "frame": "scene_world_m",
+      "owner": "Rail",
+      "position_m": [
+        3.37,
+        1.0,
+        2.28271484
+      ],
+      "source": "Rail/locations/Rail.feed",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Rail.table",
+      "frame": "scene_world_m",
+      "owner": "Rail",
+      "position_m": [
+        3.37,
+        0.947,
+        -2.979
+      ],
+      "source": "Rail/locations/Rail.table",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.pick",
+      "frame": "scene_world_m",
+      "owner": "C1",
+      "position_m": [
+        3.37,
+        1.0,
+        2.28271484
+      ],
+      "source": "C1/locations/C1.pick",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C3.cut",
+      "frame": "scene_world_m",
+      "owner": "C3",
+      "position_m": [
+        7.65,
+        0.947,
+        -2.979
+      ],
+      "source": "C3/locations/C3.cut",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Sheet/process_points/mate",
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "approach_axis": [
+        0,
+        0,
+        1
+      ],
+      "owner": "Sheet",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Sheet/contract/type_specific_contract/process_points/frames/mate"
+    },
+    {
+      "id": "Sheet/process_points/grip",
+      "position_m": [
+        0,
+        0,
+        0.00500037
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "Sheet",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Sheet/contract/type_specific_contract/process_points/frames/grip"
+    },
+    {
+      "id": "Sheet/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.00500037
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "Sheet",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "Sheet/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "Laser/interface/work",
+      "owner": "Laser",
+      "frame": "interface_local_to_owner_m",
+      "position_m": [
+        -5.682480352930952e-08,
+        0.6499999854713678,
+        0.7879999747574331
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ],
+      "method": "local_interface",
+      "source": "Laser/contract/interfaces/work"
+    },
+    {
+      "id": "A.corner1@C3.cut",
+      "owner": "A",
+      "frame": "scene_world_m",
+      "source": "A/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        6.669014846785718,
+        0.9550000842157271,
+        -3.0995412272030314
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "A.corner2@C3.cut",
+      "owner": "A",
+      "frame": "scene_world_m",
+      "source": "A/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        7.169014835609846,
+        0.955000127927123,
+        -3.099541032495852
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "A.corner3@C3.cut",
+      "owner": "A",
+      "frame": "scene_world_m",
+      "source": "A/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        7.169014601961227,
+        0.955000170545212,
+        -2.499541045906898
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "A.corner4@C3.cut",
+      "owner": "A",
+      "frame": "scene_world_m",
+      "source": "A/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        6.669014613137097,
+        0.9550001268338162,
+        -2.4995412406140773
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "B.corner1@C3.cut",
+      "owner": "B",
+      "frame": "scene_world_m",
+      "source": "B/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        7.309117968455697,
+        0.9550001353274258,
+        -3.285445839047303
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "B.corner2@C3.cut",
+      "owner": "B",
+      "frame": "scene_world_m",
+      "source": "B/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        7.759117958397413,
+        0.955000174667682,
+        -3.285445663810841
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "B.corner3@C3.cut",
+      "owner": "B",
+      "frame": "scene_world_m",
+      "source": "B/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        7.759117822102386,
+        0.9550001995033988,
+        -2.935445671633951
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "B.corner4@C3.cut",
+      "owner": "B",
+      "frame": "scene_world_m",
+      "source": "B/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        7.30911783216067,
+        0.9550001601631426,
+        -2.9354458468704125
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "C.corner1@C3.cut",
+      "owner": "C",
+      "frame": "scene_world_m",
+      "source": "C/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        8.071847987830896,
+        0.9550001986571315,
+        -3.287093356271866
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "C.corner2@C3.cut",
+      "owner": "C",
+      "frame": "scene_world_m",
+      "source": "C/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        8.771848010331649,
+        0.9550002598530889,
+        -3.2870930836817998
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "C.corner3@C3.cut",
+      "owner": "C",
+      "frame": "scene_world_m",
+      "source": "C/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        8.771847776683028,
+        0.955000302471178,
+        -2.6870930970928453
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "C.corner4@C3.cut",
+      "owner": "C",
+      "frame": "scene_world_m",
+      "source": "C/owned_mesh_indices",
+      "anchor": "C3.cut",
+      "method": "upper_face_contour",
+      "position_m": [
+        8.071847754182276,
+        0.9550002412752203,
+        -2.6870933696829113
+      ],
+      "reference": "laser_tip",
+      "stand_off_m": 0.003
+    },
+    {
+      "id": "R1.home",
+      "frame": "flange_pose_scene_world_m",
+      "rotation_quaternion": [
+        -0.49999995,
+        -0.50000002,
+        0.50000007,
+        -0.49999996
+      ],
+      "reference": "robot_rest_pose",
+      "owner": "R1",
+      "position_m": [
+        3.3071488,
+        1.04705904,
+        -4.06968415
+      ],
+      "source": "R1/locations/R1.home",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "Rail.waste",
+      "frame": "scene_world_m",
+      "owner": "Rail",
+      "position_m": [
+        3.37,
+        1.0,
+        -0.179
+      ],
+      "source": "Rail/locations/Rail.waste",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.drop",
+      "frame": "scene_world_m",
+      "owner": "C2",
+      "position_m": [
+        3.37,
+        1.0,
+        -0.179
+      ],
+      "source": "C2/locations/C2.drop",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.exit",
+      "frame": "scene_world_m",
+      "owner": "C2",
+      "position_m": [
+        -4.35,
+        1,
+        -0.179
+      ],
+      "source": "C2/locations/C2.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "A/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.00500009
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "A",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "A/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "BinA.load",
+      "frame": "scene_world_m",
+      "owner": "BinA",
+      "position_m": [
+        3.26762774,
+        0.71199994,
+        -6.56247216
+      ],
+      "source": "BinA/locations/BinA.load",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "B/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.00500006
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "B",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "B/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "BinB.load",
+      "frame": "scene_world_m",
+      "owner": "BinB",
+      "position_m": [
+        4.00929389,
+        0.712,
+        -6.56285062
+      ],
+      "source": "BinB/locations/BinB.load",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C/grasping/grip",
+      "position_m": [
+        0,
+        0,
+        0.0050001
+      ],
+      "approach_axis": [
+        0,
+        0,
+        -1
+      ],
+      "owner": "C",
+      "frame": "material_local_m",
+      "method": "material_frame",
+      "source": "C/contract/type_specific_contract/grasping/frames/grip"
+    },
+    {
+      "id": "BinC.load",
+      "frame": "scene_world_m",
+      "owner": "BinC",
+      "position_m": [
+        2.56116717,
+        0.71199987,
+        -6.56247225
+      ],
+      "source": "BinC/locations/BinC.load",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "BinA.pickup",
+      "frame": "scene_world_m",
+      "owner": "BinA",
+      "position_m": [
+        3.26762774,
+        0,
+        -7.94
+      ],
+      "source": "BinA/locations/BinA.pickup",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "AGV.unload",
+      "frame": "scene_world_m",
+      "owner": "AGV",
+      "position_m": [
+        -1.62,
+        0,
+        -3.96
+      ],
+      "source": "AGV/locations/AGV.unload",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C4.drop",
+      "frame": "scene_world_m",
+      "owner": "C4",
+      "position_m": [
+        -1.354,
+        0.7,
+        -2.576
+      ],
+      "source": "C4/locations/C4.drop",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C4.exit",
+      "frame": "scene_world_m",
+      "owner": "C4",
+      "position_m": [
+        -7.95,
+        0.7,
+        -2.576
+      ],
+      "source": "C4/locations/C4.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "BinB.pickup",
+      "frame": "scene_world_m",
+      "owner": "BinB",
+      "position_m": [
+        4.00929389,
+        0,
+        -7.94
+      ],
+      "source": "BinB/locations/BinB.pickup",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "BinC.pickup",
+      "frame": "scene_world_m",
+      "owner": "BinC",
+      "position_m": [
+        2.56116717,
+        0,
+        -7.94
+      ],
+      "source": "BinC/locations/BinC.pickup",
+      "method": "registered",
+      "calibration": "declared"
+    }
+  ],
+  "segments": [
+    {
+      "route": "S17-r01-sheet-infeed",
+      "uses": [
+        {
+          "purpose": "板材从料架入口送至输送线",
+          "point_ids": [
+            "Feed.entry",
+            "Rail.feed"
+          ]
+        },
+        {
+          "purpose": "输送线将板材运送至切割台工位",
+          "point_ids": [
+            "Rail.table",
+            "C1.pick"
+          ]
+        },
+        {
+          "purpose": "板材在C3.cut定位装夹，使用板材配合面与夹紧点",
+          "point_ids": [
+            "C3.cut",
+            "Sheet/process_points/mate",
+            "Sheet/process_points/grip",
+            "Sheet/grasping/grip"
+          ]
+        },
+        {
+          "purpose": "激光头沿A/B/C轮廓对板材执行切割，三组轮廓对应本批次5张板材的切线路径",
+          "point_ids": [
+            "Laser/interface/work",
+            "A.corner1@C3.cut",
+            "A.corner2@C3.cut",
+            "A.corner3@C3.cut",
+            "A.corner4@C3.cut",
+            "A.corner1@C3.cut",
+            "B.corner1@C3.cut",
+            "B.corner2@C3.cut",
+            "B.corner3@C3.cut",
+            "B.corner4@C3.cut",
+            "B.corner1@C3.cut",
+            "C.corner1@C3.cut",
+            "C.corner2@C3.cut",
+            "C.corner3@C3.cut",
+            "C.corner4@C3.cut",
+            "C.corner1@C3.cut"
+          ]
+        }
+      ],
+      "unresolved": [
+        "Lift与CutRail/Cross/Head无对应目录键，无法确认板材由Rail.table至C3.cut的抬升及横移路径",
+        "板材装夹后Sheet/process_points/mate与Sheet/process_points/grip的可达性和冲突需验证"
+      ]
+    },
+    {
+      "route": "S17-r02-skeleton",
+      "uses": [
+        {
+          "purpose": "R1从切割台C3.cut取出剩余骨架，需机器人参考位姿及骨架抓取",
+          "point_ids": [
+            "R1.home",
+            "C3.cut",
+            "Rail.waste",
+            "C2.drop",
+            "C2.exit"
+          ]
+        },
+        {
+          "purpose": "骨架经C2排废线到达废件出口",
+          "point_ids": [
+            "C2.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "目录中无skeleton/grasping/grip或骨架专用抓取点，Sheet/grasping/grip针对整板轮廓，对切割后仅余框架的骨架可能不相容",
+        "骨架抓取位姿需根据剩余轮廓几何求解，当前无已标定点"
+      ]
+    },
+    {
+      "route": "S17-r03-A-to-BinA",
+      "uses": [
+        {
+          "purpose": "R1抓取C3.cut上已切出的A件放入BinA，通过角点确定A件位姿",
+          "point_ids": [
+            "R1.home",
+            "C3.cut",
+            "A/grasping/grip",
+            "A.corner1@C3.cut",
+            "A.corner2@C3.cut",
+            "A.corner3@C3.cut",
+            "A.corner4@C3.cut",
+            "A.corner1@C3.cut",
+            "A.corner1@C3.cut",
+            "A.corner2@C3.cut",
+            "A.corner3@C3.cut",
+            "A.corner4@C3.cut",
+            "BinA.load"
+          ]
+        }
+      ],
+      "unresolved": [
+        "5张板材依次切割后A件位于同一C3.cut锚定坐标系下，需确认每张板材加工时R1是否需要等待切割完成再进入，或存在时序冲突"
+      ]
+    },
+    {
+      "route": "S17-r04-B-to-BinB",
+      "uses": [
+        {
+          "purpose": "R1抓取C3.cut上已切出的B件放入BinB，通过角点确定B件位姿",
+          "point_ids": [
+            "R1.home",
+            "C3.cut",
+            "B/grasping/grip",
+            "B.corner1@C3.cut",
+            "B.corner2@C3.cut",
+            "B.corner3@C3.cut",
+            "B.corner4@C3.cut",
+            "B.corner1@C3.cut",
+            "B.corner1@C3.cut",
+            "B.corner2@C3.cut",
+            "B.corner3@C3.cut",
+            "B.corner4@C3.cut",
+            "BinB.load"
+          ]
+        }
+      ],
+      "unresolved": [
+        "同r03，A件取走后再取B件时C3.cut上仅剩B与骨架，需确认B件未被骨架约束或遮挡"
+      ]
+    },
+    {
+      "route": "S17-r05-C-to-BinC",
+      "uses": [
+        {
+          "purpose": "R1抓取C3.cut上已切出的C件放入BinC，通过角点确定C件位姿",
+          "point_ids": [
+            "R1.home",
+            "C3.cut",
+            "C/grasping/grip",
+            "C.corner1@C3.cut",
+            "C.corner2@C3.cut",
+            "C.corner3@C3.cut",
+            "C.corner4@C3.cut",
+            "C.corner1@C3.cut",
+            "C.corner1@C3.cut",
+            "C.corner2@C3.cut",
+            "C.corner3@C3.cut",
+            "C.corner4@C3.cut",
+            "BinC.load"
+          ]
+        }
+      ],
+      "unresolved": [
+        "同r03/r04，取C件前A与B已被移走，需确认骨架对C件无干涉"
+      ]
+    },
+    {
+      "route": "S17-r06-AGV-GA",
+      "uses": [
+        {
+          "purpose": "BinA满5件后AGV取走BinA整体送至出料端C4",
+          "point_ids": [
+            "BinA.pickup",
+            "AGV.unload",
+            "C4.drop",
+            "C4.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "AGV从BinA.pickup拾取BinA后运送至C4的路径无中间停靠点，避障及调度时序待求解"
+      ]
+    },
+    {
+      "route": "S17-r07-AGV-GB",
+      "uses": [
+        {
+          "purpose": "BinB满5件后AGV取走BinB整体送至出料端C4",
+          "point_ids": [
+            "BinB.pickup",
+            "AGV.unload",
+            "C4.drop",
+            "C4.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "同r06"
+      ]
+    },
+    {
+      "route": "S17-r08-AGV-GC",
+      "uses": [
+        {
+          "purpose": "BinC满5件后AGV取走BinC整体送至出料端C4",
+          "point_ids": [
+            "BinC.pickup",
+            "AGV.unload",
+            "C4.drop",
+            "C4.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "同r06"
+      ]
+    }
+  ],
+  "stage1_unresolved": []
+}

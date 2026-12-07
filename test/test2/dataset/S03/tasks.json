@@ -1,0 +1,74 @@
+[
+  {
+    "task_id": "S03-order-001",
+    "scene_id": "S03",
+    "instruction": "四件瓶体在第一带直立输送，由两臂从瓶头向瓶底交接，最后瓶头朝下经第二带送出。",
+    "requirements": {
+      "expected": {
+        "material_ids": [
+          "M01",
+          "M02",
+          "M03",
+          "M04"
+        ],
+        "material_count": 4,
+        "pallet_ids": [],
+        "pallet_count": 0
+      },
+      "all": [
+        {
+          "kind": "all_delivered_once",
+          "items": [
+            {
+              "material": "M01",
+              "target": "C2.exit"
+            },
+            {
+              "material": "M02",
+              "target": "C2.exit"
+            },
+            {
+              "material": "M03",
+              "target": "C2.exit"
+            },
+            {
+              "material": "M04",
+              "target": "C2.exit"
+            }
+          ],
+          "evidence": "actual_target_handoff_before_external_departure",
+          "required_transport_pose": {
+            "device": "C2",
+            "material_axis_local": [
+              0,
+              1,
+              0
+            ],
+            "required_axis_world": [
+              0,
+              -1,
+              0
+            ],
+            "contact_frame": "head",
+            "evidence": "observed_support_and_orientation_during_transport"
+          }
+        },
+        {
+          "kind": "tools_empty"
+        },
+        {
+          "kind": "drives_stopped"
+        },
+        {
+          "kind": "no_active_requests"
+        },
+        {
+          "kind": "no_pending_jobs"
+        },
+        {
+          "kind": "operations_released"
+        }
+      ]
+    }
+  }
+]

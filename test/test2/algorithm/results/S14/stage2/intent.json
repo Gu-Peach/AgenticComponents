@@ -1,0 +1,148 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 2,
+  "input_sha256": "f128a0364b2483032236f7c8ead214822c1966b87c0a71aeebe1fc96b5cd9498",
+  "intent": {
+    "segments": [
+      {
+        "route": "R14-infeed",
+        "uses": [
+          {
+            "purpose": "毛坯进入 C1 输送线起始位",
+            "refs": [
+              "C1.entry"
+            ]
+          },
+          {
+            "purpose": "R1 从 C1 取料位抓取毛坯的交接位姿",
+            "refs": [
+              "C1.pick",
+              "Blank/grasping/grip"
+            ]
+          }
+        ],
+        "unresolved": [
+          "F1 产出工位无标定抓取/放置点，无法描述 F1→C1.entry 的交接"
+        ]
+      },
+      {
+        "route": "R14-load-mc2",
+        "uses": [
+          {
+            "purpose": "R1 从 C1 取料位抓取毛坯",
+            "refs": [
+              "C1.pick",
+              "Blank/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "将毛坯装入 MC2 加工接口，工件配合面对准",
+            "refs": [
+              "MC2/interface/work",
+              "Blank/process_points/mate"
+            ]
+          },
+          {
+            "purpose": "MC2 卡盘位置作为加工起始参考",
+            "refs": [
+              "MC2.chuck"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      {
+        "route": "R14-load-mc1",
+        "uses": [
+          {
+            "purpose": "R1 从 C1 取料位抓取毛坯",
+            "refs": [
+              "C1.pick",
+              "Blank/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "将毛坯装入 MC1 加工接口，工件配合面对准",
+            "refs": [
+              "MC1/interface/work",
+              "Blank/process_points/mate"
+            ]
+          },
+          {
+            "purpose": "MC1 卡盘位置作为加工起始参考",
+            "refs": [
+              "MC1.chuck"
+            ]
+          }
+        ],
+        "unresolved": []
+      },
+      {
+        "route": "R14-unload-mc2",
+        "uses": [
+          {
+            "purpose": "R1 从 MC2 加工接口取出完工件",
+            "refs": [
+              "MC2/interface/work",
+              "Finished/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "完工件配合面用于放置对齐",
+            "refs": [
+              "Finished/process_points/mate"
+            ]
+          },
+          {
+            "purpose": "R1 将完工件放至 C2 输送线入口",
+            "refs": [
+              "C2.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "MC2.chuck 与 MC2/interface/work 在完工状态下哪个为实际取件参考未明确，暂用 interface"
+        ]
+      },
+      {
+        "route": "R14-unload-mc1",
+        "uses": [
+          {
+            "purpose": "R1 从 MC1 加工接口取出完工件",
+            "refs": [
+              "MC1/interface/work",
+              "Finished/grasping/grip"
+            ]
+          },
+          {
+            "purpose": "完工件配合面用于放置对齐",
+            "refs": [
+              "Finished/process_points/mate"
+            ]
+          },
+          {
+            "purpose": "R1 将完工件放至 C2 输送线入口",
+            "refs": [
+              "C2.place"
+            ]
+          }
+        ],
+        "unresolved": [
+          "MC1.chuck 与 MC1/interface/work 在完工状态下哪个为实际取件参考未明确，暂用 interface"
+        ]
+      },
+      {
+        "route": "R14-outfeed",
+        "uses": [
+          {
+            "purpose": "完工件经 C2 输送至交付出口",
+            "refs": [
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": []
+      }
+    ]
+  }
+}

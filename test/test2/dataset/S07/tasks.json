@@ -1,0 +1,51 @@
+[
+  {
+    "task_id": "S07-order-001",
+    "scene_id": "S07",
+    "instruction": "空托盘停靠后，将九件方料逐件放入同一托盘的九个槽位；满盘到达出口后交付。",
+    "requirements": {
+      "expected": {
+        "material_ids": [
+          "M01_01",
+          "M01_02",
+          "M01_03",
+          "M01_04",
+          "M01_05",
+          "M01_06",
+          "M01_07",
+          "M01_08",
+          "M01_09"
+        ],
+        "material_count": 9,
+        "pallet_ids": [
+          "P01"
+        ],
+        "pallet_count": 1
+      },
+      "all": [
+        {
+          "kind": "all_pallets_loaded_and_departed",
+          "ids": [
+            "P01"
+          ],
+          "manifest": "pallets.items"
+        },
+        {
+          "kind": "tools_empty"
+        },
+        {
+          "kind": "drives_stopped"
+        },
+        {
+          "kind": "no_active_requests"
+        },
+        {
+          "kind": "no_pending_jobs"
+        },
+        {
+          "kind": "operations_released"
+        }
+      ]
+    }
+  }
+]

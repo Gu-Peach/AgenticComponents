@@ -5,12 +5,12 @@
 | 研究点 | 当前进展 | 阅读入口 |
 | --- | --- | --- |
 | **一 · 异构设备建模与行为 DSL** | 基础建模与执行链已基本完成。工作台已有十一类设备模板和 `ac-declarative/0.4`，S01–S18 已接入仿真。S06 的四件任务在第四件因带载净空不足受控停止。 | [声明式 DSL 研究原型](test1/dsl_new/README.md) · [工作台设备契约](../apps/public/specs/device-contract.md) · [工作台 DSL 规范](../apps/public/specs/dsl.md) |
-| **二 · 面向三维场景的工艺路径规划** | S01 两阶段算法已实现。第一阶段根据订单、带设备标签的双视角图和物理连接确定沿途设备及分支依赖。第二阶段解析具名点，利用机械臂工作空间、逐槽逆运动学和回放求出两臂共用的托盘停位。 | [算法、数据集及运行方式](test2/README.md) · [设备路径](test2/algorithm/results/S01-stage1/S01-route.json) · [工艺点与截图](test2/algorithm/results/S01-stage2/截图索引.md) |
+| **二 · 面向三维场景的工艺路径规划** | S01–S18 已用双视图和订单完成首轮两阶段规划，共 174 段设备路线、667 条工艺点记录。S01 完成共享停位求解与带点回放，其余场景保存候选点表、待核实约束及参考程序回放。 | [算法、数据集及运行方式](test2/README.md) · [逐场结果与路线偏差](test2/algorithm/results/README.md) · [S01 工艺点与截图](test2/algorithm/results/S01/stage2/截图索引.md) |
 | **三 · Agent 生成工艺 DSL 与程序鲁棒性验证** | 已确定任务基线和首个 S01 验收实验。待实现的是由 Agent 选择设备行为、绑定参数、生成确定性 DSL，并在固定程序版本上开展名义、扰动和边界测试。 | [研究任务、输入与验收口径](test3/docs/研究.md) |
 
 ## 用 S01 区分规划证据与程序验证
 
-研究点二已得到四段设备路径：满盘经 F1 → C1 → C2，灰件经 R1 → C4，棕件经 R2 → C3，两支清空托盘后由 C2 送出。求解出的停位距 C2 入口约 **1.000004 m**，共记录 **95 条工艺点**。在工作台候选仿真配置下，名义停位和沿线 ±25 mm 两个离散偏移均完成三盘 **36 件**交付和三个空盘退出。[主工艺路径图](test2/algorithm/results/S01-stage2/views/main-route-top.png) · [点表](test2/algorithm/results/S01-stage2/result.json) · [名义回放](test2/algorithm/results/S01-stage2/replays.json) · [偏移回放](test2/algorithm/results/S01-stage2/offset-replays.json)
+研究点二已得到四段设备路径：满盘经 F1 → C1 → C2，灰件经 R1 → C4，棕件经 R2 → C3，两支清空托盘后由 C2 送出。求解出的停位距 C2 入口约 **1.000004 m**，共记录 **95 条工艺点**。在工作台候选仿真配置下，名义停位和沿线 ±25 mm 两个离散偏移均完成三盘 **36 件**交付和三个空盘退出。[主工艺路径图](test2/algorithm/results/S01/stage2/views/main-route-top.png) · [点表](test2/algorithm/results/S01/stage2/result.json) · [名义回放](test2/algorithm/results/S01/stage2/replays.json) · [偏移回放](test2/algorithm/results/S01/stage2/offset-replays.json)
 
 这些回放使用已有的 S01 参考 DSL，验证的是规划点能否支撑订单执行。研究点三将对 **Agent 实际生成的 DSL** 保留源文件、版本与编译结果，按独立任务书检查逐件交付、空盘退出、预期受控停止等属性，并给出测试范围与通过情况。
 
@@ -18,4 +18,4 @@
 
 1. **研究点一**：先看 [DSL 原型 README](test1/dsl_new/README.md)，再沿 [S01 原型工艺](test1/dsl_new/processes/S01/process.py) 阅读 [声明式前端](test1/dsl_new/tools/declarative_frontend.py) 和 [设备契约校验器](test1/dsl_new/asset_contracts/tools/validate_device_specs.py)。此处保存 `0.3` 原型；核对当前发布行为时，对照工作台的 [S01 工艺](../apps/public/scene/S01/process.py) 和 [场景编译器](../apps/scripts/build-scene-catalog.py)。
 2. **研究点二**：先读 [研究 README](test2/README.md) 与 [输入格式](test2/dataset/README.md)。沿 [场景观测生成](test2/algorithm/src/prepare_scene.py) → [设备路线规划](test2/algorithm/src/stage1.py) → [工艺点求解入口](test2/algorithm/src/stage2.py) 阅读。要核对停位怎样选出，查看 [工作空间与 IK](test2/algorithm/src/reachability.py)、[逐槽筛选](test2/algorithm/src/sorting_points.py) 和 [回放接口](test2/algorithm/src/stage2_replay.py)，再对照 [回归测试](test2/algorithm/tests/)。
-3. **研究点三**：当前 `test3/` 提供[任务基线](test3/docs/研究.md)。理解待开发接口时，将研究点二的[场景目标](test2/algorithm/results/S01-stage2/scene-target.json)与工作台的[独立任务书](../apps/public/scene/S01/task-spec.json)、[三盘交付验收测试](../apps/tests/assembly/s01-integration.test.ts)对读。
+3. **研究点三**：当前 `test3/` 提供[任务基线](test3/docs/研究.md)。理解待开发接口时，将研究点二的[场景目标](test2/algorithm/results/S01/stage2/scene-target.json)与工作台的[独立任务书](../apps/public/scene/S01/task-spec.json)、[三盘交付验收测试](../apps/tests/assembly/s01-integration.test.ts)对读。

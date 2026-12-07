@@ -1,0 +1,627 @@
+{
+  "scene_id": "S06",
+  "model_sha256": "11bb5e2a0865c27e75836e23fc9a5cd7678216eea494aaf408b93c14d4b5d353",
+  "description": "S06 初态模型，双视角标签对应同一组实例。",
+  "instances": {
+    "C1": {
+      "instance_id": "C1",
+      "device_type": "conveyor",
+      "node_name": "Conveyor_00In",
+      "binding_name": "Conveyor_00In",
+      "asset_kind": "device",
+      "locations": [
+        "C1.entry",
+        "C1.exit"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "C2": {
+      "instance_id": "C2",
+      "device_type": "conveyor",
+      "node_name": "Conveyor_#2_00Nn",
+      "binding_name": "Conveyor_#2_00Nn",
+      "asset_kind": "device",
+      "locations": [
+        "C2.entry",
+        "C2.exit"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "F1": {
+      "instance_id": "F1",
+      "device_type": "material_source_station",
+      "node_name": "Feeder_00Kn",
+      "binding_name": "Feeder_00Kn",
+      "asset_kind": "device",
+      "locations": [
+        "F1.output"
+      ],
+      "skill_ref": "standard.material_source_station"
+    },
+    "T1": {
+      "instance_id": "T1",
+      "device_type": "linear_rail",
+      "node_name": "Single_Rail_Transport_Controller_#2_009n",
+      "binding_name": "Single_Rail_Transport_Controller_#2_009n",
+      "asset_kind": "device",
+      "locations": [
+        "T1.home"
+      ],
+      "skill_ref": "standard.linear_rail"
+    },
+    "L1": {
+      "instance_id": "L1",
+      "device_type": "lift_table",
+      "node_name": "CraneA_00Bn",
+      "binding_name": "CraneA_00Bn",
+      "asset_kind": "device",
+      "locations": [
+        "L1.work"
+      ],
+      "skill_ref": "standard.lift_table"
+    },
+    "T2": {
+      "instance_id": "T2",
+      "device_type": "linear_rail",
+      "node_name": "Single_Rail_Transport_Controller_#3_000n",
+      "binding_name": "Single_Rail_Transport_Controller_#3_000n",
+      "asset_kind": "device",
+      "locations": [
+        "T2.home"
+      ],
+      "skill_ref": "standard.linear_rail"
+    },
+    "L2": {
+      "instance_id": "L2",
+      "device_type": "lift_table",
+      "node_name": "CraneA_002n",
+      "binding_name": "CraneA_002n",
+      "asset_kind": "device",
+      "locations": [
+        "L2.work"
+      ],
+      "skill_ref": "standard.lift_table"
+    },
+    "STORE": {
+      "instance_id": "STORE",
+      "device_type": "storage_rack",
+      "node_name": "Warehouse_Shelf_00Ln",
+      "binding_name": "Warehouse_Shelf_00Ln",
+      "asset_kind": "device",
+      "locations": [
+        "STORE.slot1",
+        "STORE.slot2",
+        "STORE.slot3",
+        "STORE.slot4",
+        "STORE.slot5",
+        "STORE.slot6",
+        "STORE.slot7",
+        "STORE.slot8",
+        "STORE.slot9",
+        "STORE.slot10",
+        "STORE.slot11",
+        "STORE.slot12",
+        "STORE.slot13",
+        "STORE.slot14",
+        "STORE.slot15",
+        "STORE.slot16"
+      ],
+      "skill_ref": "standard.storage_rack",
+      "access": {
+        "inbound": "L1",
+        "outbound": "L2"
+      }
+    },
+    "Workpiece": {
+      "instance_id": "Workpiece",
+      "device_type": "workpiece",
+      "node_name": "Visual_Components_Box_00Mn",
+      "binding_name": "Visual_Components_Box_00Mn",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece"
+    }
+  },
+  "skills": {
+    "standard.conveyor": {
+      "device_type": "conveyor",
+      "behaviors": {
+        "accept_material": {
+          "name": "接收物料",
+          "requires": [
+            "入口可用、容量含预留仍有余量、物料类型和尺寸兼容、交接授权有效"
+          ],
+          "completion": [
+            "物料确实进入入口区，提交归属与占用"
+          ]
+        },
+        "move_by_distance": {
+          "name": "定距输送并停稳",
+          "requires": [
+            "整带连续模式、定距与位置观测模块有效，距离速度合法，载荷快照及目标标定有效，设备实际停稳",
+            "相关机械臂退位、夹具已空、入口供盘或排空状态成立、出口清空且参与载荷与目标空间获准"
+          ],
+          "completion": [
+            "本次请求的表面行程达到目标距离且实际停稳，参与载荷的身份、实际目标位置与支承均确认；仅编码器到数不算完成"
+          ]
+        },
+        "transport_to_exit": {
+          "name": "运输至出口",
+          "requires": [
+            "目标物料已被接收、方向及路径有效、所经分区允许推进",
+            "遇阻塞等待"
+          ],
+          "completion": [
+            "指定物料到达出口交接区并发布 part_ready；不等同于已交给下游"
+          ]
+        },
+        "release_material": {
+          "name": "出口交接",
+          "requires": [
+            "出口有指定物料、许可有效、下游容量已预留、放行间隔满足"
+          ],
+          "completion": [
+            "物料离开本设备且下游确认接收，释放本设备占用"
+          ]
+        },
+        "start_conveying": {
+          "name": "连续运行",
+          "requires": [
+            "运行许可和速度设定有效",
+            "允许空转",
+            "启用积放时服从各区门控"
+          ],
+          "completion": [
+            "持续发布实际速度；无单次 done，停止由 stop_conveying 判断"
+          ]
+        },
+        "set_speed": {
+          "name": "调整速度",
+          "requires": [
+            "只有一个速度来源、数值有限且在允许范围、运行模式有效"
+          ],
+          "completion": [
+            "实际速度在允许误差内达到新设定；受阻或禁用时不伪报到速"
+          ]
+        },
+        "stop_conveying": {
+          "name": "受控停止",
+          "requires": [
+            "适用于运行中或已静止状态",
+            "按配置执行减速",
+            "保留仍在带上的物料"
+          ],
+          "completion": [
+            "实际表面速度低于静止容差；已静止可幂等完成"
+          ]
+        },
+        "reverse_conveying": {
+          "name": "反转",
+          "requires": [
+            "设备和工艺允许反向",
+            "若为积放模式",
+            "其规则必须支持反向"
+          ],
+          "completion": [
+            "先减速至零，再达到反向速度；第一版单向积放拒绝该请求"
+          ]
+        }
+      }
+    },
+    "standard.material_source_station": {
+      "device_type": "material_source_station",
+      "behaviors": {
+        "produce_material": {
+          "name": "生产物料",
+          "requires": [
+            "生产许可有效、未暂停、产品及参数合法、缓冲容量含预留足够",
+            "按需为新请求",
+            "节拍为计时到期"
+          ],
+          "completion": [
+            "实际生成成功，更新缓冲数量并且仅计数一次；不是仅发出 spawn 请求"
+          ]
+        },
+        "present_material": {
+          "name": "呈现",
+          "requires": [
+            "缓冲区有指定物料、出口空间可用、交接授权和可配置下游联锁有效"
+          ],
+          "completion": [
+            "物料到达出口并可取，更新 material_available；取走后再释放相应占用"
+          ]
+        },
+        "pause_production": {
+          "name": "暂停生产",
+          "requires": [
+            "适用于有无在途任务",
+            "拒绝新请求",
+            "保留已接受任务和预留"
+          ],
+          "completion": [
+            "停止周期推进，不删除已有物料，也不把暂停当作生产完成"
+          ]
+        },
+        "resume_production": {
+          "name": "恢复生产",
+          "requires": [
+            "原任务或生产模式有效、设备无阻止恢复的故障、资源状态允许"
+          ],
+          "completion": [
+            "继续保留的周期；重复恢复不新建同一生产任务"
+          ]
+        }
+      }
+    },
+    "standard.linear_rail": {
+      "device_type": "linear_rail",
+      "behaviors": {
+        "move_to_location": {
+          "name": "move_to_location",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "move_to_position": {
+          "name": "move_to_position",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "stop_motion": {
+          "name": "stop_motion",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        }
+      }
+    },
+    "standard.lift_table": {
+      "device_type": "lift_table",
+      "behaviors": {
+        "accept_material": {
+          "name": "accept_material",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "release_material": {
+          "name": "release_material",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "transfer_material": {
+          "name": "transfer_material",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "lift_to_location": {
+          "name": "lift_to_location",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "lift_to_level": {
+          "name": "lift_to_level",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        },
+        "hold_lift": {
+          "name": "hold_lift",
+          "requires": [
+            "Valid named target, stopped axes and source/receiver availability",
+            "All movement, material and endpoint resources owned"
+          ],
+          "completion": [
+            "This request has confirmed physical completion"
+          ]
+        }
+      }
+    },
+    "standard.storage_rack": {
+      "device_type": "storage_rack",
+      "behaviors": {
+        "reserve_cell": {
+          "name": "预留库位",
+          "requires": [
+            "库位有效、实际容量及已有预留允许、物料兼容、任务身份有效"
+          ],
+          "completion": [
+            "原子建立预留，返回 reservation_granted 和 reservation_id"
+          ]
+        },
+        "store_to_cell": {
+          "name": "入库交接",
+          "requires": [
+            "任务持有目标预留、搬运方拥有物料、尺寸及载荷条件满足"
+          ],
+          "completion": [
+            "实际放置与交接确认后，预留转为占用，发布 stored"
+          ]
+        },
+        "release_from_cell": {
+          "name": "出库交接",
+          "requires": [
+            "库位存在指定物料、任务获出库权限、接收方和目标可用"
+          ],
+          "completion": [
+            "物料离开并由接收方确认后释放占用，发布 released"
+          ]
+        },
+        "cancel_cell_reservation": {
+          "name": "取消预留",
+          "requires": [
+            "预留属于当前任务、无不可撤销交接、没有必须保留的真实占用"
+          ],
+          "completion": [
+            "只撤销指定预留，不修改物料位置或其他任务"
+          ]
+        },
+        "query_cell_state": {
+          "name": "查询库位",
+          "requires": [
+            "查询编号与状态版本有效"
+          ],
+          "completion": [
+            "返回确认过的占用、预留和任务关联信息"
+          ]
+        }
+      }
+    },
+    "standard.workpiece": {
+      "device_type": "workpiece",
+      "behaviors": {}
+    }
+  },
+  "slots": [],
+  "initial": {
+    "materials": "registered_finite_inventory",
+    "material_origins": {
+      "M01": "external_input_buffer",
+      "M02": "external_input_buffer",
+      "M03": "external_input_buffer",
+      "M04": "external_input_buffer"
+    },
+    "carriers": {},
+    "devices": "idle_stopped_unclamped",
+    "angles": {},
+    "mechanism_pose": "GLB rest pose; not homed or calibrated"
+  },
+  "environment": [
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F1",
+      "target": "C1.entry"
+    },
+    {
+      "kind": "material_takeaway",
+      "sources": [
+        "C2.exit"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "install-L1",
+      "a": {
+        "instanceId": "T1",
+        "interfaceId": "carriage_mount",
+        "role": "carriage_mount",
+        "locations": []
+      },
+      "b": {
+        "instanceId": "L1",
+        "interfaceId": "mount_base",
+        "role": "mount_base",
+        "locations": []
+      }
+    },
+    {
+      "id": "install-L2",
+      "a": {
+        "instanceId": "T2",
+        "interfaceId": "carriage_mount",
+        "role": "carriage_mount",
+        "locations": []
+      },
+      "b": {
+        "instanceId": "L2",
+        "interfaceId": "mount_base",
+        "role": "mount_base",
+        "locations": []
+      }
+    }
+  ],
+  "drive_groups": {},
+  "views": [
+    {
+      "view": "top",
+      "image": "top.png",
+      "width": 1462,
+      "height": 730,
+      "camera_direction_from_target": [
+        0,
+        1,
+        0
+      ],
+      "visible": [
+        {
+          "instance_id": "C1",
+          "anchor_px": [
+            698,
+            574
+          ],
+          "visible_pixels": 4153
+        },
+        {
+          "instance_id": "C2",
+          "anchor_px": [
+            558,
+            137
+          ],
+          "visible_pixels": 4165
+        },
+        {
+          "instance_id": "F1",
+          "anchor_px": [
+            698,
+            636
+          ],
+          "visible_pixels": 700
+        },
+        {
+          "instance_id": "T1",
+          "anchor_px": [
+            525,
+            452
+          ],
+          "visible_pixels": 9957
+        },
+        {
+          "instance_id": "L1",
+          "anchor_px": [
+            699,
+            452
+          ],
+          "visible_pixels": 4638
+        },
+        {
+          "instance_id": "T2",
+          "anchor_px": [
+            525,
+            246
+          ],
+          "visible_pixels": 9957
+        },
+        {
+          "instance_id": "L2",
+          "anchor_px": [
+            699,
+            246
+          ],
+          "visible_pixels": 4634
+        },
+        {
+          "instance_id": "STORE",
+          "anchor_px": [
+            566,
+            355
+          ],
+          "visible_pixels": 21247
+        }
+      ]
+    },
+    {
+      "view": "oblique",
+      "image": "oblique.png",
+      "width": 1462,
+      "height": 730,
+      "camera_direction_from_target": [
+        0.6,
+        0.23,
+        1
+      ],
+      "visible": [
+        {
+          "instance_id": "C1",
+          "anchor_px": [
+            568,
+            547
+          ],
+          "visible_pixels": 5507
+        },
+        {
+          "instance_id": "C2",
+          "anchor_px": [
+            767,
+            393
+          ],
+          "visible_pixels": 1863
+        },
+        {
+          "instance_id": "F1",
+          "anchor_px": [
+            504,
+            598
+          ],
+          "visible_pixels": 6680
+        },
+        {
+          "instance_id": "T1",
+          "anchor_px": [
+            364,
+            543
+          ],
+          "visible_pixels": 10195
+        },
+        {
+          "instance_id": "L1",
+          "anchor_px": [
+            701,
+            404
+          ],
+          "visible_pixels": 34334
+        },
+        {
+          "instance_id": "T2",
+          "anchor_px": [
+            553,
+            485
+          ],
+          "visible_pixels": 5801
+        },
+        {
+          "instance_id": "L2",
+          "anchor_px": [
+            892,
+            356
+          ],
+          "visible_pixels": 28016
+        },
+        {
+          "instance_id": "STORE",
+          "anchor_px": [
+            520,
+            320
+          ],
+          "visible_pixels": 111279
+        }
+      ]
+    }
+  ]
+}

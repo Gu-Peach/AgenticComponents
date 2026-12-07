@@ -1,6 +1,7 @@
 """Package two labeled views and their node/type mapping for a multimodal planner."""
 import argparse
 import base64
+import hashlib
 from graphlib import TopologicalSorter
 import json
 import os
@@ -30,6 +31,19 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def strings_in(value):
+    """Yield string values (including endpoint names) from nested order or scene records."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (list, dict)):
+        for item in (value.values() if isinstance(value, dict) else value):
+            yield from strings_in(item)
+
+
 def make_request(dataset, task_id, model, *, stream=True):
     scene = read_json(dataset / "scene.json")
     tasks = [row for row in read_json(dataset / "tasks.json") if row["task_id"] == task_id]
@@ -44,7 +58,7 @@ def make_request(dataset, task_id, model, *, stream=True):
                    if k in scene}
     route_scene["instances"] = {
         name: {k: instance[k] for k in ("instance_id", "device_type", "node_name", "binding_name",
-                                        "asset_kind", "skill_ref") if k in instance}
+                                        "asset_kind", "skill_ref", "access") if k in instance}
         for name, instance in scene["instances"].items()
     }
     route_scene["skills"] = {
@@ -62,8 +76,14 @@ def make_request(dataset, task_id, model, *, stream=True):
         content.append({"type": "text", "text": view["view"]})
         content.append({"type": "image_url", "image_url": {
             "url": "data:image/png;base64," + base64.b64encode(png).decode("ascii")}})
+    system = SYSTEM if scene["scene_id"] == "S01" else """你负责数字孪生工艺规划第一阶段。根据两张初态图、设备能力、连接、初态和订单，从终态反推各载荷经过的设备。
+输出纯 JSON 对象 {"routes":[{"id":"唯一ID","subject":"载荷、适用批次和限制","devices":["设备实例ID"],"after":["实际依赖的段ID"],"destination":"订单指定的终点"}],"unresolved":[]}。destination 可省略。
+只用 asset_kind=device 且类型不是 workpiece 的实例，托盘、零件、工具载荷和槽位不能充当设备。沿途经过的同组带段逐台列出，按支路、交接、汇合拆分；先后关系针对同批载荷，相邻订单允许流水并行。各支路归属和最终交付应与订单一致。
+盘、原料、组件、废料分别追踪。保留工件返回原槽、存后取、加工姿态、层序、回收、分支、并行或停稳等本单约束。按任务实际需要规划，禁止添加本单没有的分拣或空盘回收。
+逐条检查：来源设备、承接带段、实际抓放者、临时支承和终端设备都进入 devices；新载荷产生、不同去向和最后交付单独成段。满盘必须在全部装载后送出，层序或加工先后用 after 表达。destination 仅复述订单指定的终端，中间段可省略。相同工件工序可按批复用。
+不能确定时在 unresolved 中写明。不要输出行为、坐标或程序。"""
     return scene, {"model": model, "stream": stream, "messages": [
-        {"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
+        {"role": "system", "content": system}, {"role": "user", "content": content}]}
 
 
 def index_records(records, name):

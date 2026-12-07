@@ -1,0 +1,118 @@
+{
+  "routes": [
+    {
+      "id": "in-M01",
+      "subject": "M01 入库至 STORE.slot1",
+      "devices": [
+        "F1",
+        "C1",
+        "T1",
+        "L1",
+        "STORE"
+      ],
+      "after": []
+    },
+    {
+      "id": "in-M02",
+      "subject": "M02 入库至 STORE.slot2",
+      "devices": [
+        "F1",
+        "C1",
+        "T1",
+        "L1",
+        "STORE"
+      ],
+      "after": [
+        "in-M01"
+      ]
+    },
+    {
+      "id": "in-M03",
+      "subject": "M03 入库至 STORE.slot3",
+      "devices": [
+        "F1",
+        "C1",
+        "T1",
+        "L1",
+        "STORE"
+      ],
+      "after": [
+        "in-M02"
+      ]
+    },
+    {
+      "id": "in-M04",
+      "subject": "M04 入库至 STORE.slot4",
+      "devices": [
+        "F1",
+        "C1",
+        "T1",
+        "L1",
+        "STORE"
+      ],
+      "after": [
+        "in-M03"
+      ]
+    },
+    {
+      "id": "out-M01",
+      "subject": "M01 从 STORE.slot1 出库交付至 C2.exit",
+      "devices": [
+        "STORE",
+        "L2",
+        "T2",
+        "C2"
+      ],
+      "after": [
+        "in-M01"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "out-M02",
+      "subject": "M02 从 STORE.slot2 出库交付至 C2.exit",
+      "devices": [
+        "STORE",
+        "L2",
+        "T2",
+        "C2"
+      ],
+      "after": [
+        "in-M02",
+        "out-M01"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "out-M03",
+      "subject": "M03 从 STORE.slot3 出库交付至 C2.exit",
+      "devices": [
+        "STORE",
+        "L2",
+        "T2",
+        "C2"
+      ],
+      "after": [
+        "in-M03",
+        "out-M02"
+      ],
+      "destination": "C2.exit"
+    },
+    {
+      "id": "out-M04",
+      "subject": "M04 从 STORE.slot4 出库交付至 C2.exit",
+      "devices": [
+        "STORE",
+        "L2",
+        "T2",
+        "C2"
+      ],
+      "after": [
+        "in-M04",
+        "out-M03"
+      ],
+      "destination": "C2.exit"
+    }
+  ],
+  "unresolved": []
+}

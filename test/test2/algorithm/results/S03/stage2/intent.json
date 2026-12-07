@@ -1,0 +1,106 @@
+{
+  "model": "qwen3.8-flash",
+  "attempts": 1,
+  "input_sha256": "801955dbd1666ae4b42c5326b5aa0724f7c30f976f0406930f52323d92e65973",
+  "intent": {
+    "segments": [
+      {
+        "route": "seg-produce",
+        "uses": [
+          {
+            "purpose": "S 完成四件瓶体直立生产，自动将工件从加工位呈现至 C1 入口；无外部臂参与，工件由设备自输出",
+            "refs": [
+              "S.work",
+              "C1.entry"
+            ]
+          }
+        ],
+        "unresolved": [
+          "S.work 到 C1.entry 的移交机构与触发时序未标定，仅知两端点"
+        ]
+      },
+      {
+        "route": "seg-c1-upright",
+        "uses": [
+          {
+            "purpose": "C1 带体将直立（瓶头朝上）工件从入口输送至与 R1.handoff 对齐的取件停靠位，四件依次停稳",
+            "refs": [
+              "C1.entry",
+              "R1.handoff"
+            ]
+          }
+        ],
+        "unresolved": [
+          "带体上四件工件的间距与停位顺序未标定；R1 每次仅取一件时带体需保持工件不滑动，具体夹紧或摩擦参数未知"
+        ]
+      },
+      {
+        "route": "seg-r1-pick",
+        "uses": [
+          {
+            "purpose": "R1 从 R1.home 接近，在 R1.handoff 处以瓶头接口（Bottle/grasping/head）抓取工件，保持直立姿态",
+            "refs": [
+              "R1.home",
+              "R1.handoff",
+              "Bottle/grasping/head",
+              "Bottle/grasping/head@R1.handoff"
+            ]
+          }
+        ],
+        "unresolved": [
+          "抓取深度与力约束未给出；Bottle/grasping/head@R1.handoff 假设工件瓶头精确落于该点，实际带体定位误差未标定"
+        ]
+      },
+      {
+        "route": "seg-flip-handoff",
+        "uses": [
+          {
+            "purpose": "双臂在 R1.handoff 交汇完成翻转交接：R1 握瓶头、R2 握瓶底，工件绕水平轴旋转 180° 后 R1 释放、R2 持瓶头朝下姿态",
+            "refs": [
+              "R1.handoff",
+              "R1.home",
+              "R2.home",
+              "Bottle/grasping/head@R1.handoff",
+              "Bottle/grasping/tail@R1.handoff",
+              "Bottle/grasping/tail"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R2 无专用 handoff 标定点，仅知从 R2.home 接近；双机协同路径与碰撞包络未求解；翻转过程中工件质心偏移与两臂力分配未知；Bottle/grasping/tail@R1.handoff 为翻转前瓶底位置，翻转后 R2 握持位置是否需额外偏移未标定"
+        ]
+      },
+      {
+        "route": "seg-r2-place",
+        "uses": [
+          {
+            "purpose": "R2 保持瓶头朝下姿态，将工件放置至 C2 入口；放置后工具释放，R2 返回 R2.home",
+            "refs": [
+              "R2.home",
+              "C2.entry",
+              "Bottle/grasping/tail"
+            ]
+          }
+        ],
+        "unresolved": [
+          "R2 放置位姿需与 C2 带体上表面及瓶底接触约束匹配，C2.entry 处瓶底与带面的几何间隙未标定"
+        ]
+      },
+      {
+        "route": "seg-c2-deliver",
+        "uses": [
+          {
+            "purpose": "C2 带体将瓶头朝下（工件轴 local [0,1,0] → world [0,-1,0]）的工件从入口输送并经 C2.exit 送出，四件各送达一次",
+            "refs": [
+              "C2.entry",
+              "C2.exit"
+            ]
+          }
+        ],
+        "unresolved": [
+          "带体上工件头朝下姿态的稳定支承方式未标定，仅知需满足 required_axis_world=[0,-1,0] 及 contact_frame=head 的观测约束"
+        ]
+      }
+    ]
+  }
+}

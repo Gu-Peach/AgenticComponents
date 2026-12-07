@@ -7,4 +7,4 @@ ROOT = ALGORITHM.parents[2]
 DATASET = ALGORITHM.parent / "dataset" / "S01"
 SOURCE = ROOT / "apps" / "public" / "scene" / "S01"
 RESULTS = ALGORITHM / "results"
-S01_ROUTE = RESULTS / "S01-stage1" / "S01-route.json"
+S01_ROUTE = RESULTS / "S01/stage1" / "S01-route.json"

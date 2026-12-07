@@ -1,0 +1,1195 @@
+{
+  "scene_id": "S04",
+  "task_id": "S04-order-001",
+  "input_sha256": "f0e19dfa9cccf67234d2e4fd2b26f37bca03bc62e7aac7443ea7e3480020e2fa",
+  "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07",
+  "source_hashes": {
+    "process.py": "9c83a091f38602a28aa9cea12ddaf0534fcb08cdf7a1f860c8053d5836a83468",
+    "task-spec.json": "216997ba551d23d358316f8734e2a492697ebc96805e591ab7a572b074d321cc",
+    "scene.json": "7aae2125c0678ddb5728a6d63c3e253b56a5fa852e03abbb079619e6d6a93b22",
+    "device/C1.json": "449eb2e48a67b16c99d5175c5dff23caf601d32efb043f2f72d3c2fad961dd69",
+    "contracts/conveyor.json": "12eb7474c9d7cb80c01430dbd3c9c7bb869231e7c5f5019885c7d87fd461adf1",
+    "device/C2.json": "6d05ac8bdffdb17c4e5a64e4c94b49f52958d73c7a3ed2d04c5ecad6822bad95",
+    "device/C3.json": "b2ca647df4074260daa3ce8ef04e9ee49cf2de6c381c1def6bc3632fe6246df9",
+    "device/C4.json": "642e8d6cc48534322598796f7bb73411b489ee14e2fe4951a744fbf1740b3efd",
+    "device/C5.json": "49e5136394adb9aaa047dc89c50c5c3dbaacf31fd71fd50e80b638926e3bbb13",
+    "device/S1A.json": "46b5694c303dc9d1c2b0802c09a464185f93b800f8c1c71946cc6440f5ee07d9",
+    "device/S1B.json": "4b09fbe535a5c3274ed04824ab8cf875a7217b16ebc5cc8d0695eda8d0acbd2a",
+    "device/S2A.json": "2d56a658bcfd0d4b469d2459db7f11105c3de4e4f8490161050dc1cc1bca2337",
+    "device/S2B.json": "bc63f2e930219d4a52d3d13c0ea9777758d189897fe5a9f2bf71c11b886a6713",
+    "device/S3A.json": "dd539c0aa19f5c23a00464b13b83a640c556632038c04313eeaffc1bea7631af",
+    "device/S3B.json": "f6b4574ccc62d21c37db116044b36d95bb94d6e64344bb6290f6b0d51ecd5a10",
+    "device/R1.json": "69c0adcfecb6717c2002805c254b0fb197ebd4db0b19888fba9ea8a140f7ee6b",
+    "contracts/robot_arm.json": "b934f553fa2e8eeb93ece19c6c698c3fb8ae6824452c8199bf97c1d99904cd8b",
+    "device/R2.json": "3e5c99b97ddd5c1f0460b5c62d172d7b5fd3cb4bb7b7df2ef82754b827e2c87c",
+    "device/R3.json": "f52fa3d8469a5ff30185d3f83abd92d22e2502b4ad0285ee9e129e91923c0bc2",
+    "device/F1.json": "79feb3c7a9f8b3c500bde5fb70300bfbb653d2207bcbc67e74d1d911f1dcaabc",
+    "contracts/material_source_station.json": "452ef2a1aa6b599cdcfcb37c79099d9d1b6f7cad97575b39d242c19e192ab8eb",
+    "device/Workpiece.json": "632af28a769f4b2ba4171a017c19bd7973ca2cb4ee057d1c5d3562f72139ecd9",
+    "contracts/workpiece.json": "286e42ecc1470b0f606e633425e31e1dd24ce8d9f428443c6d7c0775845483d4",
+    "device/Cover.json": "2e709b8b4b7b2831eb98854cb38fcfe7d70558ce7bebb0f3643c56f2dd8d2351",
+    "device/Pallet.json": "6b322c2e34b726df4555f63438b32bc54534bf8509029e37223ba67b9833bbb7",
+    "contracts/workpiece_carrier.json": "dd30f5a804555b7c879c5def182f212612736a529c0d1762741364279447e9c9"
+  },
+  "unit": "m",
+  "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
+  "points": [
+    {
+      "id": "F1.work",
+      "frame": "scene_world_m",
+      "reference": "carrier_origin",
+      "owner": "F1",
+      "position_m": [
+        0.1156509,
+        0.2,
+        0.7382925
+      ],
+      "source": "F1/locations/F1.work",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "C1",
+      "position_m": [
+        -0.4057916,
+        0.2,
+        0.7382925
+      ],
+      "source": "C1/locations/C1.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C1.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "C1",
+      "position_m": [
+        -2.4067916,
+        0.2,
+        0.7382925
+      ],
+      "source": "C1/locations/C1.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C5.station1",
+      "frame": "scene_world_m",
+      "reference": "carrier_origin",
+      "support_device": "C2",
+      "source_node": "Process_Node_#2_00dn",
+      "owner": "C5",
+      "position_m": [
+        -4.0607916,
+        0.2,
+        0.7382925
+      ],
+      "source": "C5/locations/C5.station1",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R1.home",
+      "frame": "flange_pose_scene_world_m",
+      "reference": "robot_rest_pose",
+      "owner": "R1",
+      "rotation_quaternion": [
+        0.500000010927847,
+        -0.4999999890721528,
+        -0.49999998907215293,
+        0.5000000109278468
+      ],
+      "position_m": [
+        -4.399065068592257,
+        1.9269998910109634,
+        1.9350036382675173
+      ],
+      "source": "R1/locations/R1.home",
+      "method": "registered",
+      "calibration": "rest_pose_only_clearance_unvalidated"
+    },
+    {
+      "id": "Pallet.A01@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -4.3457915936297535,
+        0.5599999919533729,
+        0.9273064537525038
+      ],
+      "source": "Pallet.A01",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A02@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -4.1557915978765845,
+        0.5599999919533729,
+        0.9273064537525038
+      ],
+      "source": "Pallet.A02",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A03@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -3.9657916021234154,
+        0.5599999919533729,
+        0.9273064537525038
+      ],
+      "source": "Pallet.A03",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A04@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -3.7757916063702464,
+        0.5599999919533729,
+        0.9273064537525038
+      ],
+      "source": "Pallet.A04",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A05@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -4.3457915936297535,
+        0.5599999919533729,
+        0.7382925038146972
+      ],
+      "source": "Pallet.A05",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A06@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -4.1557915978765845,
+        0.5599999919533729,
+        0.7382925038146972
+      ],
+      "source": "Pallet.A06",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A07@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -3.9657916021234154,
+        0.5599999919533729,
+        0.7382925038146972
+      ],
+      "source": "Pallet.A07",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A08@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -3.7757916063702464,
+        0.5599999919533729,
+        0.7382925038146972
+      ],
+      "source": "Pallet.A08",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A09@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -4.3457915936297535,
+        0.5599999919533729,
+        0.5492785462474964
+      ],
+      "source": "Pallet.A09",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A10@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -4.1557915978765845,
+        0.5599999919533729,
+        0.5492785462474964
+      ],
+      "source": "Pallet.A10",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A11@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -3.9657916021234154,
+        0.5599999919533729,
+        0.5492785462474964
+      ],
+      "source": "Pallet.A11",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "Pallet.A12@C5.station1",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "cover",
+      "position_m": [
+        -3.7757916063702464,
+        0.5599999919533729,
+        0.5492785462474964
+      ],
+      "source": "Pallet.A12",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station1"
+    },
+    {
+      "id": "S1A.place",
+      "frame": "scene_world_m",
+      "reference": "material_bottom_center",
+      "material_pose": {
+        "orientation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "owner": "S1A",
+      "position_m": [
+        -4.0569627,
+        0.8,
+        2.2137963
+      ],
+      "source": "S1A/locations/S1A.place",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S1A.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "S1A",
+      "position_m": [
+        -4.0569627,
+        0.8,
+        2.0537963
+      ],
+      "source": "S1A/locations/S1A.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S1A.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "S1A",
+      "position_m": [
+        -4.0569627,
+        0.8,
+        3.5547963
+      ],
+      "source": "S1A/locations/S1A.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S1B.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "S1B",
+      "position_m": [
+        -4.0569627,
+        0.8,
+        3.5547962
+      ],
+      "source": "S1B/locations/S1B.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S1B.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "S1B",
+      "position_m": [
+        -4.0569627,
+        0.8,
+        5.0557963
+      ],
+      "source": "S1B/locations/S1B.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C2.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "C2",
+      "position_m": [
+        -4.4077917,
+        0.2,
+        0.7382925
+      ],
+      "source": "C2/locations/C2.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C3.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "C3",
+      "position_m": [
+        -4.4077916,
+        0.2,
+        0.7382925
+      ],
+      "source": "C3/locations/C3.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C5.station2",
+      "frame": "scene_world_m",
+      "reference": "carrier_origin",
+      "support_device": "C3",
+      "source_node": "Process_Node_#3_00Un",
+      "owner": "C5",
+      "position_m": [
+        -6.0617915,
+        0.2,
+        0.7382925
+      ],
+      "source": "C5/locations/C5.station2",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R2.home",
+      "frame": "flange_pose_scene_world_m",
+      "reference": "robot_rest_pose",
+      "owner": "R2",
+      "rotation_quaternion": [
+        0.500000010927847,
+        -0.4999999890721528,
+        -0.49999998907215293,
+        0.5000000109278468
+      ],
+      "position_m": [
+        -6.4000652345315885,
+        1.9269998910109634,
+        1.9350036382675173
+      ],
+      "source": "R2/locations/R2.home",
+      "method": "registered",
+      "calibration": "rest_pose_only_clearance_unvalidated"
+    },
+    {
+      "id": "Pallet.cover01@C5.station2",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "B",
+      "position_m": [
+        -6.0617915,
+        0.5499999921768903,
+        0.7382925
+      ],
+      "source": "Pallet.cover01",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station2"
+    },
+    {
+      "id": "S2A.place",
+      "frame": "scene_world_m",
+      "reference": "material_bottom_center",
+      "material_pose": {
+        "orientation_quaternion": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "owner": "S2A",
+      "position_m": [
+        -5.7636985,
+        0.7,
+        3.4521776
+      ],
+      "source": "S2A/locations/S2A.place",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S2A.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "S2A",
+      "position_m": [
+        -5.7636985,
+        0.7,
+        2.8521776
+      ],
+      "source": "S2A/locations/S2A.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S2A.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "S2A",
+      "position_m": [
+        -5.7636985,
+        0.7,
+        4.3531777
+      ],
+      "source": "S2A/locations/S2A.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S2B.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "S2B",
+      "position_m": [
+        -5.7636985,
+        0.7,
+        4.3531775
+      ],
+      "source": "S2B/locations/S2B.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S2B.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "S2B",
+      "position_m": [
+        -5.7636985,
+        0.7,
+        5.8541776
+      ],
+      "source": "S2B/locations/S2B.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C3.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "C3",
+      "position_m": [
+        -6.4087916,
+        0.2,
+        0.7382925
+      ],
+      "source": "C3/locations/C3.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C4.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "C4",
+      "position_m": [
+        -6.4087915,
+        0.2,
+        0.7382925
+      ],
+      "source": "C4/locations/C4.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C5.station3",
+      "frame": "scene_world_m",
+      "reference": "carrier_origin",
+      "support_device": "C4",
+      "source_node": "Process_Node_#4_00Dn",
+      "owner": "C5",
+      "position_m": [
+        -8.0627914,
+        0.2,
+        0.7382925
+      ],
+      "source": "C5/locations/C5.station3",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "R3.home",
+      "frame": "flange_pose_scene_world_m",
+      "reference": "robot_rest_pose",
+      "owner": "R3",
+      "rotation_quaternion": [
+        0.500000010927847,
+        -0.4999999890721528,
+        -0.49999998907215293,
+        0.5000000109278468
+      ],
+      "position_m": [
+        -8.40106516205234,
+        1.9269998910109634,
+        1.9350036382675173
+      ],
+      "source": "R3/locations/R3.home",
+      "method": "registered",
+      "calibration": "rest_pose_only_clearance_unvalidated"
+    },
+    {
+      "id": "Pallet.B01@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -8.347791393629754,
+        0.3499999966472387,
+        0.9273064537525038
+      ],
+      "source": "Pallet.B01",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B02@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -8.157791397876585,
+        0.3499999966472387,
+        0.9273064537525038
+      ],
+      "source": "Pallet.B02",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B03@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -7.9677914021234155,
+        0.3499999966472387,
+        0.9273064537525038
+      ],
+      "source": "Pallet.B03",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B04@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -7.7777914063702465,
+        0.3499999966472387,
+        0.9273064537525038
+      ],
+      "source": "Pallet.B04",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B05@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -8.347791393629754,
+        0.34999999664723874,
+        0.7382925038146972
+      ],
+      "source": "Pallet.B05",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B06@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -8.157791397876585,
+        0.34999999664723874,
+        0.7382925038146972
+      ],
+      "source": "Pallet.B06",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B07@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -7.9677914021234155,
+        0.34999999664723874,
+        0.7382925038146972
+      ],
+      "source": "Pallet.B07",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B08@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -7.7777914063702465,
+        0.34999999664723874,
+        0.7382925038146972
+      ],
+      "source": "Pallet.B08",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B09@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -8.347791393629754,
+        0.3499999966472388,
+        0.5492785462474963
+      ],
+      "source": "Pallet.B09",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B10@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -8.157791397876585,
+        0.3499999966472388,
+        0.5492785462474963
+      ],
+      "source": "Pallet.B10",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B11@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -7.9677914021234155,
+        0.3499999966472388,
+        0.5492785462474963
+      ],
+      "source": "Pallet.B11",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "Pallet.B12@C5.station3",
+      "owner": "Pallet",
+      "frame": "scene_world_m",
+      "support_layer": "deck",
+      "position_m": [
+        -7.7777914063702465,
+        0.3499999966472388,
+        0.5492785462474963
+      ],
+      "source": "Pallet.B12",
+      "method": "carrier_at_stop",
+      "calibration": "measured_explicit_slot",
+      "reference": "slot_anchor",
+      "anchor": "C5.station3"
+    },
+    {
+      "id": "S3A.place",
+      "frame": "scene_world_m",
+      "reference": "material_bottom_center",
+      "material_pose": {
+        "orientation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "owner": "S3A",
+      "position_m": [
+        -8.0589625,
+        0.8,
+        2.2137963
+      ],
+      "source": "S3A/locations/S3A.place",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S3A.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "S3A",
+      "position_m": [
+        -8.0589625,
+        0.8,
+        2.0537963
+      ],
+      "source": "S3A/locations/S3A.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S3A.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "S3A",
+      "position_m": [
+        -8.0589625,
+        0.8,
+        3.5547963
+      ],
+      "source": "S3A/locations/S3A.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S3B.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "S3B",
+      "position_m": [
+        -8.0589625,
+        0.8,
+        3.5547962
+      ],
+      "source": "S3B/locations/S3B.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "S3B.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "S3B",
+      "position_m": [
+        -8.0589625,
+        0.8,
+        5.0557963
+      ],
+      "source": "S3B/locations/S3B.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C4.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "C4",
+      "position_m": [
+        -8.4097916,
+        0.2,
+        0.7382925
+      ],
+      "source": "C4/locations/C4.exit",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C5.entry",
+      "frame": "scene_world_m",
+      "interface_id": "end_negative_x",
+      "owner": "C5",
+      "position_m": [
+        -8.4097919,
+        0.2,
+        0.7382925
+      ],
+      "source": "C5/locations/C5.entry",
+      "method": "registered",
+      "calibration": "declared"
+    },
+    {
+      "id": "C5.exit",
+      "frame": "scene_world_m",
+      "interface_id": "end_positive_x",
+      "owner": "C5",
+      "position_m": [
+        -10.410792,
+        0.2,
+        0.7382925
+      ],
+      "source": "C5/locations/C5.exit",
+      "method": "registered",
+      "calibration": "declared"
+    }
+  ],
+  "segments": [
+    {
+      "route": "seg01",
+      "uses": [
+        {
+          "purpose": "托盘 P01 满载 25 件在 F1 载具原点处的装载位姿（起始来源）",
+          "point_ids": [
+            "F1.work"
+          ]
+        },
+        {
+          "purpose": "托盘从 F1 送入主线上游输送段 C1 的入口",
+          "point_ids": [
+            "C1.entry"
+          ]
+        },
+        {
+          "purpose": "托盘穿越 C1 后的出口，为进入 C2 做准备",
+          "point_ids": [
+            "C1.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "C1→C2 的跨线转移指令与到位确认信号未在目录中定义，需补充段间交接点"
+      ]
+    },
+    {
+      "route": "seg02",
+      "uses": [
+        {
+          "purpose": "托盘在 C2 上由 R1 执行 A 件拣选时的承载停靠位（carrier_origin 世界系）",
+          "point_ids": [
+            "C5.station1"
+          ]
+        },
+        {
+          "purpose": "R1 机器人静息法兰位姿，作为每次取放的过渡参考",
+          "point_ids": [
+            "R1.home"
+          ]
+        },
+        {
+          "purpose": "托盘上层 12 个 A 类槽位在 station1 停位下的世界坐标抓取点集合，R1 须逐一取完",
+          "point_ids": [
+            "Pallet.A01@C5.station1",
+            "Pallet.A02@C5.station1",
+            "Pallet.A03@C5.station1",
+            "Pallet.A04@C5.station1",
+            "Pallet.A05@C5.station1",
+            "Pallet.A06@C5.station1",
+            "Pallet.A07@C5.station1",
+            "Pallet.A08@C5.station1",
+            "Pallet.A09@C5.station1",
+            "Pallet.A10@C5.station1",
+            "Pallet.A11@C5.station1",
+            "Pallet.A12@C5.station1"
+          ]
+        },
+        {
+          "purpose": "R1 将 A 件放置到 S1A 出口输送带上的工件底面中心落位点",
+          "point_ids": [
+            "S1A.place"
+          ]
+        },
+        {
+          "purpose": "S1A 输送段入口，工件落位后开始被运往 S1B",
+          "point_ids": [
+            "S1A.entry"
+          ]
+        },
+        {
+          "purpose": "S1A 输送段出口，与 S1B 入口的交接界面",
+          "point_ids": [
+            "S1A.exit"
+          ]
+        },
+        {
+          "purpose": "S1B 输送段入口",
+          "point_ids": [
+            "S1B.entry"
+          ]
+        },
+        {
+          "purpose": "S1B 输送段出口，A 类工件最终交付终点",
+          "point_ids": [
+            "S1B.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "C1.exit→C2.entry 的托盘到达信号缺失",
+        "R1 在 12 次连续取放之间的自由运动避障路径未标定",
+        "Pallet:A@C5.station1 为纯输送无单独标定抓取姿态时需 R1 手眼标定补充"
+      ]
+    },
+    {
+      "route": "seg03",
+      "uses": [
+        {
+          "purpose": "托盘离开 C2 后进入 C3 的入口（段间输送）",
+          "point_ids": [
+            "C2.exit"
+          ]
+        },
+        {
+          "purpose": "托盘到达 C3 的入口",
+          "point_ids": [
+            "C3.entry"
+          ]
+        },
+        {
+          "purpose": "托盘在 C3 上由 R2 执行盖板拣选时的承载停靠位（carrier_origin 世界系）",
+          "point_ids": [
+            "C5.station2"
+          ]
+        },
+        {
+          "purpose": "R2 机器人静息法兰位姿",
+          "point_ids": [
+            "R2.home"
+          ]
+        },
+        {
+          "purpose": "托盘中间层 1 个 cover 槽位在 station2 停位下的世界坐标抓取点",
+          "point_ids": [
+            "Pallet.cover01@C5.station2"
+          ]
+        },
+        {
+          "purpose": "R2 将盖板放置到 S2A 出口输送带上的工件底面中心落位点",
+          "point_ids": [
+            "S2A.place"
+          ]
+        },
+        {
+          "purpose": "S2A 输送段入口",
+          "point_ids": [
+            "S2A.entry"
+          ]
+        },
+        {
+          "purpose": "S2A 输送段出口，与 S2B 入口的交接界面",
+          "point_ids": [
+            "S2A.exit"
+          ]
+        },
+        {
+          "purpose": "S2B 输送段入口",
+          "point_ids": [
+            "S2B.entry"
+          ]
+        },
+        {
+          "purpose": "S2B 输送段出口，cover 工件最终交付终点",
+          "point_ids": [
+            "S2B.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "C5.station2 的 support_device 为 C3，托盘在 C3 上的精确停止位需与输送线控制闭环确认",
+        "R2 从 home→cover 抓取点→S2A.place 的自由路径碰撞检测未求解"
+      ]
+    },
+    {
+      "route": "seg04",
+      "uses": [
+        {
+          "purpose": "托盘离开 C3 后进入 C4 的入口（段间输送）",
+          "point_ids": [
+            "C3.exit"
+          ]
+        },
+        {
+          "purpose": "托盘到达 C4 的入口",
+          "point_ids": [
+            "C4.entry"
+          ]
+        },
+        {
+          "purpose": "托盘在 C4 上由 R3 执行 B 件拣选时的承载停靠位（carrier_origin 世界系）",
+          "point_ids": [
+            "C5.station3"
+          ]
+        },
+        {
+          "purpose": "R3 机器人静息法兰位姿",
+          "point_ids": [
+            "R3.home"
+          ]
+        },
+        {
+          "purpose": "托盘下层 12 个 B 类槽位在 station3 停位下的世界坐标抓取点集合，R3 须逐一取完",
+          "point_ids": [
+            "Pallet.B01@C5.station3",
+            "Pallet.B02@C5.station3",
+            "Pallet.B03@C5.station3",
+            "Pallet.B04@C5.station3",
+            "Pallet.B05@C5.station3",
+            "Pallet.B06@C5.station3",
+            "Pallet.B07@C5.station3",
+            "Pallet.B08@C5.station3",
+            "Pallet.B09@C5.station3",
+            "Pallet.B10@C5.station3",
+            "Pallet.B11@C5.station3",
+            "Pallet.B12@C5.station3"
+          ]
+        },
+        {
+          "purpose": "R3 将 B 件放置到 S3A 出口输送带上的工件底面中心落位点",
+          "point_ids": [
+            "S3A.place"
+          ]
+        },
+        {
+          "purpose": "S3A 输送段入口",
+          "point_ids": [
+            "S3A.entry"
+          ]
+        },
+        {
+          "purpose": "S3A 输送段出口，与 S3B 入口的交接界面",
+          "point_ids": [
+            "S3A.exit"
+          ]
+        },
+        {
+          "purpose": "S3B 输送段入口",
+          "point_ids": [
+            "S3B.entry"
+          ]
+        },
+        {
+          "purpose": "S3B 输送段出口，B 类工件最终交付终点",
+          "point_ids": [
+            "S3B.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "C3.exit→C4.entry 的托盘到位信号缺失",
+        "R3 在 12 次连续取放中需动态更新抓取序列（已取工件槽位为空），路径规划依赖实时感知",
+        "B 件位于托盘下层，盖板移除后 R3 抓取是否需要额外下沉或倾斜姿态未标定"
+      ]
+    },
+    {
+      "route": "seg05",
+      "uses": [
+        {
+          "purpose": "空托盘离开 C4 进入 C5 的入口",
+          "point_ids": [
+            "C4.exit"
+          ]
+        },
+        {
+          "purpose": "空托盘到达 C5 入口",
+          "point_ids": [
+            "C5.entry"
+          ]
+        },
+        {
+          "purpose": "空托盘沿 C5 输送至主线出口，作为本工段最终目的地",
+          "point_ids": [
+            "C5.exit"
+          ]
+        }
+      ],
+      "unresolved": [
+        "任务要求由 empty_carrier_takeaway 在 C5.exit 处回收空盘，该设备及其接合位在目录中无对应键，需补充取走机构的抓取/对接点",
+        "空盘在 C5 上是否需要制动停止位或仅靠出口输送速度退出，控制策略未定义"
+      ]
+    }
+  ],
+  "stage1_unresolved": []
+}
