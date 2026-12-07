@@ -3,19 +3,19 @@
   "instance_id": "R1",
   "contract_ref": "../contracts/robot_arm.json",
   "node_binding": {
-    "node": "RobotController_01Bn",
     "status": "bound",
-    "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07"
+    "node": "RobotController_00bn",
+    "model_sha256": "8524e75af80d00a1a4a3fad32e20cb840ec95defb61a820a54145dd7424346c2"
   },
   "model": {
     "calibration": {
       "status": "pending",
-      "source": "本场 GLB 六轴链与 S02 同型，沿用其局部正轴和候选无界关节。"
+      "source": "模型六个关节和法兰的局部零位与 S02 同型机械臂一致。候选仿真采用 J2、J3、J5 局部 +Y 及无界转角。"
     },
     "urdf": {
       "joints": [
         {
-          "nodeName": "Axis_1_01En",
+          "nodeName": "Axis_1_00en",
           "axis": [
             0,
             0,
@@ -24,7 +24,7 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_2_01Fn",
+          "nodeName": "Axis_2_00fn",
           "axis": [
             0,
             1,
@@ -33,7 +33,7 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_3_01Gn",
+          "nodeName": "Axis_3_00gn",
           "axis": [
             0,
             1,
@@ -42,7 +42,7 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_4_01Hn",
+          "nodeName": "Axis_4_00hn",
           "axis": [
             0,
             0,
@@ -51,7 +51,7 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_5_01In",
+          "nodeName": "Axis_5_00in",
           "axis": [
             0,
             1,
@@ -60,7 +60,7 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_6_01Jn",
+          "nodeName": "Axis_6_00jn",
           "axis": [
             0,
             0,
@@ -71,7 +71,7 @@
       ]
     },
     "tooling": {
-      "flange_node_name": "mountplate_01Kn",
+      "flange_node_name": "mountplate_00kn",
       "tcp_local_frame": {
         "position": [
           0,
@@ -103,7 +103,7 @@
   },
   "locations": {
     "R1.home": {
-      "node": "mountplate_01Kn",
+      "node": "mountplate_00kn",
       "frame": "flange_pose_scene_world_m",
       "reference": "robot_rest_pose",
       "status": "rest_pose_only_clearance_unvalidated"

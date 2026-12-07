@@ -1,5 +1,6 @@
 import type { SpatialInterface } from "./spatial";
 export const deviceTypes = [
+  "agv",
   "conveyor",
   "lift_table",
   "linear_rail",
@@ -120,6 +121,7 @@ export interface ProjectDocument {
   plc: string;
 }
 export const typeLabels: Record<DeviceType, string> = {
+  agv: "AGV 运输车",
   conveyor: "传送带",
   lift_table: "升降台",
   linear_rail: "直线滑轨",

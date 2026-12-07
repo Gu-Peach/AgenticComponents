@@ -2,36 +2,20 @@
   "schema_version": "scene-device/0.2",
   "instance_id": "R1",
   "contract_ref": "../contracts/robot_arm.json",
-  "parameters": {
-    "ik_position_tolerance_m": 0.005
-  },
   "node_binding": {
     "status": "bound",
-    "node": "robot(center)",
-    "model_sha256": "29c4798f4385f29a5ca10c576ec2897f8d549ded504472f35dcd9d1bb9766f9f"
-  },
-  "locations": {
-    "R1.home": {
-      "node": "mountplate_00In",
-      "frame": "flange_pose_scene_world_m",
-      "status": "rest_pose_only_clearance_unvalidated",
-      "reference": "robot_rest_pose"
-    }
+    "node": "KR_6_R900_sixx_00Fn",
+    "model_sha256": "d893ed923b246a705d8bc0a8c3ea7c0bf9b8335f1a0e3cbd726f9bfd1f508a9d"
   },
   "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "本场 KR 6 R900 sixx 的 A1–A6 枢轴与静止位姿；采用候选局部轴和无界关节。"
+    },
     "urdf": {
       "joints": [
         {
-          "nodeName": "Axis_1_00Cn",
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "limit": null
-        },
-        {
-          "nodeName": "Axis_2_00Dn",
+          "nodeName": "A1_00Hn",
           "axis": [
             0,
             0,
@@ -40,16 +24,7 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_3_00En",
-          "axis": [
-            0,
-            0,
-            1
-          ],
-          "limit": null
-        },
-        {
-          "nodeName": "Axis_4_00Fn",
+          "nodeName": "A2_00In",
           "axis": [
             0,
             1,
@@ -58,7 +33,16 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_5_00Gn",
+          "nodeName": "A3_00Jn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A4_00Kn",
           "axis": [
             0,
             0,
@@ -67,23 +51,32 @@
           "limit": null
         },
         {
-          "nodeName": "Axis_6_00Hn",
+          "nodeName": "A5_00Ln",
           "axis": [
             0,
-            1,
-            0
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A6_00Mn",
+          "axis": [
+            0,
+            0,
+            1
           ],
           "limit": null
         }
       ]
     },
     "tooling": {
-      "flange_node_name": "mountplate_00In",
+      "flange_node_name": "mountplate_00Nn",
       "tcp_local_frame": {
         "position": [
           0,
           0,
-          0
+          0.13
         ],
         "rotation_quaternion": [
           0,
@@ -95,8 +88,8 @@
       "simulation_tool": true,
       "approach_axis_local": [
         0,
-        1,
-        0
+        0,
+        1
       ]
     },
     "gripper": {
@@ -111,10 +104,27 @@
       ],
       "constraint_tolerance_m": 0.015,
       "orientation_policy": "spherical_virtual_capture"
-    },
-    "calibration": {
-      "status": "pending",
-      "source": "按本场六个关节及法兰的 GLB 局部系绑定，采用与 S01 同型的候选轴向与虚拟夹具。"
     }
+  },
+  "locations": {
+    "R1.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        -0.16729538,
+        1.38999994,
+        -0.19659643
+      ],
+      "rotation_quaternion": [
+        7.850460889646834e-17,
+        3.090861899412601e-08,
+        -0.7071067811865475,
+        0.7071067811865469
+      ],
+      "reference": "robot_rest_pose"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.005,
+    "lift_height": 0.13
   }
 }

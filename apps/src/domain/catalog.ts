@@ -10,6 +10,7 @@ import {
 } from "@/contracts/device";
 import { parameterSchema } from "@/validation/contracts";
 const actions: Record<DeviceType, [string, string]> = {
+  agv: ["transport_group","运输物料组"],
   conveyor: ["transport_to_exit", "输送至出口"],
   lift_table: ["lift_to_level", "升降至目标层"],
   linear_rail: ["move_to_position", "沿轨道定位"],

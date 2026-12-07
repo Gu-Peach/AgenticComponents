@@ -14,6 +14,7 @@ type VisualFrame = {
 };
 type BodyState = {
   active: boolean;
+  staged?: boolean;
   pose?: BodyPose;
   materialState?: "raw" | "finished";
 };
@@ -35,6 +36,8 @@ export function bindSceneVisuals(
     | "robotNodes"
     | "hiddenMeshes"
     | "indexedProcessing"
+    | "indexedPipeline"
+    | "assemblyCell"
   >,
 ) {
   model.updateWorldMatrix(true, true);
@@ -107,9 +110,10 @@ export function bindSceneVisuals(
           local: node.matrix.clone(),
         });
       raw.add(node);
-      matrix
-        .multiplyMatrices(inverse, template.sceneMatrix)
-        .decompose(node.position, node.quaternion, node.scale);
+      matrix.multiplyMatrices(inverse, template.sceneMatrix);
+      if (binding.meshScale)
+        matrix.premultiply(new Matrix4().makeScale(...binding.meshScale));
+      matrix.decompose(node.position, node.quaternion, node.scale);
       node.updateMatrix();
     }
     if (binding.finishedVariant) {
@@ -144,8 +148,9 @@ export function bindSceneVisuals(
   }
   for (const binding of config.visualBodies)
     if (!binding.future) attach(binding);
-  const character = config.indexedProcessing;
-  const arm = character && bindCarryArm(model, nodes, character.humanArm);
+  const character = config.indexedProcessing ?? config.assemblyCell;
+  const characters = config.indexedPipeline ? [...config.indexedPipeline.humans.values()] : character ? [character] : [];
+  const carryArms = characters.map(c => ({handBody: c.handBody, arm: bindCarryArm(model, nodes, c.humanArm)}));
 
   const robots = [...config.robots].map(([id, robot]) => ({
     key: id + "/robot_state",
@@ -190,7 +195,7 @@ export function bindSceneVisuals(
       for (const binding of config.visualBodies) {
         let group = groups.get(binding.bodyId);
         const body = world.bodies[binding.bodyId];
-        if (!body?.active) {
+        if (!body?.active && !body?.staged) {
           if (group?.visible) {
             group.visible = false;
             // The repository owns and disposes the original GLB materials. Keep
@@ -232,9 +237,10 @@ export function bindSceneVisuals(
         }
       }
     }
-    if (arm && character) {
-      const hand = world?.bodies[character.handBody]?.pose,
-        prior = previousWorld?.bodies[character.handBody]?.pose;
+    for (const {arm, handBody} of carryArms) {
+      if (!arm) continue;
+      const hand = world?.bodies[handBody]?.pose,
+        prior = previousWorld?.bodies[handBody]?.pose;
       if (hand) {
         const target = endPosition.fromArray(hand.position);
         if (prior) target.lerp(position.fromArray(prior.position), 1 - blend);
@@ -264,7 +270,7 @@ export function bindSceneVisuals(
     }
   }
   function dispose() {
-    arm?.reset();
+    for (const {arm} of carryArms) arm?.reset();
     for (const [node, visibility] of hidden) node.visible = visibility;
     for (const { node, parent, local } of originals) {
       if (parent) parent.add(node);

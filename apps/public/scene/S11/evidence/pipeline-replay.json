@@ -1,0 +1,1730 @@
+{
+  "scene": "S11",
+  "model_sha256": "fbbe621921d85feeaec59bc75da3d14a73f0a95ef77c478aea439ffcf57a2a4f",
+  "source_hashes": {
+    "process.py": "65b0f3e0fa12defc188dd867a7cc28bd2d00cead93adf53c076f081c66e8afc6",
+    "task-spec.json": "7c14566640a420792e9bc22867aa65d60666be2e35e7801cbf006d13a1bb7401",
+    "scene.json": "9f5ceaad9c5e5ac69a6be437a6b5509fe6a023988ad0c5e2fdda5beda3faf1ee",
+    "device/H1.json": "8c776684b581386c1ee65339c9ef2a853f190255c41f422cda5d50528d349f0c",
+    "contracts/human_operator.json": "39e8af51e7a0d004f6b4896d4c47e91fe00a0e69a7e0abbe2b858fabe6f9ab8c",
+    "device/R1.json": "f77327de1e9c2a0177d071e940bb4729f999e8b508230277511f4f3af4c0e7a4",
+    "contracts/robot_arm.json": "fee784a1f21ee7c2d4f28fd7e1fe4295c11d37f632d85d01a9054ec18f201c1a",
+    "device/R2.json": "1d92718275e4a679901a20acd0f531f5e3da3fdd8d97b188f5f5121442697607",
+    "device/R3.json": "27fbd28d279ade6410da6eab8547992786d3eca4248c8c02e03568e09e3ec682",
+    "contracts/press_arm.json": "d948ba5202ef0de95ef329d444388eea0feb383c6528ff56f8f4701abad4a692",
+    "device/T1.json": "055c2e76408a8c4410b5584755760eea277a3d7c00dcbf625f65416895e030d0",
+    "contracts/rotary_table.json": "4dd00c92088717d2c2ed4224438f9b10b04693e017a0cf6aa44d68c4f02e7cc1",
+    "device/C1.json": "2553c86c484cd360a825c7f5691c02c0070d9e814e245c86637efa5a40342120",
+    "contracts/conveyor.json": "7381c6b69b1dc41c7ee8d36d3e1cf5fe519adc69c4995eb7f806144589aceda2",
+    "device/C2.json": "6dd7a64fcd4b37adfc943976002c21c65effa213bf20d0b4a999dec0b6658755",
+    "device/Door01.json": "757737a6517026cdf749df28fe477ef921c8e394515958775cfc474ef3440ff3",
+    "contracts/workpiece.json": "21d272b068257eec1ad08a595f023ae56a75c9437b93d91f1693c96ef0415252",
+    "device/Left01.json": "5331bd3f49f7f7c70690df62de578cf1add9b4383082a4468dde397d4910fcec",
+    "device/Right01.json": "3a2be9cad170d8689a2a6dd3ede1f3a3b233910298d3bc4744f68c0793803946",
+    "device/Door02.json": "c0e8c7d25a0b91e1f1aed7cf8d81016624243978a9b46e102f2a87ba972d45cc",
+    "device/Left02.json": "6478020fb3c9915b321619d43ce3a69e8c65be5c620e1450533f0d9942a190b2",
+    "device/Right02.json": "3c696c88744d56a1a161fc60ec67abf4b1f0c5dec2be882529f7c9461d2fe778",
+    "device/Door03.json": "175f123e6ba6f72f383d0c0b7090f372460e00624ad0f1012990e2d67cb8d968",
+    "device/Left03.json": "856f7447226e71897340d084bf29c9b6f23442627b33181e7eac60a8fb9e56b8",
+    "device/Right03.json": "fb9657fd25e9e9d7f6b9f04637afaeb00ee5e8db7f9eaa04230356fab4792131",
+    "device/Door04.json": "2279dd8da169e42a2e51653113eac73f21bc6cfd0571cbf879a367e00a161103",
+    "device/Left04.json": "dff0950da2f768670976df119e70157954453b30e3eb1859aa58139b4ad4e465",
+    "device/Right04.json": "0874c0548602fad357ea6f786df05193d8814dda7bc4b9d64c9303bfb7d8b674",
+    "device/Door05.json": "ff49d8e46007145bcad7fe19c30ef8fc288c499c8feffceb8acff41fe25da344",
+    "device/Left05.json": "e8d36d682646e74cea3e88e6c7006046e1ddc54d35ebf3a72a7a4e77df0f2a5e",
+    "device/Right05.json": "3662ec48372a1bc2ef491d122ebe2a45cf0bd790dae7068d3758197971369624",
+    "device/Door06.json": "a348487abb156d1941ffbc32bdf99a45ba7170346fab50dd5eb4bec48c46c358",
+    "device/Left06.json": "ff12700de16a04d91ca5a7afdf0e22cabd8d3eb0967311443faf33359bbf4b25",
+    "device/Right06.json": "c765efbb53a100a1ad83240ffd26a6048c08a95816fb807d8f59174c1bd6c1a5",
+    "device/Door07.json": "67660f0bae4170a24bd8b997c08d93ea146e6c367191b56cbf5f6bdf21b4fb46",
+    "device/Left07.json": "f6500a54cb17899162175bc7b4d464f1d0b5be49aff1de0ff61e7d59845f554d",
+    "device/Right07.json": "d170843163fcb41fa9ac3a4effefada22a705523339c4fca9e543e1d5c96453d",
+    "device/Door08.json": "1c6891ce9f9165e58ca23efb30cf1e3af83b907e95710c70784eb307ea59b576",
+    "device/Left08.json": "6b60e1ac2f9d5f204ad920b99fe6965dda3078d2da5f661b13ba681d75b17c36",
+    "device/Right08.json": "b55583d7942fbfd6d1fb9d92c6d9ffbd2b810484ea87c87ae36446d52a7da033",
+    "device/Door09.json": "b815de331afb425d42b3cfba59297ac844d55c29411e741ed7f3bed389f97400",
+    "device/Left09.json": "3470e93e9ff7ba36103a2e9eb32e8cab0c079711bc321b55012195fffd4c018f",
+    "device/Right09.json": "4d3b04d3802c78985a62257da9f555b0f3e1e4d7c1bcd40706fd767afa918f22",
+    "device/Door10.json": "ba80281295cf9690cdc84f874e71d2dee47ca764cdb369f0a0fa9a97a5ec5f04",
+    "device/Left10.json": "86fbe73ce5a032445bc6f5d020b8a8f1d9748e57c1dfe96ab03f151aae977bf1",
+    "device/Right10.json": "9009539864dd145dec169930d0472eb780d04fe9958bea44dbe0675d3776ce8a",
+    "device/DoorRack.json": "7296dd64a85c24085d9313c2422ed9c7b0ee3770d484b3f2bbe8aafdfcad0eea",
+    "contracts/material_source_station.json": "370a467c78ea45b9c7a1170d88d4614cf6536e24acdf20251e63803f2ce60a3b",
+    "device/BraceRack.json": "6445be23b127a787c12ae15c669058492757c9059bc25480edc918c74335f7f2"
+  },
+  "status": "succeeded",
+  "ticks": 34838,
+  "first_unloader_motion_tick": 8127,
+  "stations": [
+    {
+      "id": "T1.load",
+      "world_m": [
+        -0.84035455,
+        1.08499998,
+        -1.51152576
+      ]
+    },
+    {
+      "id": "T1.first",
+      "world_m": [
+        0.92983916,
+        1.08499998,
+        -3.20878448
+      ]
+    },
+    {
+      "id": "T1.second",
+      "world_m": [
+        -0.76742046,
+        1.08499998,
+        -4.97897822
+      ]
+    },
+    {
+      "id": "T1.unload",
+      "world_m": [
+        -2.5376133,
+        1.08499998,
+        -3.2817179
+      ]
+    }
+  ],
+  "delivered": 10,
+  "occupancy": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "overlap": {
+    "H1+R1": 143,
+    "R1+R2": 1092,
+    "H1+R1+R2": 144,
+    "H1+R2": 12,
+    "R1+R2+R3": 822,
+    "H1+R1+R2+R3": 1084,
+    "H1+R2+R3": 120,
+    "H1+R3": 3831,
+    "R2+R3": 271
+  },
+  "records": [
+    {
+      "request": "1",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 2,
+      "tick": 826,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.84035455,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Door01",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "2",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 827,
+      "tick": 1596,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.84035455,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Left01",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "3",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 1597,
+      "tick": 2378,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.84035455,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Right01",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "4",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 2379,
+      "tick": 2694,
+      "angle": 90.00000482967295,
+      "occupancy": [
+        "Door01",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "request": "5",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 2696,
+      "tick": 3049,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        0.8977179712101393,
+        1.08499998,
+        -3.228020732557278
+      ],
+      "material": "Door01",
+      "station": "T1.first",
+      "sector": 0,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 2843,
+      "dwellEnd": 2902,
+      "dwellTicks": 60,
+      "error_m": 0.0000326588271047739,
+      "angle_error_deg": 0.00021592879066583372
+    },
+    {
+      "request": "6",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 2697,
+      "tick": 3519,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Door02",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "7",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 3520,
+      "tick": 4300,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Left02",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "8",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 4301,
+      "tick": 5092,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Right02",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "9",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 5093,
+      "tick": 5408,
+      "angle": 180,
+      "occupancy": [
+        "Door01",
+        null,
+        null,
+        "Door02"
+      ]
+    },
+    {
+      "request": "10",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 5410,
+      "tick": 5761,
+      "angle": 180,
+      "fixture_point_world_m": [
+        0.8784818326576231,
+        1.08499998,
+        -3.19590079430542
+      ],
+      "material": "Door02",
+      "station": "T1.first",
+      "sector": 3,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 5556,
+      "dwellEnd": 5615,
+      "dwellTicks": 60,
+      "error_m": 0.00003573419673774368,
+      "angle_error_deg": 0.0002404763774602149
+    },
+    {
+      "request": "11",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 5410,
+      "tick": 5773,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8187769173423767,
+        1.08499998,
+        -4.96609293430542
+      ],
+      "material": "Left01",
+      "station": "T1.second",
+      "sector": 0,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 5562,
+      "dwellEnd": 5621,
+      "dwellTicks": 60,
+      "error_m": 0.00011148730665698789,
+      "angle_error_deg": 0.0023071854944516313
+    },
+    {
+      "request": "12",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 5411,
+      "tick": 6224,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8917110073423767,
+        1.08499998,
+        -1.4986404743054198
+      ],
+      "material": "Door03",
+      "station": "T1.load",
+      "sector": 2
+    },
+    {
+      "request": "13",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 6225,
+      "tick": 7009,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8917110073423767,
+        1.08499998,
+        -1.4986404743054198
+      ],
+      "material": "Left03",
+      "station": "T1.load",
+      "sector": 2
+    },
+    {
+      "request": "14",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 7010,
+      "tick": 7805,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8917110073423767,
+        1.08499998,
+        -1.4986404743054198
+      ],
+      "material": "Right03",
+      "station": "T1.load",
+      "sector": 2
+    },
+    {
+      "request": "15",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 7808,
+      "tick": 8123,
+      "angle": 270.000004829673,
+      "occupancy": [
+        "Door01",
+        null,
+        "Door03",
+        "Door02"
+      ]
+    },
+    {
+      "request": "16",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 8125,
+      "tick": 8472,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        0.9106032582273875,
+        1.08499998,
+        -3.1766641597359757
+      ],
+      "material": "Door03",
+      "station": "T1.first",
+      "sector": 2,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 8269,
+      "dwellEnd": 8328,
+      "dwellTicks": 60,
+      "error_m": 0.00003435578764563133,
+      "angle_error_deg": 0.00023477222904895185
+    },
+    {
+      "request": "17",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 8125,
+      "tick": 8498,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -0.7866572073373312,
+        1.08499998,
+        -4.946857030266207
+      ],
+      "material": "Left02",
+      "station": "T1.second",
+      "sector": 3,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 8282,
+      "dwellEnd": 8341,
+      "dwellTicks": 60,
+      "error_m": 0.0005016002412631153,
+      "angle_error_deg": 0.011753008093661473
+    },
+    {
+      "request": "18",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 8126,
+      "tick": 8933,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -0.8595905123029128,
+        1.08499998,
+        -1.4794043941712611
+      ],
+      "material": "Door04",
+      "station": "T1.load",
+      "sector": 1
+    },
+    {
+      "request": "19",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 8126,
+      "tick": 9471,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -2.5568493778675805,
+        1.08499998,
+        -3.249598134701591
+      ],
+      "material": "Right01",
+      "station": "T1.unload",
+      "sector": 0,
+      "members": [
+        "Door01",
+        "Left01",
+        "Right01"
+      ]
+    },
+    {
+      "request": "21",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 9499,
+      "tick": 9642
+    },
+    {
+      "request": "20",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 8934,
+      "tick": 9724,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -0.8595905123029128,
+        1.08499998,
+        -1.4794043941712611
+      ],
+      "material": "Left04",
+      "station": "T1.load",
+      "sector": 1
+    },
+    {
+      "request": "22",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 9643,
+      "tick": 10358,
+      "material": "Door01",
+      "station": "C2.exit"
+    },
+    {
+      "request": "24",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 10359,
+      "tick": 10362,
+      "material": "Door01",
+      "station": "C2.exit",
+      "members": [
+        "Door01",
+        "Left01",
+        "Right01"
+      ]
+    },
+    {
+      "request": "23",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 9725,
+      "tick": 10526,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -0.8595905123029128,
+        1.08499998,
+        -1.4794043941712611
+      ],
+      "material": "Right04",
+      "station": "T1.load",
+      "sector": 1
+    },
+    {
+      "request": "25",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 10529,
+      "tick": 10844,
+      "angle": 0,
+      "occupancy": [
+        null,
+        "Door04",
+        "Door03",
+        "Door02"
+      ]
+    },
+    {
+      "request": "26",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 10846,
+      "tick": 11195,
+      "angle": 0,
+      "fixture_point_world_m": [
+        0.929839219604645,
+        1.08499998,
+        -3.20878448
+      ],
+      "material": "Door04",
+      "station": "T1.first",
+      "sector": 1,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 10991,
+      "dwellEnd": 11050,
+      "dwellTicks": 60,
+      "error_m": 0.000031972307262957467,
+      "angle_error_deg": 0.0002022632834608699
+    },
+    {
+      "request": "27",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 10846,
+      "tick": 11215,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.7674204003953552,
+        1.08499998,
+        -4.97897822
+      ],
+      "material": "Left03",
+      "station": "T1.second",
+      "sector": 2,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 11001,
+      "dwellEnd": 11060,
+      "dwellTicks": 60,
+      "error_m": 0.00020562104359996786,
+      "angle_error_deg": 0.00482579004694053
+    },
+    {
+      "request": "28",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 10847,
+      "tick": 11653,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.8403544903953553,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Door05",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "29",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 10847,
+      "tick": 12194,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -2.537613240395355,
+        1.08499998,
+        -3.2817179
+      ],
+      "material": "Right02",
+      "station": "T1.unload",
+      "sector": 3,
+      "members": [
+        "Door02",
+        "Left02",
+        "Right02"
+      ]
+    },
+    {
+      "request": "31",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 12222,
+      "tick": 12365
+    },
+    {
+      "request": "30",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 11654,
+      "tick": 12457,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.8403544903953553,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Left05",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "32",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 12366,
+      "tick": 13081,
+      "material": "Door02",
+      "station": "C2.exit"
+    },
+    {
+      "request": "34",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 13082,
+      "tick": 13085,
+      "material": "Door02",
+      "station": "C2.exit",
+      "members": [
+        "Door02",
+        "Left02",
+        "Right02"
+      ]
+    },
+    {
+      "request": "33",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 12458,
+      "tick": 13271,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.8403544903953553,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Right05",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "35",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 13274,
+      "tick": 13589,
+      "angle": 90.00000482967295,
+      "occupancy": [
+        "Door05",
+        "Door04",
+        "Door03",
+        null
+      ]
+    },
+    {
+      "request": "36",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 13591,
+      "tick": 13944,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        0.8977179712101393,
+        1.08499998,
+        -3.228020732557278
+      ],
+      "material": "Door05",
+      "station": "T1.first",
+      "sector": 0,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 13738,
+      "dwellEnd": 13797,
+      "dwellTicks": 60,
+      "error_m": 0.000032691268364080886,
+      "angle_error_deg": 0.00023110944531937853
+    },
+    {
+      "request": "37",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 13591,
+      "tick": 13952,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.7995410716045819,
+        1.08499998,
+        -4.998214303140558
+      ],
+      "material": "Left04",
+      "station": "T1.second",
+      "sector": 1,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 13742,
+      "dwellEnd": 13801,
+      "dwellTicks": 60,
+      "error_m": 0.00006125925624266377,
+      "angle_error_deg": 0.0005172529699106578
+    },
+    {
+      "request": "38",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 13592,
+      "tick": 14397,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Door06",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "39",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 13592,
+      "tick": 14930,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -2.5697346721877423,
+        1.08499998,
+        -3.300954360325787
+      ],
+      "material": "Right03",
+      "station": "T1.unload",
+      "sector": 2,
+      "members": [
+        "Door03",
+        "Left03",
+        "Right03"
+      ]
+    },
+    {
+      "request": "41",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 14958,
+      "tick": 15101
+    },
+    {
+      "request": "40",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 14398,
+      "tick": 15212,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Left06",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "42",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 15102,
+      "tick": 15817,
+      "material": "Door03",
+      "station": "C2.exit"
+    },
+    {
+      "request": "44",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 15818,
+      "tick": 15821,
+      "material": "Door03",
+      "station": "C2.exit",
+      "members": [
+        "Door03",
+        "Left03",
+        "Right03"
+      ]
+    },
+    {
+      "request": "43",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 15213,
+      "tick": 16036,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Right06",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "45",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 16039,
+      "tick": 16354,
+      "angle": 180,
+      "occupancy": [
+        "Door05",
+        "Door04",
+        null,
+        "Door06"
+      ]
+    },
+    {
+      "request": "46",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 16356,
+      "tick": 16707,
+      "angle": 180,
+      "fixture_point_world_m": [
+        0.8784818326576231,
+        1.08499998,
+        -3.19590079430542
+      ],
+      "material": "Door06",
+      "station": "T1.first",
+      "sector": 3,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 16502,
+      "dwellEnd": 16561,
+      "dwellTicks": 60,
+      "error_m": 0.000035721877644579935,
+      "angle_error_deg": 0.00021871274655860452
+    },
+    {
+      "request": "47",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 16356,
+      "tick": 16719,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8187769173423767,
+        1.08499998,
+        -4.96609293430542
+      ],
+      "material": "Left05",
+      "station": "T1.second",
+      "sector": 0,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 16508,
+      "dwellEnd": 16567,
+      "dwellTicks": 60,
+      "error_m": 0.00011213220097845274,
+      "angle_error_deg": 0.0022882936768992197
+    },
+    {
+      "request": "48",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 16357,
+      "tick": 17153,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8917110073423767,
+        1.08499998,
+        -1.4986404743054198
+      ],
+      "material": "Door07",
+      "station": "T1.load",
+      "sector": 2
+    },
+    {
+      "request": "49",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 16357,
+      "tick": 17694,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -2.588970627342377,
+        1.08499998,
+        -3.26883421430542
+      ],
+      "material": "Right04",
+      "station": "T1.unload",
+      "sector": 1,
+      "members": [
+        "Door04",
+        "Left04",
+        "Right04"
+      ]
+    },
+    {
+      "request": "51",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 17722,
+      "tick": 17865
+    },
+    {
+      "request": "50",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 17154,
+      "tick": 17972,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8917110073423767,
+        1.08499998,
+        -1.4986404743054198
+      ],
+      "material": "Left07",
+      "station": "T1.load",
+      "sector": 2
+    },
+    {
+      "request": "52",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 17866,
+      "tick": 18581,
+      "material": "Door04",
+      "station": "C2.exit"
+    },
+    {
+      "request": "54",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 18582,
+      "tick": 18585,
+      "material": "Door04",
+      "station": "C2.exit",
+      "members": [
+        "Door04",
+        "Left04",
+        "Right04"
+      ]
+    },
+    {
+      "request": "53",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 17973,
+      "tick": 18800,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8917110073423767,
+        1.08499998,
+        -1.4986404743054198
+      ],
+      "material": "Right07",
+      "station": "T1.load",
+      "sector": 2
+    },
+    {
+      "request": "55",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 18803,
+      "tick": 19118,
+      "angle": 270.00000482967295,
+      "occupancy": [
+        "Door05",
+        null,
+        "Door07",
+        "Door06"
+      ]
+    },
+    {
+      "request": "56",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 19120,
+      "tick": 19467,
+      "angle": 270.00000482967295,
+      "fixture_point_world_m": [
+        0.9106032582273875,
+        1.08499998,
+        -3.1766641597359757
+      ],
+      "material": "Door07",
+      "station": "T1.first",
+      "sector": 2,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 19264,
+      "dwellEnd": 19323,
+      "dwellTicks": 60,
+      "error_m": 0.000034325215898193286,
+      "angle_error_deg": 0.0002337594200621682
+    },
+    {
+      "request": "57",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 19120,
+      "tick": 19493,
+      "angle": 270.00000482967295,
+      "fixture_point_world_m": [
+        -0.7866572073373312,
+        1.08499998,
+        -4.946857030266207
+      ],
+      "material": "Left06",
+      "station": "T1.second",
+      "sector": 3,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 19277,
+      "dwellEnd": 19336,
+      "dwellTicks": 60,
+      "error_m": 0.0005015629225952127,
+      "angle_error_deg": 0.011756289242368958
+    },
+    {
+      "request": "58",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 19121,
+      "tick": 19912,
+      "angle": 270.00000482967295,
+      "fixture_point_world_m": [
+        -0.8595905123029128,
+        1.08499998,
+        -1.4794043941712611
+      ],
+      "material": "Door08",
+      "station": "T1.load",
+      "sector": 1
+    },
+    {
+      "request": "59",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 19121,
+      "tick": 20466,
+      "angle": 270.00000482967295,
+      "fixture_point_world_m": [
+        -2.5568493778675805,
+        1.08499998,
+        -3.249598134701591
+      ],
+      "material": "Right05",
+      "station": "T1.unload",
+      "sector": 0,
+      "members": [
+        "Door05",
+        "Left05",
+        "Right05"
+      ]
+    },
+    {
+      "request": "61",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 20494,
+      "tick": 20637
+    },
+    {
+      "request": "60",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 19913,
+      "tick": 20737,
+      "angle": 270.00000482967295,
+      "fixture_point_world_m": [
+        -0.8595905123029128,
+        1.08499998,
+        -1.4794043941712611
+      ],
+      "material": "Left08",
+      "station": "T1.load",
+      "sector": 1
+    },
+    {
+      "request": "62",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 20638,
+      "tick": 21353,
+      "material": "Door05",
+      "station": "C2.exit"
+    },
+    {
+      "request": "64",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 21354,
+      "tick": 21357,
+      "material": "Door05",
+      "station": "C2.exit",
+      "members": [
+        "Door05",
+        "Left05",
+        "Right05"
+      ]
+    },
+    {
+      "request": "63",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 20738,
+      "tick": 21571,
+      "angle": 270.00000482967295,
+      "fixture_point_world_m": [
+        -0.8595905123029128,
+        1.08499998,
+        -1.4794043941712611
+      ],
+      "material": "Right08",
+      "station": "T1.load",
+      "sector": 1
+    },
+    {
+      "request": "65",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 21574,
+      "tick": 21889,
+      "angle": 0,
+      "occupancy": [
+        null,
+        "Door08",
+        "Door07",
+        "Door06"
+      ]
+    },
+    {
+      "request": "66",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 21891,
+      "tick": 22240,
+      "angle": 0,
+      "fixture_point_world_m": [
+        0.929839219604645,
+        1.08499998,
+        -3.20878448
+      ],
+      "material": "Door08",
+      "station": "T1.first",
+      "sector": 1,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 22036,
+      "dwellEnd": 22095,
+      "dwellTicks": 60,
+      "error_m": 0.00003186714607638512,
+      "angle_error_deg": 0.00019216546355025393
+    },
+    {
+      "request": "67",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 21891,
+      "tick": 22260,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.7674204003953552,
+        1.08499998,
+        -4.97897822
+      ],
+      "material": "Left07",
+      "station": "T1.second",
+      "sector": 2,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 22046,
+      "dwellEnd": 22105,
+      "dwellTicks": 60,
+      "error_m": 0.0002060542116175298,
+      "angle_error_deg": 0.004832353635116159
+    },
+    {
+      "request": "68",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 21892,
+      "tick": 22682,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.8403544903953553,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Door09",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "69",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 21892,
+      "tick": 23239,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -2.537613240395355,
+        1.08499998,
+        -3.2817179
+      ],
+      "material": "Right06",
+      "station": "T1.unload",
+      "sector": 3,
+      "members": [
+        "Door06",
+        "Left06",
+        "Right06"
+      ]
+    },
+    {
+      "request": "71",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 23267,
+      "tick": 23410
+    },
+    {
+      "request": "70",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 22683,
+      "tick": 23518,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.8403544903953553,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Left09",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "72",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 23411,
+      "tick": 24126,
+      "material": "Door06",
+      "station": "C2.exit"
+    },
+    {
+      "request": "74",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 24127,
+      "tick": 24130,
+      "material": "Door06",
+      "station": "C2.exit",
+      "members": [
+        "Door06",
+        "Left06",
+        "Right06"
+      ]
+    },
+    {
+      "request": "73",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 23519,
+      "tick": 24364,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -0.8403544903953553,
+        1.08499998,
+        -1.51152576
+      ],
+      "material": "Right09",
+      "station": "T1.load",
+      "sector": 0
+    },
+    {
+      "request": "75",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 24367,
+      "tick": 24682,
+      "angle": 90.00000482967295,
+      "occupancy": [
+        "Door09",
+        "Door08",
+        "Door07",
+        null
+      ]
+    },
+    {
+      "request": "76",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 24684,
+      "tick": 25037,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        0.8977179712101393,
+        1.08499998,
+        -3.228020732557278
+      ],
+      "material": "Door09",
+      "station": "T1.first",
+      "sector": 0,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 24831,
+      "dwellEnd": 24890,
+      "dwellTicks": 60,
+      "error_m": 0.00003273887513902611,
+      "angle_error_deg": 0.00022363980980568882
+    },
+    {
+      "request": "77",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 24684,
+      "tick": 25045,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.7995410716045819,
+        1.08499998,
+        -4.998214303140558
+      ],
+      "material": "Left08",
+      "station": "T1.second",
+      "sector": 1,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 24835,
+      "dwellEnd": 24894,
+      "dwellTicks": 60,
+      "error_m": 0.00006129038408365314,
+      "angle_error_deg": 0.0005250159537145343
+    },
+    {
+      "request": "78",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 24685,
+      "tick": 25474,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Door10",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "79",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 24685,
+      "tick": 26023,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -2.5697346721877423,
+        1.08499998,
+        -3.300954360325787
+      ],
+      "material": "Right07",
+      "station": "T1.unload",
+      "sector": 2,
+      "members": [
+        "Door07",
+        "Left07",
+        "Right07"
+      ]
+    },
+    {
+      "request": "81",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 26051,
+      "tick": 26194
+    },
+    {
+      "request": "80",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 25475,
+      "tick": 26321,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Left10",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "82",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 26195,
+      "tick": 26910,
+      "material": "Door07",
+      "station": "C2.exit"
+    },
+    {
+      "request": "84",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 26911,
+      "tick": 26914,
+      "material": "Door07",
+      "station": "C2.exit",
+      "members": [
+        "Door07",
+        "Left07",
+        "Right07"
+      ]
+    },
+    {
+      "request": "83",
+      "device": "H1",
+      "behavior": "carry_material",
+      "started": 26322,
+      "tick": 27177,
+      "angle": 90.00000482967295,
+      "fixture_point_world_m": [
+        -0.8724740293730575,
+        1.08499998,
+        -1.5307616597427665
+      ],
+      "material": "Right10",
+      "station": "T1.load",
+      "sector": 3
+    },
+    {
+      "request": "85",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 27179,
+      "tick": 27494,
+      "angle": 180,
+      "occupancy": [
+        "Door09",
+        "Door08",
+        null,
+        "Door10"
+      ]
+    },
+    {
+      "request": "86",
+      "device": "R1",
+      "behavior": "process_material",
+      "started": 27496,
+      "tick": 27847,
+      "angle": 180,
+      "fixture_point_world_m": [
+        0.8784818326576231,
+        1.08499998,
+        -3.19590079430542
+      ],
+      "material": "Door10",
+      "station": "T1.first",
+      "sector": 3,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 27642,
+      "dwellEnd": 27701,
+      "dwellTicks": 60,
+      "error_m": 0.00003573458543981413,
+      "angle_error_deg": 0.00022713909358804295
+    },
+    {
+      "request": "87",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 27496,
+      "tick": 27859,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -0.8187769173423767,
+        1.08499998,
+        -4.96609293430542
+      ],
+      "material": "Left09",
+      "station": "T1.second",
+      "sector": 0,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 27648,
+      "dwellEnd": 27707,
+      "dwellTicks": 60,
+      "error_m": 0.00011170564329782608,
+      "angle_error_deg": 0.002296496059312137
+    },
+    {
+      "request": "88",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 27497,
+      "tick": 28834,
+      "angle": 180,
+      "fixture_point_world_m": [
+        -2.588970627342377,
+        1.08499998,
+        -3.26883421430542
+      ],
+      "material": "Right08",
+      "station": "T1.unload",
+      "sector": 1,
+      "members": [
+        "Door08",
+        "Left08",
+        "Right08"
+      ]
+    },
+    {
+      "request": "89",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 28862,
+      "tick": 29005
+    },
+    {
+      "request": "90",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 29006,
+      "tick": 29721,
+      "material": "Door08",
+      "station": "C2.exit"
+    },
+    {
+      "request": "91",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 29722,
+      "tick": 29725,
+      "material": "Door08",
+      "station": "C2.exit",
+      "members": [
+        "Door08",
+        "Left08",
+        "Right08"
+      ]
+    },
+    {
+      "request": "92",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 29726,
+      "tick": 30041,
+      "angle": 270.000004829673,
+      "occupancy": [
+        "Door09",
+        null,
+        null,
+        "Door10"
+      ]
+    },
+    {
+      "request": "93",
+      "device": "R2",
+      "behavior": "process_material",
+      "started": 30043,
+      "tick": 30416,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -0.7866572073373312,
+        1.08499998,
+        -4.946857030266207
+      ],
+      "material": "Left10",
+      "station": "T1.second",
+      "sector": 3,
+      "tool": "torch",
+      "point": "work",
+      "dwellStart": 30200,
+      "dwellEnd": 30259,
+      "dwellTicks": 60,
+      "error_m": 0.0005015933039897768,
+      "angle_error_deg": 0.011745095282633122
+    },
+    {
+      "request": "94",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 30044,
+      "tick": 31389,
+      "angle": 270.000004829673,
+      "fixture_point_world_m": [
+        -2.5568493778675805,
+        1.08499998,
+        -3.249598134701591
+      ],
+      "material": "Right09",
+      "station": "T1.unload",
+      "sector": 0,
+      "members": [
+        "Door09",
+        "Left09",
+        "Right09"
+      ]
+    },
+    {
+      "request": "95",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 31417,
+      "tick": 31560
+    },
+    {
+      "request": "96",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 31561,
+      "tick": 32276,
+      "material": "Door09",
+      "station": "C2.exit"
+    },
+    {
+      "request": "97",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 32277,
+      "tick": 32280,
+      "material": "Door09",
+      "station": "C2.exit",
+      "members": [
+        "Door09",
+        "Left09",
+        "Right09"
+      ]
+    },
+    {
+      "request": "98",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "started": 32281,
+      "tick": 32596,
+      "angle": 0,
+      "occupancy": [
+        null,
+        null,
+        null,
+        "Door10"
+      ]
+    },
+    {
+      "request": "99",
+      "device": "R3",
+      "behavior": "pick_and_place",
+      "started": 32598,
+      "tick": 33945,
+      "angle": 0,
+      "fixture_point_world_m": [
+        -2.537613240395355,
+        1.08499998,
+        -3.2817179
+      ],
+      "material": "Right10",
+      "station": "T1.unload",
+      "sector": 3,
+      "members": [
+        "Door10",
+        "Left10",
+        "Right10"
+      ]
+    },
+    {
+      "request": "100",
+      "device": "R3",
+      "behavior": "move_to_pose",
+      "started": 33973,
+      "tick": 34116
+    },
+    {
+      "request": "101",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 34117,
+      "tick": 34832,
+      "material": "Door10",
+      "station": "C2.exit"
+    },
+    {
+      "request": "102",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 34833,
+      "tick": 34836,
+      "material": "Door10",
+      "station": "C2.exit",
+      "members": [
+        "Door10",
+        "Left10",
+        "Right10"
+      ]
+    }
+  ]
+}

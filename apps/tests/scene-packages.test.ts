@@ -34,9 +34,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("scene packages", () => {
-  it("compiles all twelve from device and process, preserving honest blockers", () => {
-    expect(entries).toHaveLength(12);
+  it("publishes runnable workcells and model previews under their matching URLs", () => {
+    expect(entries.map((e) => e.id)).toEqual(Array.from({length:18},(_,i)=>"S"+String(i+1).padStart(2,"0")));
     for (const entry of entries) {
+      expect(entry.bundleUrl).toBe(`/scene/${entry.id}/.generated/scene.bundle.json`);
       const bundle = sceneBundleSchema.parse(
         JSON.parse(readFileSync("public" + entry.bundleUrl, "utf8")),
       );
@@ -46,22 +47,25 @@ describe("scene packages", () => {
       expect(bundle.executable).toBe(false);
       expect(bundle.blockers.length).toBeGreaterThan(0);
       const modules = sceneModules(bundle);
-      expect(modules.length).toBeGreaterThan(0);
+      if (bundle.runtime_profile === "model-preview") {
+        expect(modules).toHaveLength(0);
+        expect(bundle.blockers).toContainEqual({code:"PROCESS_NOT_CONFIGURED"});
+        expect(bundle.nodes.length).toBeGreaterThan(0);
+      } else expect(modules.length).toBeGreaterThan(0);
       expect(bundle.source_hashes["batch.json"]).toBeUndefined();
       expect(bundle.source_hashes["bindings.json"]).toBeUndefined();
     }
   });
-  it("lists prototypes and experimental assets, fetching a bundle only for an old index", async () => {
+  it("lists prototypes and machine tools, fetching a bundle only for an old index", async () => {
     serve();
     const loading = entries.find((e) => e.id === "S02")!;
     const assets = await fetchSceneAssets(loading);
     expect(assets).toContainEqual(expect.objectContaining({ id: "Pallet" }));
     expect(assets.some((asset) => asset.id === "P01")).toBe(false);
-    expect(entries.find((e) => e.id === "S08")?.assets).toContainEqual({
+    expect(entries.find((e) => e.id === "S05")?.assets).toContainEqual(expect.objectContaining({
       id: "MC1",
-      type: "processing_station",
-      name: "加工设备",
-    });
+      type: "machine_tool",
+    }));
     expect(fetch).not.toHaveBeenCalled();
     expect(await fetchSceneAssets({ ...loading, assets: undefined })).toEqual(
       assets,

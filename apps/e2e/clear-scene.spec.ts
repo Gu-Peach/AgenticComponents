@@ -35,9 +35,9 @@ test("replaces a scene only after a valid import and clears placed content while
   const initial = await exported(page);
   expect(initial.instances.length).toBeGreaterThan(0);
 
-  await importSceneFromLibrary(page, "S11");
+  await importSceneFromLibrary(page, "S08");
   const welding = scenes.getByRole("button", {
-    name: "S11：人工搬运与转台分度焊接 · 场景",
+    name: "S08：人工搬运与转台分度焊接 · 场景",
     exact: true,
   });
   await expect(welding).toBeVisible();
@@ -45,24 +45,24 @@ test("replaces a scene only after a valid import and clears placed content while
   expect(first.id).toBe(initial.id);
   expect(first.name).toBe(initial.name);
   expect(first.instances).toEqual([]);
-  expect(first.scenePackages?.map((scene) => scene.bundle.id)).toEqual(["S11"]);
+  expect(first.scenePackages?.map((scene) => scene.bundle.id)).toEqual(["S08"]);
   expect(first.connections ?? []).toEqual([]);
   expect(first.plc).toBe("");
   expect(first.definitions).toEqual(initial.definitions);
 
-  const brokenModel = /\/scene\/S07\/.*\.glb$/;
+  const brokenModel = /\/scene\/S06\/.*\.glb$/;
   await page.route(brokenModel, (route) =>
     route.fulfill({ status: 503, body: "Model temporarily unavailable" }),
   );
-  await importSceneFromLibrary(page, "S07");
+  await importSceneFromLibrary(page, "S06");
   await expect(scenes.getByRole("alert")).toContainText("场景资源读取失败");
   await expect(welding).toBeVisible();
   expect(await exported(page)).toEqual(first);
   await page.unroute(brokenModel);
 
-  await importSceneFromLibrary(page, "S07");
+  await importSceneFromLibrary(page, "S06");
   const warehouse = scenes.getByRole("button", {
-    name: "S07：四件分层入库后按订单出库 · 场景",
+    name: "S06：四件分层入库后按订单出库 · 场景",
     exact: true,
   });
   await expect(warehouse).toBeVisible();
@@ -70,7 +70,7 @@ test("replaces a scene only after a valid import and clears placed content while
   const second = await exported(page);
   expect(second.instances).toEqual([]);
   expect(second.scenePackages?.map((scene) => scene.bundle.id)).toEqual([
-    "S07",
+    "S06",
   ]);
 
   await warehouse.click();
@@ -89,10 +89,10 @@ test("replaces a scene only after a valid import and clears placed content while
   expect(empty.assets).toEqual(second.assets);
   await expect(clear).toBeDisabled();
 
-  await importSceneFromLibrary(page, "S11");
+  await importSceneFromLibrary(page, "S08");
   await expect(welding).toBeVisible();
   expect(
     (await exported(page)).scenePackages?.map((scene) => scene.bundle.id),
-  ).toEqual(["S11"]);
+  ).toEqual(["S08"]);
   expect(errors).toEqual([]);
 });

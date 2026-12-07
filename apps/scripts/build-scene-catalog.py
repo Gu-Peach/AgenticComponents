@@ -151,9 +151,28 @@ def build(root, scene=None, output=None):
         if scene is not None and folder.name!=scene:continue
         manifest=read(folder/'scene.json');model=confined(folder,manifest['model'])
         if digest(model)!=manifest['model_sha256']:raise ValueError('Scene model hash changed: '+folder.name)
+        if manifest.get('registration')=='model_only':
+            if manifest['id']!=folder.name:raise ValueError('Model preview identity differs from directory')
+            if manifest.get('devices')!=[] or 'process' in manifest:raise ValueError('Model previews require an empty device list and no process')
+            with model.open('rb') as stream:
+                header=stream.read(20)
+                if header[:4]!=b'glTF' or header[16:20]!=b'JSON':raise ValueError('Invalid GLB preview')
+                nodes=json.loads(stream.read(struct.unpack_from('<I',header,12)[0]))['nodes']
+            inventory=[{'index':i,'name':n.get('name',''),'children':n.get('children',[]),'mesh':n.get('mesh')} for i,n in enumerate(nodes)]
+            bundle={'schema_version':'scene-bundle/0.1','id':folder.name,'name':manifest['name'],
+                    'model_url':'/scene/'+folder.name+'/'+quote(manifest['model'],safe='/'),'model_sha256':manifest['model_sha256'],
+                    'source_hashes':{'scene.json':digest(folder/'scene.json')},'runtime_profile':'model-preview',
+                    'process':{'language':'ac-declarative/0.4','scene_id':folder.name,'task':{},
+                               'body':{'id':'preview','kind':'fail','code':'PROCESS_NOT_CONFIGURED'}},
+                    'devices':[],'calls':[],'nodes':inventory,'executable':False,'blockers':[{'code':'PROCESS_NOT_CONFIGURED'}]}
+            target=output/folder.name/'.generated/scene.bundle.json';write_generated(target,bundle)
+            entries.append({'id':folder.name,'name':manifest['name'],'bundleUrl':'/scene/'+folder.name+'/.generated/scene.bundle.json',
+                            'bundleSha256':digest(target),'deviceCount':0,'assets':[],'nodeCount':len(nodes),'blockerCount':1})
+            continue
         source=confined(folder,manifest['process']);ir=SceneParser(source.read_text(encoding='utf-8'),manifest['process']).compile()
-        if ir['scene_id']!=manifest['id']:raise ValueError('Scene identity mismatch')
         goal=read(confined(folder,manifest['goal']))
+        if not (folder.name == manifest['id'] == ir['scene_id'] == goal['scene_id']):
+            raise ValueError('Scene directory, manifest, process and goal must agree: '+folder.name)
         materials=[j['material'] for j in ir['task']['jobs']]+[j['material'] for p in ir['task']['pallets'] for j in p['items']]
         raw=model.read_bytes();length,kind=struct.unpack_from('<II',raw,12)
         if raw[:4]!=b'glTF' or kind!=0x4e4f534a:raise ValueError('Invalid GLB')
@@ -227,7 +246,8 @@ def build(root, scene=None, output=None):
         if 'connections' in manifest:bundle['connections']=manifest['connections']
         if 'prefab_request' in ir['task']:
             carrier_template=devices[ir['task']['prefab_request']['carrier_template']]
-            if carrier_template['prefab']['kind']=='empty_carrier' or manifest.get('runtime_profile') in ('pallet-machining@1','layered-unloading@1'):
+            if (carrier_template['prefab']['kind']=='empty_carrier' or manifest.get('runtime_profile') in ('pallet-machining@1','layered-unloading@1')
+                    or any(e['kind']=='stationary_loaded_bin' for e in bundle['environment'])):
                 bundle['initial']=manifest['initial']
         if 'coordinate_system' in manifest:bundle['coordinate_system']=manifest['coordinate_system']
         if 'runtime_profile' in manifest:bundle['runtime_profile']=manifest['runtime_profile']

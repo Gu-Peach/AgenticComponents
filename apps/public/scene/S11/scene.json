@@ -1,38 +1,198 @@
 {
+  "schema_version": "scene-package/0.2",
   "id": "S11",
-  "model": "Robot Welding cell/Robot Welding cell.glb",
-  "model_sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11",
+  "name": "S11：四工位转台车门装配与加工",
+  "model": "Door assembly/Door assembly.glb",
+  "model_sha256": "fbbe621921d85feeaec59bc75da3d14a73f0a95ef77c478aea439ffcf57a2a4f",
   "process": "process.py",
   "goal": "task-spec.json",
-  "schema_version": "scene-package/0.2",
-  "name": "S11：人工搬运与转台分度焊接",
-  "runtime_profile": "human-indexed-processing@1",
-  "devices": [
-    "device/H1.json",
-    "device/T1.json",
-    "device/R1.json",
-    "device/F1.json",
-    "device/Workpiece.json"
-  ],
+  "runtime_profile": "indexed-assembly-pipeline@1",
   "coordinate_system": {
     "frame": "scene_world_m",
     "length_unit": "m",
     "up_axis": "Y"
   },
+  "devices": [
+    "device/H1.json",
+    "device/R1.json",
+    "device/R2.json",
+    "device/R3.json",
+    "device/T1.json",
+    "device/C1.json",
+    "device/C2.json",
+    "device/Door01.json",
+    "device/Left01.json",
+    "device/Right01.json",
+    "device/Door02.json",
+    "device/Left02.json",
+    "device/Right02.json",
+    "device/Door03.json",
+    "device/Left03.json",
+    "device/Right03.json",
+    "device/Door04.json",
+    "device/Left04.json",
+    "device/Right04.json",
+    "device/Door05.json",
+    "device/Left05.json",
+    "device/Right05.json",
+    "device/Door06.json",
+    "device/Left06.json",
+    "device/Right06.json",
+    "device/Door07.json",
+    "device/Left07.json",
+    "device/Right07.json",
+    "device/Door08.json",
+    "device/Left08.json",
+    "device/Right08.json",
+    "device/Door09.json",
+    "device/Left09.json",
+    "device/Right09.json",
+    "device/Door10.json",
+    "device/Left10.json",
+    "device/Right10.json",
+    "device/DoorRack.json",
+    "device/BraceRack.json"
+  ],
   "environment": [
     {
-      "kind": "finite_material_supply",
-      "source_device": "F1",
-      "target": "F1.work",
-      "material_template": "Workpiece",
-      "implementation_status": "candidate_simulation"
-    },
-    {
-      "kind": "material_takeaway",
-      "sources": [
-        "F1.work"
+      "kind": "indexed_assembly_pipeline",
+      "human": "H1",
+      "table": "T1",
+      "stations": [
+        "T1.load",
+        "T1.first",
+        "T1.second",
+        "T1.unload"
       ],
-      "implementation_status": "candidate_simulation"
+      "groups": [
+        {
+          "root": "Door01",
+          "parts": [
+            "Door01",
+            "Left01",
+            "Right01"
+          ]
+        },
+        {
+          "root": "Door02",
+          "parts": [
+            "Door02",
+            "Left02",
+            "Right02"
+          ]
+        },
+        {
+          "root": "Door03",
+          "parts": [
+            "Door03",
+            "Left03",
+            "Right03"
+          ]
+        },
+        {
+          "root": "Door04",
+          "parts": [
+            "Door04",
+            "Left04",
+            "Right04"
+          ]
+        },
+        {
+          "root": "Door05",
+          "parts": [
+            "Door05",
+            "Left05",
+            "Right05"
+          ]
+        },
+        {
+          "root": "Door06",
+          "parts": [
+            "Door06",
+            "Left06",
+            "Right06"
+          ]
+        },
+        {
+          "root": "Door07",
+          "parts": [
+            "Door07",
+            "Left07",
+            "Right07"
+          ]
+        },
+        {
+          "root": "Door08",
+          "parts": [
+            "Door08",
+            "Left08",
+            "Right08"
+          ]
+        },
+        {
+          "root": "Door09",
+          "parts": [
+            "Door09",
+            "Left09",
+            "Right09"
+          ]
+        },
+        {
+          "root": "Door10",
+          "parts": [
+            "Door10",
+            "Left10",
+            "Right10"
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "robot": "R1",
+          "station": "T1.first",
+          "part": 0,
+          "tool": "torch",
+          "point": "work"
+        },
+        {
+          "robot": "R2",
+          "station": "T1.second",
+          "part": 1,
+          "tool": "torch",
+          "point": "work"
+        }
+      ],
+      "unloader": "R3",
+      "placement": "C1.place",
+      "exit": "C2.exit"
     }
-  ]
+  ],
+  "drive_groups": {
+    "outfeed": {
+      "members": [
+        "C1",
+        "C2"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  },
+  "connections": [
+    {
+      "id": "C1-C2",
+      "a": {
+        "instanceId": "C1",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C2",
+        "interfaceId": "end_negative_x"
+      }
+    }
+  ],
+  "source_model": {
+    "original_filename": "Door assembly.glb",
+    "sha256": "515dd16d2c334498bd2a59253956d32788795fcab25768e5c7ffe7f3d87f994a",
+    "preparation": "prepare-door-model.py"
+  }
 }

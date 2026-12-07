@@ -17,8 +17,12 @@ export class DeviceRequestLatch {
     private scene: string,
     private run: string,
     private device: string,
-    private trigger: string,
+    private trigger: string | ((r: ActionRequest) => string),
   ) {}
+
+  triggerPort(request = this.active) {
+    return typeof this.trigger === "string" ? this.trigger : request && this.trigger(request);
+  }
 
   check(request: ActionRequest, frame: Readonly<SceneSignalFrame>) {
     const id = Number(request.requestId);
@@ -50,7 +54,7 @@ export class DeviceRequestLatch {
     if (frame.runId !== this.run)
       throw new Error("Foreign device signal frame");
     const command =
-      frame.samples[this.scene + "/" + this.device + "/" + this.trigger];
+      frame.samples[this.scene + "/" + this.device + "/" + this.triggerPort()];
     if (command?.quality === "good" && command.value === false)
       this.accepted = false;
   }
@@ -82,7 +86,7 @@ export class DeviceRequestLatch {
       return [];
     return [
       {
-        key: this.scene + "/" + this.device + "/" + this.trigger,
+        key: this.scene + "/" + this.device + "/" + this.triggerPort(),
         writer: "process",
         runId: this.run,
         value: false,

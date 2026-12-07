@@ -1,5 +1,5 @@
 # C1 直立输送；R1 抓瓶头并交给抓瓶底的 R2；C2 倒置输送。
-with process('S04', version='ac-declarative/0.4', devices='./device', task=production(jobs=[
+with process('S03', version='ac-declarative/0.4', devices='./device', task=production(jobs=[
     {'id': 'J01', 'material': 'M01', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},
     {'id': 'J02', 'material': 'M02', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},
     {'id': 'J03', 'material': 'M03', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},

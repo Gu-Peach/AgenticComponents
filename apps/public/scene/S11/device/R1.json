@@ -4,38 +4,18 @@
   "contract_ref": "../contracts/robot_arm.json",
   "node_binding": {
     "status": "bound",
-    "node": "robot(ARC-2000i)",
-    "model_sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11"
-  },
-  "parameters": {
-    "ik_position_tolerance_m": 0.004
-  },
-  "locations": {
-    "R1.home": {
-      "node": "Link2_00In",
-      "frame": "flange_pose_scene_world_m",
-      "reference": "robot_rest_pose",
-      "status": "candidate_rest_pose"
-    }
+    "node": "KR_16L8-3_arc_HW_09Mn",
+    "model_sha256": "fbbe621921d85feeaec59bc75da3d14a73f0a95ef77c478aea439ffcf57a2a4f"
   },
   "model": {
     "calibration": {
       "status": "pending",
-      "source": "六个轴依 ARC-2000i 的几何枢轴与腕部串联关系取候选关节局部轴；焊枪尖取实测工具末端节点。"
+      "source": "从本场 KUKA 六轴枢轴、静止姿态及末端工具测量，采用候选无界关节。"
     },
     "urdf": {
       "joints": [
         {
-          "nodeName": "Axis1_009n",
-          "axis": [
-            0,
-            1,
-            0
-          ],
-          "limit": null
-        },
-        {
-          "nodeName": "Axis2_00An",
+          "nodeName": "A1_09On",
           "axis": [
             0,
             0,
@@ -44,7 +24,25 @@
           "limit": null
         },
         {
-          "nodeName": "Axis3_00Bn",
+          "nodeName": "A2_09Pn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A3_09Qn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A4_09Rn",
           "axis": [
             0,
             0,
@@ -53,41 +51,32 @@
           "limit": null
         },
         {
-          "nodeName": "Axis4_00Cn",
+          "nodeName": "A5_09Sn",
           "axis": [
             0,
-            1,
-            0
+            0,
+            1
           ],
           "limit": null
         },
         {
-          "nodeName": "Axis5_00Dn",
+          "nodeName": "A6_09Tn",
           "axis": [
             0,
-            1,
-            0
-          ],
-          "limit": null
-        },
-        {
-          "nodeName": "Axis6_00En",
-          "axis": [
             0,
-            1,
-            0
+            1
           ],
           "limit": null
         }
       ]
     },
     "tooling": {
-      "flange_node_name": "mountplate_00Fn",
+      "flange_node_name": "mountplate_09Un",
       "tcp_local_frame": {
         "position": [
-          0,
-          0,
-          0
+          0.011317,
+          -2.34e-06,
+          0.3720303
         ],
         "rotation_quaternion": [
           0,
@@ -97,18 +86,11 @@
         ]
       },
       "simulation_tool": true,
-      "tcp_node_name": "Link2_00In",
       "approach_axis_local": [
-        0,
-        1,
-        0
-      ],
-      "process_interface": {
-        "id": "torch",
-        "frame": "tcp_local_m",
-        "recipe": "welding",
-        "match": "opposed_surface_normal"
-      }
+        0.6697524,
+        4e-08,
+        0.74258449
+      ]
     },
     "gripper": {
       "type": "virtual_fixed_grasp",
@@ -123,5 +105,27 @@
       "constraint_tolerance_m": 0.015,
       "orientation_policy": "spherical_virtual_capture"
     }
+  },
+  "locations": {
+    "R1.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        1.46366751,
+        1.51380907,
+        -2.19467549
+      ],
+      "rotation_quaternion": [
+        -0.13094984,
+        0.73794328,
+        -0.45652158,
+        -0.47945792
+      ],
+      "reference": "robot_rest_pose"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.003,
+    "process_time_s": 1.0,
+    "lift_height": 0.12
   }
 }

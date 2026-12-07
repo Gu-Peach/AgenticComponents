@@ -17,7 +17,7 @@ import {
 } from "react";
 import { Canvas, useThree, useFrame } from "@react-three/fiber";
 import { OrbitControls, GizmoHelper, GizmoViewport } from "@react-three/drei";
-import { Box3, Group, Vector3 } from "three";
+import { Box3, Fog, Group, PerspectiveCamera, Vector3 } from "three";
 import type { ComponentRef } from "react";
 type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
 import { InterfaceMarkers } from "./InterfaceMarkers";
@@ -138,6 +138,7 @@ function Device({
 function CameraRig({ token }: { token: number }) {
   const controls = useRef<OrbitControlsImpl>(null);
   const camera = useThree((s) => s.camera);
+  const scene = useThree((s) => s.scene);
   const lastToken = useRef(token);
   useEffect(() => {
     if (token === lastToken.current) return;
@@ -145,20 +146,53 @@ function CameraRig({ token }: { token: number }) {
     const id = useWorkspace.getState().selectedId;
     const root = id ? sceneObjects.node(id, "$root") : null;
     if (!controls.current) return;
-    const center = root
-      ? new Box3().setFromObject(root).getCenter(new Vector3())
+    const bounds = root && new Box3().setFromObject(root);
+    const usable =
+      bounds &&
+      !bounds.isEmpty() &&
+      [...bounds.min.toArray(), ...bounds.max.toArray()].every(Number.isFinite);
+    const center = usable
+      ? bounds.getCenter(new Vector3())
       : new Vector3(0, 0.4, 0);
-    const size = root
-      ? new Box3().setFromObject(root).getSize(new Vector3()).length()
-      : 8;
-    camera.position.copy(
-      center
-        .clone()
-        .add(new Vector3(1, 0.8, 1.2).multiplyScalar(Math.max(size, 2))),
-    );
+    const direction = new Vector3(1, 0.8, 1.2).normalize();
+    let distance = 14;
+    if (
+      usable &&
+      camera instanceof PerspectiveCamera &&
+      Number.isFinite(camera.aspect) &&
+      camera.aspect > 0
+    ) {
+      const right = new Vector3()
+        .crossVectors(camera.up, direction)
+        .normalize();
+      const up = new Vector3().crossVectors(direction, right);
+      const tanY = Math.tan((camera.getEffectiveFOV() * Math.PI) / 360);
+      const tanX = tanY * camera.aspect;
+      distance = 2;
+      for (const x of [bounds.min.x, bounds.max.x])
+        for (const y of [bounds.min.y, bounds.max.y])
+          for (const z of [bounds.min.z, bounds.max.z]) {
+            const corner = new Vector3(x, y, z).sub(center);
+            distance = Math.max(
+              distance,
+              corner.dot(direction) +
+                1.12 *
+                  Math.max(
+                    Math.abs(corner.dot(right)) / tanX,
+                    Math.abs(corner.dot(up)) / tanY,
+                  ),
+            );
+          }
+    }
+    controls.current.maxDistance = Math.max(45, distance * 1.5);
+    camera.position.copy(center).addScaledVector(direction, distance);
+    if (scene.fog instanceof Fog) {
+      scene.fog.near = Math.max(20, distance);
+      scene.fog.far = Math.max(55, distance * 2.5);
+    }
     controls.current.target.copy(center);
     controls.current.update();
-  }, [token, camera]);
+  }, [token, camera, scene]);
   return (
     <OrbitControls
       ref={controls}

@@ -44,6 +44,40 @@ def generated_signals(instance,contract):
     return {p['port_id']:{'logical_signal':instance+'/'+p['port_id'],'direction':p['direction'],'plc_type':p['plc_type'],
                          'unit':p.get('unit','1'),'retention':p['retention']} for p in contract.get('signal_ports',[])}
 
+def bind_material_process_points(contract, instance):
+    """Project the authored local points into the existing grasp and tool interfaces."""
+    specific = contract['type_specific_contract']
+    points = specific['process_points']
+    frames = points.get('frames') if isinstance(points, dict) else None
+    if (not isinstance(frames, dict) or set(frames) != {'mate', 'grip'}
+            or points.get('frame_source') != 'material_local_m'):
+        raise ValueError('Material process points require local mate and grip frames: ' + instance)
+    for frame in frames.values():
+        for key in ('position_m', 'approach_axis'):
+            values = frame.get(key) if isinstance(frame, dict) else None
+            if (not isinstance(values, list) or len(values) != 3
+                    or not all(type(v) in (int, float) and math.isfinite(v) for v in values)):
+                raise ValueError('Invalid material process point: ' + instance)
+        if abs(math.hypot(*frame['approach_axis']) - 1) > 1e-6:
+            raise ValueError('Invalid process point axis: ' + instance)
+    specific['grasping'] = {
+        **specific.get('grasping', {}), 'frame_source': 'material_local_m',
+        'preferred_grasp': 'grip', 'frames': {'grip': copy.deepcopy(frames['grip'])},
+    }
+    for port in contract['interfaces']:
+        if 'process_point_ref' not in port:
+            continue
+        point = frames.get(port['process_point_ref'])
+        if point is None:
+            raise ValueError('Unknown interface process point on ' + instance)
+        forward = [-v for v in point['approach_axis']]
+        # These axial points do not prescribe roll. Complete an orthonormal interface frame.
+        basis = min(([0, 1, 0], [1, 0, 0], [0, 0, 1]), key=lambda v: abs(sum(a*b for a,b in zip(v, forward))))
+        projection = sum(a*b for a,b in zip(basis, forward))
+        up = [v-projection*f for v,f in zip(basis, forward)]
+        port['local_frame'] = {'position': point['position_m'], 'forward': forward, 'up': [v/math.hypot(*up) for v in up]}
+        port.pop('local_frame_pending', None)
+
 def load_scene_devices(folder,manifest,gltf,published=None):
     folder=Path(folder).resolve();geometry=SceneGeometry(gltf);devices={};inputs={}
     def path(value,base=folder):
@@ -107,11 +141,19 @@ def load_scene_devices(folder,manifest,gltf,published=None):
                 contract['type_specific_contract']=derive_robot(model,geometry,root_index,specific)
                 contract['type_specific_contract']['calibration']['asset_sha256']=manifest['model_sha256']
             else:specific.update(copy.deepcopy(model))
+            if 'process_points' in specific:
+                bind_material_process_points(contract, instance)
         for location,record in device['locations'].items():
             record.setdefault('owner',instance)
+            if 'mesh_center_node' in record and 'node' in record:
+                raise ValueError('Ambiguous scene location marker: '+location)
             if 'node' in record:
                 index=geometry.resolve(record.pop('node'));matrix=geometry.world(index)
                 record.update(position=matrix[12:15],rotation_quaternion=quaternion(matrix))
+            if 'mesh_center_node' in record:
+                bounds=geometry.bounds(geometry.meshes([geometry.resolve(record['mesh_center_node'])]))
+                if not bounds or record['frame']!='scene_world_m':raise ValueError('Invalid location marker: '+location)
+                record['position']=[(lo+hi)/2 for lo,hi in zip(bounds['min'],bounds['max'])]
         if authored.get('asset_kind')=='carrier_prefab' and authored['prefab']['kind'] not in ('loaded_carrier','empty_carrier'):
             raise ValueError('Unknown carrier prefab kind')
         if authored.get('asset_kind')=='carrier_prefab' and authored['prefab']['kind']=='loaded_carrier':

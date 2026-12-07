@@ -14,7 +14,7 @@ class SceneCompiler(unittest.TestCase):
     def test_generated_catalog_skips_unchanged_output(self):
         with TemporaryDirectory() as temp:
             out = Path(temp)/'.generated'/'scene.bundle.json'
-            data = {'id': 'S10', 'name': '码垛'}
+            data = {'id': 'S07', 'name': '码垛'}
             compiler.write(out, data)
             expected = out.read_bytes()
             with patch.object(Path, 'replace', side_effect=AssertionError('unexpected write')):
@@ -28,7 +28,7 @@ class SceneCompiler(unittest.TestCase):
             expected = out.read_bytes()
             with patch.object(Path, 'replace', side_effect=OSError('file unavailable')):
                 with self.assertRaisesRegex(OSError, 'file unavailable'):
-                    compiler.write_generated(out, {'version': 1, 'entries': [{'id': 'S10'}]})
+                    compiler.write_generated(out, {'version': 1, 'entries': [{'id': 'S07'}]})
             self.assertEqual(out.read_bytes(), expected)
             self.assertEqual(list(out.parent.iterdir()), [out])
 
@@ -68,12 +68,18 @@ class SceneCompiler(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Duplicate carrier slot'):
             expand(source)
 
-    def test_twelve_compile_without_legacy_inputs(self):
+    def test_all_published_scenes_compile_without_legacy_inputs(self):
         for p in sorted((APPS/'public/scene').glob('S[0-9][0-9]')):
+            if compiler.read(p/'scene.json').get('registration')=='model_only':
+                with self.subTest(scene=p.name):
+                    bundle=compiler.read(p/'.generated/scene.bundle.json')
+                    self.assertEqual(bundle['runtime_profile'],'model-preview')
+                    self.assertFalse(bundle['calls'])
+                continue
             with self.subTest(scene=p.name):validate_inputs(*self.scene(p.name))
 
     def test_table_index_uses_model_stations_and_dsl_setpoint(self):
-        ir, devices, goal = self.scene('S11')
+        ir, devices, goal = self.scene('S08')
         action = next(n for n in compiler.walk(ir['body']) if n.get('id') == 'index_to_robot')
         target = action['arguments']['angleTag']['args'][0]
         target['value'] = 90
@@ -84,7 +90,7 @@ class SceneCompiler(unittest.TestCase):
         validate_inputs(ir, devices, goal)
 
     def test_bottle_handoff_binds_two_material_frames_and_distinct_robots(self):
-        ir, devices, goal = self.scene('S04')
+        ir, devices, goal = self.scene('S03')
         validate_inputs(ir, devices, goal)
         handoff = next(n for n in compiler.walk(ir['body']) if n.get('id') == 'head_to_tail_handoff')
         fields = handoff['payload']['kwargs']
@@ -104,7 +110,7 @@ class SceneCompiler(unittest.TestCase):
                     fields[field] = saved
 
     def test_optional_robot_grip_resolves_the_material_port_in_ordinary_loading(self):
-        for scene, step in [('S02','place_lower'),('S06','load_machine')]:
+        for scene, step in [('S02','place_lower'),('S05','load_machine')]:
             with self.subTest(scene=scene):
                 ir,devices,goal=self.scene(scene)
                 node=next(n for n in compiler.walk(ir['body']) if n.get('id')==step)
@@ -121,8 +127,8 @@ class SceneCompiler(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'Payload fields differ'):
                     validate_inputs(ir,devices,goal)
 
-    def test_s04_material_orientation_is_defined_on_the_second_belt(self):
-        ir, devices, _ = self.scene('S04')
+    def test_s03_material_orientation_is_defined_on_the_second_belt(self):
+        ir, devices, _ = self.scene('S03')
         self.assertEqual(ir['task']['material_count'], 4)
         self.assertEqual(devices['R1']['node_binding']['root']['name'], 'robot(UR10)(2)')
         self.assertEqual(devices['R2']['node_binding']['root']['name'], 'robot(UR10)(1)(center)')
@@ -141,7 +147,7 @@ class SceneCompiler(unittest.TestCase):
         self.assertTrue(devices['C2']['contract']['type_specific_contract']['transport_pose']['verify_throughout'])
 
     def test_canonical_handoff_requires_an_explicit_supported_start_and_receiver(self):
-        ir,devices,goal=self.scene('S04')
+        ir,devices,goal=self.scene('S03')
         calls=[n for n in compiler.walk(ir['body']) if n.get('kind')=='invoke' and
                n.get('behavior') in ('pick_and_handoff','place_held_material')]
         self.assertEqual(len(calls),2)
@@ -179,7 +185,15 @@ class SceneCompiler(unittest.TestCase):
         with self.assertRaises(ValueError):validate_inputs(ir,devices,goal)
 
     def test_recipe_must_belong_to_device(self):
-        ir,devices,goal=self.scene('S08');devices['MC1']['recipes']={}
-        with self.assertRaises(ValueError):validate_inputs(ir,devices,goal)
+        ir,devices,goal=self.scene('S05')
+        machine=devices['MC1']
+        action=next(n for n in compiler.walk(ir['body']) if n.get('behavior')=='machine_material')
+        behavior=next(b for b in machine['contract']['transport_behaviors'] if b['behavior_id']=='machine_material')
+        behavior['arguments_schema']['recipe']={'type':'recipe_ref','required':True}
+        action['arguments']['recipe']={'kind':'literal','value':'finish'}
+        machine['recipes']={'finish':{}}
+        validate_inputs(ir,devices,goal)
+        machine['recipes'].clear()
+        with self.assertRaisesRegex(ValueError,'Unknown device recipe'):validate_inputs(ir,devices,goal)
 
 if __name__=='__main__':unittest.main()

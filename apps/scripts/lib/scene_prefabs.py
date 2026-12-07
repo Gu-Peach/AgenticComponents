@@ -16,11 +16,25 @@ def expand_prefabs(ir, authored):
     if request is None:
         devices=dict(authored)
         prototypes=set()
+        ordered_parts = {(j.get('prototype'), j['material']) for j in ir['task'].get('jobs', [])}
         for ordinal,job in enumerate(ir['task'].get('jobs',[]),1):
             if 'prototype' not in job:continue
             template=authored.get(job['prototype']);id=job['material']
             if not template or template.get('asset_kind')!='material_prefab' or id in devices:raise ValueError('Invalid finite material prototype')
             item=copy.deepcopy(template);item.update(instance_id=id,asset_kind='runtime_material',prototype_ref=job['prototype'])
+            if 'assembly_members' in job:
+                mapping = job['assembly_members']
+                spec = item['contract']['type_specific_contract'].get('assembly')
+                if not isinstance(mapping, dict) or not spec or mapping.get(job['prototype']) != id:
+                    raise ValueError('Invalid assembly prototype binding: ' + id)
+                expected = {job['prototype'], *(m['material'] for m in spec['members'])}
+                if set(mapping) != expected or any((role, part) not in ordered_parts for role, part in mapping.items()):
+                    raise ValueError('Assembly member differs from its ordered prototype: ' + id)
+                for member in spec['members']:
+                    member['material'] = mapping[member['material']]
+                    if 'match' in member:
+                        match = member['match']
+                        match['other_material'] = mapping[match['other_material']]
             item['creation_policy']='clone_on_admission' if job['prototype'] in prototypes else 'adopt_existing_glb'
             item['node_binding']['status']='prototype' if job['prototype'] in prototypes else 'bound'
             item['subject_id']=ordinal
@@ -138,7 +152,10 @@ def expand_empty_carriers(ir, authored, template, count, quantities=None):
             prototype = authored.get(slot['material_template'])
             if not prototype or prototype.get('asset_kind') != 'material_prefab':
                 raise ValueError('Unknown loading material prototype')
-            feeder = authored.get(slot['source_device'])
+            sources = slot.get('source_devices')
+            if sources is not None and (not isinstance(sources, list) or not sources or not all(isinstance(s,str) for s in sources)):
+                raise ValueError('Alternating sources must declare an ordered list of device IDs')
+            feeder = authored.get(sources[(number-1) % len(sources)] if sources else slot['source_device'])
             if not feeder or feeder['contract']['device_type']!='material_source_station' or feeder['parameters']['product_spec']!=prototype['instance_id']:
                 raise ValueError('Invalid material supply binding')
             identity = f'M{number:02d}_{ordinal:02d}'

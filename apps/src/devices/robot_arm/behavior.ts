@@ -104,7 +104,7 @@ export class GraspService {
       materialId !== s.materialInstanceId ||
       !s.materialBodyId ||
       !s.materialMass ||
-      s.materialMass > s.maxPayload
+      (this.physics.bodyMass?.(s.materialBodyId) ?? s.materialMass) > s.maxPayload
     )
       throw new Error("抓取身份或载荷不合法");
     if (this.holding) throw new Error("夹具已经持有物料");
@@ -908,6 +908,7 @@ export class RobotSceneAdapter implements DeviceActionPort {
         return this.physics.readBody!(action.scene.materialBodyId);
       },
       hasSupport: (b, s) => this.physics.hasSupport(b, s),
+      bodyMass: this.physics.bodyMass?.bind(this.physics),
       readBody: (id) => this.physics.readBody!(id),
       moveTool: (id, p, dt) => this.physics.moveTool!(id, p, dt),
       createGrasp: (id, t, m) => this.physics.createGrasp!(id, t, m),
@@ -1211,7 +1212,7 @@ export class HandoffArm {
           .multiply(home),
       );
   }
-  solve(position: Vector3, rotation: Quaternion, seed = this.q) {
+  solve(position: Vector3, rotation: Quaternion, seed = this.q): number[] | undefined {
     const solver = new DampedPoseIK(this.fk, rotation);
     const direct = solver.solve(position, seed);
     if (
@@ -1752,12 +1753,23 @@ export function pickPlaceSteps(
 }
 
 type PickStart =
-  | { kind: "pick"; frame: string; sourceReady(): boolean }
+  | { kind: "pick"; frame: string; sourceReady(): boolean; withdrawAxis?: Vec3 }
   | { kind: "held"; frame: string };
 
 type PlaceTarget =
   | {
       kind: "support";
+      pose: BodyPose;
+      /** Minimum height of the carried body's centre during the horizontal transfer. */
+      travelHeight?: number;
+      receiverReady?(): boolean;
+      placed(): boolean;
+      commit(tick: number): void;
+    }
+  | {
+      kind: "fixture";
+      bodyId: string;
+      outward: Vec3;
       pose: BodyPose;
       placed(): boolean;
       commit(tick: number): void;
@@ -1916,7 +1928,7 @@ export class PickPlaceMotion {
     const load = this.body(material);
     if (
       !this.physics.isBodyActive!(load.id) ||
-      load.mass! > arm.scene.maxPayload
+      (this.physics.bodyMass?.(load.id) ?? load.mass!) > arm.scene.maxPayload
     )
       throw new Error("抓取身份或载荷不合法");
 
@@ -1949,15 +1961,17 @@ export class PickPlaceMotion {
         },
       });
     }
-    if (target.kind === "support") {
-      stages.push(...this.placeOnSupport(arm, material, target));
+    if (target.kind !== "gripper") {
+      stages.push(...this.placeAtReceiver(
+        arm, material, target, start.kind === "pick" ? start.withdrawAxis : undefined,
+      ));
       return this.job([arm], stages);
     }
     if (
       target.receiver === arm ||
       target.receiver.held ||
       target.receiver.holding ||
-      load.mass! > target.receiver.scene.maxPayload
+      (this.physics.bodyMass?.(load.id) ?? load.mass!) > target.receiver.scene.maxPayload
     )
       throw new Error("接收夹具不可用或工件超出载荷");
     stages.push(...this.deliverToGripper(arm, material, start.frame, target));
@@ -2047,26 +2061,42 @@ export class PickPlaceMotion {
     ];
   }
 
-  private placeOnSupport(
+  private placeAtReceiver(
     arm: HandoffArm,
     material: string,
-    target: Extract<PlaceTarget, { kind: "support" }>,
+    target: Extract<PlaceTarget, { kind: "support" | "fixture" }>,
+    withdrawAxis?: Vec3,
   ): MotionStage[] {
-    const release = this.raised(target.pose, 0.001);
+    const release = target.kind === "fixture" ? target.pose : this.raised(target.pose, 0.001);
+    const up = new Vector3(0, 1, 0);
+    const outward = target.kind === "fixture" ? new Vector3(...target.outward) : up;
+    const offset = (pose: BodyPose, axis: Vector3, distance: number): BodyPose => ({
+      ...pose, position: new Vector3(...pose.position).addScaledVector(axis, distance).toArray(),
+    });
+    const travel = () => {
+      const lift = offset(this.materialPose(material), withdrawAxis ? new Vector3(...withdrawAxis) : up, 0.12);
+      const approach = offset(target.pose, outward, 0.17);
+      if (target.kind === "support" && target.travelHeight !== undefined) {
+        const height = Math.max(lift.position[1], approach.position[1], target.travelHeight);
+        lift.position[1] = approach.position[1] = height;
+      }
+      return [lift, approach];
+    };
+    const waitForReceiver = target.kind === "support" ? target.receiverReady : undefined;
     const path = () =>
       this.carriedPath(
         arm,
         material,
-        [
-          this.raised(this.materialPose(material), 0.12),
-          this.raised(target.pose, 0.17),
-          release,
-        ],
+        waitForReceiver ? [release] : [...travel(), release],
         "移动到放置目标",
       );
-    const preparedPath = arm.holding ? path() : undefined;
+    const preparedPath = arm.holding && !waitForReceiver ? path() : undefined;
     let stable = 0;
     return [
+      ...(waitForReceiver ? [{
+        enter: () => arm.start(this.carriedPath(arm, material, travel(), "退出夹具并接近接收位")),
+        ready: () => arm.stopped && waitForReceiver(),
+      }] : []),
       {
         enter: () => arm.start(preparedPath ?? path()),
         ready: () => arm.stopped && settled(this.materialPose(material)),
@@ -2082,7 +2112,9 @@ export class PickPlaceMotion {
               Math.PI / 90
           )
             throw new Error("工件未达到释放位姿");
-          this.physics.removeGrasp!(arm.graspId);
+          if (target.kind === "fixture")
+            this.physics.bindLoad!(target.bodyId, this.body(material).id, arm.graspId);
+          else this.physics.removeGrasp!(arm.graspId);
           arm.clear();
         },
       },
@@ -2099,9 +2131,9 @@ export class PickPlaceMotion {
           const pose = arm.pose;
           arm.start([
             arm.target(
-              new Vector3(...pose.position).add(new Vector3(0, 0.09, 0)),
+              new Vector3(...pose.position).addScaledVector(outward, 0.09),
               new Quaternion(...pose.rotation),
-              "释放后抬升",
+              "释放后退出接收位",
             ),
           ]);
         },
@@ -2140,7 +2172,7 @@ export function createJobDriver(
   plan: (r: ActionRequest) => WarehouseJob,
   stopped: () => boolean,
   holding: () => boolean,
-  trigger: string,
+  trigger: string | ((r: ActionRequest) => string),
   onSucceeded?: (request: ActionRequest) => void,
 ) {
   return new WarehouseActionAdapter(

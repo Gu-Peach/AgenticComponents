@@ -11,6 +11,8 @@ export async function prepareScenePackage(
   mode: "run" | "validation",
   signal: AbortSignal,
 ) {
+  if (scene.bundle.runtime_profile === "model-preview")
+    throw new Error("此场景已登记三维模型，工艺及设备绑定待配置。");
   const response = await fetch(
     `/scene/${scene.bundle.id}/.generated/scene.bundle.json`,
     { signal, cache: "no-store" },

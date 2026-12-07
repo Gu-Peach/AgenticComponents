@@ -46,7 +46,7 @@ describe("workpiece carrying profiles", () => {
   it.each([
     ["S01", 12],
     ["S02", 25],
-    ["S06", 9],
+    ["S05", 9],
   ] as const)(
     "uses the same measured carrier slots for legacy and canonical %s instances",
     (scene, count) => {
@@ -68,7 +68,7 @@ describe("workpiece carrying profiles", () => {
         const c = before.devices.get(original.instance_id)!;
         original.contract = structuredClone(c.contract);
         // New type templates supply actual local coordinates directly.
-        if (scene === "S06" && original.instance_id === id)
+        if (scene === "S05" && original.instance_id === id)
           original.locations = {};
       }
       const after = compileSceneRuntime(bundle, bytes, goal, "validation");
@@ -102,7 +102,7 @@ describe("workpiece carrying profiles", () => {
     },
   );
   it("rejects ambiguous slot layouts and declared loads above the pallet rating", () => {
-    const { bundle, bytes, goal } = sceneFixture("S06");
+    const { bundle, bytes, goal } = sceneFixture("S05");
     const pallet = bundle.devices.find((d) => d.instance_id === "P01")!;
     const parameters = pallet.parameters as Record<string, unknown>;
     parameters.max_load_kg = 0.5;
@@ -121,12 +121,12 @@ describe("workpiece carrying profiles", () => {
     ).toThrow(/slot/i);
   });
 
-  it("retains legacy S10 slot identities without supplying fictitious coordinates", () => {
+  it("retains legacy S07 slot identities without supplying fictitious coordinates", () => {
     const doc = JSON.parse(
-      readFileSync("public/scene/S10/legacy/three-pallet-four-item/device/P01.json", "utf8"),
+      readFileSync("public/scene/S07/legacy/three-pallet-four-item/device/P01.json", "utf8"),
     );
     const contract = JSON.parse(
-      readFileSync("public/scene/S10/contracts/workpiece_carrier.json", "utf8"),
+      readFileSync("public/scene/S07/contracts/workpiece_carrier.json", "utf8"),
     );
     const properties = carryingProperties(
       contract,

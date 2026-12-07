@@ -1,0 +1,157 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S12",
+  "name": "S12：四路供料与五工位转台轮毂装配",
+  "model": "Indexing Table layout/Indexing Table layout.glb",
+  "model_sha256": "581e5848dfd854ffc18b93784af0839c8c0c0fa8cb11c692818739da58fe4b24",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "runtime_profile": "indexed-assembly-pipeline@1",
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "devices": [
+    "device/H1.json",
+    "device/H2.json",
+    "device/R1.json",
+    "device/R2.json",
+    "device/R3.json",
+    "device/T1.json",
+    "device/F1.json",
+    "device/C1.json",
+    "device/Spacer.json",
+    "device/F2.json",
+    "device/C2.json",
+    "device/Disc.json",
+    "device/F3.json",
+    "device/C3.json",
+    "device/Wheel.json",
+    "device/F4.json",
+    "device/C4.json",
+    "device/Gear.json",
+    "device/C5.json"
+  ],
+  "environment": [
+    {
+      "kind": "indexed_assembly_pipeline",
+      "table": "T1",
+      "human": "H1",
+      "stations": [
+        "T1.load",
+        "T1.wheel",
+        "T1.gear",
+        "T1.fasten",
+        "T1.unload"
+      ],
+      "groups": [
+        {
+          "root": "Spacer01",
+          "parts": [
+            "Spacer01",
+            "Disc01",
+            "Wheel01",
+            "Gear01"
+          ]
+        },
+        {
+          "root": "Spacer02",
+          "parts": [
+            "Spacer02",
+            "Disc02",
+            "Wheel02",
+            "Gear02"
+          ]
+        },
+        {
+          "root": "Spacer03",
+          "parts": [
+            "Spacer03",
+            "Disc03",
+            "Wheel03",
+            "Gear03"
+          ]
+        },
+        {
+          "root": "Spacer04",
+          "parts": [
+            "Spacer04",
+            "Disc04",
+            "Wheel04",
+            "Gear04"
+          ]
+        },
+        {
+          "root": "Spacer05",
+          "parts": [
+            "Spacer05",
+            "Disc05",
+            "Wheel05",
+            "Gear05"
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "robot": "R2",
+          "station": "T1.fasten",
+          "part": 3,
+          "tool": "fastener",
+          "point": "grip"
+        }
+      ],
+      "installation": [
+        {
+          "actor": "H1",
+          "station": "T1.load",
+          "part": 0,
+          "pickup": "C1.pick"
+        },
+        {
+          "actor": "H1",
+          "station": "T1.load",
+          "part": 1,
+          "pickup": "C2.pick"
+        },
+        {
+          "actor": "R1",
+          "station": "T1.wheel",
+          "part": 2,
+          "pickup": "C3.pick"
+        },
+        {
+          "actor": "H2",
+          "station": "T1.gear",
+          "part": 3,
+          "pickup": "C4.pick"
+        }
+      ],
+      "feeds": [
+        {
+          "source": "F1.out",
+          "pickup": "C1.pick",
+          "part": 0
+        },
+        {
+          "source": "F2.out",
+          "pickup": "C2.pick",
+          "part": 1
+        },
+        {
+          "source": "F3.out",
+          "pickup": "C3.pick",
+          "part": 2
+        },
+        {
+          "source": "F4.out",
+          "pickup": "C4.pick",
+          "part": 3
+        }
+      ],
+      "unloader": "R3",
+      "placement": "C5.place",
+      "exit": "C5.exit"
+    }
+  ]
+}

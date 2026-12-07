@@ -1,21 +1,13 @@
-# 先定位空托盘，再循环取件；每件物料绑定到本盘唯一的目标槽位。
+# 料箱固定；按箱内已装载的实际模型节点逐件取料，放到短带后经联动长带送出。
 with process('S10', version='ac-declarative/0.4', devices='./device',
-             task=production(carrier_template='Pallet', count=1, per_carrier={'block': 9}),
-             goal='./task-spec.json'):
-    with repeat('pallets', over=task.pallets, bind='pallet', limit=task.pallet_count):
-        with seq('load_one_pallet'):
-            invoke('dock_empty_pallet', C3, 'transport_to_position',
-                   subject_id=subject_id(pallet.id), target=C3.load)
-            with repeat('nine_slots', over=pallet.items, bind='item', limit=task.max_items_per_pallet):
-                with seq('load_one_block'):
-                    invoke('present_block', C2, 'transport_to_position',
-                           subject_id=subject_id(item.material), target=C2.pick)
-                    invoke('place_in_slot', R1, 'pick_and_place',
-                           payload=payload('R1.pick_and_place', material=item.material,
-                                           source=C2.pick, target=item.target))
-                    invoke('return_home', R1, 'move_to_pose',
-                           payload=payload('R1.move_to_pose', target=R1.home))
-            invoke('take_full_pallet_to_exit', C3, 'transport_to_position',
-                   subject_id=subject_id(pallet.id), target=C3.exit)
-            invoke('release_full_pallet', C3, 'release_material', subject_id=subject_id(pallet.id))
-            invoke('stop_pallet_line', C3, 'stop_conveying')
+             task=production(carrier_template='Bin', count=1), goal='./task-spec.json'):
+    with repeat('bins', over=task.pallets, bind='bin', limit=task.pallet_count):
+        with repeat('empty_bin', over=bin.items, bind='part', limit=task.max_items_per_pallet):
+            with seq('transfer_one'):
+                invoke('grasp_to_belt', R1, 'pick_and_place',
+                       payload=payload('R1.pick_and_place', material=part.material, source=part.source,
+                                       target=C1.place, grasp='grip'))
+                invoke('clear_line', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))
+                invoke('convey_piston', C2, 'transport_to_exit', subject_id=subject_id(part.material))
+                invoke('handoff_piston', C2, 'release_material', subject_id=subject_id(part.material))
+                invoke('stop_line', C2, 'stop_conveying')

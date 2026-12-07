@@ -62,11 +62,11 @@ it("rejects mixed model capabilities, wrong units, misdirected ports and unknown
   c = conveyor();
   c.version = "missing";
   expect(() => resolveDeviceAction(c, "stop_conveying")).toThrow(/profile/);
-  const robot = read("public/scene/S04/contracts/robot_arm.json");
+  const robot = read("public/scene/S03/contracts/robot_arm.json");
   expect(() => resolveDeviceAction(robot, "process_material")).toThrow(
     /executor/,
   );
-  const other = read("public/scene/S11/contracts/robot_arm.json");
+  const other = read("public/scene/S08/contracts/robot_arm.json");
   expect(other.version).toBe(robot.version);
   robot.transport_behaviors.push(
     other.transport_behaviors.find(
@@ -92,7 +92,7 @@ it("accepts a distinct model selecting a compatible subset and rejects an unregi
 });
 
 it("retains the required pick/place ABI and rejects an incompatible optional grip field", () => {
-  const spec = read("public/scene/S06/contracts/robot_arm.json");
+  const spec = read("public/scene/S05/contracts/robot_arm.json");
   const payload =
     spec.runtime_execution_contract.payload_templates.pick_and_place;
   expect(payload.optional_fields).toEqual({ grasp: "grasp_frame_ref" });

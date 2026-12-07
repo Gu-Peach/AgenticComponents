@@ -75,7 +75,7 @@ $env:AC_SCENE_REPORT = "$env:TEMP/ac-condition-comparison.json"
 node node_modules/vitest/vitest.mjs run tests/assembly/s01-integration.test.ts
 ```
 
-本界面是工艺及条件的只读梯形图监视，不是可下载到硬件的 PLC 程序。ST/LD 导出、全连杆碰撞规划和 S02–S12 整场验收仍有各自的能力与验证边界。本次未修改 public 下的契约、DSL、模型节点或坐标。
+本界面是工艺及条件的只读梯形图监视，不是可下载到硬件的 PLC 程序。ST/LD 导出、全连杆碰撞规划和 S02–S08 整场验收仍有各自的能力与验证边界。本次未修改 public 下的契约、DSL、模型节点或坐标。
 
 
 ## 本次实施记录

@@ -176,7 +176,7 @@ export async function extractMountedDevices(
           (d) => d.instance_id === pair.child.instanceId,
         )!;
         const childRoot = bound.parse(child.node_binding).node_indices[0];
-        // S07 models the moving column as the independently owned child device.
+        // S06 models the moving column as the independently owned child device.
         if (specific.moving_node === scene.bundle.nodes[childRoot]?.name)
           delete specific.moving_node;
       }

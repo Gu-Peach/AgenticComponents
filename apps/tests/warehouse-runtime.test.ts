@@ -57,7 +57,7 @@ for (const count of [1, 3, 4])
       };
       expect(state.mounts.L1.held).toBe("M04");
       expect(state.mounts.L1.lift).toBeLessThan(0);
-      console.log(`S07 original 4-box task: safely rejected at tick ${s.tick}`);
+      console.log(`S06 original 4-box task: safely rejected at tick ${s.tick}`);
       program.dispose();
       return;
     }
@@ -75,6 +75,6 @@ for (const count of [1, 3, 4])
     expect(world.inventory.occupancy).toEqual({});
     expect(world.inventory.reservations).toEqual({});
     expect(s.process.resources).toEqual({});
-    console.log(`S07 ${count} boxes: ${s.tick} ticks`);
+    console.log(`S06 ${count} boxes: ${s.tick} ticks`);
     program.dispose();
   }, 120000);

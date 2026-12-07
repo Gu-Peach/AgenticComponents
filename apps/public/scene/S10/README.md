@@ -1,21 +1,18 @@
-# S10 双输送线九件装盘
+# S10 料箱活塞逐件抓取与输送
 
-一只空托盘从 F2 进入辊道，在 R1 前停靠。F1 逐件供应方料，R1 从窄带的取料点抓取同一件物料并装入托盘。九个槽位全部装满后，辊道把满盘送至出口交付。
+本单清空一个固定料箱。GLB 中有 12 个独立活塞节点，从 `_BINPICK_piston_#2_00Xn` 到 `_BINPICK_piston_#13_00in`，相邻位置相距 40 mm。从箱口一侧的 #13 开始，按排布顺序取到 #2。每件从原始网格和初始姿态展开一次，运行身份为 M01_01–M01_12。[料箱与节点清单](device/Bin.json) · [独立任务书](task-spec.json)
 
-| 用途 | GLB 绑定与工艺点 |
+| 环节 | 模型和工艺 |
 | --- | --- |
-| 物料线 | `Feeder(1)` → `Conveyor(1)` → `Conveyor(2)`。C2 接收定位请求，将方料送至 `C2.pick` 并停稳。 |
-| 托盘线 | `Feeder(2)` → `Conveyor(5)` → `Conveyor(4)` → `Conveyor(3)`。C3 统一驱动三段辊道。装载点 `C3.load` 位于 C4 的支承面，整盘交付点为 `C3.exit`。 |
-| 机械臂 | R1 绑定 `robot(center)` 的六级关节链及法兰。每次从上方抓取，放置时将方料长边转到托盘长边方向，释放后回到初始关节姿态。 |
-| 托盘与方料 | `Pallet` 的板面约 1.20 × 0.80 m，`Block` 的底面约 0.25 × 0.20 m。九个槽位按单层 3 × 3 布置并随盘移动，两个方向的中心距分别为 0.35 m 和 0.26 m。 |
+| 取料 | R1 绑定 KUKA KR 6 R900 sixx 的 A1–A6 和随法兰运动的 `SingleGripper_#12_00On`。从活塞大端朝上的实测表面取件，抓点 `grip` 用零件局部米制坐标声明。 |
+| 放置 | R1 提起活塞，转为宽面朝下，放在短带的 `C1.place`，确认松夹并取得带面支承，然后回位。 |
+| 输送和收尾 | C1（`Conveyor_00jn`）与 C2（`Conveyor_#2_000n`）联动。C2 将同一件送到出口，接收方按身份接走。12 件各交付一次后记录 `bin_emptied`，保留原位空箱。 |
 
-[工艺程序](process.py)声明一盘九件。[托盘实例](device/Pallet.json)给出槽位和局部坐标。[独立任务书](task-spec.json)要求将九个指定物料身份随 P01 满盘交付。候选仿真使用实测 GLB 几何、输送支承代理和虚拟夹具；每次放置均检查物料支承、位姿及停稳反馈，出线交付时复核整盘。
+候选仿真按 GLB 标定关节枢轴、具名抓点和两段带面，采用无界关节、虚拟吸附和每件 0.25 kg 的假定质量。料箱使用固定承载物料与初始定位约束，待取件时释放。模型吸头端面距法兰 155 mm；抓放驱动的控制参考点设在 130 mm 处，其 25 mm 抓取间距使吸头端面对齐活塞抓点。此批次复用已有的 `pick_and_place`、`move_to_pose`、`transport_to_exit`、`release_material`、`stop_conveying`。[工艺 DSL](process.py) · [逐件抓取、放置与交付回执](evidence/bin-picking-replay.json)
 
-[物理回放记录](evidence/loading-replay.json)包含停靠时间、逐件抓取和入槽时间、满盘出线回执以及源文件哈希。可在工作台场景库中导入 S10，进入 **PLC → 准备候选仿真** 后运行。也可在 `apps` 下复现：
+工作台中导入 S10，选择 **PLC → 准备候选仿真** 后运行。也可在 `apps` 目录复现：
 
 ```powershell
 python -B scripts/build-scene-catalog.py --scene S10
-npm test -- tests/assembly/s10-loading.test.ts
+npm test -- tests/assembly/s10-bin.test.ts
 ```
-
-旧版三盘各四件任务的清单和未标定实例保存在 [legacy/three-pallet-four-item](legacy/three-pallet-four-item/)。

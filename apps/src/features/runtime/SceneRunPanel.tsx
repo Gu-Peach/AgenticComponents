@@ -99,6 +99,13 @@ export function SceneRunPanel({ scene }: { scene: ScenePackageInstance }) {
             controller.configuration(scene.id)?.loading ||
             controller.configuration(scene.id)?.machining ||
             controller.configuration(scene.id)?.handoff ||
+            controller.configuration(scene.id)?.indexedPipeline ||
+            controller.configuration(scene.id)?.rowLoading ||
+            controller.configuration(scene.id)?.machineTending ||
+            controller.configuration(scene.id)?.conveyorAssembly ||
+            controller.configuration(scene.id)?.sheetCutting ||
+            controller.configuration(scene.id)?.parallelLoading ||
+            controller.configuration(scene.id)?.layerPackaging ||
             controller.configuration(scene.id)?.indexedProcessing) && (
             <button onClick={() => act(() => controller.discard(scene.id))}>
               放弃本次仿真并恢复初态

@@ -1,0 +1,53 @@
+{
+  "robot_arm/fastener": {
+    "interfaces": [
+      {
+        "interface_id": "fastener",
+        "name": "fastener",
+        "local_frame": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ]
+        },
+        "capabilities": {
+          "snap": {
+            "role": "fastening_tool",
+            "accepts": [
+              "process_target"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "workpiece/drive-gear": {
+    "interfaces": [
+      {
+        "interface_id": "grip",
+        "name": "grip",
+        "capabilities": {
+          "snap": {
+            "role": "process_target",
+            "accepts": [
+              "fastening_tool"
+            ]
+          }
+        },
+        "process_point_ref": "grip",
+        "local_frame_pending": true
+      }
+    ]
+  }
+}

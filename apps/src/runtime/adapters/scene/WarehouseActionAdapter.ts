@@ -42,7 +42,7 @@ export class WarehouseActionAdapter implements DeviceActionPort {
     private extraSignals: (
       faulted: boolean,
     ) => Record<string, number | boolean> = () => ({}),
-    private trigger = "execute",
+    trigger: string | ((r: ActionRequest) => string) = "execute",
     private onSucceeded?: (request: ActionRequest) => void,
   ) {
     this.latch = new DeviceRequestLatch(sceneId, runId, id, trigger);
@@ -100,7 +100,7 @@ export class WarehouseActionAdapter implements DeviceActionPort {
     const frozen = immutable(structuredClone(r));
     this.prepared = { source: r, frozen, job: this.plan(frozen) };
     return [
-      this.write(this.trigger, true, "process", r),
+      this.write(this.latch.triggerPort(r)!, true, "process", r),
       this.write("request_id", Number(r.requestId), "process", r),
     ];
   }
@@ -113,10 +113,11 @@ export class WarehouseActionAdapter implements DeviceActionPort {
     this.state = "running";
   }
   prepareCancel() {
-    return [this.write(this.trigger, false)];
+    const port = this.latch.triggerPort();
+    return port ? [this.write(port, false)] : [];
   }
   prepareStop() {
-    return [this.write(this.trigger, false)];
+    return this.prepareCancel();
   }
   acknowledge(feedback: ActionFeedback, frame: Readonly<SceneSignalFrame>) {
     return this.latch.acknowledge(feedback, frame);

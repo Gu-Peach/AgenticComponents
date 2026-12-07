@@ -42,11 +42,11 @@ with seq('position_platform'):
     invoke('position_lift', L1, 'lift_to_level', move_to_level=quantity(1, 'm'))
 ```
 
-转台、滑轨和升降台均使用绝对目标。相邻工步的目标差给出本步移动量；相同目标重放须按照行为的到位及停稳条件处理。S11 从 180° 正向回到 0° 仍须产生第二段真实旋转。新增支持旧命令别名时，让新旧入口落到同一个执行器。[S04 工艺](../../public/scene/S04/process.py) · [S11 工艺](../../public/scene/S11/process.py) · [滑轨行为](../../src/devices/linear_rail/behavior.ts) · [升降台行为](../../src/devices/lift_table/behavior.ts)
+转台、滑轨和升降台均使用绝对目标。相邻工步的目标差给出本步移动量；相同目标重放须按照行为的到位及停稳条件处理。S11 从 180° 正向回到 0° 仍须产生第二段真实旋转。新增支持旧命令别名时，让新旧入口落到同一个执行器。[S04 工艺](../../public/scene/S03/process.py) · [S11 工艺](../../public/scene/S08/process.py) · [滑轨行为](../../src/devices/linear_rail/behavior.ts) · [升降台行为](../../src/devices/lift_table/behavior.ts)
 
 ## 3. 十类设备的底部安装接口与滑轨承载接口
 
-1. 为 015 的十类模板各声明一个可识别的底部安装接口，包含机械臂、输送带、转台、机床、出料口、物料（含托盘）、滑轨、升降台、仓储柜和人物。沿用 `interfaces[]`、`interface_id`、`capabilities.snap.role/accepts` 和唯一坐标来源。建议统一接口 ID 为 `mount_base`，作为本轮拟新增约定。现有输送端点、工具接口等继续按原角色解析。物料抓取/加工坐标系留在类型专属模型，信号留在 `signal_ports`。[设备空间接口规范](../../../test1/docs/设备契约.md) · [信号规范](../../../test1/docs/schema.md) · [空间接口校验](../../src/contracts/spatial.ts)
+1. 为 015 的十类模板各声明一个可识别的底部安装接口，包含机械臂、输送带、转台、机床、出料口、物料（含托盘）、滑轨、升降台、仓储柜和人物。沿用 `interfaces[]`、`interface_id`、`capabilities.snap.role/accepts` 和唯一坐标来源。建议统一接口 ID 为 `mount_base`，作为本轮拟新增约定。现有输送端点、工具接口等继续按原角色解析。物料抓取/加工坐标系留在类型专属模型，信号留在 `signal_ports`。[设备空间接口规范](../../../test/test1/docs/设备契约.md) · [信号规范](../../../test/test1/docs/schema.md) · [空间接口校验](../../src/contracts/spatial.ts)
 2. 用模型**静止姿态、设备局部 Y 向上、单位米**的自身几何求包围框。将各自拥有的网格变换到统一的设备局部系，取底面中心 `((xmin+xmax)/2, ymin, (zmin+zmax)/2)`。计入设备自己的关节部件，排除场景、其他设备和已挂载载荷。拖动、旋转、加工换形或升降不逐帧重算安装点。模型或影响尺寸的参数更换时使旧派生值失效。明确导入校准与实例变换各应用一次，编辑器、运行时和渲染端消费同一局部帧。
 3. 在模型发布/导入阶段把计算值物化为现有 `local_frame`，模板缺少具体模型时用现有 pending 形式；附上可追溯的模型版本与几何来源。缺少有效几何时标明待校准并阻止依赖该接口的挂载。设备底面向下、滑座接收面向上，另取一个正交的切向基准；按现有吸附配对规则验证轴向、朝向与保留装配姿态。[帧解析](../../src/domain/resolveInterfaceFrame.ts) · [工作台吸附](../../src/domain/spatial/snap.ts)
 4. 滑轨除自身底部安装接口外，增加**滑座上的移动安装接口**，建议名 `carriage_mount`。它的坐标固定在滑座局部系，由滑座安装面或型号声明的标定点给出。若模型没有独立的滑座网格，用有几何依据的移动参考帧。S07 的轨道与升降机共享模型树，按节点归属建立一次挂载，避免把整台升降机计入轨道包围框。两组连接分别为 `T1.carriage_mount ↔ L1.mount_base` 和 `T2.carriage_mount ↔ L2.mount_base`。
@@ -64,7 +64,7 @@ with seq('position_platform'):
 | 3 · S06 [CarrierBatchRuntime](../../src/runtime/engine/CarrierBatchRuntime.ts) | DSL 已用 `item.source` 指定原槽。引擎维护每件物料的槽位、支承与去向；机械臂负责抓放和归位判定，机床负责加工位实测、互锁保持、周期及同一工件状态提交。按本次任务声明归位要求；现有 DSL 已显式调用 `move_to_pose` 并在命令载荷指定 `R1.home`，由机械臂发布实测到位。如将抓放归位整合进复合行为，先修订载荷与完成条件，再撤掉重复的归位工步。 | 九件加工后各自回到 DSL 指定槽位；中断不提前出现成品；仅释放或撤离到抓取上方时，要求归位的动作不能报完成。另设明确指定新目的槽的用例，证明机床不限制下游去向。 |
 | 4 · S02 [CarrierBatchRuntime](../../src/runtime/engine/CarrierBatchRuntime.ts) | 将批次与装载要求显式归入 DSL 的生产任务。每盘下层 12、盖板 1、上层 12，共六盘。将现有 `workpiece.carrying` 的槽位、支承层、载重与部分装载策略用作物理容量，沿用预留/装载台账。由编译器按任务展开有限动作并校验可用槽位和层次，由引擎按实测放置记账。若 DSL 需要扩充每盘数量声明，先扩有限任务 schema 与静态检查，再迁移旧托盘 prefab 中的装载清单。 | 六盘各有 25 个正确身份和槽位。另测较小任务、超容量、重复槽位、错层、满盘交付和允许部分装载；物料数量或槽位变化只改任务或设备配置。[托盘行为与属性](../../src/devices/workpiece/behavior.ts) |
 | 5 · S01 [FiniteBatchLifecycle](../../src/runtime/engine/FiniteBatchLifecycle.ts) | 把有限批次的入场、接纳、出口交付和移出提炼为按身份与端点工作的引擎服务，供装载/加工等场景复用。供料设备负责出料条件，引擎记录批次数量、实际支承、出口和回执。 | S01 既有 36 件交付与空盘移出通过。换小批量、改设备名仍可运行；重复请求或缺少出口接触时不会多交付。 |
-| 6 · S07 [MountedAxisMotion](../../src/runtime/engine/MountedAxisMotion.ts) | 用第 3 节的显式安装关系装配。保留共享轴轨迹与带载净空算法，将与仓储角色耦合的轴驱动迁到挂载树及两个设备行为。工艺发布时按入库/出库、对接点/格位为每组记录轨道轴坐标、平台目标高度和单位；对接几何用于生成、复核这些数值。正式 DSL 显式逐组调用数值动作，继续通过具名端点接放物料。已有具名移动入口保留兼容并走同一执行与校验。 | 同一安装关系覆盖水平 X/Z 滑轨、空载和带载、平移旋转后的实例；先横移、再升降的次序和数值可从工步轨迹重建。可达任务通过；原四件保留原格位，第四件在真实载荷与横梁条件下报告不可达。[S07 原流程](../../public/scene/S07/process.py) · [目标投影](../../src/domain/runtime/DockingTargetResolver.ts) |
+| 6 · S07 [MountedAxisMotion](../../src/runtime/engine/MountedAxisMotion.ts) | 用第 3 节的显式安装关系装配。保留共享轴轨迹与带载净空算法，将与仓储角色耦合的轴驱动迁到挂载树及两个设备行为。工艺发布时按入库/出库、对接点/格位为每组记录轨道轴坐标、平台目标高度和单位；对接几何用于生成、复核这些数值。正式 DSL 显式逐组调用数值动作，继续通过具名端点接放物料。已有具名移动入口保留兼容并走同一执行与校验。 | 同一安装关系覆盖水平 X/Z 滑轨、空载和带载、平移旋转后的实例；先横移、再升降的次序和数值可从工步轨迹重建。可达任务通过；原四件保留原格位，第四件在真实载荷与横梁条件下报告不可达。[S07 原流程](../../public/scene/S06/process.py) · [目标投影](../../src/domain/runtime/DockingTargetResolver.ts) |
 
 ### S07 逐组填写轴目标
 

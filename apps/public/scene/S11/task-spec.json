@@ -1,70 +1,133 @@
 {
   "schema_version": "ac-flow-task/0.2",
-  "id": "indexed_welding_goal",
+  "id": "ten_complete_doors",
   "scene_id": "S11",
-  "description": "四件依次由人员上料、带载正向分度、焊枪对接加工、再次正向分度、人员送回小车。",
+  "description": "按库存完成十套车门。每套依次装配门体及两种支架，R1 和 R2 分别在第二、第三工区加工，R3 在第四工区卸料至输送线。",
   "expected": {
     "material_ids": [
-      "M01",
-      "M02",
-      "M03",
-      "M04"
+      "Door01",
+      "Left01",
+      "Right01",
+      "Door02",
+      "Left02",
+      "Right02",
+      "Door03",
+      "Left03",
+      "Right03",
+      "Door04",
+      "Left04",
+      "Right04",
+      "Door05",
+      "Left05",
+      "Right05",
+      "Door06",
+      "Left06",
+      "Right06",
+      "Door07",
+      "Left07",
+      "Right07",
+      "Door08",
+      "Left08",
+      "Right08",
+      "Door09",
+      "Left09",
+      "Right09",
+      "Door10",
+      "Left10",
+      "Right10"
     ],
-    "material_count": 4,
+    "material_count": 30,
     "pallet_ids": [],
     "pallet_count": 0
   },
   "all": [
     {
-      "kind": "all_delivered_once",
-      "items": [
+      "kind": "complete_assemblies",
+      "sets": [
+        [
+          "Door01",
+          "Left01",
+          "Right01"
+        ],
+        [
+          "Door02",
+          "Left02",
+          "Right02"
+        ],
+        [
+          "Door03",
+          "Left03",
+          "Right03"
+        ],
+        [
+          "Door04",
+          "Left04",
+          "Right04"
+        ],
+        [
+          "Door05",
+          "Left05",
+          "Right05"
+        ],
+        [
+          "Door06",
+          "Left06",
+          "Right06"
+        ],
+        [
+          "Door07",
+          "Left07",
+          "Right07"
+        ],
+        [
+          "Door08",
+          "Left08",
+          "Right08"
+        ],
+        [
+          "Door09",
+          "Left09",
+          "Right09"
+        ],
+        [
+          "Door10",
+          "Left10",
+          "Right10"
+        ]
+      ],
+      "operations": [
         {
-          "material": "M01",
-          "target": "F1.work"
+          "robot": "R1",
+          "station": "T1.first",
+          "part": 0,
+          "tool": "torch",
+          "point": "work"
         },
         {
-          "material": "M02",
-          "target": "F1.work"
-        },
-        {
-          "material": "M03",
-          "target": "F1.work"
-        },
-        {
-          "material": "M04",
-          "target": "F1.work"
+          "robot": "R2",
+          "station": "T1.second",
+          "part": 1,
+          "tool": "torch",
+          "point": "work"
         }
       ],
-      "evidence": "actual_target_handoff_before_external_departure"
+      "receiver": "C2.exit",
+      "handler": "R3",
+      "assembly_station": "T1.load",
+      "unload_station": "T1.unload",
+      "operator": "H1"
     },
     {
-      "kind": "required_operations",
-      "recipes": {
-        "welding": {
-          "station": "R1",
-          "evidence": "matching_tool_workpiece_interfaces_and_operation_receipt",
-          "tool": "torch",
-          "interface": "weld",
-          "table": "T1",
-          "point": "T1.slot1"
-        }
-      },
-      "rule": "each_job_declared_recipe_or_all_route_recipes"
+      "kind": "overlapping_stations",
+      "participants": [
+        "H1",
+        "R1",
+        "R2",
+        "R3"
+      ]
     },
     {
-      "kind": "tools_empty"
-    },
-    {
-      "kind": "drives_stopped"
-    },
-    {
-      "kind": "no_active_requests"
-    },
-    {
-      "kind": "no_pending_jobs"
-    },
-    {
-      "kind": "operations_released"
+      "kind": "fixtures_empty_and_drives_stopped"
     }
   ]
 }

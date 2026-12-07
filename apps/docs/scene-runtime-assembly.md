@@ -81,7 +81,7 @@ $env:AC_SCENE_REPORT = "$env:TEMP/ac-s01-runtime.json"
 node node_modules/vitest/vitest.mjs run tests/assembly/s01-integration.test.ts
 ```
 
-当前是候选仿真验收：使用场景声明的输送支承代理、GLB 凸包、虚拟夹具和模拟供料接触面，尚未覆盖机械臂全连杆碰撞规划与实体 PLC 执行。S02–S12 不因目录中已有文件而自动变为可执行；缺少对应配置或能力时准备阶段明确拒绝。本次实现没有修改 public 下的契约、DSL、节点或坐标。
+当前是候选仿真验收：使用场景声明的输送支承代理、GLB 凸包、虚拟夹具和模拟供料接触面，尚未覆盖机械臂全连杆碰撞规划与实体 PLC 执行。S02–S08 不因目录中已有文件而自动变为可执行；缺少对应配置或能力时准备阶段明确拒绝。本次实现没有修改 public 下的契约、DSL、节点或坐标。
 
 ## 浏览器验证记录
 

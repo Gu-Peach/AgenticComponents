@@ -13,6 +13,15 @@ import { compileWarehouseRuntime } from "./compileWarehouseRuntime";
 import { compileHandoffManifest, materialPose } from "./compileHandoffManifest";
 import { compileMachiningManifest } from "./compileMachiningManifest";
 import { compileIndexedProcessing } from "./compileIndexedProcessing";
+import { compileIndexedPipeline } from "./compileIndexedPipeline";
+import { compileRowLoading } from "./compileRowLoading";
+import { compileMachineTending } from "./compileMachineTending";
+import { compileConveyorAssembly } from "./compileConveyorAssembly";
+import { compileSheetCutting } from "./compileSheetCutting";
+import { compileParallelLoading } from "./compileParallelLoading";
+import { compileLayerPackaging } from "./compileLayerPackaging";
+import { compileAssemblyCell } from "./compileAssemblyCell";
+import { compileWorkpieceAssemblies } from "@/devices/workpiece/assembly";
 import { PropertyBinding, Quaternion, Vector3 } from "three";
 import type { SceneBundle } from "@/contracts/scene-package";
 import type {
@@ -51,6 +60,7 @@ const deviceSchema = z.object({
       frame: z.string(),
       owner: z.string().optional(),
       reference: z.string().optional(),
+      source_marker: z.string().optional(),
       rotation_quaternion: z
         .tuple([
           z.number().finite(),
@@ -60,6 +70,8 @@ const deviceSchema = z.object({
         ])
         .optional(),
       support_device: z.string().optional(),
+      position_tolerance_m: z.number().finite().positive().optional(),
+      speed_tolerance_mps: z.number().finite().positive().optional(),
       support_layer: z.string().optional(),
       material_pose: materialPose.optional(),
     }),
@@ -102,6 +114,87 @@ export function compileSceneRuntime(
       blockers.push(`${d.instance_id}: node binding unresolved`);
   }
   const root = decodeProcessNode(bundle.process.body);
+  if (bundle.runtime_profile === "layered-packaging@1") {
+    if (mode !== "validation" || blockers.length) throw new Error("包装线需要已绑定设备和候选仿真模式");
+    const geometry = new SceneGeometryReader(modelBytes);
+    const leaders = new Map<string,string[]>();
+    const physical = new Map([...devices].filter(([,d])=>["workpiece","robot_arm","conveyor"].includes(String(d.contract.device_type))));
+    const world = compilePalletWorld(bundle,geometry,physical,mode,warnings,leaders,new Map(),[]);
+    const cell = compileLayerPackaging(bundle,devices,world,geometry,goal);
+    return {bundle,root,devices,leaders,...world,...cell,readiness:{mode,blockers,warnings}};
+  }
+  if (bundle.runtime_profile === "parallel-pallet-loading@1") {
+    const leaders = compileDriveGroups(bundle, devices, blockers);
+    if (mode !== "validation" || blockers.length)
+      throw new Error("双线装载需要已绑定的候选仿真设备");
+    const geometry = new SceneGeometryReader(modelBytes);
+    const { box_line } = z.object({box_line:z.string()}).parse(
+      bundle.environment?.find(entry=>entry.kind==="parallel_pallet_loading"),
+    );
+    const members = leaders.get(box_line);
+    if (!members) throw new Error("未注册的物料线驱动");
+    const belts = new Set(members);
+    // The pallet roller tracks, curve and shuttle decks have separate guided motion.
+    const physical = new Map([...devices].filter(([id,d])=>d.contract.device_type !== "conveyor" || belts.has(id)));
+    const world = compilePalletWorld(bundle, geometry, physical, mode, warnings,
+      new Map([[box_line,members]]), new Map(), []);
+    const cell = compileParallelLoading(bundle, devices, world, geometry, leaders, goal);
+    return {bundle, root, devices, leaders, ...world, ...cell, readiness: { mode, blockers, warnings }};
+  }
+  if (bundle.runtime_profile === "sheet-cutting-logistics@1") {
+    const leaders=compileDriveGroups(bundle,devices,blockers);
+    if(mode!=="validation"||blockers.length)throw new Error("切割物流需要已绑定设备和候选仿真模式");
+    const geometry=new SceneGeometryReader(modelBytes);
+    const world=compilePalletWorld(bundle,geometry,devices,mode,warnings,leaders,new Map(),[]);
+    return {bundle,root,devices,leaders,...world,...compileSheetCutting(bundle,devices,world,geometry,leaders,goal),readiness:{mode,blockers,warnings}};
+  }
+  if (bundle.runtime_profile === "conveyor-assembly@1") {
+    const leaders = compileDriveGroups(bundle, devices, blockers);
+    if (mode !== "validation" || blockers.length)
+      throw new Error("在线装配需要已绑定的设备和候选仿真模式");
+    const world = compilePalletWorld(bundle, modelBytes, devices, mode, warnings, leaders, new Map(), []);
+    const cell = compileConveyorAssembly(bundle, devices, world, goal, leaders);
+    return { bundle, root, devices, leaders, ...world, ...cell, readiness: { mode, blockers, warnings } };
+  }
+  if (bundle.runtime_profile === "parallel-machine-tending@1") {
+    if (mode !== "validation" || blockers.length)
+      throw new Error("双车床上下料需要已绑定设备和候选仿真模式");
+    const geometry = new SceneGeometryReader(modelBytes);
+    const leaders = new Map<string, string[]>();
+    const world = compilePalletWorld(bundle, geometry, devices, mode, warnings, leaders, new Map(), []);
+    const tending = compileMachineTending(bundle, devices, geometry, world, goal);
+    return { bundle, root, devices, leaders, ...world, ...tending, readiness: { mode, blockers, warnings } };
+  }
+  if (bundle.runtime_profile === "row-pallet-loading@1") {
+    if (mode !== "validation" || blockers.length) throw new Error("成排装载需要已绑定的设备和候选仿真模式");
+    const geometry = new SceneGeometryReader(modelBytes);
+    // The dock moves vertically and the outfeed bends. Keep the individually driven surfaces.
+    const world = compilePalletWorld(bundle,geometry,devices,mode,warnings,new Map(),new Map(),[]);
+    return {bundle,root,devices,...world,...compileRowLoading(bundle,devices,geometry,world,goal),
+      readiness:{mode,blockers,warnings}};
+  }
+  if (bundle.runtime_profile === "indexed-assembly-pipeline@1") {
+    const leaders = compileDriveGroups(bundle, devices, blockers);
+    if (mode !== "validation" || blockers.length) throw new Error("多工位转台需要已绑定设备和候选仿真模式");
+    const geometry = new SceneGeometryReader(modelBytes);
+    const world = compilePalletWorld(bundle, geometry, devices, mode, warnings, leaders, new Map(), []);
+    warnings.push("分度转台采用已声明的候选加工点、工装支承和虚拟夹具。加工用实际工具对准及停留时间验收。");
+    return {bundle, root, devices, leaders, ...world, ...compileIndexedPipeline(bundle, devices, world, geometry, goal),
+      readiness:{mode,warnings,blockers}};
+  }
+  if (bundle.runtime_profile === "collaborative-assembly@1") {
+    const leaders = compileDriveGroups(bundle, devices, blockers);
+    if (mode !== "validation" || blockers.length)
+      throw new Error("协作装配需要已绑定设备和候选仿真模式");
+    const geometry = new SceneGeometryReader(modelBytes);
+    const world = compilePalletWorld(bundle, geometry, devices, mode, warnings, leaders, new Map(), []);
+    warnings.push("协作装配采用虚拟夹具、实测几何包围盒和端部对准回执验证；加固过程按停留时间模拟。");
+    return {
+      bundle, root, devices, leaders, ...world,
+      ...compileAssemblyCell(bundle, devices, world, goal, leaders),
+      readiness: { mode, warnings, blockers },
+    };
+  }
   if (bundle.runtime_profile === "human-indexed-processing@1") {
     if (mode !== "validation")
       throw new Error("Indexed processing requires candidate simulation");
@@ -312,9 +405,20 @@ export function compileSceneRuntime(
       all: z.array(z.record(z.string(), z.unknown())),
     })
     .parse(goal);
+  const environments = bundle.environment ?? [];
+  const bins = environments.filter(e => e.kind === "stationary_loaded_bin");
+  const fixedBin = bins.length
+    ? z.object({ bin: z.string().min(1) }).parse(bins[0]).bin
+    : undefined;
+  if (bins.length > 1 ||
+      (fixedBin && (task.pallets.length !== 1 || task.pallets[0].id !== fixedBin ||
+        bundle.initial?.existing_carrier !== fixedBin || bundle.initial.placement !== "from_glb" ||
+        devices.get(fixedBin)?.prototype_ref !== bundle.initial.carrier_template)))
+    throw new Error("Stationary picking requires a single registered loaded bin");
+  const carrierGoalKind = fixedBin ? "all_bins_emptied" : "all_pallets_empty_and_exited";
   const goalKinds = [
     "category_deliveries",
-    "all_pallets_empty_and_exited",
+    carrierGoalKind,
     "tools_empty",
     "drives_stopped",
     "no_active_requests",
@@ -382,18 +486,14 @@ export function compileSceneRuntime(
       i + 1,
     ]),
   );
-  const environments = bundle.environment ?? [];
   const supply = environments.filter(
     (e) => e.kind === "finite_loaded_carrier_supply",
   );
   const exits = environments.filter((e) => e.kind === "empty_carrier_takeaway");
-  if (supply.length !== 1 || exits.length !== 1)
-    throw new Error(
-      "This environment profile requires one finite carrier supply and receiver",
-    );
-  const sourceDevice = String(supply[0].source_device),
-    entryLocation = String(supply[0].target),
-    exitLocation = String(exits[0].source);
+  const movingExchanges = fixedBin ? 0 : 1;
+  if (supply.length !== movingExchanges || exits.length !== movingExchanges)
+    throw new Error("Carrier supply and takeaway must match the declared bin or moving-carrier lifecycle");
+  const sourceDevice = fixedBin ?? String(supply[0].source_device);
   const locationOwner = (location: string) => {
     const d = [...devices.values()].find((d) =>
       Object.hasOwn(d.locations, location),
@@ -401,18 +501,6 @@ export function compileSceneRuntime(
     if (!d) throw new Error("Unresolved location " + location);
     return d.instance_id;
   };
-  const entryDevice = locationOwner(entryLocation),
-    exitDevice = locationOwner(exitLocation);
-  if (!devices.has(sourceDevice)) throw new Error("Missing supply support");
-  const carrierGoal = z
-    .object({ ids: z.array(z.string()), line: z.string() })
-    .parse(goalData.all.find((g) => g.kind === "all_pallets_empty_and_exited"));
-  if (
-    carrierGoal.line !== exitDevice ||
-    JSON.stringify(carrierGoal.ids) !==
-      JSON.stringify(goalData.expected.pallet_ids)
-  )
-    throw new Error("Carrier exit goal differs from environment");
   const receivers = new Set(
     environments
       .filter((e) => e.kind === "material_takeaway")
@@ -420,6 +508,18 @@ export function compileSceneRuntime(
   );
   if (deliveries.some((d) => !receivers.has(d.target)))
     throw new Error("Material goal has no declared receiver");
+  const entryDevice = fixedBin ?? locationOwner(String(supply[0].target));
+  const exitDevice = locationOwner(fixedBin ? [...receivers][0] : String(exits[0].source));
+  if (!devices.has(sourceDevice)) throw new Error("Missing supply support");
+  const carrierGoal = z
+    .object({ ids: z.array(z.string()), line: z.string().optional() })
+    .parse(goalData.all.find((g) => g.kind === carrierGoalKind));
+  if (
+    (!fixedBin && carrierGoal.line !== exitDevice) ||
+    JSON.stringify(carrierGoal.ids) !==
+      JSON.stringify(goalData.expected.pallet_ids)
+  )
+    throw new Error("Carrier exit goal differs from environment");
   const outfeeds = [...new Set(deliveries.map((d) => locationOwner(d.target)))];
   const layered = bundle.runtime_profile === "layered-unloading@1";
   const categoryOrder = layered
@@ -443,12 +543,13 @@ export function compileSceneRuntime(
       loc.reference === "carrier_origin" && leaders.get(exitDevice)?.includes(loc.support_device ?? ""),
     )) throw new Error("Layered unloading requires indexed carrier positions on the main line");
   }
-  if (!bundle.sorting_station && !layered)
+  if (!bundle.sorting_station && !layered && !fixedBin)
     throw new Error(
       "Carrier sorting profile requires a declared process point",
     );
-  if (mode === "run" && (layered || bundle.sorting_station?.status === "candidate"))
+  if (mode === "run" && (fixedBin || layered || bundle.sorting_station?.status === "candidate"))
     blockers.push(
+      fixedBin ? "Bin picking requires explicit candidate simulation" :
       "Process point is a calibration candidate; select explicit validation mode",
     );
   else
@@ -464,8 +565,9 @@ export function compileSceneRuntime(
     mode,
     warnings,
     leaders,
-    new Map([[sourceDevice, entryDevice]]),
+    fixedBin ? new Map() : new Map([[sourceDevice, entryDevice]]),
     task.pallets,
+    fixedBin,
   );
   return {
     bundle,
@@ -480,6 +582,7 @@ export function compileSceneRuntime(
     outfeeds,
     leaders,
     goals: { ...goalData.expected, deliveries, categoryOrder },
+    fixedBin,
     readiness: { mode, warnings, blockers },
   };
 }
@@ -521,6 +624,10 @@ function compileDriveGroups(
     const type = devices.get(call.device)?.contract.device_type;
     if (
       !["conveyor", "robot_arm"].includes(String(type)) &&
+      !(bundle.runtime_profile === "parallel-pallet-loading@1" && type === "linear_rail") &&
+      !(bundle.runtime_profile === "sheet-cutting-logistics@1" && ["agv","linear_rail","lift_table","machine_tool"].includes(String(type))) &&
+      !(bundle.runtime_profile === "collaborative-assembly@1" && type === "human_operator") &&
+      !(bundle.runtime_profile === "indexed-assembly-pipeline@1" && (type === "human_operator" || type === "rotary_table")) &&
       !(
         bundle.runtime_profile === "pallet-machining@1" &&
         type === "machine_tool"
@@ -542,6 +649,7 @@ function compilePalletWorld(
   leaders: Map<string, string[]>,
   feederEntries: Map<string, string>,
   preloaded: SceneLoad[],
+  fixedBin?: string,
 ) {
   const geometry =
       modelBytes instanceof SceneGeometryReader
@@ -576,7 +684,7 @@ function compilePalletWorld(
   };
   const hullCache = new Map<string, Vec3[][]>();
   for (const d of devices.values()) {
-    if (d.asset_kind?.endsWith("_prefab")) continue;
+    if (d.asset_kind?.endsWith("_prefab") || d.asset_kind === "fixture") continue;
     const type = d.contract.device_type;
     if (type === "conveyor") {
       const profile = z
@@ -588,6 +696,9 @@ function compilePalletWorld(
             collision_proxy: z.object({
               kind: z.literal("box_surface"),
               thickness_m: z.number().positive(),
+              width_m: z.number().finite().positive().optional(),
+              length_m: z.number().finite().positive().optional(),
+              center_world_m: vec.optional(),
             }),
           }),
         })
@@ -595,7 +706,7 @@ function compilePalletWorld(
       if (
         Math.abs(profile.flow_axis[1]) > 1e-6 ||
         Math.abs(Math.hypot(...profile.flow_axis) - 1) > 1e-6 ||
-        Math.min(
+        !profile.collision_proxy.center_world_m && Math.min(
           Math.abs(profile.flow_axis[0]),
           Math.abs(profile.flow_axis[2]),
         ) > 1e-6
@@ -610,6 +721,22 @@ function compilePalletWorld(
         d.geometry.bounds.size[2],
       ];
       body.position[1] = profile.candidate_support_height_m - body.size[1] / 2;
+      const proxy = profile.collision_proxy;
+      if (proxy.center_world_m) {
+        if (!proxy.width_m || !proxy.length_m ||
+            Math.abs(proxy.center_world_m[1] - profile.candidate_support_height_m) > 1e-5)
+          throw new Error("Oriented conveyor requires its surface centre and footprint");
+        body.position = [...proxy.center_world_m];
+        body.position[1] -= proxy.thickness_m / 2;
+        body.size = [proxy.length_m, proxy.thickness_m, proxy.width_m];
+        body.rotation = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0),
+          -Math.atan2(profile.flow_axis[2], profile.flow_axis[0])).toArray();
+      } else if (profile.collision_proxy.width_m !== undefined) {
+        const across = Math.abs(profile.flow_axis[0]) > 0.5 ? 2 : 0;
+        if (profile.collision_proxy.width_m > body.size[across])
+          throw new Error("Conveyor support width exceeds its geometry: " + d.instance_id);
+        body.size[across] = profile.collision_proxy.width_m;
+      }
       bodies.push(body);
       surfaces.push({
         id: d.instance_id + "/surface",
@@ -688,17 +815,18 @@ function compilePalletWorld(
         isCarryingWorkpiece(d.contract) ? "carrier" : "material",
         true,
       );
-      const key = JSON.stringify([
-        d.node_binding.owned_mesh_indices,
-        body.position,
-      ]);
-      const parts =
-        hullCache.get(key) ??
-        geometry.convexParts(d.node_binding.owned_mesh_indices, body.position);
-      hullCache.set(key, parts);
-      if (!parts.length)
-        throw new Error("Missing collision geometry " + d.instance_id);
-      body.convexParts = parts;
+      if (d.instance_id === fixedBin) {
+        body.motionType = "static";
+        delete body.mass;
+      }
+      const collision = (d.contract.type_specific_contract as {collision?: {kind?: string}}).collision;
+      if (collision?.kind !== "assembly_box_proxy") {
+        const key = JSON.stringify([d.node_binding.owned_mesh_indices, body.position]);
+        const parts = hullCache.get(key) ?? geometry.convexParts(d.node_binding.owned_mesh_indices, body.position);
+        hullCache.set(key, parts);
+        if (!parts.length) throw new Error("Missing collision geometry " + d.instance_id);
+        body.convexParts = parts;
+      }
       bodies.push(body);
       visualBodies.push({
         bodyId: body.id,
@@ -742,7 +870,7 @@ function compilePalletWorld(
     restitution: 0,
   });
   const first = bodies.find(
-    (b) => b.role === "carrier" || b.role === "material",
+    (b) => b.motionType === "dynamic" && (b.role === "carrier" || b.role === "material"),
   );
   if (!first) throw new Error("No finite load bodies");
   const carrierBindings = preloaded.flatMap((p) => {
@@ -766,6 +894,7 @@ function compilePalletWorld(
     bodies,
     surfaces,
     carrierBindings,
+    assemblies: compileWorkpieceAssemblies(devices, bodies),
     targetBodyId: first.id,
     surfacePosition: [0, 0, 0],
     surfaceSize: [1, 0.1, 1],

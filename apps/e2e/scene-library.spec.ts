@@ -48,7 +48,7 @@ test("keeps the asset and scene trees in separate panes and exposes the categori
     1,
   );
   await expect(cargo).toBeHidden();
-  await expect(scenes.getByRole("button", { name: /^S07：/ })).toBeVisible();
+  await expect(scenes.getByRole("button", { name: /^S06：/ })).toBeVisible();
   await search.clear();
   await cargo.getByRole("button", { name: "物料托盘", exact: true }).dblclick();
   await expect(page.getByLabel("设备名称")).toHaveValue(/物料托盘 09/);
@@ -68,17 +68,17 @@ test("browses and searches scene folders in the asset tree before importing a sc
   });
   await page.goto("/");
   const library = page.getByRole("region", { name: "场景库" });
-  const warehouseName = "S07：四件分层入库后按订单出库";
+  const warehouseName = "S06：四件分层入库后按订单出库";
   const warehouse = library.getByRole("button", {
     name: warehouseName,
     exact: true,
   });
   const welding = library.getByRole("button", {
-    name: "S11：人工搬运与转台分度焊接",
+    name: "S08：人工搬运与转台分度焊接",
     exact: true,
   });
   const importWarehouse = library.getByRole("button", {
-    name: "导入 S07 整场景",
+    name: "导入 S06 整场景",
     exact: true,
   });
 

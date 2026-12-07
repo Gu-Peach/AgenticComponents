@@ -42,7 +42,7 @@ export class GraspConstraints {
     const a = this.bodies.get(toolId),
       b = this.bodies.get(materialId);
     if (
-      a.definition.role !== "tool" ||
+      !a.active || !b.active || a.definition.role !== "tool" ||
       a.definition.motionType !== "kinematic" ||
       b.definition.role !== "material" ||
       b.definition.motionType !== "dynamic"
@@ -78,8 +78,7 @@ export class GraspConstraints {
     if (
       !a.active ||
       !b.active ||
-      !["carrier", "support"].includes(a.definition.role) ||
-      b.definition.role !== "material"
+      !this.compatibleLoad(a.definition.role, b.definition.role)
     )
       throw new Error("Invalid carrier constraint");
     const settings = new this.J.FixedConstraintSettings();
@@ -101,6 +100,10 @@ export class GraspConstraints {
   isCarriedBy(material: string, carrier?: string) {
     const c = this.carried.get(material);
     return !!c && (!carrier || c.carrier === carrier);
+  }
+  private compatibleLoad(receiver: string, load: string) {
+    return (["carrier", "support"].includes(receiver) && load === "material") ||
+      (receiver === "conveying_support" && load === "carrier");
   }
   transferGrasp(from: string, to: string, tool: string, material: string) {
     const previous = this.constraints.get(from);
@@ -132,8 +135,7 @@ export class GraspConstraints {
     if (
       !a.active ||
       !b.active ||
-      !["carrier", "support"].includes(a.definition.role) ||
-      b.definition.role !== "material"
+      !this.compatibleLoad(a.definition.role, b.definition.role)
     )
       throw new Error("Invalid load receiver");
     if (previous) this.remove(fromGrasp!);
@@ -164,7 +166,7 @@ export class GraspConstraints {
       );
     for (const [id] of members) this.releaseCarrier(id);
   }
-  private releaseCarrier(material: string) {
+  releaseCarrier(material: string) {
     const c = this.carried.get(material);
     if (!c) return;
     this.system.RemoveConstraint(c.constraint);

@@ -1,3 +1,4 @@
+import { Quaternion, Vector3 } from "three";
 import type {
   PhysicsConfig,
   RuntimeBody,
@@ -30,26 +31,34 @@ export function mergeCoupledConveyors(
   });
   const first = bodies[0],
     flow = surfaces[0].direction;
-  const along = Math.abs(flow[0]) > Math.abs(flow[2]) ? 0 : 2;
+  const direction = new Vector3(...flow);
+  const orientation = new Quaternion(...first.rotation);
+  const local = direction.clone().applyQuaternion(orientation.clone().invert());
+  const along = Math.abs(local.x) > Math.abs(local.z) ? 0 : 2;
   const across = along === 0 ? 2 : 0;
   if (
-    Math.abs(Math.abs(flow[along]) - 1) > 1e-6 ||
-    Math.abs(flow[1]) + Math.abs(flow[across]) > 1e-6
+    Math.abs(Math.abs(local.getComponent(along)) - 1) > 1e-6 ||
+    Math.abs(flow[1]) > 1e-6 ||
+    new Vector3(0, 1, 0)
+      .applyQuaternion(orientation)
+      .distanceTo(new Vector3(0, 1, 0)) > 1e-6
   )
-    throw new Error("Merged support requires horizontal X/Z-aligned flow");
+    throw new Error("Merged conveyor boxes must follow one horizontal axis");
+  const origin = new Vector3(...first.position);
+  const side = new Vector3(-flow[2], 0, flow[0]);
   for (let i = 0; i < bodies.length; i++) {
     const b = bodies[i],
       s = surfaces[i];
     if (
       b.motionType !== "static" ||
       b.role !== "conveying_support" ||
-      b.rotation.some((v, j) => Math.abs(v - [0, 0, 0, 1][j]) > 1e-6) ||
+      orientation.angleTo(new Quaternion(...b.rotation)) > 1e-6 ||
       s.direction.some((v, j) => Math.abs(v - flow[j]) > 1e-6) ||
       s.normal.some((v, j) => Math.abs(v - [0, 1, 0][j]) > 1e-6) ||
       Math.abs(
         b.position[1] + b.size[1] / 2 - first.position[1] - first.size[1] / 2,
       ) > 1e-6 ||
-      Math.abs(b.position[across] - first.position[across]) > 1e-6 ||
+      Math.abs(new Vector3(...b.position).sub(origin).dot(side)) > 1e-6 ||
       Math.abs(b.size[across] - first.size[across]) > 1e-6 ||
       b.friction !== first.friction ||
       b.restitution !== first.restitution
@@ -57,10 +66,10 @@ export function mergeCoupledConveyors(
       throw new Error("Coupled collision surfaces are not compatible/coplanar");
   }
   const spans = bodies
-    .map((b) => [
-      b.position[along] - b.size[along] / 2,
-      b.position[along] + b.size[along] / 2,
-    ])
+    .map((b) => {
+      const center = new Vector3(...b.position).sub(origin).dot(direction);
+      return [center - b.size[along] / 2, center + b.size[along] / 2];
+    })
     .sort((a, b) => a[0] - b[0]);
   let end = spans[0][1];
   for (const [start, next] of spans.slice(1)) {
@@ -80,7 +89,9 @@ export function mergeCoupledConveyors(
     position: [...first.position],
     size: [...first.size],
   };
-  body.position[along] = (spans[0][0] + end) / 2;
+  body.position = origin
+    .addScaledVector(direction, (spans[0][0] + end) / 2)
+    .toArray();
   body.size[along] = end - spans[0][0];
   const surface: RuntimeSurface = {
     id: groupId + "/surface",

@@ -2,61 +2,32 @@
   "schema_version": "ac-flow-task/0.2",
   "id": "batch_goal",
   "scene_id": "S07",
-  "description": "四件分层入库后按订单出库",
+  "description": "空托盘停靠后，将九件方料逐件放入同一托盘的九个槽位；满盘到达出口后交付。",
   "expected": {
     "material_ids": [
-      "M01",
-      "M02",
-      "M03",
-      "M04"
+      "M01_01",
+      "M01_02",
+      "M01_03",
+      "M01_04",
+      "M01_05",
+      "M01_06",
+      "M01_07",
+      "M01_08",
+      "M01_09"
     ],
-    "material_count": 4,
-    "pallet_ids": [],
-    "pallet_count": 0
+    "material_count": 9,
+    "pallet_ids": [
+      "P01"
+    ],
+    "pallet_count": 1
   },
   "all": [
     {
-      "kind": "all_delivered_once",
-      "items": [
-        {
-          "material": "M01",
-          "target": "C2.exit"
-        },
-        {
-          "material": "M02",
-          "target": "C2.exit"
-        },
-        {
-          "material": "M03",
-          "target": "C2.exit"
-        },
-        {
-          "material": "M04",
-          "target": "C2.exit"
-        }
+      "kind": "all_pallets_loaded_and_departed",
+      "ids": [
+        "P01"
       ],
-      "evidence": "actual_target_handoff_before_external_departure"
-    },
-    {
-      "kind": "stored_before_retrieved",
-      "items": [
-        {
-          "material": "M01",
-          "slot": "STORE.slot1"
-        },
-        {
-          "material": "M02",
-          "slot": "STORE.slot2"
-        },
-        {
-          "material": "M03",
-          "slot": "STORE.slot3"
-        },
-        {
-          "material": "M04",
-          "slot": "STORE.slot4"
-        }
-      ]
+      "manifest": "pallets.items"
     },
     {
       "kind": "tools_empty"

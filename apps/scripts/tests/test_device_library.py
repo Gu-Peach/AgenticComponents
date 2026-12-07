@@ -52,12 +52,12 @@ class DeviceLibraryContracts(unittest.TestCase):
         # Simulate two checkouts on a single host, publishing the same selected package.
         library = DeviceLibrary()
         original = library.public
-        rel = Path("scene/S06/contracts/machine_tool.json")
+        rel = Path("scene/S05/contracts/machine_tool.json")
         profile = library.catalog["publications"][rel.as_posix()]
         library.catalog["publications"] = {rel.as_posix(): profile}
         with tempfile.TemporaryDirectory() as temporary:
             public = Path(temporary) / "public"
-            files = [rel, Path("scene/S06/scene.json")]
+            files = [rel, Path("scene/S05/scene.json")]
             while profile:
                 record = library.catalog["profiles"][profile]
                 if record.get("source"):
@@ -73,16 +73,16 @@ class DeviceLibraryContracts(unittest.TestCase):
                 with self.subTest(newline=newline):
                     expected = lf.replace(b"\n", newline)
                     (public / rel).write_bytes(expected)
-                    library.publish("scene", dest, "S06")
+                    library.publish("scene", dest, "S05")
                     self.assertEqual((dest / rel.relative_to("scene")).read_bytes(), expected)
                     with patch.object(Path, "replace", side_effect=AssertionError("unexpected repaint")):
-                        library.publish("scene", dest, "S06")
+                        library.publish("scene", dest, "S05")
 
     def test_external_paths_and_non_json_publication_are_rejected(self):
         library = DeviceLibrary()
         profile = next(iter(library.catalog["profiles"]))
         with tempfile.TemporaryDirectory() as temporary:
-            for bad in ["scene/S06/contracts/../../escaped.json", "scene/S06/contracts/model.glb"]:
+            for bad in ["scene/S05/contracts/../../escaped.json", "scene/S05/contracts/model.glb"]:
                 library.catalog["publications"] = {bad: profile}
                 with self.subTest(path=bad), self.assertRaisesRegex(ValueError, "publication"):
                     library.publish("scene", Path(temporary))
@@ -91,8 +91,8 @@ class DeviceLibraryContracts(unittest.TestCase):
         library = DeviceLibrary()
         library.templates["machine_tool"]["params_schema"]["cycle_time_s"]["default"] = 4
         with tempfile.TemporaryDirectory() as temporary:
-            snapshots = library.publish("scene", Path(temporary), "S06")
-            filename = library.public / "scene/S06/contracts/machine_tool.json"
+            snapshots = library.publish("scene", Path(temporary), "S05")
+            filename = library.public / "scene/S05/contracts/machine_tool.json"
             spec = json.loads(snapshots[filename])
             self.assertEqual(spec["params_schema"]["cycle_time_s"]["default"], 4)
             self.assertEqual(read_json(filename)["params_schema"]["cycle_time_s"]["default"], 2)
@@ -142,7 +142,7 @@ class DeviceLibraryContracts(unittest.TestCase):
         library = DeviceLibrary()
         specs = [
             library.profile(library.catalog["publications"][f"scene/{scene}/contracts/robot_arm.json"])
-            for scene in ("S04", "S11")
+            for scene in ("S03", "S08")
         ]
         self.assertEqual(specs[0]["version"], specs[1]["version"])
         actions = [{b["behavior_id"] for b in s["transport_behaviors"]} for s in specs]
@@ -165,8 +165,9 @@ class DeviceLibraryContracts(unittest.TestCase):
 
         baseline = set()
         calls = 0
-        for index in range(1, 13):
-            path = library.public / "scene" / f"S{index:02}" / ".generated/scene.bundle.json"
+        scenes = library.public / "scene"
+        for entry in read_json(scenes / "index.json")["entries"]:
+            path = scenes / entry["id"] / ".generated/scene.bundle.json"
             bundle = read_json(path)
             calls += len(bundle["calls"])
             for device in bundle["devices"]:
@@ -175,9 +176,9 @@ class DeviceLibraryContracts(unittest.TestCase):
                     baseline.update((spec["device_type"], b["behavior_id"]) for b in spec["transport_behaviors"])
                 else:
                     baseline.update((spec["extension_id"], b["id"]) for b in spec["definition"]["behaviors"])
-        # The published baseline is 76 pairs. Three optional lift operations,
+        # The published workcells cover 68 pairs. Three optional lift operations,
         # two editor observations and the joint command also predate this library.
-        self.assertEqual((len(baseline), calls), (76, 161))
+        self.assertEqual((len(baseline), calls), (68, 659))
         baseline.update({
             ("lift_table", "raise_transfer_chains"), ("lift_table", "lower_transfer_chains"),
             ("lift_table", "resume_lift"), ("workpiece", "observe_material"),

@@ -19,8 +19,11 @@ export interface SceneDevice {
       frame: string;
       owner?: string;
       reference?: string;
+      source_marker?: string;
       rotation_quaternion?: [number, number, number, number];
       support_device?: string;
+      position_tolerance_m?: number;
+      speed_tolerance_mps?: number;
       support_layer?: string;
       material_pose?: {
         orientation_quaternion: [number, number, number, number];
@@ -72,6 +75,8 @@ export interface VisualBodyBinding {
   meshes: number[];
   initial: BodyPose;
   future: boolean;
+  /** Optional size adjustment of the mesh in body-local axes (e.g. stretch film). */
+  meshScale?: Vec3;
   /** Keep this entire articulated hierarchy together when adopting the real model. */
   rootNodeIndex?: number;
   finishedVariant?: { meshes: number[]; initial: BodyPose };
@@ -94,6 +99,15 @@ export interface SceneReadiness {
   blockers: string[];
 }
 export interface CompiledSceneRuntime {
+  layerPackaging?: import("@/domain/runtime/compileLayerPackaging").LayerPackaging;
+  parallelLoading?: import("@/domain/runtime/compileParallelLoading").ParallelLoading;
+  sheetCutting?: import("@/domain/runtime/compileSheetCutting").SheetCutting;
+  conveyorAssembly?: import("@/domain/runtime/compileConveyorAssembly").ConveyorAssembly;
+  machineTending?: import("@/domain/runtime/compileMachineTending").MachineTending;
+  rowLoading?: import("@/domain/runtime/compileRowLoading").RowLoading;
+  indexedPipeline?: import("@/domain/runtime/compileIndexedPipeline").IndexedPipeline;
+  fixedBin?: string;
+  assemblyCell?: import("@/domain/runtime/compileAssemblyCell").AssemblyCell;
   indexedProcessing?: import("./indexed-processing").IndexedProcessingConfig;
   machining?: MachiningConfig;
   hiddenMeshes?: number[];

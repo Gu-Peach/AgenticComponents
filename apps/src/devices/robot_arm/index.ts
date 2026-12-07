@@ -1,6 +1,7 @@
 /** 创建机械臂命令程序、场景抓放、双臂交接和加工运动实例。 */
 import contract from "./contract.json";
 import { compileRobotExperiment } from "@/domain/runtime/compileRobotExperiment";
+import { ParallelogramArm } from "./ParallelogramArm";
 import {
   bindPickPlaceConditions,
   RobotArmTemplate,
@@ -30,6 +31,8 @@ const robotArmModule = {
   ) => new RobotSceneAdapter(...args),
   createArticulatedArm: (...args: ConstructorParameters<typeof HandoffArm>) =>
     new HandoffArm(...args),
+  createParallelogramArm: (...args: ConstructorParameters<typeof HandoffArm>) =>
+    new ParallelogramArm(...args),
   createTransferActions: (
     ...args: ConstructorParameters<typeof RobotTransferActions>
   ) => new RobotTransferActions(...args),

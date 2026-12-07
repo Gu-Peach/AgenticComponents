@@ -7,7 +7,7 @@ test("warehouse import, physical preparation, pause, stop and reset", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await importSceneFromLibrary(page, "S07");
+  await importSceneFromLibrary(page, "S06");
   await expect(
     page.getByRole("tab", { name: "PLC", exact: true }),
   ).toHaveAttribute("aria-selected", "true");

@@ -1,6 +1,6 @@
-export function validateGlb(bytes: ArrayBuffer) {
-  if (bytes.byteLength < 20 || bytes.byteLength > 100 * 1024 * 1024)
-    throw new Error("模型需为 100 MB 以内的 GLB 2.0 文件");
+export function validateGlb(bytes: ArrayBuffer, maxMiB = 100) {
+  if (bytes.byteLength < 20 || bytes.byteLength > maxMiB * 1024 * 1024)
+    throw new Error(`模型需为 ${maxMiB} MB 以内的 GLB 2.0 文件`);
   const h = new DataView(bytes),
     length = h.getUint32(12, true);
   if (

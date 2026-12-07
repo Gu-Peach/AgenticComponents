@@ -3,7 +3,7 @@ import { compileSceneRuntime } from "../../src/domain/runtime/compileSceneRuntim
 import { sceneFixture } from "./fixtures";
 
 it("binds the real turntable rotor, right hand and workpiece interfaces to a finite batch", () => {
-  const { bundle, bytes, goal } = sceneFixture("S11");
+  const { bundle, bytes, goal } = sceneFixture("S08");
   const compiled = compileSceneRuntime(bundle, bytes, goal, "validation");
   const cfg = compiled.indexedProcessing!;
   expect(cfg.jobs.length).toBe(4);
@@ -32,7 +32,7 @@ it("binds the real turntable rotor, right hand and workpiece interfaces to a fin
 });
 
 it("rejects redirected processing goals and incompatible tool interfaces before creating a world", () => {
-  const { bundle, bytes, goal } = sceneFixture("S11");
+  const { bundle, bytes, goal } = sceneFixture("S08");
   const requirement = goal.all.find(
     (g: { kind: string }) => g.kind === "required_operations",
   ).recipes.welding;

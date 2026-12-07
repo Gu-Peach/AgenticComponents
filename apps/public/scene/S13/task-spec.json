@@ -1,0 +1,61 @@
+{
+  "schema_version": "ac-flow-task/0.2",
+  "id": "one_full_pallet",
+  "scene_id": "S13",
+  "description": "托盘与第一组纸箱同时进料，升降台停靠，滚筒凑齐四件横推一排，三排装完送出。",
+  "expected": {
+    "pallet_ids": [
+      "P01"
+    ],
+    "pallet_count": 1,
+    "material_ids": [
+      "M01_01",
+      "M01_02",
+      "M01_03",
+      "M01_04",
+      "M01_05",
+      "M01_06",
+      "M01_07",
+      "M01_08",
+      "M01_09",
+      "M01_10",
+      "M01_11",
+      "M01_12"
+    ],
+    "material_count": 12
+  },
+  "all": [
+    {
+      "kind": "loaded_rows_departed",
+      "carrier": "P01",
+      "dock": "Deck.dock",
+      "exit": "Deck.exit",
+      "rows": [
+        [
+          "M01_01",
+          "M01_02",
+          "M01_03",
+          "M01_04"
+        ],
+        [
+          "M01_05",
+          "M01_06",
+          "M01_07",
+          "M01_08"
+        ],
+        [
+          "M01_09",
+          "M01_10",
+          "M01_11",
+          "M01_12"
+        ]
+      ]
+    },
+    {
+      "kind": "parallel_infeeds"
+    },
+    {
+      "kind": "drives_stopped"
+    }
+  ]
+}

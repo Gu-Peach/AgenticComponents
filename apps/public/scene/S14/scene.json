@@ -1,0 +1,43 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S14",
+  "name": "S14：双车床交替上下料",
+  "model": "Machine Tending/Machine Tending.glb",
+  "model_sha256": "fc956e9876bba60447ffa9119e81469f0c3886ab7bc0afcd88538c633ea9d548",
+  "devices": [
+    "device/F1.json",
+    "device/C1.json",
+    "device/C2.json",
+    "device/Blank.json",
+    "device/Finished.json",
+    "device/R1.json",
+    "device/MC1.json",
+    "device/MC2.json"
+  ],
+  "runtime_profile": "parallel-machine-tending@1",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "environment": [
+    {
+      "kind": "parallel_machine_tending",
+      "robot": "R1",
+      "source": "F1",
+      "infeed": "C1",
+      "outfeed": "C2",
+      "pickup": "C1.pick",
+      "deposit": "C2.place",
+      "exit": "C2.exit",
+      "dispatch_order": [
+        "MC2",
+        "MC1"
+      ],
+      "source_pitch_m": 0.34,
+      "queue_wait_s": 90
+    }
+  ]
+}

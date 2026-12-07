@@ -64,10 +64,12 @@ type World = SceneConditionWorld;
 export function unloadingSlotExposed(
   compiled: CompiledSceneRuntime, world: World, carrierId: string, source: unknown, material: string,
 ) {
-  if (compiled.bundle.runtime_profile !== "layered-unloading@1") return true;
+  const layered = compiled.bundle.runtime_profile === "layered-unloading@1";
+  if (!layered && !compiled.fixedBin) return true;
   const pallet = compiled.task.pallets.find((p) => p.id === carrierId);
   const item = pallet?.items.find((i) => i.material === material);
   if (!pallet || !item || !("source" in item) || item.source !== source) return false;
+  if (!layered) return true;
   const slots = compiled.devices.get(carrierId)!.locations;
   return pallet.items.every((other) =>
     !("source" in other) || slots[other.source].support_layer !== item.category ||

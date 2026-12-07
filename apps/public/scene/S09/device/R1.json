@@ -1,0 +1,120 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R1",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "RobotController_02fn",
+    "model_sha256": "7e31a03e90b6c1177dec888c834c63f614ea49ea66b5c0041512d6e363dcd543"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "本场 GLB 的关节局部轴、初始连杆和法兰位姿；无界关节与虚拟夹具用于候选仿真。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "Axis_1_02in",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_2_02jn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_3_02kn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_4_02ln",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_5_02mn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_6_02nn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_02on",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "locations": {
+    "R1.home": {
+      "node": "mountplate_02on",
+      "frame": "flange_pose_scene_world_m",
+      "reference": "robot_rest_pose",
+      "status": "rest_pose_only_clearance_unvalidated"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.005
+  }
+}

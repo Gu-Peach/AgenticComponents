@@ -41,7 +41,7 @@ test("saving extracted GLBs and the document rolls back on a failed write and sk
   page,
 }) => {
   await page.goto("/");
-  await importSceneFromLibrary(page, "S07");
+  await importSceneFromLibrary(page, "S06");
   const extract = page.getByRole("button", { name: "提取独立设备 · T1 / L1" });
   await expect(extract).toBeVisible();
   await save(page);

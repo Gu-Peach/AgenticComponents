@@ -264,6 +264,15 @@ export class SceneRuntimeController {
       !compiled?.loading &&
       !compiled?.handoff &&
       !compiled?.indexedProcessing &&
+      !compiled?.indexedPipeline &&
+      !compiled?.rowLoading &&
+      !compiled?.machineTending &&
+      !compiled?.conveyorAssembly &&
+      !compiled?.sheetCutting &&
+      !compiled?.parallelLoading &&
+      !compiled?.layerPackaging &&
+      !compiled?.assemblyCell &&
+      !compiled?.fixedBin &&
       !compiled?.machining
     )
       throw new Error("当前场景不支持放弃故障仿真");

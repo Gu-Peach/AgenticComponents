@@ -3,6 +3,7 @@ import {
   Box,
   Container,
   Factory,
+  Truck,
   PersonStanding,
   Layers3,
   MoveVertical,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import type { DeviceType } from "@/contracts/device";
 export const icons = {
+  agv: Truck,
   conveyor: ArrowRightLeft,
   lift_table: MoveVertical,
   linear_rail: ArrowRightLeft,

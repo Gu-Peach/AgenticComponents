@@ -2,54 +2,56 @@
   "schema_version": "scene-device/0.2",
   "instance_id": "C1",
   "contract_ref": "../contracts/conveyor.json",
-  "parameters": {
-    "speed_mps": 0.2,
-    "capacity": 1,
-    "resume_threshold": 0
-  },
   "node_binding": {
     "status": "bound",
-    "node": "Conveyor_00In",
-    "model_sha256": "11bb5e2a0865c27e75836e23fc9a5cd7678216eea494aaf408b93c14d4b5d353"
+    "node": "Conveyor(1)",
+    "model_sha256": "29c4798f4385f29a5ca10c576ec2897f8d549ded504472f35dcd9d1bb9766f9f"
+  },
+  "model": {
+    "surface": {
+      "frame": "scene_world_m",
+      "flow_axis": [
+        -1,
+        0,
+        0
+      ],
+      "candidate_support_height_m": 0.7,
+      "collision_proxy": {
+        "kind": "box_surface",
+        "status": "requires_contact_validation",
+        "thickness_m": 0.01
+      }
+    },
+    "calibration": {
+      "status": "pending"
+    }
+  },
+  "parameters": {
+    "length_m": 1.5010001,
+    "width_m": 0.3260001,
+    "surface_height_m": 0.7,
+    "speed_mps": 0.25,
+    "capacity": 1,
+    "resume_threshold": 0
   },
   "locations": {
     "C1.entry": {
       "frame": "scene_world_m",
       "position": [
-        0.11946160644392209,
-        0.6999999843537804,
-        2.8016481718666024
+        3.0610899,
+        0.7,
+        -0.1411998
       ],
-      "status": "candidate"
+      "interface_id": "end_negative_x"
     },
     "C1.exit": {
       "frame": "scene_world_m",
       "position": [
-        0.11946160644392209,
-        0.6999999843537804,
-        1.9016480462008056
+        1.5600898,
+        0.7,
+        -0.1411998
       ],
-      "status": "candidate"
-    }
-  },
-  "model": {
-    "calibration": {
-      "status": "pending"
-    },
-    "flow_axis_candidate": [
-      0,
-      0,
-      -1
-    ],
-    "port_geometry_status": "pending_surface_and_dock_calibration",
-    "simulation": {
-      "profile": "warehouse.virtual-linear@1",
-      "support_mesh": "Mesh_01cg",
-      "flow_world": [
-        0,
-        0,
-        -1
-      ]
+      "interface_id": "end_positive_x"
     }
   }
 }

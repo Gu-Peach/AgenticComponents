@@ -9,7 +9,7 @@ import {
 } from "../src/validation/contracts";
 const read = () =>
   JSON.parse(
-    readFileSync("../test1/modles/Conveyor_aankws/schema.json", "utf8"),
+    readFileSync("../test/test1/modles/Conveyor_aankws/schema.json", "utf8"),
   );
 describe("unified device contract", () => {
   it("preserves capabilities and behavior contracts across serialization", () => {

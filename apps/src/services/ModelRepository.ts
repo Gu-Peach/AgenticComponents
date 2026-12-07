@@ -2,6 +2,7 @@ import { Mesh, Object3D, Texture } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { projectRepository } from "./BrowserProjectRepository";
+import { normalizeCollapsedNodes } from "@/renderer/collapsedNodeTransforms";
 const cache = new Map<string, { promise: Promise<Object3D>; refs: number }>();
 function dispose(root: Object3D) {
   const textures = new Set<Texture>();
@@ -24,7 +25,14 @@ export async function acquireModel(id: string) {
     const promise = (async () => {
       const blob = await projectRepository.getAsset(id);
       if (!blob) throw new Error("模型文件缺失，请重新关联 GLB");
-      const gltf = await new GLTFLoader().parseAsync(
+      const loader = new GLTFLoader().register((parser) => ({
+        name: "AC_collapsed_nodes",
+        beforeRoot() {
+          normalizeCollapsedNodes(parser.json.nodes ?? []);
+          return null;
+        },
+      }));
+      const gltf = await loader.parseAsync(
         await blob.arrayBuffer(),
         "",
       );

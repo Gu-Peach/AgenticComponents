@@ -3,6 +3,7 @@
 import { moveTool } from "./KinematicToolDriver";
 import { GraspConstraints } from "./GraspConstraints";
 import { BodyRegistry } from "./BodyRegistry";
+import { RigidAssemblies } from "./RigidAssemblies";
 import { ConveyorContacts } from "./ConveyorContacts";
 import type { RuntimeBody, RuntimeSurface } from "@/contracts/physics";
 import initJolt from "jolt-physics";
@@ -23,6 +24,7 @@ class JoltPhysicsBackend implements PhysicsPort {
   private registry = new BodyRegistry();
   private contacts: ConveyorContacts;
   private grasps?: GraspConstraints;
+  private assemblies?: RigidAssemblies;
   private targetId: string;
   private disposed = false;
   constructor(
@@ -128,7 +130,7 @@ class JoltPhysicsBackend implements PhysicsPort {
           throw new Error("刚体位姿或接触参数无效");
         if (
           d.motionType === "kinematic" &&
-          !["tool", "support", "carrier"].includes(d.role)
+            !["tool", "support", "carrier", "conveying_support"].includes(d.role)
         )
           throw new Error("不支持的运动学刚体角色");
         if (
@@ -136,7 +138,8 @@ class JoltPhysicsBackend implements PhysicsPort {
           (d.motionType === "dynamic" && (!d.mass || d.mass <= 0))
         )
           throw new Error("刚体尺寸或质量无效");
-        this.box(d);
+        const assemblyPart = config.assemblies?.some(a => a.root === d.id || a.members.some(m => m.body === d.id));
+        this.box(d, !!assemblyPart);
       }
       for (const surface of surfaces) {
         if (
@@ -155,7 +158,7 @@ class JoltPhysicsBackend implements PhysicsPort {
       }
       this.registry.get(this.targetId);
       if (
-        definitions.some((d) => d.role === "tool") ||
+        definitions.some((d) => d.role === "tool" || (d.role === "conveying_support" && d.motionType === "kinematic")) ||
         config.carrierBindings?.length
       )
         this.grasps = new GraspConstraints(
@@ -165,6 +168,9 @@ class JoltPhysicsBackend implements PhysicsPort {
           this.registry,
         );
       this.bindActiveCarriers();
+      if (config.assemblies?.length)
+        this.assemblies = new RigidAssemblies(J,this.bi,this.registry,config.assemblies,
+          id => this.readBody(id), id => !!(this.grasps?.involves(id) || this.grasps?.hasCarrierBindings(id)));
       this.contacts = new ConveyorContacts(J, this.registry, surfaces);
       this.system.SetContactListener(this.contacts.listener);
     } catch (e) {
@@ -180,7 +186,7 @@ class JoltPhysicsBackend implements PhysicsPort {
     }
   }
 
-  private box(d: RuntimeBody) {
+  private box(d: RuntimeBody, assemblyPart: boolean) {
     const position = d.position,
       size = d.size,
       dynamic = d.motionType === "dynamic";
@@ -217,6 +223,10 @@ class JoltPhysicsBackend implements PhysicsPort {
               );
             compound.AddShapeShape(zero, identity, result.Get(), index);
           }
+          if (assemblyPart) {
+            const density = d.mass! / keepAlive.reduce((v,r) => v+r.Get().GetVolume(),0);
+            for (const r of keepAlive) J.castObject(r.Get(),J.ConvexShape).SetDensity(density);
+          }
           const result = compound.Create();
           keepAlive.push(result);
           if (result.HasError())
@@ -232,6 +242,7 @@ class JoltPhysicsBackend implements PhysicsPort {
       } else {
         const half = new J.Vec3(size[0] / 2, size[1] / 2, size[2] / 2);
         shape = new J.BoxShape(half, 0.001);
+        if (assemblyPart) J.castObject(shape,J.ConvexShape).SetDensity(d.mass! / shape.GetVolume());
         J.destroy(half);
       }
       const pos = new J.RVec3(...(position as [number, number, number])),
@@ -284,13 +295,23 @@ class JoltPhysicsBackend implements PhysicsPort {
     return this.contacts.getSpeed(id);
   }
   isBodyActive(id: string) {
-    return !this.disposed && this.registry.get(id).active;
+    return !this.disposed && this.registry.get(this.assemblyRoot(id) ?? id).active;
   }
+  assemblyRoot(id: string) { return this.assemblies?.root(id); }
+  snapAssembly(root: string, member?: string) {
+    if (this.disposed || !this.assemblies) throw new Error("当前物理世界没有可用的装配定义");
+    this.assemblies.snap(root, false, member);
+  }
+  releaseLoad(carrier: string, material: string) {
+    if (!this.grasps?.isCarriedBy(material, carrier)) throw new Error("工装未夹持该物料");
+    this.grasps.releaseCarrier(material);
+  }
+  bodyMass(id: string) { return this.assemblies?.mass(id) ?? this.registry.get(id).definition.mass ?? 0; }
   hasGraspForBody(id: string) {
-    return this.grasps?.involves(id) ?? false;
+    return this.grasps?.involves(this.assemblyRoot(id) ?? id) ?? false;
   }
   isCarriedBy(material: string, carrier?: string) {
-    return this.grasps?.isCarriedBy(material, carrier) ?? false;
+    return this.grasps?.isCarriedBy(this.assemblyRoot(material) ?? material, carrier) ?? false;
   }
   private bindActiveCarriers() {
     for (const { carrier, material } of this.config.carrierBindings ?? []) {
@@ -309,7 +330,7 @@ class JoltPhysicsBackend implements PhysicsPort {
     for (const { id, pose } of placements) {
       const r = this.registry.get(id);
       if (
-        r.active ||
+        (this.assemblyRoot(id) ?? id) !== id || r.active ||
         r.definition.motionType !== "dynamic" ||
         ![...pose.position, ...pose.rotation, ...pose.velocity].every(
           Number.isFinite,
@@ -388,22 +409,32 @@ class JoltPhysicsBackend implements PhysicsPort {
       this.contacts.beginSubstep();
       this.world.Step(dt / substeps, 1);
     }
+    this.assemblies?.afterStep();
   }
   readMaterial(): BodyPose {
     return this.readBody(this.targetId);
   }
+  bodiesInContact(first: string, second: string) {
+    const a = this.registry.get(first), b = this.registry.get(second);
+    return a.active && b.active && this.system.WereBodiesInContact(a.body.GetID(), b.body.GetID());
+  }
   readBody(id: string): BodyPose {
     if (this.disposed) throw new Error("物理世界已释放");
+    const root = this.assemblyRoot(id);
+    if (root && root !== id) return this.assemblies!.memberPose(id,this.readBody(root));
     const record = this.registry.get(id);
     if (!record.active) throw new Error("Body is not present in the world");
     const body = record.body;
-    const p = body.GetPosition(),
-      q = body.GetRotation(),
-      v = body.GetLinearVelocity();
+    const p = body.GetPosition(), q = body.GetRotation();
+    // A compound body's model origin may differ from its centre of mass.
+    const compound = this.assemblyRoot(id) === id;
+    const v = compound ? this.bi.GetPointVelocity(body.GetID(),p) : body.GetLinearVelocity();
+    const velocity: BodyPose["velocity"] = [v.GetX(),v.GetY(),v.GetZ()];
+    if (compound) this.J.destroy(v);
     return {
       position: [p.GetX(), p.GetY(), p.GetZ()],
       rotation: [q.GetX(), q.GetY(), q.GetZ(), q.GetW()],
-      velocity: [v.GetX(), v.GetY(), v.GetZ()],
+      velocity,
       angularVelocity: [
         body.GetAngularVelocity().GetX(),
         body.GetAngularVelocity().GetY(),
@@ -413,7 +444,7 @@ class JoltPhysicsBackend implements PhysicsPort {
   }
   hasSupport(id = this.targetId, surface?: string) {
     return (
-      this.contacts.hasSupport(id, surface) || this.isCarriedBy(id, surface)
+      this.contacts.hasSupport(this.assemblyRoot(id) ?? id, surface === undefined ? undefined : this.assemblyRoot(surface) ?? surface) || this.isCarriedBy(id, surface)
     );
   }
   moveTool(id: string, pose: BodyPose, dt: number) {
@@ -428,7 +459,7 @@ class JoltPhysicsBackend implements PhysicsPort {
     const r = this.registry.get(id);
     if (
       r.definition.motionType !== "kinematic" ||
-      !["support", "carrier"].includes(r.definition.role)
+      !["support", "carrier", "conveying_support"].includes(r.definition.role)
     )
       throw new Error("Not a kinematic support");
     moveTool(this.J, this.bi, r.body, pose, dt);
@@ -464,10 +495,10 @@ class JoltPhysicsBackend implements PhysicsPort {
   bindLoad(carrier: string, material: string, fromGrasp?: string) {
     if (this.disposed || !this.grasps)
       throw new Error("Constraint backend unavailable");
-    this.grasps.bindLoad(carrier, material, fromGrasp);
+    this.grasps.bindLoad(carrier, this.assemblyRoot(material) ?? material, fromGrasp);
   }
   hasContactSupport(body: string, support: string) {
-    return this.contacts.hasSupport(body, support);
+    return this.contacts.hasSupport(this.assemblyRoot(body) ?? body, this.assemblyRoot(support) ?? support);
   }
   isMotionStopped() {
     return (
@@ -484,11 +515,11 @@ class JoltPhysicsBackend implements PhysicsPort {
   }
   createGrasp(id: string, tool: string, material: string) {
     if (this.disposed || !this.grasps) throw new Error("约束能力不可用");
-    this.grasps.create(id, tool, material);
+    this.grasps.create(id, tool, this.assemblyRoot(material) ?? material);
   }
   transferGrasp(from: string, to: string, tool: string, material: string) {
     if (this.disposed || !this.grasps) throw new Error("约束能力不可用");
-    this.grasps.transferGrasp(from, to, tool, material);
+    this.grasps.transferGrasp(from, to, tool, this.assemblyRoot(material) ?? material);
   }
   removeGrasp(id: string) {
     if (this.disposed) throw new Error("物理世界已释放");

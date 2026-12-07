@@ -1,0 +1,555 @@
+{
+  "scene": "S14",
+  "model_sha256": "fc956e9876bba60447ffa9119e81469f0c3886ab7bc0afcd88538c633ea9d548",
+  "source_hashes": {
+    "process.py": "54746b4cd9aa426f6c487e2d011f443474fc5e5a54ea296198878ef87248bacf",
+    "task-spec.json": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc",
+    "scene.json": "ea902fa65294ab0cf45af4f5efbbad24bf95ef4c2b2d7ec261e1a148461c0cb7",
+    "device/F1.json": "00eb039f7ed4dafd7b8d818c026f91887ae340e2ab731616b55f90232d266190",
+    "contracts/material_source_station.json": "dd422823c9c4cb38326f86b2fa43c0641d677bdc29d307c8ac02a9a33ded18a9",
+    "device/C1.json": "c5221a4cf9ab22a621b065fcde7aba75f9c199752a26d28e9fca3e79d0d6bcd3",
+    "contracts/conveyor.json": "9d67a5e6169fde9352d9739684bdf2bcb0ab99c6a421b9bf38cf95dcadc1794f",
+    "device/C2.json": "51bbe7aa38a25aed19a992de1aac7f165267c4b4763939d2dd0683ef6d558050",
+    "device/Blank.json": "cd621e2b86318e6c87fdb80ee936869c943d09978e851038c18d3a4b4f7c6926",
+    "contracts/workpiece.json": "04128a2208fef9a7ac0e5f83ce86ab0366cc695281b32bf6415477dbbc75774f",
+    "device/Finished.json": "d9e7f232a35ef4cd92248652c713e5d70dfdd78da0b2a79771c804f7b6f9347f",
+    "device/R1.json": "e3b26aeb67aa80e2238764b70e336b802482d05a3cbceb3816c32af6c5007f96",
+    "contracts/robot_arm.json": "e27be0a74c32c6d83c944ac3c006d348043ef7a8e15cd641117d6438400ffc45",
+    "device/MC1.json": "d18df65ff016a37b2672aaa4f96c878150f5918881a1eeb145d1f293d349b3be",
+    "contracts/machine_tool.json": "aa93d2c87cf62a45aa3630625eee6d0984382073a3761d2a6f0e85105c396b4a",
+    "device/MC2.json": "a684a62fd6ee598513d3db9a110f0d1cd25b92fb69ab080e5ec4e066c184a2cb"
+  },
+  "status": "succeeded",
+  "ticks": 15825,
+  "admissions": [
+    {
+      "material": "M01",
+      "tick": 0
+    },
+    {
+      "material": "M02",
+      "tick": 120
+    },
+    {
+      "material": "M03",
+      "tick": 240
+    },
+    {
+      "material": "M04",
+      "tick": 562
+    },
+    {
+      "material": "M05",
+      "tick": 1688
+    },
+    {
+      "material": "M06",
+      "tick": 5336
+    }
+  ],
+  "machine_overlap_ticks": 1013,
+  "delivered": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+  ],
+  "records": [
+    {
+      "request": "1",
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "started": 3,
+      "tick": 384,
+      "material": "M01",
+      "target": "C1.pick",
+      "position": [
+        1.4072223901748657,
+        0.8049944043159485,
+        0.3472538888454437
+      ]
+    },
+    {
+      "request": "4",
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "started": 537,
+      "tick": 767,
+      "material": "M02",
+      "target": "C1.pick",
+      "position": [
+        1.4070699214935303,
+        0.804995059967041,
+        0.34726572036743164
+      ]
+    },
+    {
+      "request": "2",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 384,
+      "tick": 1493,
+      "material": "M01",
+      "source": "C1.pick",
+      "target": "MC2.chuck",
+      "position": [
+        -0.7859587073326111,
+        0.8498436212539673,
+        -0.32564476132392883
+      ]
+    },
+    {
+      "request": "5",
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "started": 1705,
+      "tick": 1950,
+      "material": "M03",
+      "target": "C1.pick",
+      "position": [
+        1.4070937633514404,
+        0.8049963116645813,
+        0.3472663462162018
+      ]
+    },
+    {
+      "request": "3",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 1493,
+      "tick": 2273,
+      "material": "M02",
+      "source": "C1.pick",
+      "target": "MC1.chuck",
+      "position": [
+        1.4310970306396484,
+        0.8501251339912415,
+        1.660396933555603
+      ]
+    },
+    {
+      "request": "6",
+      "device": "MC2",
+      "behavior": "machine_material",
+      "started": 1494,
+      "tick": 2694,
+      "material": "M01",
+      "target": "MC2.chuck",
+      "position": [
+        -0.7859580516815186,
+        0.8498444557189941,
+        -0.32564470171928406
+      ]
+    },
+    {
+      "request": "9",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 2695,
+      "tick": 3345,
+      "material": "M01",
+      "source": "MC2.chuck",
+      "target": "C2.place",
+      "position": [
+        0.4648713171482086,
+        0.8050000071525574,
+        -1.0991157293319702
+      ]
+    },
+    {
+      "request": "8",
+      "device": "MC1",
+      "behavior": "machine_material",
+      "started": 2274,
+      "tick": 3474,
+      "material": "M02",
+      "target": "MC1.chuck",
+      "position": [
+        1.4310970306396484,
+        0.8501261472702026,
+        1.6603972911834717
+      ]
+    },
+    {
+      "request": "10",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 3346,
+      "tick": 3707,
+      "material": "M01",
+      "target": "C2.exit",
+      "position": [
+        0.46488094329833984,
+        0.8049967885017395,
+        -3.3629329204559326
+      ]
+    },
+    {
+      "request": "12",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 3708,
+      "tick": 3712,
+      "material": "M01",
+      "target": "C2.exit"
+    },
+    {
+      "request": "11",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 3475,
+      "tick": 5110,
+      "material": "M02",
+      "source": "MC1.chuck",
+      "target": "C2.place",
+      "position": [
+        0.46488431096076965,
+        0.8049997687339783,
+        -1.0991181135177612
+      ]
+    },
+    {
+      "request": "14",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 5111,
+      "tick": 5472,
+      "material": "M02",
+      "target": "C2.exit",
+      "position": [
+        0.464917927980423,
+        0.804992139339447,
+        -3.362931489944458
+      ]
+    },
+    {
+      "request": "15",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 5473,
+      "tick": 5477,
+      "material": "M02",
+      "target": "C2.exit"
+    },
+    {
+      "request": "7",
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "started": 5353,
+      "tick": 5549,
+      "material": "M04",
+      "target": "C1.pick",
+      "position": [
+        1.4067174196243286,
+        0.8049364686012268,
+        0.34387171268463135
+      ]
+    },
+    {
+      "request": "13",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 5111,
+      "tick": 6422,
+      "material": "M03",
+      "source": "C1.pick",
+      "target": "MC2.chuck",
+      "position": [
+        -0.7859524488449097,
+        0.8500915765762329,
+        -0.3256445825099945
+      ]
+    },
+    {
+      "request": "17",
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "started": 6706,
+      "tick": 6917,
+      "material": "M05",
+      "target": "C1.pick",
+      "position": [
+        1.4072376489639282,
+        0.804992139339447,
+        0.3472035825252533
+      ]
+    },
+    {
+      "request": "16",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 6422,
+      "tick": 7223,
+      "material": "M04",
+      "source": "C1.pick",
+      "target": "MC1.chuck",
+      "position": [
+        1.4310967922210693,
+        0.8497977256774902,
+        1.660404920578003
+      ]
+    },
+    {
+      "request": "18",
+      "device": "MC2",
+      "behavior": "machine_material",
+      "started": 6423,
+      "tick": 7623,
+      "material": "M03",
+      "target": "MC2.chuck",
+      "position": [
+        -0.7859524488449097,
+        0.8500925898551941,
+        -0.3256446421146393
+      ]
+    },
+    {
+      "request": "21",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 7624,
+      "tick": 8419,
+      "material": "M03",
+      "source": "MC2.chuck",
+      "target": "C2.place",
+      "position": [
+        0.4648718237876892,
+        0.804999828338623,
+        -1.0991132259368896
+      ]
+    },
+    {
+      "request": "20",
+      "device": "MC1",
+      "behavior": "machine_material",
+      "started": 7224,
+      "tick": 8424,
+      "material": "M04",
+      "target": "MC1.chuck",
+      "position": [
+        1.4310967922210693,
+        0.849798858165741,
+        1.6604042053222656
+      ]
+    },
+    {
+      "request": "22",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 8420,
+      "tick": 8781,
+      "material": "M03",
+      "target": "C2.exit",
+      "position": [
+        0.4649055600166321,
+        0.8049909472465515,
+        -3.3629329204559326
+      ]
+    },
+    {
+      "request": "24",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 8782,
+      "tick": 8786,
+      "material": "M03",
+      "target": "C2.exit"
+    },
+    {
+      "request": "23",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 8425,
+      "tick": 10060,
+      "material": "M04",
+      "source": "MC1.chuck",
+      "target": "C2.place",
+      "position": [
+        0.4648844301700592,
+        0.8049998879432678,
+        -1.099119782447815
+      ]
+    },
+    {
+      "request": "26",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 10061,
+      "tick": 10422,
+      "material": "M04",
+      "target": "C2.exit",
+      "position": [
+        0.46492987871170044,
+        0.8049944639205933,
+        -3.3629348278045654
+      ]
+    },
+    {
+      "request": "27",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 10423,
+      "tick": 10427,
+      "material": "M04",
+      "target": "C2.exit"
+    },
+    {
+      "request": "19",
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "started": 10303,
+      "tick": 10548,
+      "material": "M06",
+      "target": "C1.pick",
+      "position": [
+        1.407094120979309,
+        0.80499666929245,
+        0.34723401069641113
+      ]
+    },
+    {
+      "request": "25",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 10061,
+      "tick": 11372,
+      "material": "M05",
+      "source": "C1.pick",
+      "target": "MC2.chuck",
+      "position": [
+        -0.7859523296356201,
+        0.8500915765762329,
+        -0.3256445825099945
+      ]
+    },
+    {
+      "request": "28",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 11372,
+      "tick": 12174,
+      "material": "M06",
+      "source": "C1.pick",
+      "target": "MC1.chuck",
+      "position": [
+        1.431097149848938,
+        0.8497974872589111,
+        1.6604053974151611
+      ]
+    },
+    {
+      "request": "29",
+      "device": "MC2",
+      "behavior": "machine_material",
+      "started": 11373,
+      "tick": 12573,
+      "material": "M05",
+      "target": "MC2.chuck",
+      "position": [
+        -0.7859523296356201,
+        0.8500925302505493,
+        -0.3256446421146393
+      ]
+    },
+    {
+      "request": "31",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 12574,
+      "tick": 13369,
+      "material": "M05",
+      "source": "MC2.chuck",
+      "target": "C2.place",
+      "position": [
+        0.464871346950531,
+        0.8049997687339783,
+        -1.0991134643554688
+      ]
+    },
+    {
+      "request": "30",
+      "device": "MC1",
+      "behavior": "machine_material",
+      "started": 12175,
+      "tick": 13375,
+      "material": "M06",
+      "target": "MC1.chuck",
+      "position": [
+        1.431097149848938,
+        0.8497985005378723,
+        1.6604046821594238
+      ]
+    },
+    {
+      "request": "32",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 13370,
+      "tick": 13731,
+      "material": "M05",
+      "target": "C2.exit",
+      "position": [
+        0.46490931510925293,
+        0.8049959540367126,
+        -3.362931728363037
+      ]
+    },
+    {
+      "request": "34",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 13732,
+      "tick": 13736,
+      "material": "M05",
+      "target": "C2.exit"
+    },
+    {
+      "request": "33",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "started": 13376,
+      "tick": 15011,
+      "material": "M06",
+      "source": "MC1.chuck",
+      "target": "C2.place",
+      "position": [
+        0.46488434076309204,
+        0.8049997687339783,
+        -1.0991191864013672
+      ]
+    },
+    {
+      "request": "35",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "started": 15012,
+      "tick": 15373,
+      "material": "M06",
+      "target": "C2.exit",
+      "position": [
+        0.4649054706096649,
+        0.8049980401992798,
+        -3.362929105758667
+      ]
+    },
+    {
+      "request": "36",
+      "device": "C2",
+      "behavior": "release_material",
+      "started": 15374,
+      "tick": 15378,
+      "material": "M06",
+      "target": "C2.exit"
+    },
+    {
+      "request": "37",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "started": 15380,
+      "tick": 15824,
+      "target": "R1.home"
+    }
+  ]
+}

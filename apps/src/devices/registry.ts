@@ -2,6 +2,7 @@
 import { z } from "zod";
 import catalog from "./catalog.json";
 import dispatch from "./.generated/dispatch-signatures.json";
+import agv from "./agv";
 import robot_arm from "./robot_arm";
 import conveyor from "./conveyor";
 import rotary_table from "./rotary_table";
@@ -14,6 +15,7 @@ import storage_rack from "./storage_rack";
 import human_operator from "./human_operator";
 
 const modules = {
+  agv,
   robot_arm,
   conveyor,
   rotary_table,

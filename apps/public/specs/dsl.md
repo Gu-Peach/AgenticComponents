@@ -20,10 +20,11 @@
 | 任务形式 | 用途与约束 |
 | --- | --- |
 | `production(jobs=[...], pallets=[...])` | 两个列表都要给出，未使用的列表填 `[]`。每个订单的 `material` 标识物料。任务也可显式列出托盘及其 `items`。场景可给订单附加工艺字段，如 `input`、`slot`、`target` 或轴目标。当记录含 `prototype` 时，它须引用本包的物料原型，展开后生成该物料唯一的运行身份。 |
-| `production(carrier_template='Pallet', count=3)` | 按指定托盘原型及槽位展开指定盘数。S01 和 S06 的原型已经装料，各工件有原槽 `item.source`。对于空盘原型，这种形式使用原型中的完整装载清单。 |
+| `production(carrier_template='Pallet', count=3)` | 按指定托盘原型及槽位展开指定盘数。S01 和 S05 的原型已经装料，各工件有原槽 `item.source`。对于空盘原型，这种形式使用原型中的完整装载清单。 |
+| `production(carrier_template='Bin', count=1)` | S10 的 `stationary_loaded_bin` 环境指定留在原位的已装载料箱。工步按 `bin.items` 取实际槽内物料，任务书用 `all_bins_emptied` 核对清空。最后一件从输送带交付后产生 `bin_emptied` 回执。[S10 工艺](../scene/S10/process.py) |
 | `production(carrier_template='Pallet', count=6, per_carrier={'lower': 12, 'cover': 1, 'upper': 12})` | 空盘按类别指定每盘数量。类别必须出自该原型，数量为非负整数，合计至少一件，且不超过对应的槽位容量。按原型槽位顺序分配。还要满足部分装载策略和支承层关系。S02 展开为六盘、150 件，每件有 `item.target`。 |
 
-展开后可读 `task.jobs`、`task.pallets`、`task.job_count`、`task.pallet_count`、`task.material_count`、`task.max_items_per_pallet`。托盘批次编号形如 `P01`，按其预制槽位展开的物料编号形如 `M01_01`。显式订单使用作者给定身份。物料 ID 必须唯一。两个字面列表各至多 10,000 行，任务物料总数至多 10,000。原型生产盘数为 1–10,000。实际批次数还受容量和有限展开预算约束。[S01 预装批次](../scene/S01/process.py) · [S02 分层装载任务](../scene/S02/process.py) · [S07 显式订单](../scene/S07/process.py)
+展开后可读 `task.jobs`、`task.pallets`、`task.job_count`、`task.pallet_count`、`task.material_count`、`task.max_items_per_pallet`。托盘批次编号形如 `P01`，按其预制槽位展开的物料编号形如 `M01_01`。显式订单使用作者给定身份。物料 ID 必须唯一。两个字面列表各至多 10,000 行，任务物料总数至多 10,000。原型生产盘数为 1–10,000。实际批次数还受容量和有限展开预算约束。[S01 预装批次](../scene/S01/process.py) · [S02 分层装载任务](../scene/S02/process.py) · [S06 显式订单](../scene/S06/process.py)
 
 ## 2. 可发布的控制树
 
@@ -40,7 +41,7 @@
 | `delay('id', milliseconds(200))` | 有意引入逻辑时间延时。时钟到期只完成该延时节点。允许零时长。 |
 | `fail('id', '非空错误码')` | 显式终止这条工艺的正常推进，走调度器故障处置。 |
 
-分支超时取正时长，延时取非负时长。运行时单个时长不超过一天。逻辑时间按每秒 60 个 tick 向上取整。设备动作通过行为条件等待就绪和完成。作者不需要为每个动作重复写等待或推算延时。静态展开最多访问 200,000 次节点，运行期另有激活数量上限。[S01 并发抓放](../scene/S01/process.py) · [S05 分层拆垛](../scene/S05/process.py)
+分支超时取正时长，延时取非负时长。运行时单个时长不超过一天。逻辑时间按每秒 60 个 tick 向上取整。设备动作通过行为条件等待就绪和完成。作者不需要为每个动作重复写等待或推算延时。静态展开最多访问 200,000 次节点，运行期另有激活数量上限。[S01 并发抓放](../scene/S01/process.py) · [S04 分层拆垛](../scene/S04/process.py)
 
 ## 3. 表达式与动作载荷
 
@@ -52,16 +53,16 @@
 | 实例数据查询 | `subject_id(物料或托盘标识)` 按本次场景登记的身份转换到动作要求的数值主体。`calibration(设备, 键)` 从已声明标定记录取得带单位量，待标定值会阻塞依赖它的运行。`items_at(位置, category='A')` 请求库存集合，类别可省略。后二者的静态检查可通过，实际运行须有对应的运行时读取函数和数据提供者。 |
 | 结构载荷 | `payload('实例.命令绑定', 字段=值, ...)` 仅用在 `invoke` 的 `payload=` 位。载荷中的物料、端点、工具等引用有各自的类型与归属。 |
 
-`invoke` 的目标设备须能静态解析为本包的实例。普通关键字按行为的 `arguments_schema` 检查必填项、未知字段、类型、单位和已声明范围。运行绑定还会检查型号的 `applicability` 和 `argument_variants`。例如 S07 的 `move_to_position.position_m` 表示沿轨道局部正轴、相对零位的有符号绝对位置，`lift_to_level.move_to_level` 表示平台相对设备基座的绝对高度。S11 的 `rotate_to_station.angleTag` 是绝对工位角，必须在设备声明的允许工位内。[S07 数值定位](../scene/S07/process.py) · [S11 转台工位配置](../scene/S11/device/T1.json)
+`invoke` 的目标设备须能静态解析为本包的实例。普通关键字按行为的 `arguments_schema` 检查必填项、未知字段、类型、单位和已声明范围。运行绑定还会检查型号的 `applicability` 和 `argument_variants`。例如 S06 的 `move_to_position.position_m` 表示沿轨道局部正轴、相对零位的有符号绝对位置，`lift_to_level.move_to_level` 表示平台相对设备基座的绝对高度。S08 的 `rotate_to_station.angleTag` 是绝对工位角，必须在设备声明的允许工位内。[S06 数值定位](../scene/S06/process.py) · [S08 转台工位配置](../scene/S08/device/T1.json)
 
-`payload` 的首参查实例 `command_payloads`，其来源包括契约的 `runtime_execution_contract.payload_templates`。作者应提供 `fields` 中的所有必填键，额外键仅限 `optional_fields` 声明的键。普通抓放可按该物料已声明的抓取坐标系填写可选 `grasp`。S04 交接分别传 `giver_grasp`、`receiver_grasp`，属于同一件物料的不同抓取帧。工具及加工口按所属设备和物料查找并校验兼容。兼容绑定须由运行配置明确登记，例如 `robot-handoff@1` 的通用抓放入口可选择已有的取件交接或持件放置命令签名。未知绑定、跨设备重定向或不存在的帧会被拒绝。[S04 双臂交接](../scene/S04/process.py) · [S06 逐件加工并返回原槽](../scene/S06/process.py)
+`payload` 的首参查实例 `command_payloads`，其来源包括契约的 `runtime_execution_contract.payload_templates`。作者应提供 `fields` 中的所有必填键，额外键仅限 `optional_fields` 声明的键。普通抓放可按该物料已声明的抓取坐标系填写可选 `grasp`。S03 交接分别传 `giver_grasp`、`receiver_grasp`，属于同一件物料的不同抓取帧。工具及加工口按所属设备和物料查找并校验兼容。兼容绑定须由运行配置明确登记，例如 `robot-handoff@1` 的通用抓放入口可选择已有的取件交接或持件放置命令签名。未知绑定、跨设备重定向或不存在的帧会被拒绝。[S03 双臂交接](../scene/S03/process.py) · [S05 逐件加工并返回原槽](../scene/S05/process.py)
 
 ## 4. 完整场景示例
 
-以下为当前 S11 的完整工艺。四行订单使用同一物料原型，运行身份与加工回执分别记录。人物按 `handle` 搬入，转台转至加工工位，机械臂按 `torch` 与 `weld` 对接。加工并退回后，转台转回人工工位，由人物带走该件。[场景清单](../scene/S11/scene.json) · [工艺源文件](../scene/S11/process.py) · [独立验收目标](../scene/S11/task-spec.json)
+以下为当前 S08 的完整工艺。四行订单使用同一物料原型，运行身份与加工回执分别记录。人物按 `handle` 搬入，转台转至加工工位，机械臂按 `torch` 与 `weld` 对接。加工并退回后，转台转回人工工位，由人物带走该件。[场景清单](../scene/S08/scene.json) · [工艺源文件](../scene/S08/process.py) · [独立验收目标](../scene/S08/task-spec.json)
 
 ```python
-with process('S11', version='ac-declarative/0.4', devices='./device', task=production(jobs=[
+with process('S08', version='ac-declarative/0.4', devices='./device', task=production(jobs=[
     {'id': 'J01', 'material': 'M01', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},
     {'id': 'J02', 'material': 'M02', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},
     {'id': 'J03', 'material': 'M03', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},
@@ -82,19 +83,19 @@ with process('S11', version='ac-declarative/0.4', devices='./device', task=produ
                                    target=job.target, grasp='handle'))
 ```
 
-S11 的配套 `task-spec.json` 在 `expected.material_ids` 中给出 M01–M04，在 `expected.pallet_ids` 中给出空列表。`all_delivered_once` 为每件声明最终交接点 `F1.work`，`required_operations` 将焊接回执绑定到 R1 的 `torch`、物料的 `weld` 和 `T1.slot1`。只改变可达工位的角度时，应同时更新转台的工位配置和 DSL 设定值。改变件数、交付点或必需工艺时，还应更新独立验收目标。工步顺序由 `process.py` 决定。
+S08 的配套 `task-spec.json` 在 `expected.material_ids` 中给出 M01–M04，在 `expected.pallet_ids` 中给出空列表。`all_delivered_once` 为每件声明最终交接点 `F1.work`，`required_operations` 将焊接回执绑定到 R1 的 `torch`、物料的 `weld` 和 `T1.slot1`。只改变可达工位的角度时，应同时更新转台的工位配置和 DSL 设定值。改变件数、交付点或必需工艺时，还应更新独立验收目标。工步顺序由 `process.py` 决定。
 
 ## 5. 从编译到验收
 
 1. **编译与发布。** 场景清单登记模型、源文件、实例和目标。构建器校验哈希与节点归属，解析工艺、展开有限任务，核对目标文件中有序的物料和托盘身份及数量，再逐调用校验设备和载荷。得到的场景包记录 `process.body`、任务、静态调用清单、设备及 `blockers`。静态调用数按源节点计，同一调用的循环执行次数取决于任务。
-2. **运行准备。** 工作台复核导入包、模型、源文件哈希，并按所选运行模式和设备组合装配实际轴、碰撞体、支承、条件提供者和资源。当前生成包统一声明 `executable=false`。已接入的组合可在明确选择候选仿真且通过准备检查后使用实测反馈运行。节点未绑定、所需标定缺失、可调度行为缺少执行器等状态须保留诊断。S08、S09、S12 的实验设备调用会标记 `EXPERIMENTAL_CONTRACT_NOT_ADMITTED`。
-3. **执行与交付。** 调度器为每次调用冻结参数和载荷，关联 `runId`、`activationId`、`requestId` 和适用的物料身份，校验前置条件与资源并提交给设备。设备确认接受后保持必要的持续互锁，用实测位置、停稳、接触、抓持、库存或相应回执确认完成。后继动作仍须满足自身前置条件。S04 还按物料和端点消费连线上对应的执行证据。超时、取消、执行失败进入停止与资源处置。正常收尾还要与独立 `task-spec.json` 的要求核对。
-4. **结果解释。** S01、S02、S04、S05、S06、S07、S10、S11 已有物理回放路径。S07 的正式四件任务要求保留第四层，带载净空不足时会报告 `TARGET_UNREACHABLE`。S03、S08、S09、S12 虽可发布工艺声明，当前包内仍有待完成的节点绑定。编译通过、候选仿真准入、独立任务验收是三个分别记录的结果。[S07 场景说明](../scene/S07/README.md) · [S06 验收目标](../scene/S06/task-spec.json)
+2. **运行准备。** 工作台复核导入包、模型、源文件哈希，并按所选运行模式和设备组合装配实际轴、碰撞体、支承、条件提供者和资源。当前生成包统一声明 `executable=false`。已接入的组合可在明确选择候选仿真且通过准备检查后使用实测反馈运行。节点未绑定、所需标定缺失、可调度行为缺少执行器等状态须保留诊断。历史实验包的实验设备调用会标记 `EXPERIMENTAL_CONTRACT_NOT_ADMITTED`。
+3. **执行与交付。** 调度器为每次调用冻结参数和载荷，关联 `runId`、`activationId`、`requestId` 和适用的物料身份，校验前置条件与资源并提交给设备。设备确认接受后保持必要的持续互锁，用实测位置、停稳、接触、抓持、库存或相应回执确认完成。后继动作仍须满足自身前置条件。S03 还按物料和端点消费连线上对应的执行证据。超时、取消、执行失败进入停止与资源处置。正常收尾还要与独立 `task-spec.json` 的要求核对。
+4. **结果解释。** S01–S15 和 S17–S18 已有物理回放路径。S06 的正式四件任务要求保留第四层，带载净空不足时会报告 `TARGET_UNREACHABLE`。编译通过、候选仿真准入、独立任务验收是三个分别记录的结果。[S06 场景说明](../scene/S06/README.md) · [S05 验收目标](../scene/S05/task-spec.json)
 
-在仓库的 `apps/` 目录下可构建全部场景。下面的命令检查 S11，并将校验产物写入临时目录。
+在仓库的 `apps/` 目录下可构建全部场景。下面的命令检查 S08，并将校验产物写入临时目录。
 
 ```powershell
-python -B scripts/build-scene-catalog.py --scene S11 --output-root "$env:TEMP/ac-scene-check"
+python -B scripts/build-scene-catalog.py --scene S08 --output-root "$env:TEMP/ac-scene-check"
 ```
 
 ## 6. 参考语言与工作台 IR 的边界

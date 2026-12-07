@@ -4,8 +4,16 @@
   "contract_ref": "../contracts/conveyor.json",
   "node_binding": {
     "status": "bound",
-    "node": "Conveyor(1)",
-    "model_sha256": "29c4798f4385f29a5ca10c576ec2897f8d549ded504472f35dcd9d1bb9766f9f"
+    "node": "Conveyor_00jn",
+    "model_sha256": "d893ed923b246a705d8bc0a8c3ea7c0bf9b8335f1a0e3cbd726f9bfd1f508a9d"
+  },
+  "parameters": {
+    "length_m": 0.401,
+    "width_m": 0.323004,
+    "surface_height_m": 0.7,
+    "speed_mps": 0.3,
+    "capacity": 1,
+    "resume_threshold": 0
   },
   "model": {
     "surface": {
@@ -18,40 +26,47 @@
       "candidate_support_height_m": 0.7,
       "collision_proxy": {
         "kind": "box_surface",
-        "status": "requires_contact_validation",
-        "thickness_m": 0.01
+        "thickness_m": 0.01,
+        "status": "candidate"
       }
-    },
-    "calibration": {
-      "status": "pending"
     }
-  },
-  "parameters": {
-    "length_m": 1.5010001,
-    "width_m": 0.3260001,
-    "surface_height_m": 0.7,
-    "speed_mps": 0.25,
-    "capacity": 1,
-    "resume_threshold": 0
   },
   "locations": {
     "C1.entry": {
       "frame": "scene_world_m",
       "position": [
-        3.0610899,
+        -0.34280732,
         0.7,
-        -0.1411998
+        -0.33074065
       ],
       "interface_id": "end_negative_x"
     },
     "C1.exit": {
       "frame": "scene_world_m",
       "position": [
-        1.5600898,
+        -0.7438073,
         0.7,
-        -0.1411998
+        -0.33074065
       ],
       "interface_id": "end_positive_x"
+    },
+    "C1.place": {
+      "frame": "scene_world_m",
+      "position": [
+        -0.53,
+        0.7,
+        -0.33074065
+      ],
+      "reference": "material_bottom_center",
+      "material_pose": {
+        "orientation_quaternion": [
+          -0.6131126565489197,
+          -0.06869379137575052,
+          0.05364044433552617,
+          0.7851730612657563
+        ],
+        "reference": "broad_face_on_belt"
+      }
     }
   }
 }

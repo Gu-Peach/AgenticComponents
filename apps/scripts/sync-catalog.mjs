@@ -2,7 +2,7 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 const root = fileURLToPath(new URL("../", import.meta.url));
-const source = path.resolve(root, "../test1/docs");
+const source = path.resolve(root, "../test/test1/docs");
 await mkdir(path.join(root, "src/data"), { recursive: true });
 await mkdir(path.join(root, "public/catalog/examples"), { recursive: true });
 await copyFile(

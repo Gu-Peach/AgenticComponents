@@ -3,11 +3,11 @@ import { sceneBundleSchema } from "../src/contracts/scene-package";
 export function warehouseFixture(count = 4) {
   const bundle = sceneBundleSchema.parse(
     JSON.parse(
-      readFileSync("public/scene/S07/.generated/scene.bundle.json", "utf8"),
+      readFileSync("public/scene/S06/.generated/scene.bundle.json", "utf8"),
     ),
   );
   const goal = JSON.parse(
-    readFileSync("public/scene/S07/task-spec.json", "utf8"),
+    readFileSync("public/scene/S06/task-spec.json", "utf8"),
   );
   const raw = readFileSync("public" + decodeURIComponent(bundle.model_url));
   const bytes = raw.buffer.slice(

@@ -1,0 +1,120 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S17",
+  "name": "S17：板料切割、三箱分拣与 AGV 集运",
+  "model": ".generated/laser-cell.glb",
+  "model_sha256": "04fe2b90e6761176bf91216bd0fa38b0c2fce78d2bf527b987846b14840fcc13",
+  "devices": [
+    "device/Feed.json",
+    "device/C1.json",
+    "device/C2.json",
+    "device/WasteEnd.json",
+    "device/C3.json",
+    "device/C4.json",
+    "device/OutputMid.json",
+    "device/OutputEnd.json",
+    "device/Rail.json",
+    "device/Lift.json",
+    "device/CutRail.json",
+    "device/Cross.json",
+    "device/Head.json",
+    "device/Laser.json",
+    "device/Sheet.json",
+    "device/A.json",
+    "device/B.json",
+    "device/C.json",
+    "device/R1.json",
+    "device/BinA.json",
+    "device/BinB.json",
+    "device/BinC.json",
+    "device/AGV.json"
+  ],
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "runtime_profile": "sheet-cutting-logistics@1",
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "environment": [
+    {
+      "kind": "sheet_cutting",
+      "feed": "C1",
+      "waste": "C2",
+      "table": "C3",
+      "terminal": "C4",
+      "laser": "Laser",
+      "gantry": "Rail",
+      "lift": "Lift",
+      "robot": "R1",
+      "agv": "AGV",
+      "bins": [
+        {
+          "id": "BinA",
+          "category": "A",
+          "point": "BinA.load",
+          "pickup": "BinA.pickup",
+          "group": "GA"
+        },
+        {
+          "id": "BinB",
+          "category": "B",
+          "point": "BinB.load",
+          "pickup": "BinB.pickup",
+          "group": "GB"
+        },
+        {
+          "id": "BinC",
+          "category": "C",
+          "point": "BinC.load",
+          "pickup": "BinC.pickup",
+          "group": "GC"
+        }
+      ],
+      "threshold": 5,
+      "gauges": {
+        "feed": "C1.pick",
+        "waste": "C2.drop",
+        "sort": "C3.sort",
+        "cut": "C3.cut",
+        "drop": "C4.drop",
+        "agv_target": "AGV.unload"
+      },
+      "clearance_height_m": 1.55,
+      "queue_wait_s": 900
+    }
+  ],
+  "drive_groups": {
+    "infeed": {
+      "members": [
+        "Feed",
+        "C1"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    },
+    "waste": {
+      "members": [
+        "C2",
+        "WasteEnd"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    },
+    "outfeed": {
+      "members": [
+        "C4",
+        "OutputMid",
+        "OutputEnd"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  },
+  "source_model": {
+    "file": "Laser cutting example Build v3/Laser cutting example Build v3.glb",
+    "sha256": "48c0987d47424a8c046044a662ffb01666e752b36d87c12c10e21e587d003d47",
+    "preparation": "prepare-sheet-model.py"
+  }
+}

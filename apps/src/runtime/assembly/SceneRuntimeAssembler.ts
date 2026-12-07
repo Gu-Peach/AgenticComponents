@@ -3,11 +3,19 @@ import { pickGraspForDevice } from "@/domain/runtime/materialGraspFrames";
 
 
 import { getDeviceModule, resolveDeviceAction } from "@/devices/registry";
-import { Vector3 } from "three";
+import { Quaternion, Vector3 } from "three";
 import { assembleWarehouseRuntime } from "./WarehouseRuntimeAssembler";
 import { assembleLoadingRuntime } from "./LoadingRuntimeAssembler";
 import { assembleHandoffRuntime } from "./HandoffRuntimeAssembler";
 import { assembleIndexedProcessingRuntime } from "./IndexedProcessingRuntimeAssembler";
+import { assembleIndexedPipeline } from "./IndexedPipelineRuntime";
+import { assembleRowLoading } from "./RowLoadingRuntime";
+import { assembleMachineTending } from "./MachineTendingRuntime";
+import { assembleConveyorAssembly } from "./ConveyorAssemblyRuntime";
+import { assembleSheetCutting } from "./SheetCuttingRuntime";
+import { assembleParallelLoading } from "./ParallelLoadingRuntime";
+import { assembleLayerPackaging } from "./LayerPackagingRuntime";
+import { assembleCollaborativeCell } from "./CollaborativeAssemblyRuntime";
 import type { CompiledSceneRuntime, Vec3 } from "@/contracts/scene-execution";
 import type { ActionRequest, ActionBinding } from "@/contracts/scheduler";
 import type {
@@ -92,6 +100,14 @@ export async function assembleSceneRuntime(
     if (!selected) throw new Error("Unknown action device " + device);
     resolveDeviceAction(selected.contract, behavior);
   }
+  if (compiled.indexedPipeline) return assembleIndexedPipeline(sceneId, runId, compiled);
+  if (compiled.rowLoading) return assembleRowLoading(sceneId, runId, compiled);
+  if (compiled.machineTending) return assembleMachineTending(sceneId, runId, compiled);
+  if (compiled.conveyorAssembly) return assembleConveyorAssembly(sceneId, runId, compiled);
+  if (compiled.sheetCutting) return assembleSheetCutting(sceneId, runId, compiled);
+  if (compiled.parallelLoading) return assembleParallelLoading(sceneId, runId, compiled);
+  if (compiled.layerPackaging) return assembleLayerPackaging(sceneId,runId,compiled);
+  if (compiled.assemblyCell) return assembleCollaborativeCell(sceneId, runId, compiled);
   if (compiled.indexedProcessing)
     return assembleIndexedProcessingRuntime(sceneId, runId, compiled);
   if (compiled.warehouse)
@@ -167,7 +183,7 @@ export async function assembleSceneRuntime(
     return compiled.bodyMap.get(s.bodyId)!;
   };
   const surface = (id: string) => id + "/surface";
-  const carrierLine = (id: string) => id === compiled.exitDevice;
+  const carrierLine = (id: string) => !compiled.fixedBin && id === compiled.exitDevice;
   const allSupports = [
     ...compiled.physics.surfaces!.flatMap((s) => [s.id, ...(s.aliases ?? [])]),
     ...compiled.task.pallets.map((p) => body(p.id).id),
@@ -188,7 +204,7 @@ export async function assembleSceneRuntime(
   const loads: CarrierLoad[] = compiled.task.pallets.map((p) => ({
     carrier: envBody(p.id),
     items: p.items.map((i) => envBody(i.material)),
-    sourceSupport: surface(compiled.sourceDevice),
+    sourceSupport: compiled.fixedBin ? null : surface(compiled.sourceDevice),
   }));
   const physics = await createJoltBackend(compiled.physics);
   try {
@@ -386,10 +402,22 @@ export async function assembleSceneRuntime(
             new Vector3(...flow),
             Math.hypot(...load.size) + 0.02,
           );
-          place.y =
-            support.position[1] +
-            support.size[1] / 2 +
-            load.size[1] / 2;
+          let bottom = -load.size[1] / 2;
+          if (destination.material_pose) {
+            // A part taken edge-on from a bin has a different supporting face when laid flat.
+            const up = new Vector3(0, 1, 0).applyQuaternion(
+              new Quaternion(...destination.material_pose.orientation_quaternion).invert(),
+            );
+            if (load.convexParts?.length) {
+              bottom = Infinity;
+              for (const part of load.convexParts)
+                for (const [x,y,z] of part)
+                  bottom = Math.min(bottom, up.x*x + up.y*y + up.z*z);
+            } else {
+              bottom = -(Math.abs(up.x)*load.size[0] + Math.abs(up.y)*load.size[1] + Math.abs(up.z)*load.size[2]) / 2;
+            }
+          }
+          place.y = support.position[1] + support.size[1] / 2 - bottom;
           // topPickAndPlace adds its own release clearance above the requested centre.
           if (!destination.material_pose) place.y += 0.008;
           const scene = {
@@ -804,10 +832,10 @@ export async function assembleSceneRuntime(
       cancel: () => {},
       requestStop: () => {
         environmentStopping = true;
-        physics.setSurfaceSpeeds!({ [surface(compiled.sourceDevice)]: 0 });
+        if (!compiled.fixedBin) physics.setSurfaceSpeeds!({ [surface(compiled.sourceDevice)]: 0 });
       },
       isStopped: () =>
-        physics.getSurfaceSpeed!(surface(compiled.sourceDevice)) === 0,
+        !!compiled.fixedBin || physics.getSurfaceSpeed!(surface(compiled.sourceDevice)) === 0,
       dispose: () => {},
       drainFeedback: () => [],
       drainSignals: () => [],
@@ -822,6 +850,7 @@ export async function assembleSceneRuntime(
         const current = loads.find((l) => !departed.has(l.carrier.id));
         if (current) {
           environment.admit(current.carrier.id, tick);
+          if (compiled.fixedBin) return;
           const speed = physics.hasSupport(
             current.carrier.bodyId,
             surface(compiled.sourceDevice),
@@ -837,6 +866,7 @@ export async function assembleSceneRuntime(
         for (const load of loads) {
           if (!physics.isBodyActive!(load.carrier.bodyId)) continue;
           environment.observeSupply(load.carrier.id, tick);
+          if (compiled.fixedBin) continue;
           const target = positionConfigs
             .get(compiled.exitDevice)
             ?.targets.find((t) => t.id === compiled.exitDevice + ".exit");

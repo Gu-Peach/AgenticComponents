@@ -2,54 +2,65 @@
   "schema_version": "scene-device/0.2",
   "instance_id": "C2",
   "contract_ref": "../contracts/conveyor.json",
-  "parameters": {
-    "speed_mps": 0.2,
-    "capacity": 1,
-    "resume_threshold": 0
-  },
   "node_binding": {
     "status": "bound",
-    "node": "Conveyor_#2_00Nn",
-    "model_sha256": "11bb5e2a0865c27e75836e23fc9a5cd7678216eea494aaf408b93c14d4b5d353"
+    "node": "Conveyor(2)",
+    "model_sha256": "29c4798f4385f29a5ca10c576ec2897f8d549ded504472f35dcd9d1bb9766f9f"
+  },
+  "model": {
+    "surface": {
+      "frame": "scene_world_m",
+      "flow_axis": [
+        -1,
+        0,
+        0
+      ],
+      "candidate_support_height_m": 0.7,
+      "collision_proxy": {
+        "kind": "box_surface",
+        "status": "requires_contact_validation",
+        "thickness_m": 0.01
+      }
+    },
+    "calibration": {
+      "status": "pending"
+    }
+  },
+  "parameters": {
+    "length_m": 0.901,
+    "width_m": 0.326,
+    "surface_height_m": 0.7,
+    "speed_mps": 0.25,
+    "capacity": 1,
+    "resume_threshold": 0
   },
   "locations": {
     "C2.entry": {
       "frame": "scene_world_m",
       "position": [
-        -1.8766833513965286,
-        0.6999999843537817,
-        -3.444811349982688
+        1.5610894,
+        0.7,
+        -0.1411998
       ],
-      "status": "candidate"
+      "interface_id": "end_negative_x"
     },
     "C2.exit": {
       "frame": "scene_world_m",
       "position": [
-        -1.8766833513965286,
-        0.6999999843537817,
-        -4.344811400150588
+        0.6600894,
+        0.7,
+        -0.1411998
       ],
-      "status": "candidate"
-    }
-  },
-  "model": {
-    "calibration": {
-      "status": "pending"
+      "interface_id": "end_positive_x"
     },
-    "flow_axis_candidate": [
-      0,
-      0,
-      -1
-    ],
-    "port_geometry_status": "pending_surface_and_dock_calibration",
-    "simulation": {
-      "profile": "warehouse.virtual-linear@1",
-      "support_mesh": "Mesh_05bg",
-      "flow_world": [
-        0,
-        0,
-        -1
-      ]
+    "C2.pick": {
+      "frame": "scene_world_m",
+      "position": [
+        0.8300894,
+        0.7,
+        -0.1411998
+      ],
+      "reference": "material_bottom_center"
     }
   }
 }

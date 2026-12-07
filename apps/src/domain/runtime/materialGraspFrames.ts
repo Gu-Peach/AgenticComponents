@@ -55,7 +55,10 @@ export function compileGraspFrames(
   };
 }
 
-export function sceneGraspFrames(device: SceneDevice): MaterialGraspFrames {
+export function sceneGraspFrames(
+  device: SceneDevice,
+  source: "grasping" | "process_points" = "grasping",
+): MaterialGraspFrames {
   const { geometry: g } = device;
   const center = new Vector3(...g.bounds.min).lerp(
     new Vector3(...g.bounds.max),
@@ -67,8 +70,9 @@ export function sceneGraspFrames(device: SceneDevice): MaterialGraspFrames {
     new Vector3(1, 1, 1),
   );
   return compileGraspFrames(
-    (device.contract.type_specific_contract as { grasping?: unknown })
-      ?.grasping,
+    (device.contract.type_specific_contract as Record<string, unknown>)?.[
+      source
+    ],
     transform,
   );
 }

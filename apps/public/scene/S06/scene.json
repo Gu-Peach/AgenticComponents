@@ -1,70 +1,127 @@
 {
   "schema_version": "scene-package/0.2",
+  "id": "S06",
+  "name": "S06：四件分层入库后按订单出库",
+  "model": "Intelligent Storage and Logistics Line/PM Stacker Cranes.glb",
+  "model_sha256": "11bb5e2a0865c27e75836e23fc9a5cd7678216eea494aaf408b93c14d4b5d353",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "devices": [
+    "device/C1.json",
+    "device/C2.json",
+    "device/F1.json",
+    "device/T1.json",
+    "device/L1.json",
+    "device/T2.json",
+    "device/L2.json",
+    "device/STORE.json",
+    "device/Workpiece.json"
+  ],
+  "lifecycle": {
+    "task_specification": "task-spec.json",
+    "completion": "independent_goal_monitor",
+    "precondition_timeout_s": 30,
+    "acceptance_timeout_s": 30,
+    "execution_timeout_s": 120,
+    "stop_timeout_s": 30,
+    "collection_timeout_s": 30,
+    "finalization_timeout_s": 30,
+    "unknown_policy": "block_then_fail_on_deadline",
+    "on_failure": "stop_admissions_cancel_siblings_stop_drives_confirm_or_attention",
+    "status": "pending_runtime"
+  },
+  "iteration_contracts": {},
+  "collection_bindings": {
+    "items_at": {
+      "status": "pending_provider",
+      "fields": {
+        "material": "material_ref",
+        "source": "location_ref"
+      },
+      "source": "current_station_carrier_inventory",
+      "freeze": "at_repeat_activation",
+      "unknown_policy": "block_not_empty",
+      "side_effects": false,
+      "admission": {
+        "mode": "automatic_before_snapshot",
+        "requirements": [
+          "station actually stopped",
+          "carrier identity and inventory revision known"
+        ],
+        "timeout_policy": "process_contract.collection_timeout_s"
+      }
+    }
+  },
+  "environment": [
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F1",
+      "target": "C1.entry"
+    },
+    {
+      "kind": "material_takeaway",
+      "sources": [
+        "C2.exit"
+      ]
+    }
+  ],
+  "initial": {
+    "materials": "registered_finite_inventory",
+    "material_origins": {
+      "M01": "external_input_buffer",
+      "M02": "external_input_buffer",
+      "M03": "external_input_buffer",
+      "M04": "external_input_buffer"
+    },
+    "carriers": {},
+    "devices": "idle_stopped_unclamped",
+    "angles": {},
+    "mechanism_pose": "GLB rest pose; not homed or calibrated"
+  },
+  "legacy_inputs": "not_loaded_by_scene_runtime",
+  "assumptions": [
+    "16格位为4列×4层；列按世界X递减、层由低到高编号。",
+    "T1/L1负责入库，T2/L2负责出库；Handler伸缩与双侧交接可行性待标定。",
+    "四件任务和独立验收保持原身份与格位，物料几何仍待配置。"
+  ],
+  "motion_interlocks": {
+    "status": "pending_provider",
+    "policy": "rail and lift exclusive per assembly; handler retracted before axis motion; transfers require both axes settled and atomic source/target capacity authorization"
+  },
+  "execution_defaults": {
+    "tick_hz": 60,
+    "deadline_ticks": 72000,
+    "scheduler": "fair_finite_jobs_with_atomic_resource_sets",
+    "on_failure": "stop_admissions_cancel_siblings_confirm_stops_or_attention"
+  },
   "coordinate_system": {
     "frame": "scene_world_m",
     "length_unit": "m",
     "up_axis": "Y"
   },
-  "initial": {
-    "existing_carrier": "P01",
-    "carrier_template": "Pallet",
-    "placement": "from_glb"
-  },
-  "execution": {
-    "tick_hz": 60,
-    "deadline_ticks": 72000,
-    "timeouts_s": {
-      "preconditions": 30,
-      "acceptance": 30,
-      "execution": 120,
-      "stop": 30,
-      "collection": 30,
-      "finalization": 30
-    },
-    "unknown_policy": "block_then_fail_on_deadline",
-    "on_failure": "stop_admissions_cancel_siblings_stop_drives_confirm_or_attention"
-  },
-  "id": "S06",
-  "name": "S06：托盘九件逐件加工回位",
-  "model": "PM Assembly Pallet Recycling/PM Assembly Pallet Recycling.glb",
-  "model_sha256": "8524e75af80d00a1a4a3fad32e20cb840ec95defb61a820a54145dd7424346c2",
-  "process": "process.py",
-  "goal": "task-spec.json",
-  "runtime_profile": "pallet-machining@1",
-  "devices": [
-    "device/C1.json",
-    "device/C2.json",
-    "device/C3.json",
-    "device/R1.json",
-    "device/F1.json",
-    "device/MC1.json",
-    "device/Pallet.json",
-    "device/Workpiece.json",
-    "device/Finished.json"
-  ],
-  "drive_groups": {
-    "mainline": {
-      "members": [
-        "C1",
-        "C2",
-        "C3"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    }
-  },
-  "environment": [
+  "runtime_profile": "warehouse.virtual-linear@1",
+  "connections": [
     {
-      "kind": "finite_loaded_carrier_supply",
-      "carrier_template": "Pallet",
-      "source_device": "F1",
-      "target": "C1.entry",
-      "task_source": "process",
-      "spawn_policy": "on_admission"
+      "id": "install-L1",
+      "a": {
+        "instanceId": "T1",
+        "interfaceId": "carriage_mount"
+      },
+      "b": {
+        "instanceId": "L1",
+        "interfaceId": "mount_base"
+      }
     },
     {
-      "kind": "loaded_carrier_takeaway",
-      "source": "C3.exit"
+      "id": "install-L2",
+      "a": {
+        "instanceId": "T2",
+        "interfaceId": "carriage_mount"
+      },
+      "b": {
+        "instanceId": "L2",
+        "interfaceId": "mount_base"
+      }
     }
   ]
 }

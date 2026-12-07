@@ -681,6 +681,19 @@
     },
     "movement_role": "passive_subject",
     "optional_properties": {
+      "process_points": {
+        "description": "装配零件的局部米制工艺点。mate 是配合面中心，grip 是抓取面中心，可接收下一零件的 mate。",
+        "frame_source": "material_local_m",
+        "frames": ["mate", "grip"]
+      },
+      "assembly": {
+        "description": "配合完成后，基件与明细零件吸附为一个复合刚体。保留零件身份与局部位姿，后续整体抓放和输送。",
+        "mode": "rigid_compound",
+        "frame": "root_body_local_m",
+        "triggers": ["on_alignment", "on_confirmation"],
+        "member_fields": ["material", "rotation_quaternion"],
+        "position_source": ["position_m", "match"]
+      },
       "carrying": {
         "description": "托盘型号可声明实际槽位、承载支承和载荷限制；预留与占用属于实例运行状态。"
       }

@@ -1,0 +1,212 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S16",
+  "name": "S16：双侧三层码垛、缠膜与叉车交付",
+  "model": ".generated/packaging-cell.glb",
+  "model_sha256": "646945341857e50c72587c184daa0e96d8740903a2e87e4667eee4ce75af4fd8",
+  "source_model": {
+    "file": ".generated/packaging-cell.glb",
+    "sha256": "646945341857e50c72587c184daa0e96d8740903a2e87e4667eee4ce75af4fd8"
+  },
+  "devices": [
+    "device/Supply.json",
+    "device/Main.json",
+    "device/Gate.json",
+    "device/WrapDeck.json",
+    "device/TurnDeck.json",
+    "device/RailDeck.json",
+    "device/Pickup.json",
+    "device/End.json",
+    "device/Through.json",
+    "device/Dispenser.json",
+    "device/Wrap.json",
+    "device/Turn.json",
+    "device/Rail.json",
+    "device/Fork.json",
+    "device/FeedN.json",
+    "device/PadsN.json",
+    "device/ArmN.json",
+    "device/BufferN1.json",
+    "device/BayN1.json",
+    "device/BranchN11.json",
+    "device/BranchN12.json",
+    "device/BufferN2.json",
+    "device/BayN2.json",
+    "device/BranchN21.json",
+    "device/BranchN22.json",
+    "device/InN.json",
+    "device/FeedS.json",
+    "device/PadsS.json",
+    "device/ArmS.json",
+    "device/BufferS1.json",
+    "device/BayS1.json",
+    "device/BranchS11.json",
+    "device/BranchS12.json",
+    "device/BufferS2.json",
+    "device/BayS2.json",
+    "device/BranchS21.json",
+    "device/BranchS22.json",
+    "device/InS.json",
+    "device/Pallet.json",
+    "device/Box.json",
+    "device/Pad.json"
+  ],
+  "runtime_profile": "layered-packaging@1",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "up_axis": "Y",
+    "length_unit": "m"
+  },
+  "initial": {
+    "existing_carrier": "P01",
+    "placement": "from_glb",
+    "contents": []
+  },
+  "environment": [
+    {
+      "kind": "layered_packaging",
+      "sides": [
+        {
+          "robot": "ArmN",
+          "source": "FeedN",
+          "magazine": "PadsN",
+          "buffers": [
+            "BufferN1",
+            "BufferN2"
+          ],
+          "bays": [
+            "BayN1",
+            "BayN2"
+          ],
+          "board_nodes": [
+            "CardBoardSheet_#10_00Kn",
+            "CardBoardSheet_#20_00Ln",
+            "CardBoardSheet_#19_00Mn",
+            "CardBoardSheet_#18_00Nn",
+            "CardBoardSheet_#17_00On",
+            "CardBoardSheet_#16_00Pn",
+            "CardBoardSheet_#15_00Qn",
+            "CardBoardSheet_#14_00Rn"
+          ],
+          "box_node": "Box_00on"
+        },
+        {
+          "robot": "ArmS",
+          "source": "FeedS",
+          "magazine": "PadsS",
+          "buffers": [
+            "BufferS1",
+            "BufferS2"
+          ],
+          "bays": [
+            "BayS1",
+            "BayS2"
+          ],
+          "board_nodes": [
+            "CardBoardSheet_#10_03Qn",
+            "CardBoardSheet_#10_03On",
+            "CardBoardSheet_#9_03Nn",
+            "CardBoardSheet_#8_03Mn",
+            "CardBoardSheet_#7_03Ln",
+            "CardBoardSheet_#6_03Kn",
+            "CardBoardSheet_#5_03Jn",
+            "CardBoardSheet_#4_03In"
+          ],
+          "box_node": "Box_030n"
+        }
+      ],
+      "stack_nodes": [
+        "WoodenPallet_015n",
+        "WoodenPallet_016n",
+        "WoodenPallet_017n",
+        "WoodenPallet_018n",
+        "WoodenPallet_019n",
+        "WoodenPallet_01An",
+        "WoodenPallet_01Bn",
+        "WoodenPallet_01Cn"
+      ],
+      "stop_face_x": -4.45,
+      "stack_stop": "Gate.stop",
+      "nav": {
+        "grid": 0.35,
+        "regions": [
+          [
+            -21,
+            -15,
+            21,
+            17
+          ]
+        ],
+        "obstacles": [
+          [
+            -8.9,
+            3.12,
+            12.55,
+            4.65
+          ],
+          [
+            -2.65,
+            -3.1,
+            2.55,
+            3.12
+          ],
+          [
+            -2.65,
+            4.65,
+            2.55,
+            10.9
+          ],
+          [
+            10.8,
+            4.65,
+            12.4,
+            11.9
+          ],
+          [
+            8.1,
+            10.8,
+            14.65,
+            12.23
+          ],
+          [
+            -17.8,
+            -1.18,
+            -12.25,
+            0.25
+          ],
+          [
+            -4.63,
+            -11.3,
+            -3.17,
+            -9.03
+          ],
+          [
+            2.55,
+            -3.05,
+            5.58,
+            -2.38
+          ],
+          [
+            -5.55,
+            10.17,
+            -2.65,
+            10.8
+          ]
+        ]
+      },
+      "wrap_pivot": [
+        5.75,
+        0.61,
+        3.887
+      ],
+      "turn_pivot": [
+        11.57,
+        0.61,
+        3.887
+      ],
+      "shuttle_travel_m": 2.64
+    }
+  ]
+}

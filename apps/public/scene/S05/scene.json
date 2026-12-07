@@ -1,31 +1,5 @@
 {
   "schema_version": "scene-package/0.2",
-  "id": "S05",
-  "name": "S05：三工位分层拆垛",
-  "model": "PM Assembly Palletizing/PM Assembly Palletizing.glb",
-  "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07",
-  "process": "process.py",
-  "goal": "task-spec.json",
-  "devices": [
-    "device/C1.json",
-    "device/C2.json",
-    "device/C3.json",
-    "device/C4.json",
-    "device/C5.json",
-    "device/S1A.json",
-    "device/S1B.json",
-    "device/S2A.json",
-    "device/S2B.json",
-    "device/S3A.json",
-    "device/S3B.json",
-    "device/R1.json",
-    "device/R2.json",
-    "device/R3.json",
-    "device/F1.json",
-    "device/Workpiece.json",
-    "device/Cover.json",
-    "device/Pallet.json"
-  ],
   "coordinate_system": {
     "frame": "scene_world_m",
     "length_unit": "m",
@@ -36,6 +10,49 @@
     "carrier_template": "Pallet",
     "placement": "from_glb"
   },
+  "execution": {
+    "tick_hz": 60,
+    "deadline_ticks": 72000,
+    "timeouts_s": {
+      "preconditions": 30,
+      "acceptance": 30,
+      "execution": 120,
+      "stop": 30,
+      "collection": 30,
+      "finalization": 30
+    },
+    "unknown_policy": "block_then_fail_on_deadline",
+    "on_failure": "stop_admissions_cancel_siblings_stop_drives_confirm_or_attention"
+  },
+  "id": "S05",
+  "name": "S05：托盘九件逐件加工回位",
+  "model": "PM Assembly Pallet Recycling/PM Assembly Pallet Recycling.glb",
+  "model_sha256": "8524e75af80d00a1a4a3fad32e20cb840ec95defb61a820a54145dd7424346c2",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "runtime_profile": "pallet-machining@1",
+  "devices": [
+    "device/C1.json",
+    "device/C2.json",
+    "device/C3.json",
+    "device/R1.json",
+    "device/F1.json",
+    "device/MC1.json",
+    "device/Pallet.json",
+    "device/Workpiece.json",
+    "device/Finished.json"
+  ],
+  "drive_groups": {
+    "mainline": {
+      "members": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  },
   "environment": [
     {
       "kind": "finite_loaded_carrier_supply",
@@ -43,139 +60,11 @@
       "source_device": "F1",
       "target": "C1.entry",
       "task_source": "process",
-      "spawn_policy": "on_admission",
-      "status": "candidate"
+      "spawn_policy": "on_admission"
     },
     {
-      "kind": "empty_carrier_takeaway",
-      "source": "C5.exit",
-      "status": "candidate"
-    },
-    {
-      "kind": "material_takeaway",
-      "sources": [
-        "S1B.exit",
-        "S2B.exit",
-        "S3B.exit"
-      ],
-      "status": "candidate"
+      "kind": "loaded_carrier_takeaway",
+      "source": "C3.exit"
     }
-  ],
-  "drive_groups": {
-    "mainline": {
-      "members": [
-        "C1",
-        "C2",
-        "C3",
-        "C4",
-        "C5"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    },
-    "outfeed1": {
-      "members": [
-        "S1A",
-        "S1B"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    },
-    "outfeed2": {
-      "members": [
-        "S2A",
-        "S2B"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    },
-    "outfeed3": {
-      "members": [
-        "S3A",
-        "S3B"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    }
-  },
-  "connections": [
-    {
-      "id": "C1-C2",
-      "a": {
-        "instanceId": "C1",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "C2",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "C2-C3",
-      "a": {
-        "instanceId": "C2",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "C3",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "C3-C4",
-      "a": {
-        "instanceId": "C3",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "C4",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "C4-C5",
-      "a": {
-        "instanceId": "C4",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "C5",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "S1A-S1B",
-      "a": {
-        "instanceId": "S1A",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "S1B",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "S2A-S2B",
-      "a": {
-        "instanceId": "S2A",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "S2B",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "S3A-S3B",
-      "a": {
-        "instanceId": "S3A",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "S3B",
-        "interfaceId": "end_negative_x"
-      }
-    }
-  ],
-  "runtime_profile": "layered-unloading@1"
+  ]
 }

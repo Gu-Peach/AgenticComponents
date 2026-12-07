@@ -36,6 +36,14 @@ function Cylinder({
   );
 }
 export function DeviceShape({ type }: { type: DeviceType }) {
+  if (type === "agv")
+    return (
+      <group>
+        <Box at={[0, 0.13, 0]} size={[1.05, 0.22, 0.63]} color="#303d47" />
+        <Box at={[0, 0.29, 0]} size={[1.13, 0.12, 0.70]} color="#df943c" />
+        <Box at={[0, 0.38, 0]} size={[1.08, 0.08, 0.65]} color="#aab3b7" />
+      </group>
+    );
   if (type === "conveyor")
     return (
       <group>

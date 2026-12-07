@@ -1,0 +1,446 @@
+{
+  "scene": "S13",
+  "model_sha256": "18e64785aa5ed268c5539671765dea14a1162689c63102b7208311fbb7de5c4a",
+  "source_hashes": {
+    "process.py": "decf3b5864c0e778b40d820945931782e15214da8c46f8a9fc842d21d9764d7c",
+    "task-spec.json": "c4242b661be50c50f2f268e507dbaa63acc4283429d4e73bad8441e7c67aeaa4",
+    "scene.json": "9c6e597e0f412e825b3334565fef3a5d393185a35b51540492d13ffddc0e1afd",
+    "device/C1.json": "082e88d2fd11de3d294cae050c7da0708c4c42bbff9f490fd7f084cf8092cbd9",
+    "contracts/conveyor.json": "c52255d4a7417e7e41a3d611629eb3fa88df5bcb38d1aabfcedae9a3888e68be",
+    "device/C2.json": "4995202d24aa6a5d66f022205a8e384daac5ac4b54e7fc6f62cad6f6bbff3e0a",
+    "device/C3.json": "4698f092244f56ac17ac17bb46c2cba9fdb0c04aeadbfaa476fce05667534129",
+    "device/C4.json": "55c9f207cfb754a8855e83b9ac78b7478a692c255a0204cd2843250f26852d1e",
+    "device/Roller.json": "818ea529f5a36acb5973aa9f82f973c04b31e406f689fb49fe96b550edd3f851",
+    "device/P1.json": "2314f3c61c8c68d7c5f9578fe98c62b9585c4b5284eb0e1d5b5091d641ef891d",
+    "device/P2.json": "b5919aa54ceb0c02bcc47b541e68181da151294de537e8065cd625f7094e2b15",
+    "device/Deck.json": "d8dd14fb4bdbd02f6f03b8dbf401b22705cf8eeff0d01c6420106029f79418a7",
+    "device/Out1.json": "49897ab6cae49c42ab0d00b6c05f816ffad7074e183c6469c77c95c18bde313f",
+    "device/Turn.json": "be0379599e74405389e20be014baeb3850d57089ebc4e6f88819f16292d4fb64",
+    "device/Out2.json": "507d57be66ab125b138d912ee2bcc36266ed28a99f5b58c8d2b3154f4d22839f",
+    "device/Out3.json": "680373e88c413ea55c82c957072e5a8dec21d18126dfc3b7e6a742974b4daa09",
+    "device/Out4.json": "f60b6daaff5005e8fbdffc2e0afc49a6fb057cfecf1fcf6adb26fcd581ea64ce",
+    "device/FBox.json": "d6f1f492638e0d77492d77f526f7c0c73545784f9c9c6a40fa603545ad4b665d",
+    "contracts/material_source_station.json": "83e99b3d577b232b631fdb7c6263af8e20da78d1fd91010001598406ddb455df",
+    "device/FPallet.json": "8eb4c834303194aa143e80cbdb1e6e11fdeb49e25ea5b1f4aebacc0882f54135",
+    "device/Box.json": "4fbb679b46e2237ae460b659cc4b0d9e25031f8e45c795c9036d531215c7c8da",
+    "contracts/workpiece.json": "116116d1ffd69d49fa14627aeda06a99f16238c1c36e5786593d0f9bb1941649",
+    "device/Pallet.json": "3066ce261a79a5bfd14fa4e23cd81451ee0bdaced13119d354cebb379bf712dd",
+    "contracts/workpiece_carrier.json": "64fe2230175164de5163974ab2c08080b7452a8326e698e0e7f1f589fe6304ed",
+    "device/L1.json": "5c827771bb4b7a88d53be7c6472f619e2a8bd3039c6b6785fb59fb6ff0be9645",
+    "contracts/lift_table.json": "8fdd88bf59842656d021171a8e4618d3f6068adcbd979b0bf159f6b5c6c4c116",
+    "device/Push.json": "82bda971b6d929c9202d45d64efc60025ca0e827095ffb767608ca79ecb6c612",
+    "contracts/linear_rail.json": "6fb08e131e7b96b835d2c702492ed4d9f5306f7e73c2e79c120eae7e6c36f463"
+  },
+  "status": "succeeded",
+  "ticks": 8893,
+  "overlap_ticks": 679,
+  "max_dock_drift_m": 0.000004291534423828125,
+  "max_dock_position_error_m": 0.01200715300298277,
+  "records": [
+    {
+      "request": "1",
+      "device": "Deck",
+      "behavior": "transport_to_position",
+      "started": 3,
+      "tick": 726,
+      "subject": "P01",
+      "target": "Deck.dock",
+      "positions": [
+        [
+          -6.55698823928833,
+          1.2214999198913574,
+          -1.059762954711914
+        ]
+      ]
+    },
+    {
+      "request": "3",
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "started": 727,
+      "tick": 931
+    },
+    {
+      "request": "2",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 3,
+      "tick": 1009,
+      "subject": "M01_01",
+      "target": "Roller.col1",
+      "positions": [
+        [
+          -6.991579055786133,
+          1.2430000305175781,
+          -0.10034725069999695
+        ]
+      ]
+    },
+    {
+      "request": "4",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 1010,
+      "tick": 1203,
+      "subject": "M01_02",
+      "target": "Roller.col2",
+      "positions": [
+        [
+          -6.692619800567627,
+          1.2429999113082886,
+          -0.1003650352358818
+        ]
+      ]
+    },
+    {
+      "request": "5",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 1204,
+      "tick": 1396,
+      "subject": "M01_03",
+      "target": "Roller.col3",
+      "positions": [
+        [
+          -6.393566131591797,
+          1.2429999113082886,
+          -0.1003202497959137
+        ]
+      ]
+    },
+    {
+      "request": "6",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 1397,
+      "tick": 1589,
+      "subject": "M01_04",
+      "target": "Roller.col4",
+      "positions": [
+        [
+          -6.094550609588623,
+          1.2430000305175781,
+          -0.10034095495939255
+        ]
+      ]
+    },
+    {
+      "request": "7",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "started": 1590,
+      "tick": 2309,
+      "members": [
+        "M01_01",
+        "M01_02",
+        "M01_03",
+        "M01_04"
+      ],
+      "simultaneousPushTicks": 463,
+      "positions": [
+        [
+          -7.001235485076904,
+          1.2414358854293823,
+          -1.3500657081604004
+        ],
+        [
+          -6.703730583190918,
+          1.241497278213501,
+          -1.349988341331482
+        ],
+        [
+          -6.406220436096191,
+          1.2414977550506592,
+          -1.3499902486801147
+        ],
+        [
+          -6.094541549682617,
+          1.2414964437484741,
+          -1.3499995470046997
+        ]
+      ],
+      "palletPosition": [
+        -6.55698823928833,
+        0.9810000658035278,
+        -1.059762954711914
+      ]
+    },
+    {
+      "request": "8",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "started": 2310,
+      "tick": 3029
+    },
+    {
+      "request": "9",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 3031,
+      "tick": 3337,
+      "subject": "M01_05",
+      "target": "Roller.col1",
+      "positions": [
+        [
+          -6.991579055786133,
+          1.2430000305175781,
+          -0.10080762952566147
+        ]
+      ]
+    },
+    {
+      "request": "10",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 3338,
+      "tick": 3530,
+      "subject": "M01_06",
+      "target": "Roller.col2",
+      "positions": [
+        [
+          -6.69256591796875,
+          1.2430000305175781,
+          -0.1007804125547409
+        ]
+      ]
+    },
+    {
+      "request": "11",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 3531,
+      "tick": 3723,
+      "subject": "M01_07",
+      "target": "Roller.col3",
+      "positions": [
+        [
+          -6.39355993270874,
+          1.2429999113082886,
+          -0.1007993295788765
+        ]
+      ]
+    },
+    {
+      "request": "12",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 3724,
+      "tick": 3916,
+      "subject": "M01_08",
+      "target": "Roller.col4",
+      "positions": [
+        [
+          -6.094518661499023,
+          1.2430000305175781,
+          -0.10039154440164566
+        ]
+      ]
+    },
+    {
+      "request": "13",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "started": 3917,
+      "tick": 4530,
+      "members": [
+        "M01_05",
+        "M01_06",
+        "M01_07",
+        "M01_08"
+      ],
+      "simultaneousPushTicks": 356,
+      "positions": [
+        [
+          -7.001248359680176,
+          1.2414957284927368,
+          -1.049971580505371
+        ],
+        [
+          -6.703728675842285,
+          1.2414928674697876,
+          -1.0499746799468994
+        ],
+        [
+          -6.406209945678711,
+          1.2414993047714233,
+          -1.0499929189682007
+        ],
+        [
+          -6.094510078430176,
+          1.241493821144104,
+          -1.0499831438064575
+        ]
+      ],
+      "palletPosition": [
+        -6.55698823928833,
+        0.9810000658035278,
+        -1.059762954711914
+      ]
+    },
+    {
+      "request": "14",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "started": 4531,
+      "tick": 5144
+    },
+    {
+      "request": "15",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 5146,
+      "tick": 5880,
+      "subject": "M01_09",
+      "target": "Roller.col1",
+      "positions": [
+        [
+          -6.991597652435303,
+          1.2430000305175781,
+          -0.10038352757692337
+        ]
+      ]
+    },
+    {
+      "request": "16",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 5881,
+      "tick": 6074,
+      "subject": "M01_10",
+      "target": "Roller.col2",
+      "positions": [
+        [
+          -6.692621231079102,
+          1.2429999113082886,
+          -0.10040510445833206
+        ]
+      ]
+    },
+    {
+      "request": "17",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 6075,
+      "tick": 6263,
+      "subject": "M01_11",
+      "target": "Roller.col3",
+      "positions": [
+        [
+          -6.393520832061768,
+          1.2430000305175781,
+          -0.10032140463590622
+        ]
+      ]
+    },
+    {
+      "request": "18",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "started": 6264,
+      "tick": 6453,
+      "subject": "M01_12",
+      "target": "Roller.col4",
+      "positions": [
+        [
+          -6.094611644744873,
+          1.2429999113082886,
+          -0.10038372129201889
+        ]
+      ]
+    },
+    {
+      "request": "19",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "started": 6454,
+      "tick": 6961,
+      "members": [
+        "M01_09",
+        "M01_10",
+        "M01_11",
+        "M01_12"
+      ],
+      "simultaneousPushTicks": 251,
+      "positions": [
+        [
+          -7.001227378845215,
+          1.2414391040802002,
+          -0.7500710487365723
+        ],
+        [
+          -6.703725337982178,
+          1.241498351097107,
+          -0.7499769330024719
+        ],
+        [
+          -6.406191349029541,
+          1.2414969205856323,
+          -0.7499880790710449
+        ],
+        [
+          -6.094611644744873,
+          1.2414953708648682,
+          -0.7499860525131226
+        ]
+      ],
+      "palletPosition": [
+        -6.55698823928833,
+        0.9810000658035278,
+        -1.0597628355026245
+      ]
+    },
+    {
+      "request": "20",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "started": 6962,
+      "tick": 7469
+    },
+    {
+      "request": "21",
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "started": 7470,
+      "tick": 7650
+    },
+    {
+      "request": "22",
+      "device": "Deck",
+      "behavior": "transport_to_position",
+      "started": 7651,
+      "tick": 8886,
+      "subject": "P01",
+      "target": "Deck.exit",
+      "positions": [
+        [
+          4.83867073059082,
+          1.1624906063079834,
+          -3.4179627895355225
+        ]
+      ]
+    },
+    {
+      "request": "23",
+      "device": "Deck",
+      "behavior": "release_material",
+      "started": 8887,
+      "tick": 8892,
+      "subject": "P01",
+      "target": "Deck.exit",
+      "members": [
+        "M01_01",
+        "M01_02",
+        "M01_03",
+        "M01_04",
+        "M01_05",
+        "M01_06",
+        "M01_07",
+        "M01_08",
+        "M01_09",
+        "M01_10",
+        "M01_11",
+        "M01_12"
+      ]
+    }
+  ]
+}

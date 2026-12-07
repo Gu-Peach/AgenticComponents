@@ -1,0 +1,130 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R1",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "KR_10_Controller_018n",
+    "model_sha256": "581e5848dfd854ffc18b93784af0839c8c0c0fa8cb11c692818739da58fe4b24"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "GLB 关节枢轴及工具轴向末端；候选无界关节。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "A1_01Cn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A2_01Dn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A3_01En",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A4_01Fn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A5_01Gn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A6_01Hn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_01In",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0.130000001
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "locations": {
+    "R1.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        -0.862100385,
+        2.014999946,
+        0.631761587
+      ],
+      "rotation_quaternion": [
+        0.32650563,
+        -0.326505603,
+        -0.627211347,
+        0.627211361
+      ],
+      "reference": "robot_rest_pose"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.002,
+    "lift_height": 0.12
+  }
+}

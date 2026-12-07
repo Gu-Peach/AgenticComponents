@@ -1,0 +1,1838 @@
+{
+  "scene": "S17",
+  "model_sha256": "04fe2b90e6761176bf91216bd0fa38b0c2fce78d2bf527b987846b14840fcc13",
+  "source_hashes": {
+    "process.py": "259b8a63f8c0857990e9905d0c52ae37c4b2e974f929c7b8278f1c660c6aec15",
+    "task-spec.json": "db856a6dcb5d11a1fdd6361cc585ff29617807e595dff168e9f609b58de9dca3",
+    "scene.json": "5fbbdedd994a3969e3bf65c689dfefa400144a664c13a51449079116f11c5af1",
+    "device/Feed.json": "61f5b77907446a165c16b31d6b637a7810f9d8afc7064b57de13b00ead80e8d6",
+    "contracts/conveyor.json": "48cda50541325e564ccc137d86b8cb887d6e7d015e8ec5aa73751534b892b96f",
+    "device/C1.json": "3f08978beb6e4af6cbad1f199830b0c747d16b1177e39c44b2d70f346ae6726e",
+    "device/C2.json": "9112a0371d916fcd24f13d0ea76b7f921f4584a518c69936594c3618758fe99f",
+    "device/WasteEnd.json": "47847555f61f930b09dc756e918a7d286b391e313049b82cfcef1ed8bfab1665",
+    "device/C3.json": "be8bdde084e72ae02b25f4e51d3d07fcd8f3e9d2871938d489aad047b484afca",
+    "device/C4.json": "f8919bcebb640899d51bba89b5a74fa872e47ac7f7553aa865d3f8a72c44b778",
+    "device/OutputMid.json": "75d477e4f39544393ed7a85676127042e4ed280e900e950fe3bc0f3cc1d56c7b",
+    "device/OutputEnd.json": "406530214a5427e642cc8577cc7a4d825d8d3adf1d244fae95db8a92c4a65569",
+    "device/Rail.json": "05c2a43181fdefc431b9a35c97e517284f80515c6cfa7843a30e9155f4e5797b",
+    "contracts/linear_rail.json": "9bd835447742518a492026a0d99b37f0cec5eac7903afe50ee67390dce361a34",
+    "device/Lift.json": "98bbfa719a1e30109bb3daa195c2c31db1915f6a3fbc85cdbf93ef2efd4043f5",
+    "contracts/lift_table.json": "00de277571bc269b7a604b124dd476855bc31ffc4b37ef2a8f1f8c912857608e",
+    "device/CutRail.json": "9568c9f3faaeba9c5c6c35c2bb2ac4437b7d5a328a4068901a829ad5116c269b",
+    "device/Cross.json": "74501d2d12c1257436b68bd30c25e8b96393c52d2cf762bb8fc410228822d075",
+    "device/Head.json": "2fe0a352f114208c6c91a0c435e62cef71f0d8d3db8152b2c2b88f729d7c4d27",
+    "device/Laser.json": "9b396102ed57990d152e6b9c939d00dd7c59a11454c43ab9dc7656541b438b13",
+    "contracts/machine_tool.json": "879756c2854c492e9cec01faec44fcc00316bbd3284b949dd413367d4e5641a2",
+    "device/Sheet.json": "87aa872ba9fbdf888625d634a647bad166345476840c4af0e4fcf6972495289f",
+    "contracts/workpiece.json": "6a6b9565651e2514a5019075493de55084f18ebacce95cb8c805dd48911b76df",
+    "device/A.json": "42d81b63cd3d63cec01c272f5556465cff0bce395781ee717ce40df9fb3cb90e",
+    "device/B.json": "443fe9389e7af33433b9fe983fb54551b1b4b6a399b10bb1d057ce90b8e86549",
+    "device/C.json": "23adbcd7b6f2aa03201bbc797038316e561bc2f5019e12275735bc579eb9259c",
+    "device/R1.json": "f870a9126b73d2effe0e9ac6f5bd5e3521c5157b87938ee766eed74160bf5a8c",
+    "contracts/robot_arm.json": "aa09e5b96ba614289c74915ce6cd40a2f7ee5529ec3cb224f8f2eaae493cfe9e",
+    "device/BinA.json": "e7900b6d70efa05c854c684a8872e4a03e9a230dc50a479d17847940f2ed6b4d",
+    "contracts/storage_rack.json": "53d7ee4552b6039091aa136c0431d115438dd4fdc6fac29c6066f42cebffc797",
+    "device/BinB.json": "09aad8f7141ccc4e36f08a8eddb622e54428221b52b9fc92c5ffc8e0dab6e808",
+    "device/BinC.json": "71379d94e8636cfd0ea3f2e4aff6349b48a9d347bd2ca2e62f0a4d324d5a5367",
+    "device/AGV.json": "0779546c51af8ab2ddea05fa90f1dc435f9278e82d9f0d3c0fee590c1ded4c41",
+    "contracts/agv.json": "16a9254375125f3a287708db97ff42d9a3f6f54d6184ee35c99c8ee19f410e8d"
+  },
+  "status": "succeeded",
+  "ticks": 44114,
+  "delivered": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05"
+  ],
+  "scrap": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+  ],
+  "routes": [
+    {
+      "group": "GA",
+      "emptyRadius": 0.8430942773585091,
+      "loadedRadius": 0.8430942773585091,
+      "approach": [
+        [
+          0.31252747774124146,
+          -8.145689964294434
+        ],
+        [
+          3.26762774,
+          -7.94
+        ]
+      ],
+      "loaded": [
+        [
+          3.26762774,
+          -7.94
+        ],
+        [
+          1.63988503801273,
+          -7.9033360094835725
+        ],
+        [
+          -0.96011496198727,
+          -7.603336009483573
+        ],
+        [
+          -1.36011496198727,
+          -7.303336009483573
+        ],
+        [
+          -1.56011496198727,
+          -6.703336009483573
+        ],
+        [
+          -1.62,
+          -3.96
+        ]
+      ]
+    },
+    {
+      "group": "GB",
+      "emptyRadius": 0.8430942773585091,
+      "loadedRadius": 0.8430942773585091,
+      "approach": [
+        [
+          -1.6200001239776611,
+          -3.9600000381469727
+        ],
+        [
+          -1.56011496198727,
+          -6.9033360094835725
+        ],
+        [
+          -1.16011496198727,
+          -7.503336009483573
+        ],
+        [
+          -0.3601149619872701,
+          -7.703336009483573
+        ],
+        [
+          2.0398850380127302,
+          -7.9033360094835725
+        ],
+        [
+          4.00929389,
+          -7.94
+        ]
+      ],
+      "loaded": [
+        [
+          4.00929389,
+          -7.94
+        ],
+        [
+          1.63988503801273,
+          -7.9033360094835725
+        ],
+        [
+          -0.96011496198727,
+          -7.603336009483573
+        ],
+        [
+          -1.36011496198727,
+          -7.303336009483573
+        ],
+        [
+          -1.56011496198727,
+          -6.703336009483573
+        ],
+        [
+          -1.62,
+          -3.96
+        ]
+      ]
+    },
+    {
+      "group": "GC",
+      "emptyRadius": 0.8430942773585091,
+      "loadedRadius": 0.8430942773585091,
+      "approach": [
+        [
+          -1.6200001239776611,
+          -3.9600000381469727
+        ],
+        [
+          -1.56011496198727,
+          -6.9033360094835725
+        ],
+        [
+          -1.16011496198727,
+          -7.503336009483573
+        ],
+        [
+          -0.3601149619872701,
+          -7.703336009483573
+        ],
+        [
+          2.0398850380127302,
+          -7.9033360094835725
+        ],
+        [
+          2.56116717,
+          -7.94
+        ]
+      ],
+      "loaded": [
+        [
+          2.56116717,
+          -7.94
+        ],
+        [
+          -0.6601149619872699,
+          -7.703336009483573
+        ],
+        [
+          -1.26011496198727,
+          -7.4033360094835725
+        ],
+        [
+          -1.56011496198727,
+          -6.9033360094835725
+        ],
+        [
+          -1.62,
+          -3.96
+        ]
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "group": "GA",
+      "phase": "pickup",
+      "tick": 37272,
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ],
+      "base": [
+        3.267627716064453,
+        -1.3642420645178536e-15,
+        -7.939999580383301
+      ]
+    },
+    {
+      "group": "GA",
+      "phase": "dropoff",
+      "tick": 38520,
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ],
+      "base": [
+        -1.6200001239776611,
+        -1.3642420645178536e-15,
+        -3.9600000381469727
+      ]
+    },
+    {
+      "group": "GB",
+      "phase": "pickup",
+      "tick": 39737,
+      "members": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "base": [
+        4.009294033050537,
+        -1.3642420645178536e-15,
+        -7.939999580383301
+      ]
+    },
+    {
+      "group": "GB",
+      "phase": "dropoff",
+      "tick": 41033,
+      "members": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "base": [
+        -1.6200001239776611,
+        -1.3642420645178536e-15,
+        -3.9600000381469727
+      ]
+    },
+    {
+      "group": "GC",
+      "phase": "pickup",
+      "tick": 42138,
+      "members": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "base": [
+        2.5611672401428223,
+        -1.3642420645178536e-15,
+        -7.939999580383301
+      ]
+    },
+    {
+      "group": "GC",
+      "phase": "dropoff",
+      "tick": 43317,
+      "members": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "base": [
+        -1.6200001239776611,
+        -1.3642420645178536e-15,
+        -3.9600000381469727
+      ]
+    }
+  ],
+  "deposits": [
+    {
+      "material": "A01",
+      "bin": "BinA",
+      "tick": 4514,
+      "count": 1
+    },
+    {
+      "material": "B01",
+      "bin": "BinB",
+      "tick": 5574,
+      "count": 1
+    },
+    {
+      "material": "C01",
+      "bin": "BinC",
+      "tick": 6822,
+      "count": 1
+    },
+    {
+      "material": "A02",
+      "bin": "BinA",
+      "tick": 12555,
+      "count": 2
+    },
+    {
+      "material": "B02",
+      "bin": "BinB",
+      "tick": 13615,
+      "count": 2
+    },
+    {
+      "material": "C02",
+      "bin": "BinC",
+      "tick": 14864,
+      "count": 2
+    },
+    {
+      "material": "A03",
+      "bin": "BinA",
+      "tick": 20597,
+      "count": 3
+    },
+    {
+      "material": "B03",
+      "bin": "BinB",
+      "tick": 21657,
+      "count": 3
+    },
+    {
+      "material": "C03",
+      "bin": "BinC",
+      "tick": 22905,
+      "count": 3
+    },
+    {
+      "material": "A04",
+      "bin": "BinA",
+      "tick": 28637,
+      "count": 4
+    },
+    {
+      "material": "B04",
+      "bin": "BinB",
+      "tick": 29697,
+      "count": 4
+    },
+    {
+      "material": "C04",
+      "bin": "BinC",
+      "tick": 30945,
+      "count": 4
+    },
+    {
+      "material": "A05",
+      "bin": "BinA",
+      "tick": 36676,
+      "count": 5
+    },
+    {
+      "material": "B05",
+      "bin": "BinB",
+      "tick": 37736,
+      "count": 5
+    },
+    {
+      "material": "C05",
+      "bin": "BinC",
+      "tick": 38984,
+      "count": 5
+    }
+  ],
+  "contours": [
+    {
+      "sheet": "S01",
+      "part": "A01",
+      "points": [
+        [
+          6.661870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -2.4995408058166504
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -2.4995412826538086
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -3.099541664123535
+        ]
+      ],
+      "tick": 1931
+    },
+    {
+      "sheet": "S01",
+      "part": "B01",
+      "points": [
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -3.2854456901550293
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ]
+      ],
+      "tick": 2217
+    },
+    {
+      "sheet": "S01",
+      "part": "C01",
+      "points": [
+        [
+          8.064702987670898,
+          0.9550001621246338,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -3.2870936393737793
+        ]
+      ],
+      "tick": 2622
+    },
+    {
+      "sheet": "S02",
+      "part": "A02",
+      "points": [
+        [
+          6.661870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -2.4995408058166504
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -2.4995412826538086
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -3.099541664123535
+        ]
+      ],
+      "tick": 9973
+    },
+    {
+      "sheet": "S02",
+      "part": "B02",
+      "points": [
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -3.2854456901550293
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ]
+      ],
+      "tick": 10259
+    },
+    {
+      "sheet": "S02",
+      "part": "C02",
+      "points": [
+        [
+          8.064702987670898,
+          0.9550001621246338,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -3.2870936393737793
+        ]
+      ],
+      "tick": 10664
+    },
+    {
+      "sheet": "S03",
+      "part": "A03",
+      "points": [
+        [
+          6.661870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -2.4995408058166504
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -2.4995412826538086
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -3.099541664123535
+        ]
+      ],
+      "tick": 18015
+    },
+    {
+      "sheet": "S03",
+      "part": "B03",
+      "points": [
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -3.2854456901550293
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ]
+      ],
+      "tick": 18301
+    },
+    {
+      "sheet": "S03",
+      "part": "C03",
+      "points": [
+        [
+          8.064702987670898,
+          0.9550001621246338,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -3.2870936393737793
+        ]
+      ],
+      "tick": 18706
+    },
+    {
+      "sheet": "S04",
+      "part": "A04",
+      "points": [
+        [
+          6.661870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -2.4995408058166504
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -2.4995412826538086
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -3.099541664123535
+        ]
+      ],
+      "tick": 26056
+    },
+    {
+      "sheet": "S04",
+      "part": "B04",
+      "points": [
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -3.2854456901550293
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ]
+      ],
+      "tick": 26342
+    },
+    {
+      "sheet": "S04",
+      "part": "C04",
+      "points": [
+        [
+          8.064702987670898,
+          0.9550001621246338,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -3.2870936393737793
+        ]
+      ],
+      "tick": 26747
+    },
+    {
+      "sheet": "S05",
+      "part": "A05",
+      "points": [
+        [
+          6.661870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -3.099541187286377
+        ],
+        [
+          7.161870002746582,
+          0.9550001621246338,
+          -2.4995408058166504
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -2.4995412826538086
+        ],
+        [
+          6.661870956420898,
+          0.9550001621246338,
+          -3.099541664123535
+        ]
+      ],
+      "tick": 34096
+    },
+    {
+      "sheet": "S05",
+      "part": "B05",
+      "points": [
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -3.2854456901550293
+        ],
+        [
+          7.751974105834961,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -2.935445785522461
+        ],
+        [
+          7.301973342895508,
+          0.9550001621246338,
+          -3.2854461669921875
+        ]
+      ],
+      "tick": 34382
+    },
+    {
+      "sheet": "S05",
+      "part": "C05",
+      "points": [
+        [
+          8.064702987670898,
+          0.9550001621246338,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -3.287093162536621
+        ],
+        [
+          8.764703750610352,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -2.6870932579040527
+        ],
+        [
+          8.064702987670898,
+          0.9550002813339233,
+          -3.2870936393737793
+        ]
+      ],
+      "tick": 34787
+    }
+  ],
+  "records": [
+    {
+      "request": "1",
+      "started": 3,
+      "tick": 636,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "S01",
+      "target": "C1.pick"
+    },
+    {
+      "request": "5",
+      "started": 637,
+      "tick": 762,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "target": "Rail.feed"
+    },
+    {
+      "request": "6",
+      "started": 763,
+      "tick": 867,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S01",
+      "source": "C1.pick"
+    },
+    {
+      "request": "7",
+      "started": 868,
+      "tick": 1113,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S01",
+      "target": "Rail.table"
+    },
+    {
+      "request": "8",
+      "started": 1114,
+      "tick": 1228,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S01",
+      "target": "C3.sort"
+    },
+    {
+      "request": "9",
+      "started": 1229,
+      "tick": 1533,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S01",
+      "target": "C3.cut"
+    },
+    {
+      "request": "10",
+      "started": 1534,
+      "tick": 2902,
+      "device": "Laser",
+      "behavior": "machine_material",
+      "material": "S01",
+      "target": "C3.cut",
+      "members": [
+        "A01",
+        "B01",
+        "C01"
+      ]
+    },
+    {
+      "request": "11",
+      "started": 2903,
+      "tick": 3207,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S01",
+      "target": "C3.sort"
+    },
+    {
+      "request": "12",
+      "started": 3208,
+      "tick": 4530,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "A01",
+      "source": "C3.sort",
+      "target": "BinA.load"
+    },
+    {
+      "request": "13",
+      "started": 4531,
+      "tick": 5589,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "B01",
+      "source": "C3.sort",
+      "target": "BinB.load"
+    },
+    {
+      "request": "14",
+      "started": 5590,
+      "tick": 6839,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "C01",
+      "source": "C3.sort",
+      "target": "BinC.load"
+    },
+    {
+      "request": "15",
+      "started": 6840,
+      "tick": 6991,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "target": "R1.home"
+    },
+    {
+      "request": "16",
+      "started": 6992,
+      "tick": 7106,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S01",
+      "source": "C3.sort"
+    },
+    {
+      "request": "17",
+      "started": 7107,
+      "tick": 7239,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S01",
+      "target": "Rail.waste"
+    },
+    {
+      "request": "18",
+      "started": 7240,
+      "tick": 7344,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S01",
+      "target": "C2.drop"
+    },
+    {
+      "request": "19",
+      "started": 7345,
+      "tick": 8046,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "S01",
+      "target": "C2.exit"
+    },
+    {
+      "request": "20",
+      "started": 8047,
+      "tick": 8051,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "S01",
+      "target": "C2.exit"
+    },
+    {
+      "request": "21",
+      "started": 8054,
+      "tick": 8687,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "S02",
+      "target": "C1.pick"
+    },
+    {
+      "request": "22",
+      "started": 8688,
+      "tick": 8804,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "target": "Rail.feed"
+    },
+    {
+      "request": "23",
+      "started": 8805,
+      "tick": 8909,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S02",
+      "source": "C1.pick"
+    },
+    {
+      "request": "24",
+      "started": 8910,
+      "tick": 9155,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S02",
+      "target": "Rail.table"
+    },
+    {
+      "request": "25",
+      "started": 9156,
+      "tick": 9270,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S02",
+      "target": "C3.sort"
+    },
+    {
+      "request": "26",
+      "started": 9271,
+      "tick": 9575,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S02",
+      "target": "C3.cut"
+    },
+    {
+      "request": "27",
+      "started": 9576,
+      "tick": 10944,
+      "device": "Laser",
+      "behavior": "machine_material",
+      "material": "S02",
+      "target": "C3.cut",
+      "members": [
+        "A02",
+        "B02",
+        "C02"
+      ]
+    },
+    {
+      "request": "28",
+      "started": 10945,
+      "tick": 11249,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S02",
+      "target": "C3.sort"
+    },
+    {
+      "request": "29",
+      "started": 11250,
+      "tick": 12571,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "A02",
+      "source": "C3.sort",
+      "target": "BinA.load"
+    },
+    {
+      "request": "30",
+      "started": 12572,
+      "tick": 13630,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "B02",
+      "source": "C3.sort",
+      "target": "BinB.load"
+    },
+    {
+      "request": "31",
+      "started": 13631,
+      "tick": 14881,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "C02",
+      "source": "C3.sort",
+      "target": "BinC.load"
+    },
+    {
+      "request": "32",
+      "started": 14882,
+      "tick": 15033,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "target": "R1.home"
+    },
+    {
+      "request": "33",
+      "started": 15034,
+      "tick": 15148,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S02",
+      "source": "C3.sort"
+    },
+    {
+      "request": "34",
+      "started": 15149,
+      "tick": 15281,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S02",
+      "target": "Rail.waste"
+    },
+    {
+      "request": "35",
+      "started": 15282,
+      "tick": 15386,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S02",
+      "target": "C2.drop"
+    },
+    {
+      "request": "36",
+      "started": 15387,
+      "tick": 16088,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "S02",
+      "target": "C2.exit"
+    },
+    {
+      "request": "37",
+      "started": 16089,
+      "tick": 16093,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "S02",
+      "target": "C2.exit"
+    },
+    {
+      "request": "38",
+      "started": 16096,
+      "tick": 16729,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "S03",
+      "target": "C1.pick"
+    },
+    {
+      "request": "39",
+      "started": 16730,
+      "tick": 16846,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "target": "Rail.feed"
+    },
+    {
+      "request": "40",
+      "started": 16847,
+      "tick": 16951,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S03",
+      "source": "C1.pick"
+    },
+    {
+      "request": "41",
+      "started": 16952,
+      "tick": 17197,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S03",
+      "target": "Rail.table"
+    },
+    {
+      "request": "42",
+      "started": 17198,
+      "tick": 17312,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S03",
+      "target": "C3.sort"
+    },
+    {
+      "request": "43",
+      "started": 17313,
+      "tick": 17617,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S03",
+      "target": "C3.cut"
+    },
+    {
+      "request": "44",
+      "started": 17618,
+      "tick": 18986,
+      "device": "Laser",
+      "behavior": "machine_material",
+      "material": "S03",
+      "target": "C3.cut",
+      "members": [
+        "A03",
+        "B03",
+        "C03"
+      ]
+    },
+    {
+      "request": "45",
+      "started": 18987,
+      "tick": 19291,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S03",
+      "target": "C3.sort"
+    },
+    {
+      "request": "46",
+      "started": 19292,
+      "tick": 20613,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "A03",
+      "source": "C3.sort",
+      "target": "BinA.load"
+    },
+    {
+      "request": "47",
+      "started": 20614,
+      "tick": 21672,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "B03",
+      "source": "C3.sort",
+      "target": "BinB.load"
+    },
+    {
+      "request": "48",
+      "started": 21673,
+      "tick": 22922,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "C03",
+      "source": "C3.sort",
+      "target": "BinC.load"
+    },
+    {
+      "request": "49",
+      "started": 22923,
+      "tick": 23074,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "target": "R1.home"
+    },
+    {
+      "request": "50",
+      "started": 23075,
+      "tick": 23189,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S03",
+      "source": "C3.sort"
+    },
+    {
+      "request": "51",
+      "started": 23190,
+      "tick": 23322,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S03",
+      "target": "Rail.waste"
+    },
+    {
+      "request": "52",
+      "started": 23323,
+      "tick": 23427,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S03",
+      "target": "C2.drop"
+    },
+    {
+      "request": "53",
+      "started": 23428,
+      "tick": 24129,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "S03",
+      "target": "C2.exit"
+    },
+    {
+      "request": "54",
+      "started": 24130,
+      "tick": 24134,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "S03",
+      "target": "C2.exit"
+    },
+    {
+      "request": "55",
+      "started": 24137,
+      "tick": 24770,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "S04",
+      "target": "C1.pick"
+    },
+    {
+      "request": "56",
+      "started": 24771,
+      "tick": 24887,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "target": "Rail.feed"
+    },
+    {
+      "request": "57",
+      "started": 24888,
+      "tick": 24992,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S04",
+      "source": "C1.pick"
+    },
+    {
+      "request": "58",
+      "started": 24993,
+      "tick": 25238,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S04",
+      "target": "Rail.table"
+    },
+    {
+      "request": "59",
+      "started": 25239,
+      "tick": 25353,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S04",
+      "target": "C3.sort"
+    },
+    {
+      "request": "60",
+      "started": 25354,
+      "tick": 25658,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S04",
+      "target": "C3.cut"
+    },
+    {
+      "request": "61",
+      "started": 25659,
+      "tick": 27027,
+      "device": "Laser",
+      "behavior": "machine_material",
+      "material": "S04",
+      "target": "C3.cut",
+      "members": [
+        "A04",
+        "B04",
+        "C04"
+      ]
+    },
+    {
+      "request": "62",
+      "started": 27028,
+      "tick": 27332,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S04",
+      "target": "C3.sort"
+    },
+    {
+      "request": "63",
+      "started": 27333,
+      "tick": 28653,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "A04",
+      "source": "C3.sort",
+      "target": "BinA.load"
+    },
+    {
+      "request": "64",
+      "started": 28654,
+      "tick": 29712,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "B04",
+      "source": "C3.sort",
+      "target": "BinB.load"
+    },
+    {
+      "request": "65",
+      "started": 29713,
+      "tick": 30962,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "C04",
+      "source": "C3.sort",
+      "target": "BinC.load"
+    },
+    {
+      "request": "66",
+      "started": 30963,
+      "tick": 31114,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "target": "R1.home"
+    },
+    {
+      "request": "67",
+      "started": 31115,
+      "tick": 31229,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S04",
+      "source": "C3.sort"
+    },
+    {
+      "request": "68",
+      "started": 31230,
+      "tick": 31362,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S04",
+      "target": "Rail.waste"
+    },
+    {
+      "request": "69",
+      "started": 31363,
+      "tick": 31467,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S04",
+      "target": "C2.drop"
+    },
+    {
+      "request": "70",
+      "started": 31468,
+      "tick": 32169,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "S04",
+      "target": "C2.exit"
+    },
+    {
+      "request": "71",
+      "started": 32170,
+      "tick": 32174,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "S04",
+      "target": "C2.exit"
+    },
+    {
+      "request": "72",
+      "started": 32177,
+      "tick": 32810,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "S05",
+      "target": "C1.pick"
+    },
+    {
+      "request": "73",
+      "started": 32811,
+      "tick": 32927,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "target": "Rail.feed"
+    },
+    {
+      "request": "74",
+      "started": 32928,
+      "tick": 33032,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S05",
+      "source": "C1.pick"
+    },
+    {
+      "request": "75",
+      "started": 33033,
+      "tick": 33278,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S05",
+      "target": "Rail.table"
+    },
+    {
+      "request": "76",
+      "started": 33279,
+      "tick": 33393,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S05",
+      "target": "C3.sort"
+    },
+    {
+      "request": "77",
+      "started": 33394,
+      "tick": 33698,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S05",
+      "target": "C3.cut"
+    },
+    {
+      "request": "78",
+      "started": 33699,
+      "tick": 35067,
+      "device": "Laser",
+      "behavior": "machine_material",
+      "material": "S05",
+      "target": "C3.cut",
+      "members": [
+        "A05",
+        "B05",
+        "C05"
+      ]
+    },
+    {
+      "request": "79",
+      "started": 35068,
+      "tick": 35372,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "S05",
+      "target": "C3.sort"
+    },
+    {
+      "request": "80",
+      "started": 35373,
+      "tick": 36692,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "A05",
+      "source": "C3.sort",
+      "target": "BinA.load"
+    },
+    {
+      "request": "81",
+      "started": 36693,
+      "tick": 37751,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "B05",
+      "source": "C3.sort",
+      "target": "BinB.load"
+    },
+    {
+      "request": "2",
+      "started": 36676,
+      "tick": 38706,
+      "device": "AGV",
+      "behavior": "transport_group",
+      "source": "BinA.pickup",
+      "target": "AGV.unload",
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ]
+    },
+    {
+      "request": "82",
+      "started": 37752,
+      "tick": 39001,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "C05",
+      "source": "C3.sort",
+      "target": "BinC.load"
+    },
+    {
+      "request": "84",
+      "started": 39002,
+      "tick": 39153,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "target": "R1.home"
+    },
+    {
+      "request": "85",
+      "started": 39154,
+      "tick": 39268,
+      "device": "Lift",
+      "behavior": "accept_material",
+      "material": "S05",
+      "source": "C3.sort"
+    },
+    {
+      "request": "83",
+      "started": 38707,
+      "tick": 39329,
+      "device": "C4",
+      "behavior": "transport_to_position",
+      "material": "A01",
+      "target": "C4.exit",
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ]
+    },
+    {
+      "request": "87",
+      "started": 39330,
+      "tick": 39334,
+      "device": "C4",
+      "behavior": "release_material",
+      "material": "A01",
+      "target": "C4.exit",
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ]
+    },
+    {
+      "request": "86",
+      "started": 39269,
+      "tick": 39401,
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "material": "S05",
+      "target": "Rail.waste"
+    },
+    {
+      "request": "88",
+      "started": 39402,
+      "tick": 39506,
+      "device": "Lift",
+      "behavior": "release_material",
+      "material": "S05",
+      "target": "C2.drop"
+    },
+    {
+      "request": "89",
+      "started": 39507,
+      "tick": 40208,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "S05",
+      "target": "C2.exit"
+    },
+    {
+      "request": "90",
+      "started": 40209,
+      "tick": 40213,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "S05",
+      "target": "C2.exit"
+    },
+    {
+      "request": "3",
+      "started": 38706,
+      "tick": 41213,
+      "device": "AGV",
+      "behavior": "transport_group",
+      "source": "BinB.pickup",
+      "target": "AGV.unload",
+      "members": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ]
+    },
+    {
+      "request": "91",
+      "started": 41214,
+      "tick": 41836,
+      "device": "C4",
+      "behavior": "transport_to_position",
+      "material": "B01",
+      "target": "C4.exit",
+      "members": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ]
+    },
+    {
+      "request": "92",
+      "started": 41837,
+      "tick": 41841,
+      "device": "C4",
+      "behavior": "release_material",
+      "material": "B01",
+      "target": "C4.exit",
+      "members": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ]
+    },
+    {
+      "request": "4",
+      "started": 41213,
+      "tick": 43485,
+      "device": "AGV",
+      "behavior": "transport_group",
+      "source": "BinC.pickup",
+      "target": "AGV.unload",
+      "members": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "request": "93",
+      "started": 43486,
+      "tick": 44108,
+      "device": "C4",
+      "behavior": "transport_to_position",
+      "material": "C01",
+      "target": "C4.exit",
+      "members": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "request": "94",
+      "started": 44109,
+      "tick": 44113,
+      "device": "C4",
+      "behavior": "release_material",
+      "material": "C01",
+      "target": "C4.exit",
+      "members": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ]
+    }
+  ]
+}

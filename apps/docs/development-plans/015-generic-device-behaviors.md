@@ -1,10 +1,10 @@
 # 015 通用设备行为与工艺信号连接
 
-本文规定十类设备的通用行为和信号适配方案。建模时以 [设备接口与行为契约规范](../../../test1/docs/schema.md) 为信号与协议基准，按[设备契约](../../../test1/docs/设备契约.md)落入 DeviceSpec。已有型号文件用于核对迁移差异。逐行为说明及条件绑定见[机械臂](#bind-robot-arm)、[加工机床](#bind-machine-tool)、[出料口](#bind-material-source-station)等设备标题下的第一张表。目录、迁移顺序与分支验收见 [开发计划](015-2026-11-24-device-contract-library.md)。
+本文规定十类设备的通用行为和信号适配方案。建模时以 [设备接口与行为契约规范](../../../test/test1/docs/schema.md) 为信号与协议基准，按[设备契约](../../../test/test1/docs/设备契约.md)落入 DeviceSpec。已有型号文件用于核对迁移差异。逐行为说明及条件绑定见[机械臂](#bind-robot-arm)、[加工机床](#bind-machine-tool)、[出料口](#bind-material-source-station)等设备标题下的第一张表。目录、迁移顺序与分支验收见 [开发计划](015-2026-11-24-device-contract-library.md)。
 
 ## 信号契约与按能力裁剪
 
-**规范来源。** [设备接口与行为契约（schema.md）](../../../test1/docs/schema.md) 定义设备视角的输入／输出、各类型接口、行为触发、公共请求协议及完成反馈。[设备契约](../../../test1/docs/设备契约.md) 规定这些定义如何写入 DeviceSpec。[统一条件表达式](../../../test1/docs/统一条件表达式.md) 规定行为条件如何引用端口、观测和授权。三者同时适用。行为合并后，与每个保留入口对应的信号语义和外部握手仍须可追溯。
+**规范来源。** [设备接口与行为契约（schema.md）](../../../test/test1/docs/schema.md) 定义设备视角的输入／输出、各类型接口、行为触发、公共请求协议及完成反馈。[设备契约](../../../test/test1/docs/设备契约.md) 规定这些定义如何写入 DeviceSpec。[统一条件表达式](../../../test/test1/docs/统一条件表达式.md) 规定行为条件如何引用端口、观测和授权。三者同时适用。行为合并后，与每个保留入口对应的信号语义和外部握手仍须可追溯。
 
 ### 每个端口在模板里写什么
 
@@ -57,9 +57,9 @@
 | 旋转台 | 工位模式 `target_station: INT` 或角度模式 `angleTag: REAL`（°）。`rotate_to_station: BOOL`、`request_id: DINT` 启动，`enableTag: BOOL`、`reset: BOOL`。选配台面输送可启用 `speedTag: REAL`／`speedFpmTag: REAL` 和 `transfer_enable: BOOL`。 | 公共结果、`actual_angle: REAL`（°）、`occupied: BOOL`、`rotating: BOOL`、`at_station: BOOL`。占用要注明台面或具体区域，到站是状态，分度完成须关联请求。 |
 | 仓储柜 | `cell_id: INT`、`material_id: DINT`、`owner_task_id: DINT`。`reserve_request: BOOL`、`store_request: BOOL`、`release_request: BOOL`、`cancel_reservation: BOOL` 按操作择一，公共 `request_id: DINT`、`reset: BOOL`。 | 公共结果、`reservation_granted: BOOL`、`reservation_id: DINT`、`cell_available: BOOL`、`cell_full: BOOL`、`free_cells: INT`。`stored: BOOL`、`released: BOOL` 是按 `result_id` 关联的存取锁存结果。预留与实际占用分别更新。 |
 | 物料（含托盘） | 无自主运动命令。装卸、搬运和预留由相应设备或服务发起。 | 按物料观测能力发布 `picked: BOOL`（持有建立后的关联通知）、`carried: BOOL`（持续持有）、`placed: BOOL`（确认放置）、`holder_id: DINT`（0 表示未持有）、`location_id: DINT`（声明未知编码）。承载选项保留 `loaded: BOOL`（至少一件）、`unloaded: BOOL`（盘中已确认装载数为 0）、`load_count: INT`、`free_slots: INT`（扣除占用和预留）、`slot_available: BOOL`（所查槽位）、`in_transport: BOOL`、`holder_id: DINT`（托盘的搬运者）。同一实例共用持有者端口，盘上每件物料仍有自己的身份。 |
-| 滑轨（扩展） | S07 使用 `target_position: REAL`（m）、`execute: BOOL`、`request_id: DINT`、`stop: BOOL`、`enable: BOOL`。具名工位由模型解析出目标。 | `actual_position: REAL`（m）、`actual_speed: REAL`（m/s）及请求结果。S07 旧包的 `error_code: DINT` 与公共表建议的 INT 有差异，见下文兼容处理。[滑轨规范](../../../test1/docs/直线滑轨契约.md) |
-| 机床（扩展） | S06 当前用 `execute: BOOL`、`request_id: DINT`、`subject_id: DINT`。 | 当前声明 `accepted: BOOL`、`busy: BOOL`、`done: BOOL`、`result_id: DINT`、`error: BOOL`。加工点支承与工件工艺记录是判定数据源。[机床型号契约](../../public/scene/S06/contracts/machine_tool.json) |
-| 人物（扩展） | S11 当前用 `execute: BOOL`、`request_id: DINT`，搬运端点和物料来自有类型的载荷。 | 当前声明 `accepted: BOOL`、`busy: BOOL`、`done: BOOL`、`result_id: DINT`、`error: BOOL`、`holding_material: BOOL`。吸附事实来自手部约束。[人物型号契约](../../public/scene/S11/contracts/human_operator.json) |
+| 滑轨（扩展） | S07 使用 `target_position: REAL`（m）、`execute: BOOL`、`request_id: DINT`、`stop: BOOL`、`enable: BOOL`。具名工位由模型解析出目标。 | `actual_position: REAL`（m）、`actual_speed: REAL`（m/s）及请求结果。S07 旧包的 `error_code: DINT` 与公共表建议的 INT 有差异，见下文兼容处理。[滑轨规范](../../../test/test1/docs/直线滑轨契约.md) |
+| 机床（扩展） | S06 当前用 `execute: BOOL`、`request_id: DINT`、`subject_id: DINT`。 | 当前声明 `accepted: BOOL`、`busy: BOOL`、`done: BOOL`、`result_id: DINT`、`error: BOOL`。加工点支承与工件工艺记录是判定数据源。[机床型号契约](../../public/scene/S05/contracts/machine_tool.json) |
+| 人物（扩展） | S11 当前用 `execute: BOOL`、`request_id: DINT`，搬运端点和物料来自有类型的载荷。 | 当前声明 `accepted: BOOL`、`busy: BOOL`、`done: BOOL`、`result_id: DINT`、`error: BOOL`、`holding_material: BOOL`。吸附事实来自手部约束。[人物型号契约](../../public/scene/S08/contracts/human_operator.json) |
 
 ### 裁剪决定与验收
 
@@ -218,7 +218,7 @@
 | `meter_release` | 按规定的最小放行间隔逐件允许工件离开末区，控制出料节奏。 | 出口检测到该件、`release_waiting_material == true`；首件或距上次实际放行的仿真时间≥`release_gap_s`。 | 持续门控；每件通过检测点只记录一次实际放行并更新计时，最终接收由交接回执确认。 |
 | `publish_drive_feedback` | 按仿真步发布带面实速、运行状态和检测区状态，配置编码器时还发布行程或脉冲。 | 每步读取已配置的带面速度、支承及检测区观测。 | 持续输出 `actual_speed`、`runningTag`、`part_ready` 等有效采样；启用编码器时按实际速度与步长累计 `encoderTag`。 |
 
-[输送适配器与到位判定](../../src/devices/conveyor/behavior.ts) · [条件键与实际观测](../../src/runtime/assembly/SceneConditionBindings.ts) · [输送带契约](../../../test1/docs/schema.md)
+[输送适配器与到位判定](../../src/devices/conveyor/behavior.ts) · [条件键与实际观测](../../src/runtime/assembly/SceneConditionBindings.ts) · [输送带契约](../../../test/test1/docs/schema.md)
 
 <details>
 <summary>通用行为语义与兼容入口</summary>
@@ -248,7 +248,7 @@
 | `convey_on_deck` | 在转台停稳并对接后，驱动选配的台面输送机构，使工件沿台面进出。 | 台面输送模块启用，`rotating == false`、与接收端对齐，`transfer_enable == true` 且已选速度输入有效。 | 持续发布实际输送及占用状态。物料离台后由接收端确认 `release_material`。 |
 | `publish_turntable_state` | 持续报告台面角度、是否转动、是否到站和交接区占用情况。 | 每步读取转子角度、角速度与支承区占用。 | 持续更新 `actual_angle`、`rotating`、`at_station`、`occupied`。空载定位允许时不要求 `occupied == true`。 |
 
-[转台实测角度与制停](../../src/devices/rotary_table/behavior.ts) · [分度请求与回执](../../src/runtime/assembly/IndexedProcessingRuntimeAssembler.ts) · [其余转台型号声明](../../public/scene/S12/contracts/rotary_table.json)
+[转台实测角度与制停](../../src/devices/rotary_table/behavior.ts) · [分度请求与回执](../../src/runtime/assembly/IndexedProcessingRuntimeAssembler.ts) · [分度输送型号的契约覆盖](../../public/catalog/device-contract-overrides.json)
 
 <details>
 <summary>通用行为语义与兼容入口</summary>
@@ -410,7 +410,7 @@ S07 驱动使用 `execute`、`request_id` 的请求握手；`actual_position`、
 | `raise_transfer_chains` | 抬起选配的辅助横移链，使链条到达上工作位，准备接托或横移工件。 | `transfer_module == true`、主轴停稳、行程与资源允许；入 `popupTag == true`。 | 辅助机构实测到上位。按型号提供的实际位置或限位观测确认，启动命令和 `transfer_ready` 单独均不足以证明到位。 |
 | `lower_transfer_chains` | 将选配的辅助横移链降至下工作位，同时维持工件已建立的支承关系。 | `transfer_module == true`、主轴停稳、工件有可靠支承或已交接；入 `popupTag == false`。 | 辅助机构实测到下位，工件原有持有或支承关系仍有效。 |
 
-S07 虚拟交接与参考型号的辅助链属于不同配置。S07 的物理完成回执匹配 `runId`、`activationId` 和 `requestId`。[升降适配器](../../src/devices/lift_table/behavior.ts) · [物料接触与归属提交](../../src/devices/lift_table/behavior.ts) · [选配横移接口](../../../test1/dsl_new/asset_contracts/assets/lift_transport.json)
+S07 虚拟交接与参考型号的辅助链属于不同配置。S07 的物理完成回执匹配 `runId`、`activationId` 和 `requestId`。[升降适配器](../../src/devices/lift_table/behavior.ts) · [物料接触与归属提交](../../src/devices/lift_table/behavior.ts) · [选配横移接口](../../../test/test1/dsl_new/asset_contracts/assets/lift_transport.json)
 
 <details>
 <summary>通用行为语义与兼容入口</summary>
@@ -438,7 +438,7 @@ S07 虚拟交接与参考型号的辅助链属于不同配置。S07 的物理完
 | `query_cell_state`：入 `cell_id`，服务查询 | 响应一次针对指定格位的查询，返回当前占用、可用性和预留归属。 | C 在注册槽位集合内，当前库存／预留快照有效。 | 返回该槽同一版本的占用、可预留性和预留归属，映射 `cell_full`、`cell_available`、`reservation_granted`、`reservation_id` 与 `free_cells`。 |
 | `publish_storage_state`：库存、预留或回执更新触发 | 持续发布货架容量、格位占用和存取结果，供其他设备及调度器订阅。 | 读取有效的当前占用、预留和与请求相关联的服务反馈。 | 持续更新 `cell_available`、`cell_full`、`free_cells`、`reservation_granted`、`reservation_id`。仅已提交的相应事件锁存 `stored` 或 `released`，并关联 `result_id`。 |
 
-[仓储服务契约](../../public/scene/S07/contracts/storage_rack.json) · [预留与提交台账](../../src/devices/storage_rack/behavior.ts) · [S07 交接与物理观测绑定](../../src/runtime/assembly/WarehouseRuntimeAssembler.ts)
+[仓储服务契约](../../public/scene/S06/contracts/storage_rack.json) · [预留与提交台账](../../src/devices/storage_rack/behavior.ts) · [S07 交接与物理观测绑定](../../src/runtime/assembly/WarehouseRuntimeAssembler.ts)
 
 <details>
 <summary>通用行为语义与兼容入口</summary>
@@ -492,7 +492,7 @@ S07 虚拟交接与参考型号的辅助链属于不同配置。S07 的物理完
 | `process_material`，入 `command_code=2`、`recipe_id` | 在旧实验工站中按选定配方处理已装夹工件，并留下与该工件及配方关联的操作记录。 | 夹持和配方观测 `subject_clamped(M)=true`、`recipe_available(M,recipe)=true`，出 `process_ready=true` 且 `interlock_ok=true`。加工中保持夹持和互锁。 | 出 `cycle_finished=true` **且**同工件同配方的观测 `operation_recorded(M,recipe)=true` **且** `process_stopped=true`。 |
 | `unclamp`，入 `command_code=3` | 打开旧实验工站的夹具，让工件在工位上保持支承，供搬运设备取走。 | 另读观测 `process_stopped=true` | 物理观测 `subject_unclamped(M)=true` 且 `subject_present(M)=true`，工件仍在位。 |
 
-[旧实验工站协议](../../public/scene/S05/contracts/processing_station.json)
+[旧实验工站协议](../../public/scene/S08/legacy/original-welding/contracts/processing_station.json)
 
 
 ## 3. DSL 怎样自动连信号

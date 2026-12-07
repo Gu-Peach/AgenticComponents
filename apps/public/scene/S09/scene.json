@@ -1,0 +1,110 @@
+{
+  "id": "S09",
+  "name": "S09：人机协作轮毂装配与加固",
+  "schema_version": "scene-package/0.2",
+  "model": "Assembly cell Cobots/Assembly cell Cobots.glb",
+  "model_sha256": "7e31a03e90b6c1177dec888c834c63f614ea49ea66b5c0041512d6e363dcd543",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "runtime_profile": "collaborative-assembly@1",
+  "devices": [
+    "device/Spacer.json",
+    "device/Bin1.json",
+    "device/Disc.json",
+    "device/Bin2.json",
+    "device/Wheel.json",
+    "device/Feed.json",
+    "device/Gear.json",
+    "device/Bin3.json",
+    "device/Bench.json",
+    "device/Stand.json",
+    "device/Fastener.json",
+    "device/H1.json",
+    "device/R1.json",
+    "device/C1.json",
+    "device/Transfer.json",
+    "device/C2.json"
+  ],
+  "environment": [
+    {
+      "kind": "collaborative_assembly",
+      "human": "H1",
+      "robot": "R1",
+      "infeed": "C1",
+      "outfeed": "C2",
+      "pickup": "C1.pick",
+      "deposit": "C2.entry",
+      "exit": "C2.exit",
+      "stock": {
+        "Spacer": "Bin1.stock",
+        "Disc": "Bin2.stock",
+        "Wheel": "Feed.stock",
+        "Gear": "Bin3.stock"
+      },
+      "layers": [
+        {
+          "material": "Spacer",
+          "location": "Bench.spacer"
+        },
+        {
+          "material": "Disc",
+          "location": "Bench.disc"
+        },
+        {
+          "material": "Wheel",
+          "location": "Bench.wheel"
+        },
+        {
+          "material": "Gear",
+          "location": "Bench.gear"
+        }
+      ],
+      "tool": "Fastener",
+      "rack": "Stand.rest",
+      "coupling": "Stand.coupling",
+      "tool_port": "fastener",
+      "process_port": "grip",
+      "duration_s": 0.6,
+      "assembly_root": "Wheel"
+    }
+  ],
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "drive_groups": {
+    "infeed_line": {
+      "members": [
+        "C1",
+        "Transfer"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  },
+  "connections": [
+    {
+      "id": "C1-Transfer",
+      "a": {
+        "instanceId": "C1",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "Transfer",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "Transfer-C2",
+      "a": {
+        "instanceId": "Transfer",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C2",
+        "interfaceId": "end_negative_x"
+      }
+    }
+  ]
+}

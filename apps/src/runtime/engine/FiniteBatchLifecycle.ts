@@ -12,7 +12,8 @@ export interface EnvironmentBody {
 export interface CarrierLoad {
   carrier: EnvironmentBody;
   items: EnvironmentBody[];
-  sourceSupport: string;
+  /** An anchored bin is already installed; its parts must still be supported at admission. */
+  sourceSupport: string | null;
 }
 export interface HandoffTarget {
   position: [number, number, number];
@@ -29,6 +30,7 @@ export interface EnvironmentReceipt {
     | "supply_requested"
     | "supply_confirmed"
     | "material_delivered"
+    | "bin_emptied"
     | "carrier_departed";
   subjectId: string;
   bodyIds: string[];
@@ -134,6 +136,7 @@ export class FiniteBatchLifecycle {
     if (presence.some(Boolean) && !presence.every(Boolean))
       throw new Error("Partial load already exists");
     if (!presence.every(Boolean)) {
+      if (load.sourceSupport === null) throw new Error("Fixed bin inventory must exist in the initial scene");
       for (const body of bodies)
         for (const other of this.allBodies()) {
           if (!this.physics.isBodyActive!(other.bodyId)) continue;
@@ -183,7 +186,7 @@ export class FiniteBatchLifecycle {
     if (!this.admitted.has(id) || this.confirmed.has(id))
       return this.confirmed.has(id);
     if (
-      !this.physics.hasSupport(load.carrier.bodyId, load.sourceSupport) ||
+      (load.sourceSupport !== null && !this.physics.hasSupport(load.carrier.bodyId, load.sourceSupport)) ||
       load.items.some(
         (i) => !this.physics.hasSupport(i.bodyId, load.carrier.bodyId),
       )
@@ -251,6 +254,14 @@ export class FiniteBatchLifecycle {
       tick,
       position,
     );
+    if (
+      load.sourceSupport === null &&
+      this.physics.isBodyActive!(load.carrier.bodyId) &&
+      load.items.every(i => this.delivered.has(i.id) && !this.physics.isBodyActive!(i.bodyId))
+    ) {
+      this.receipts.record("bin_emptied", load.carrier.id, [load.carrier.bodyId], tick,
+        this.physics.readBody!(load.carrier.bodyId).position);
+    }
     return true;
   }
   takeCarrier(id: string, target: HandoffTarget, tick: number) {
@@ -258,6 +269,7 @@ export class FiniteBatchLifecycle {
     if (this.departed.has(id)) return true;
     const load = this.load(id);
     if (
+      load.sourceSupport === null ||
       !this.confirmed.has(id) ||
       load.items.some((i) => !this.delivered.has(i.id)) ||
       !this.arrived(load.carrier, target)
@@ -278,7 +290,7 @@ export class FiniteBatchLifecycle {
   complete() {
     return this.loads.every(
       (l) =>
-        this.departed.has(l.carrier.id) &&
+        (l.sourceSupport === null ? this.receipts.has("bin_emptied", l.carrier.id) : this.departed.has(l.carrier.id)) &&
         l.items.every((i) => this.delivered.has(i.id)),
     );
   }

@@ -6,7 +6,7 @@ test("extracts a mounted pair and runs its numeric DSL from the standalone rail 
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
-  await importSceneFromLibrary(page, "S07");
+  await importSceneFromLibrary(page, "S06");
   await page.getByRole("button", { name: "提取独立设备 · T1 / L1" }).click();
   const panel = page
     .locator("details")

@@ -1,5 +1,12 @@
 import type { Vec3 } from "./device";
 export type Quat = [number, number, number, number];
+export interface AssemblyDefinition {
+  root: string;
+  trigger: "on_alignment" | "on_confirmation";
+  members: { body: string; position: Vec3; rotation: Quat }[];
+  positionTolerance: number;
+  angleTolerance: number;
+}
 export type { Vec3 } from "./device";
 export interface BodyPose {
   position: Vec3;
@@ -20,8 +27,14 @@ export interface PhysicsConfig {
   surfaces?: RuntimeSurface[];
   targetBodyId?: string;
   carrierBindings?: { carrier: string; material: string }[];
+  assemblies?: AssemblyDefinition[];
 }
 export interface PhysicsPort {
+  bodiesInContact?(first: string, second: string): boolean;
+  snapAssembly?(root: string, member?: string): void;
+  releaseLoad?(carrier: string, material: string): void;
+  assemblyRoot?(part: string): string | undefined;
+  bodyMass?(id: string): number;
   isMotionStopped?(): boolean;
   setSurfaceSpeed(speed: number): void;
   setSurfaceSpeeds?(speeds: Readonly<Record<string, number>>): void;

@@ -12,7 +12,7 @@ import type { SceneConditionWorld } from "@/runtime/assembly/SceneConditionBindi
 import type { SceneDevice } from "@/contracts/scene-execution";
 
 it("executes an ordinary machining pick with its named material port and accepts the old payload for the return", async () => {
-  const { bundle, bytes, goal } = sceneFixture("S06");
+  const { bundle, bytes, goal } = sceneFixture("S05");
   const root = decodeProcessNode(bundle.process.body);
   const bind = (node: ProcessNode) => {
     if (

@@ -24,7 +24,7 @@ import {
 import { disposeWorkcellProgram } from "../../src/runtime/engine/TransferSession";
 import { parseProject } from "../../src/validation/contracts";
 
-it("extracts a saved pair of real S07 devices, runs absolute rail and lift commands and rejects detached or unreachable targets", async () => {
+it("extracts a saved pair of real S06 devices, runs absolute rail and lift commands and rejects detached or unreachable targets", async () => {
   const before = useWorkspace.getState(),
     files = new Map<string, Blob>();
   const readAsset = projectRepository.getAsset.bind(projectRepository);
@@ -33,7 +33,7 @@ it("extracts a saved pair of real S07 devices, runs absolute rail and lift comma
   );
   const b = sceneBundleSchema.parse(
     JSON.parse(
-      readFileSync("public/scene/S07/.generated/scene.bundle.json", "utf8"),
+      readFileSync("public/scene/S06/.generated/scene.bundle.json", "utf8"),
     ),
   );
   const scene: ScenePackageInstance = {
@@ -317,7 +317,7 @@ it("drops both generated assets when a different document opens during extractio
   const before = useWorkspace.getState();
   const bundle = sceneBundleSchema.parse(
     JSON.parse(
-      readFileSync("public/scene/S07/.generated/scene.bundle.json", "utf8"),
+      readFileSync("public/scene/S06/.generated/scene.bundle.json", "utf8"),
     ),
   );
   const scene: ScenePackageInstance = {

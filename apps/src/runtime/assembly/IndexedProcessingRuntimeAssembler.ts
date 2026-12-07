@@ -442,7 +442,7 @@ export async function assembleIndexedProcessingRuntime(
       );
     }
     if (!present())
-      throw new Error("Initial S11 workpiece lacks stable cart support");
+      throw new Error("Initial S08 workpiece lacks stable cart support");
     return {
       compiled,
       program: new SceneRuntimeProgram(

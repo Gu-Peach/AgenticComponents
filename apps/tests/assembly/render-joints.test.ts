@@ -44,7 +44,7 @@ function sceneObjects(bytes: ArrayBuffer) {
   return { root, nodes };
 }
 
-it.each(["S01", "S02", "S04", "S06"] as const)(
+it.each(["S01", "S02", "S03", "S05", "S09","S10","S11","S12","S14","S15","S16","S17","S18"] as const)(
   "matches %s GLB flange position and orientation with runtime FK after joint motion",
   (scene) => {
     const { bundle, bytes, goal } = sceneFixture(scene),
@@ -67,9 +67,10 @@ it.each(["S01", "S02", "S04", "S06"] as const)(
         index = bundle.nodes.find(
           (n) => n.name.replace(/\s/g, "_").replace(/[\[\]\.:/]/g, "") === name,
         )!.index;
-      const actual = nodes[index].localToWorld(
-          new Vector3(...robot.model.tooling.tcp_local_frame.position),
-        ),
+      // The authored offset is in metres; a GLB flange can inherit millimetre scale.
+      const actual = new Vector3(...robot.model.tooling.tcp_local_frame.position)
+          .applyQuaternion(nodes[index].getWorldQuaternion(new Quaternion()).normalize())
+          .add(nodes[index].getWorldPosition(new Vector3())),
         expected = new RobotKinematics(robot).forward(q).tcp;
       expect(actual.distanceTo(new Vector3(...expected.position))).toBeLessThan(
         1e-5,
@@ -90,8 +91,8 @@ it.each(["S01", "S02", "S04", "S06"] as const)(
   },
 );
 
-it("shows S06's finished GLB on the same moving body and restores the authored scene on dispose", () => {
-  const { bundle, bytes, goal } = sceneFixture("S06");
+it("shows S05's finished GLB on the same moving body and restores the authored scene on dispose", () => {
+  const { bundle, bytes, goal } = sceneFixture("S05");
   const config = compileSceneRuntime(bundle, bytes, goal, "validation");
   const binding = config.visualBodies.find((b) => b.instanceId === "M01_01")!;
   const { root, nodes } = sceneObjects(bytes);
@@ -111,7 +112,7 @@ it("shows S06's finished GLB on the same moving body and restores the authored s
     tick: number,
     materialState: "raw" | "finished",
   ): SceneVisualSnapshot {
-    const runId = "S06-render";
+    const runId = "S05-render";
     const key = "world/state";
     return {
       runId,

@@ -1,27 +1,37 @@
 {
   "schema_version": "scene-package/0.2",
   "id": "S10",
-  "name": "S10：双输送线单托盘九件装载",
-  "model": "Robot Palletizing Workstation/Robot Palletizing Workstation.glb",
-  "model_sha256": "29c4798f4385f29a5ca10c576ec2897f8d549ded504472f35dcd9d1bb9766f9f",
-  "process": "process.py",
-  "goal": "task-spec.json",
+  "name": "S10：料箱活塞逐件抓取与输送",
+  "model": "BinPickingParametric/BinPickingParametric.glb",
+  "model_sha256": "d893ed923b246a705d8bc0a8c3ea7c0bf9b8335f1a0e3cbd726f9bfd1f508a9d",
   "devices": [
     "device/C1.json",
     "device/C2.json",
-    "device/C5.json",
-    "device/C4.json",
-    "device/C3.json",
-    "device/F1.json",
-    "device/F2.json",
     "device/R1.json",
-    "device/Block.json",
-    "device/Pallet.json"
+    "device/Piston.json",
+    "device/Bin.json"
   ],
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "initial": {
+    "existing_carrier": "P01",
+    "carrier_template": "Bin",
+    "placement": "from_glb"
+  },
   "coordinate_system": {
     "frame": "scene_world_m",
     "length_unit": "m",
     "up_axis": "Y"
+  },
+  "drive_groups": {
+    "outfeed": {
+      "members": [
+        "C1",
+        "C2"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
   },
   "connections": [
     {
@@ -34,66 +44,18 @@
         "instanceId": "C2",
         "interfaceId": "end_negative_x"
       }
-    },
-    {
-      "id": "C5-C4",
-      "a": {
-        "instanceId": "C5",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "C4",
-        "interfaceId": "end_negative_x"
-      }
-    },
-    {
-      "id": "C4-C3",
-      "a": {
-        "instanceId": "C4",
-        "interfaceId": "end_positive_x"
-      },
-      "b": {
-        "instanceId": "C3",
-        "interfaceId": "end_negative_x"
-      }
     }
   ],
-  "drive_groups": {
-    "material_line": {
-      "members": [
-        "C1",
-        "C2"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    },
-    "pallet_line": {
-      "members": [
-        "C5",
-        "C4",
-        "C3"
-      ],
-      "mode": "coupled_motion",
-      "status": "candidate"
-    }
-  },
-  "initial": {
-    "existing_carrier": "P01",
-    "placement": "from_glb",
-    "contents": []
-  },
   "environment": [
     {
-      "kind": "finite_material_supply",
-      "source_device": "F1",
-      "target": "C1.entry",
-      "material_template": "Block"
+      "kind": "stationary_loaded_bin",
+      "bin": "P01"
     },
     {
-      "kind": "external_pallet_exchange",
-      "source_device": "F2",
-      "entry": "C5.entry",
-      "source": "C3.exit"
+      "kind": "material_takeaway",
+      "sources": [
+        "C2.exit"
+      ]
     }
   ]
 }

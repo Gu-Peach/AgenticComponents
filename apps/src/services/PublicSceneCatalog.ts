@@ -67,7 +67,7 @@ export async function importScenePackage(entry: SceneEntry) {
   const bundle = await fetchSceneBundle(entry);
   const assetId = `scene-model-${bundle.model_sha256}`;
   const model = await verified(bundle.model_url, bundle.model_sha256);
-  validateGlb(model);
+  validateGlb(model, 256);
   if (
     useWorkspace.getState().project !== project ||
     useWorkspace.getState().documentLocked

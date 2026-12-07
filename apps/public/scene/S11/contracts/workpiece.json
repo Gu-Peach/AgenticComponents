@@ -8,8 +8,8 @@
   "display_name": "物料：被动对象与状态观测",
   "asset": {
     "model_format": "glb",
-    "model_key": "../Robot Welding cell/Robot Welding cell.glb",
-    "sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11"
+    "model_key": "../Door assembly/Door assembly.glb",
+    "sha256": "fbbe621921d85feeaec59bc75da3d14a73f0a95ef77c478aea439ffcf57a2a4f"
   },
   "params_schema": {
     "mass_kg": {
@@ -115,91 +115,19 @@
   },
   "interfaces": [
     {
-      "interface_id": "handle",
-      "name": "搬运吸附点",
-      "local_frame": {
-        "position": [
-          -0.006725,
-          0.0574991,
-          0.0153417
-        ],
-        "forward": [
-          0,
-          1,
-          0
-        ],
-        "up": [
-          0,
-          0,
-          1
-        ]
-      },
-      "capabilities": {
-        "snap": {
-          "role": "grasp_target",
-          "accepts": [
-            "human_gripper"
-          ]
-        }
-      }
-    },
-    {
-      "interface_id": "weld",
-      "name": "焊接加工点",
-      "local_frame": {
-        "position": [
-          0.1423738,
-          0.109999,
-          -0.1180373
-        ],
-        "forward": [
-          0,
-          1,
-          0
-        ],
-        "up": [
-          0,
-          0,
-          1
-        ]
-      },
+      "interface_id": "work",
+      "name": "work",
       "capabilities": {
         "snap": {
           "role": "process_target",
           "accepts": [
+            "press_tool",
             "weld_tool"
           ]
         }
-      }
-    },
-    {
-      "interface_id": "base",
-      "name": "工装承载面",
-      "local_frame": {
-        "position": [
-          -0.03413228912355848,
-          -1.1359534729526999e-06,
-          -0.02038335754610543
-        ],
-        "forward": [
-          0,
-          -1,
-          0
-        ],
-        "up": [
-          0,
-          0,
-          1
-        ]
       },
-      "capabilities": {
-        "snap": {
-          "role": "workpiece",
-          "accepts": [
-            "fixture"
-          ]
-        }
-      }
+      "process_point_ref": "grip",
+      "local_frame_pending": true
     },
     {
       "interface_id": "mount_base",
@@ -719,7 +647,7 @@
     "coordinate_system": {
       "up_axis": "Y",
       "length_unit": "m",
-      "origin": "glb_material_root"
+      "origin": "material_bottom_center"
     },
     "material_class": "workpiece",
     "geometry": {
@@ -744,32 +672,21 @@
     "process_geometry": {
       "regions": [
         {
-          "region_id": "weld",
-          "placement_rule": "mesh_036g_top_face"
+          "region_id": "grasp_surface",
+          "placement_rule": "top_center_from_geometry"
+        },
+        {
+          "region_id": "bottom",
+          "placement_rule": "bottom_center_from_geometry"
         }
       ]
     },
     "grasping": {
-      "preferred_grasp": "handle",
       "allowed_grasp_regions": [
-        "handle"
+        "grasp_surface"
       ],
-      "frame_source": "material_local_m",
-      "frames": {
-        "handle": {
-          "position_m": [
-            -0.006725,
-            0.0574991,
-            0.0153417
-          ],
-          "approach_axis": [
-            0,
-            -1,
-            0
-          ],
-          "reference": "mesh_038g_top_face"
-        }
-      }
+      "preferred_grasp": "top",
+      "frame_source": "process_geometry"
     },
     "placement": {
       "stable_regions": [
@@ -777,13 +694,7 @@
       ],
       "can_stack_param": "can_stack"
     },
-    "movement_role": "passive_subject",
-    "processing": {
-      "initial_state": "raw",
-      "finished_state": "finished",
-      "interface": "weld",
-      "recipe": "welding"
-    }
+    "movement_role": "passive_subject"
   },
   "runtime_contract": {
     "observation_definitions": {
@@ -795,7 +706,8 @@
           "carried",
           "holder_id",
           "picked"
-        ]
+        ],
+        "expression_ref": "be_picked.pre_1"
       },
       "be_picked.sustaining": {
         "value_type": "boolean",
@@ -805,7 +717,8 @@
           "carried",
           "holder_id",
           "picked"
-        ]
+        ],
+        "expression_ref": "be_picked.sustaining"
       },
       "be_picked.completion": {
         "value_type": "boolean",
@@ -815,7 +728,8 @@
           "carried",
           "holder_id",
           "picked"
-        ]
+        ],
+        "expression_ref": "be_picked.completion"
       },
       "be_conveyed.pre_1": {
         "value_type": "boolean",
@@ -823,7 +737,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_conveyed.pre_1"
       },
       "be_conveyed.pre_2": {
         "value_type": "boolean",
@@ -831,7 +746,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_conveyed.pre_2"
       },
       "be_conveyed.sustaining": {
         "value_type": "boolean",
@@ -839,7 +755,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_conveyed.sustaining"
       },
       "be_conveyed.completion": {
         "value_type": "boolean",
@@ -847,7 +764,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_conveyed.completion"
       },
       "be_carried.pre_1": {
         "value_type": "boolean",
@@ -857,7 +775,8 @@
           "carried",
           "holder_id",
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_carried.pre_1"
       },
       "be_carried.pre_2": {
         "value_type": "boolean",
@@ -867,7 +786,8 @@
           "carried",
           "holder_id",
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_carried.pre_2"
       },
       "be_carried.sustaining": {
         "value_type": "boolean",
@@ -877,7 +797,8 @@
           "carried",
           "holder_id",
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_carried.sustaining"
       },
       "be_carried.completion": {
         "value_type": "boolean",
@@ -887,7 +808,8 @@
           "carried",
           "holder_id",
           "location_id"
-        ]
+        ],
+        "expression_ref": "be_carried.completion"
       },
       "be_placed.pre_1": {
         "value_type": "boolean",
@@ -896,7 +818,8 @@
         "signal_refs": [
           "location_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_placed.pre_1"
       },
       "be_placed.pre_2": {
         "value_type": "boolean",
@@ -905,7 +828,8 @@
         "signal_refs": [
           "location_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_placed.pre_2"
       },
       "be_placed.sustaining": {
         "value_type": "boolean",
@@ -914,7 +838,8 @@
         "signal_refs": [
           "location_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_placed.sustaining"
       },
       "be_placed.completion": {
         "value_type": "boolean",
@@ -923,7 +848,8 @@
         "signal_refs": [
           "location_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_placed.completion"
       },
       "be_released.pre_2": {
         "value_type": "boolean",
@@ -933,7 +859,8 @@
           "carried",
           "holder_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_released.pre_2"
       },
       "be_released.sustaining": {
         "value_type": "boolean",
@@ -943,7 +870,8 @@
           "carried",
           "holder_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_released.sustaining"
       },
       "be_released.completion": {
         "value_type": "boolean",
@@ -953,7 +881,8 @@
           "carried",
           "holder_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_released.completion"
       },
       "respond_to_physics.pre_1": {
         "value_type": "boolean",
@@ -961,7 +890,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "respond_to_physics.pre_1"
       },
       "respond_to_physics.pre_2": {
         "value_type": "boolean",
@@ -969,7 +899,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "respond_to_physics.pre_2"
       },
       "respond_to_physics.sustaining": {
         "value_type": "boolean",
@@ -977,7 +908,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "respond_to_physics.sustaining"
       },
       "respond_to_physics.completion": {
         "value_type": "boolean",
@@ -985,7 +917,8 @@
         "implementation_status": "pending_provider",
         "signal_refs": [
           "location_id"
-        ]
+        ],
+        "expression_ref": "respond_to_physics.completion"
       },
       "publish_material_state.pre_1": {
         "value_type": "boolean",
@@ -997,7 +930,8 @@
           "location_id",
           "picked",
           "placed"
-        ]
+        ],
+        "expression_ref": "publish_material_state.pre_1"
       },
       "publish_material_state.pre_2": {
         "value_type": "boolean",
@@ -1009,7 +943,8 @@
           "location_id",
           "picked",
           "placed"
-        ]
+        ],
+        "expression_ref": "publish_material_state.pre_2"
       },
       "publish_material_state.sustaining": {
         "value_type": "boolean",
@@ -1021,7 +956,8 @@
           "location_id",
           "picked",
           "placed"
-        ]
+        ],
+        "expression_ref": "publish_material_state.sustaining"
       },
       "publish_material_state.completion": {
         "value_type": "boolean",
@@ -1033,7 +969,8 @@
           "location_id",
           "picked",
           "placed"
-        ]
+        ],
+        "expression_ref": "publish_material_state.completion"
       }
     },
     "authorization_definitions": {
@@ -1045,7 +982,259 @@
           "carried",
           "holder_id",
           "placed"
-        ]
+        ],
+        "expression_ref": "be_released.pre_1"
+      }
+    },
+    "condition_model": {
+      "schema_version": "ac-condition/0.1",
+      "execution_mode": "declaration_only",
+      "unknown_policy": "three_valued_fail_closed",
+      "bindings": {},
+      "expressions": {
+        "be_picked.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_picked.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_picked.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_picked.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_picked.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_picked.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_conveyed.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_conveyed.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_conveyed.pre_2": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_conveyed.pre_2"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_conveyed.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_conveyed.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_conveyed.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_conveyed.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_carried.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_carried.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_carried.pre_2": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_carried.pre_2"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_carried.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_carried.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_carried.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_carried.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_placed.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_placed.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_placed.pre_2": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_placed.pre_2"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_placed.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_placed.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_placed.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_placed.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_released.pre_2": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_released.pre_2"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_released.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_released.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_released.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "be_released.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "respond_to_physics.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "respond_to_physics.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "respond_to_physics.pre_2": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "respond_to_physics.pre_2"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "respond_to_physics.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "respond_to_physics.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "respond_to_physics.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "respond_to_physics.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "publish_material_state.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "publish_material_state.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "publish_material_state.pre_2": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "publish_material_state.pre_2"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "publish_material_state.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "publish_material_state.sustaining"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "publish_material_state.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "publish_material_state.completion"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        },
+        "be_released.pre_1": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "authorization",
+            "key": "be_released.pre_1"
+          },
+          "note": "保留既有提供者语义；尚未拆解，不推测内部 AND/OR，不表示已注册执行器。"
+        }
       }
     }
   },

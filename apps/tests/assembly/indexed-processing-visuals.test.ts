@@ -9,8 +9,8 @@ import { RobotKinematics } from "../../src/runtime/kinematics/RobotKinematics";
 import type { BodyPose } from "../../src/contracts/physics";
 import type { SceneVisualSnapshot } from "../../src/runtime/engine/SceneRuntimeProgram";
 
-it("moves the visible hand and rotor of the imported S11 GLB, keeps the base fixed and matches the real torch TCP", async () => {
-  const { bundle, bytes, goal } = sceneFixture("S11");
+it("moves the visible hand and rotor of the imported S08 GLB, keeps the base fixed and matches the real torch TCP", async () => {
+  const { bundle, bytes, goal } = sceneFixture("S08");
   const c = compileSceneRuntime(bundle, bytes, goal, "validation"),
     cell = c.indexedProcessing!;
   vi.spyOn(projectRepository, "getAsset").mockResolvedValue(new Blob([bytes]));
@@ -117,7 +117,7 @@ it("moves the visible hand and rotor of the imported S11 GLB, keeps the base fix
     const bodies = Object.fromEntries(
       [...allowed].map(([k, pose]) => [k, { active: true, pose }]),
     );
-    const runId = "S11-render",
+    const runId = "S08-render",
       sample = (key: string, value: unknown) => ({
         key,
         value,

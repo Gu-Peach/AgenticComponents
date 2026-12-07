@@ -1,0 +1,113 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "ArmS",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "RobotController_031n",
+    "model_sha256": "646945341857e50c72587c184daa0e96d8740903a2e87e4667eee4ce75af4fd8"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "FANUC M-410iB 模型枢轴；关节速度及限位为候选。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "J1_034n",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J2_035n",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J3_038n",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J4_039n",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J5_03An",
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "mountplate_03Bn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_03Bn",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0.384
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "parameters": {
+    "joint_speed_rad_s": 3,
+    "joint_accel_rad_s2": 8
+  }
+}

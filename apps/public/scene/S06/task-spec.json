@@ -1,76 +1,62 @@
 {
   "schema_version": "ac-flow-task/0.2",
-  "id": "pallet_machining_goal",
+  "id": "batch_goal",
   "scene_id": "S06",
-  "description": "单盘九件，每件加工一次并返回各自原槽，整盘从第三段出口出线。",
+  "description": "四件分层入库后按订单出库",
   "expected": {
     "material_ids": [
-      "M01_01",
-      "M01_02",
-      "M01_03",
-      "M01_04",
-      "M01_05",
-      "M01_06",
-      "M01_07",
-      "M01_08",
-      "M01_09"
+      "M01",
+      "M02",
+      "M03",
+      "M04"
     ],
-    "material_count": 9,
-    "pallet_ids": [
-      "P01"
-    ],
-    "pallet_count": 1
+    "material_count": 4,
+    "pallet_ids": [],
+    "pallet_count": 0
   },
   "all": [
     {
-      "kind": "processed_and_returned",
-      "machine": "MC1",
-      "point": "MC1.work",
+      "kind": "all_delivered_once",
       "items": [
         {
-          "material": "M01_01",
-          "slot": "P01.slot1"
+          "material": "M01",
+          "target": "C2.exit"
         },
         {
-          "material": "M01_02",
-          "slot": "P01.slot2"
+          "material": "M02",
+          "target": "C2.exit"
         },
         {
-          "material": "M01_03",
-          "slot": "P01.slot3"
+          "material": "M03",
+          "target": "C2.exit"
         },
         {
-          "material": "M01_04",
-          "slot": "P01.slot4"
-        },
-        {
-          "material": "M01_05",
-          "slot": "P01.slot5"
-        },
-        {
-          "material": "M01_06",
-          "slot": "P01.slot6"
-        },
-        {
-          "material": "M01_07",
-          "slot": "P01.slot7"
-        },
-        {
-          "material": "M01_08",
-          "slot": "P01.slot8"
-        },
-        {
-          "material": "M01_09",
-          "slot": "P01.slot9"
+          "material": "M04",
+          "target": "C2.exit"
         }
-      ]
+      ],
+      "evidence": "actual_target_handoff_before_external_departure"
     },
     {
-      "kind": "all_pallets_loaded_and_departed",
-      "ids": [
-        "P01"
-      ],
-      "manifest": "pallets.items"
+      "kind": "stored_before_retrieved",
+      "items": [
+        {
+          "material": "M01",
+          "slot": "STORE.slot1"
+        },
+        {
+          "material": "M02",
+          "slot": "STORE.slot2"
+        },
+        {
+          "material": "M03",
+          "slot": "STORE.slot3"
+        },
+        {
+          "material": "M04",
+          "slot": "STORE.slot4"
+        }
+      ]
     },
     {
       "kind": "tools_empty"

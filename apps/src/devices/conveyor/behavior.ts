@@ -196,6 +196,8 @@ export interface TransportSubject {
   referenceOffset: [number, number, number];
 }
 export interface TransportTarget {
+  /** End sensor on a routed line. Distance along the last belt controls braking. */
+  crossSection?: { flow: [number, number, number]; halfWidth: number };
   heightMode?: "preserve_supported";
   id: string;
   index: number;
@@ -208,6 +210,8 @@ export interface TransportDrive {
   flow: [number, number, number];
 }
 export interface PositionTransportConfig {
+  /** Allow the next index once the previous stopped load has been grasped and lifted free. */
+  clearOnRobotPickup?: boolean;
   /** Optional PLC projections. API-only devices can leave the opcode unbound. */
   subjectIdPort?: string;
   onSucceeded?: (request: ActionRequest) => void;
@@ -313,9 +317,20 @@ export class PositionTransportAdapter implements DeviceActionPort {
     if (
       Math.abs(this.direction.length() - 1) > 1e-6 ||
       Math.abs(this.direction.y) > 1e-6 ||
-      config.drives.some(
-        (d) => new Vector3(...d.flow).distanceTo(this.direction) > 1e-6,
-      )
+      config.drives.some((d) =>
+        Math.abs(Math.hypot(...d.flow) - 1) > 1e-6 ||
+        Math.abs(d.flow[1]) > 1e-6 ||
+        (new Vector3(...d.flow).distanceTo(this.direction) > 1e-6 &&
+          !config.targets.every((t) => t.crossSection)),
+      ) ||
+      config.targets.some(({ crossSection }) => {
+        if (!crossSection) return false;
+        const axis = new Vector3(...crossSection.flow);
+        return !Number.isFinite(crossSection.halfWidth) || crossSection.halfWidth <= 0 ||
+          !Number.isFinite(axis.length()) || Math.abs(axis.length() - 1) > 1e-6 ||
+          Math.abs(axis.y) > 1e-6 ||
+          config.drives.some((d) => new Vector3(...d.flow).dot(axis) <= 0);
+      })
     )
       throw new Error("Coupled drives require the same horizontal unit flow");
     if (
@@ -384,6 +399,14 @@ export class PositionTransportAdapter implements DeviceActionPort {
     if (!subject || !authoredTarget)
       throw new Error("Unknown transport subject/target");
     const target = structuredClone(authoredTarget);
+    if (target.crossSection) {
+      if (!this.config.drives.some((d) => this.physics.hasSupport(subject.bodyId, d.surfaceId)))
+        throw new Error("Load has not reached the routed conveyor");
+      const start = this.point(this.physics.readBody!(subject.bodyId), subject);
+      if (new Vector3(...target.position).sub(start).dot(new Vector3(...target.crossSection.flow)) < -this.config.positionTolerance)
+        throw new Error("Conveyor station lies behind the load");
+      return { subject, target };
+    }
     if (target.heightMode === "preserve_supported") {
       if (
         !this.config.drives.some((d) =>
@@ -582,6 +605,9 @@ export class PositionTransportAdapter implements DeviceActionPort {
       (!this.subject ||
         (this.succeeded &&
           this.physics.isBodyActive?.(this.subject.bodyId) === false) ||
+        (this.config.clearOnRobotPickup && this.succeeded &&
+          this.physics.hasGraspForBody?.(this.subject.bodyId) === true &&
+          this.config.drives.every(d => this.physics.hasContactSupport?.(this.subject!.bodyId,d.surfaceId) === false)) ||
         Math.hypot(...this.physics.readBody!(this.subject.bodyId).velocity) <=
           this.config.speedTolerance)
     );
@@ -606,7 +632,7 @@ export class PositionTransportAdapter implements DeviceActionPort {
         ),
         remaining = new Vector3(...this.target!.position)
           .sub(position)
-          .dot(this.direction);
+          .dot(this.target!.crossSection ? new Vector3(...this.target!.crossSection.flow) : this.direction);
       if (remaining < -this.config.positionTolerance) {
         this.error = "Target overshoot";
         this.stopping = true;
@@ -688,8 +714,20 @@ export class PositionTransportAdapter implements DeviceActionPort {
       const supported = this.target!.supportIds.some((id) =>
         this.physics.hasSupport(this.subject!.bodyId, id),
       );
-      const distance = point.distanceTo(target),
-        stationary = this.isStopped();
+      const section = this.target!.crossSection;
+      let distance = point.distanceTo(target);
+      if (section) {
+        const delta = point.clone().sub(target);
+        const axis = new Vector3(...section.flow);
+        const along = delta.dot(axis);
+        delta.addScaledVector(axis, -along);
+        distance = Math.max(
+          Math.abs(along),
+          Math.hypot(delta.x, delta.z) - section.halfWidth,
+          Math.abs(delta.y) - this.config.verticalTolerance,
+        );
+      }
+      const stationary = this.isStopped();
       this.observations.push({
         key: `${this.id}/transport`,
         provider: `adapter:${this.id}`,
@@ -729,6 +767,14 @@ export class PositionTransportAdapter implements DeviceActionPort {
         }
       } else if (this.stopping && stationary)
         this.feedback.push({ ...this.request, status: "stopped" });
+    } else if (
+      this.stopping && this.request?.behavior === "release_material" &&
+      this.terminal && this.succeeded && this.subject &&
+      this.physics.isBodyActive?.(this.subject.bodyId) === false && this.isStopped()
+    ) {
+      // The receiver has already removed this load. Still acknowledge a stop
+      // issued between physical handoff and the scheduler consuming its receipt.
+      this.feedback.push({ ...this.request, status: "stopped" });
     }
     if (
       this.request?.behavior === "stop_conveying" &&

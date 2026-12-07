@@ -22,7 +22,7 @@ import {
 it("maps an imported warehouse row to only its owned geometry and preserves runtime visibility", () => {
   const bundle = sceneBundleSchema.parse(
     JSON.parse(
-      readFileSync("public/scene/S07/.generated/scene.bundle.json", "utf8"),
+      readFileSync("public/scene/S06/.generated/scene.bundle.json", "utf8"),
     ),
   );
   const owners = sceneMeshOwners(bundle);
