@@ -1,3 +1,4 @@
+"""验证阶段一的输入边界和路线结构，包括候选停位隔离、合法设备 ID 以及分流与汇合依赖。"""
 import json
 from pathlib import Path
 import sys
@@ -5,20 +6,22 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from stage1 import DATASET, make_request, validate
+from stage1.planner import DATASET, make_request, validate
 
 
 class DeviceRouteTests(unittest.TestCase):
     def test_route_request_is_independent_of_candidate_stops(self):
+        """修改场景中的候选停位与设备位置目录，检查第一阶段请求仍与原请求一致。"""
         scene, original = make_request(DATASET, "S01-sort-001", "offline")
         tasks = json.loads((DATASET / "tasks.json").read_text(encoding="utf-8"))
         scene["sorting_station"] = {"id": "sorting", "position_m": [1, 2, 3], "status": "candidate"}
         scene["instances"]["C2"]["locations"].append("C2.proposed_stop")
-        with patch("stage1.read_json", side_effect=[scene, tasks]):
+        with patch("stage1.planner.read_json", side_effect=[scene, tasks]):
             _, updated = make_request(DATASET, "S01-sort-001", "offline")
         self.assertEqual(original, updated)
 
     def test_shared_transport_and_branches_use_only_devices(self):
+        """用共用来料和双分支样例检验合法路线，并拒绝载荷冒充设备、未知前序等错误。"""
         scene, request = make_request(DATASET, "S01-sort-001", "offline")
         observed = json.loads(request["messages"][1]["content"][0]["text"])["scene"]
         self.assertTrue(observed["skills"])

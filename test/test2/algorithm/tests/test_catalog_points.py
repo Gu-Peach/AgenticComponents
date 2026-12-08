@@ -1,3 +1,4 @@
+"""校验跨场景几何变换：双端交接保持抓点间距、移动停位带动整组槽位、切割轮廓闭合且引用可解析。"""
 import sys
 import unittest
 from pathlib import Path
@@ -5,8 +6,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from catalog_points import geometry_catalog, resolve
-from prepare_scene import read_json
+from stage2.catalog_points import geometry_catalog, resolve
+from stage1.prepare_scene import read_json
 from project_paths import DATASET, SOURCE
 
 
@@ -17,6 +18,7 @@ def catalog(scene_id):
 
 class CatalogPointTests(unittest.TestCase):
     def test_midpoint_and_separation_of_two_oriented_grasps(self):
+        """检查变换后的两抓点仍以指定交接位置为中点，并保持原间距。"""
         p, _, _ = catalog("S03")
         a, b = (np.array(p[f"Bottle/grasping/{k}@R1.handoff"]["position_m"]) for k in ("head", "tail"))
         np.testing.assert_allclose((a+b)/2, p["R1.handoff"]["position_m"])
@@ -24,6 +26,7 @@ class CatalogPointTests(unittest.TestCase):
             np.subtract(p["Bottle/grasping/head"]["position_m"], p["Bottle/grasping/tail"]["position_m"])))
 
     def test_stop_changes_world_slots_without_moving_local_slots(self):
+        """验证同一模板在不同工位的世界系槽位平移量等于停位差。"""
         points, groups, _ = catalog("S02")
         for key in ("Pallet:lower", "Pallet:lower@C5.station1", "Pallet:lower@C5.station3"):
             self.assertEqual(len(groups[key]), 12)
@@ -33,6 +36,7 @@ class CatalogPointTests(unittest.TestCase):
             self.assertEqual(points[points[first]["source"]]["frame"], "carrier_local_m")
 
     def test_closed_contours_keep_last_waypoint_and_reject_unknown_refs(self):
+        """验证轮廓点复用首角完成闭合，同时检查未知点引用会触发校验错误。"""
         points, groups, _ = catalog("S17")
         plan = {"routes": [{"id": "cut"}]}
         use = {"refs": list(groups), "purpose": "切割三种轮廓"}

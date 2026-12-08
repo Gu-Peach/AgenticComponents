@@ -1,0 +1,121 @@
+{
+  "scene_id": "S16",
+  "task_id": "S16-order-001",
+  "provenance": "人工设计示例",
+  "work_areas": [
+    {
+      "id": "W1",
+      "name": "空盘出料区",
+      "device_skills": {"Supply": ["运输至出口"], "Dispenser": ["release_material"]},
+      "route_ids": ["dispense"]
+    },
+    {
+      "id": "W2",
+      "name": "双侧装载区",
+      "device_skills": {
+        "FeedN": ["生产物料", "呈现"],
+        "FeedS": ["生产物料", "呈现"],
+        "PadsN": ["生产物料", "呈现"],
+        "PadsS": ["生产物料", "呈现"],
+        "InN": ["连续运行"],
+        "InS": ["连续运行"],
+        "BranchN11": ["连续运行"],
+        "BranchS11": ["连续运行"],
+        "BufferN1": ["接收物料", "定距输送并停稳"],
+        "BufferS1": ["接收物料", "定距输送并停稳"],
+        "BayN1": ["接收物料", "定距输送并停稳"],
+        "BayS1": ["接收物料", "定距输送并停稳"],
+        "ArmN": ["抓放"],
+        "ArmS": ["抓放"]
+      },
+      "route_ids": ["box-n", "n-layer1", "n-pad1", "n-layer2", "n-pad2", "n-layer3", "box-s", "s-layer1", "s-pad1", "s-layer2", "s-pad2", "s-layer3"],
+      "parallel": [
+        ["n-layer1", "s-layer1"]
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "缠膜打包区",
+      "device_skills": {"WrapDeck": ["接收物料", "定距输送并停稳"], "Wrap": ["带载转位"]},
+      "route_ids": ["wrap-n", "wrap-s"]
+    },
+    {
+      "id": "W4",
+      "name": "叉车交付区",
+      "device_skills": {"Pickup": ["出口交接"], "Fork": ["运输物料组"], "End": ["接收物料", "运输至出口"]},
+      "route_ids": ["deliver-n", "deliver-s"]
+    }
+  ],
+  "transport_chains": [
+    {
+      "id": "T1",
+      "name": "空盘分配主线",
+      "role": "main",
+      "route_ids": ["pallet-n", "pallet-s"],
+      "evidence": [
+        {"devices": ["Main", "Gate"], "views": ["top", "oblique"]},
+        {"devices": ["Gate", "BayN1"], "views": ["top", "oblique"]},
+        {"devices": ["Gate", "BayS1"], "views": ["top", "oblique"]}
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "满盘汇入打包区",
+      "role": "main",
+      "route_ids": ["to-wrap-n", "to-wrap-s"],
+      "evidence": [
+        {"devices": ["BayN1", "WrapDeck"], "views": ["top", "oblique"]},
+        {"devices": ["BayS1", "WrapDeck"], "views": ["top", "oblique"]}
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "缠膜后出料主线",
+      "role": "main",
+      "route_ids": ["transport-n", "transport-s"],
+      "evidence": [
+        {"devices": ["Through", "TurnDeck"], "views": ["top", "oblique"]},
+        {"devices": ["TurnDeck", "Turn"], "views": ["top", "oblique"]},
+        {"devices": ["Turn", "RailDeck"], "views": ["top", "oblique"]},
+        {"devices": ["RailDeck", "Rail"], "views": ["top", "oblique"]},
+        {"devices": ["Rail", "Pickup"], "views": ["top", "oblique"]}
+      ]
+    }
+  ],
+  "links": [
+    {"id": "L1", "from": "W1", "to": "T1", "subject": "空盘进入主线", "via": ["Dispenser", "Main"], "route_ids": ["dispense", "pallet-n", "pallet-s"], "views": ["top", "oblique"]},
+    {"id": "L2", "from": "T1", "to": "W2", "subject": "北侧接空盘", "via": ["BayN1"], "route_ids": ["pallet-n", "n-layer1"]},
+    {"id": "L3", "from": "T1", "to": "W2", "subject": "南侧接空盘", "via": ["BayS1"], "route_ids": ["pallet-s", "s-layer1"]},
+    {"id": "L4", "from": "W2", "to": "T2", "subject": "北侧交满盘", "via": ["BayN1"], "route_ids": ["n-layer3", "to-wrap-n"]},
+    {"id": "L5", "from": "W2", "to": "T2", "subject": "南侧交满盘", "via": ["BayS1"], "route_ids": ["s-layer3", "to-wrap-s"]},
+    {"id": "L6", "from": "T2", "to": "W3", "subject": "满盘进入缠膜工位", "via": ["WrapDeck"], "route_ids": ["to-wrap-n", "to-wrap-s", "wrap-n", "wrap-s"]},
+    {"id": "L7", "from": "W3", "to": "T3", "subject": "缠膜完成后转运", "via": ["Wrap", "Through"], "route_ids": ["wrap-n", "wrap-s", "transport-n", "transport-s"], "views": ["top", "oblique"]},
+    {"id": "L8", "from": "T3", "to": "W4", "subject": "叉车接收待交付托盘", "via": ["Pickup"], "route_ids": ["transport-n", "transport-s", "deliver-n", "deliver-s"]}
+  ],
+  "routes": [
+    {"id": "dispense", "subject": "八盘空托盘分批供出。", "devices": ["Supply", "Dispenser"], "after": []},
+    {"id": "pallet-n", "subject": "北侧四盘，由主线分配至 BayN1。", "devices": ["Main", "Gate", "BayN1"], "after": ["dispense"]},
+    {"id": "box-n", "subject": "北侧盒料经候选供料带段到达缓存，按本盘进度供盒。", "devices": ["FeedN", "InN", "BranchN11", "BufferN1"], "after": []},
+    {"id": "n-layer1", "subject": "北侧本盘第 1 层，每次抓四盒，共十六盒。", "devices": ["BufferN1", "ArmN", "BayN1"], "after": ["pallet-n", "box-n"]},
+    {"id": "n-pad1", "subject": "北侧本盘第 1 层完成后放一张垫板。", "devices": ["PadsN", "ArmN", "BayN1"], "after": ["n-layer1"]},
+    {"id": "n-layer2", "subject": "北侧本盘第 2 层，每次抓四盒，共十六盒。", "devices": ["BufferN1", "ArmN", "BayN1"], "after": ["n-pad1", "box-n"]},
+    {"id": "n-pad2", "subject": "北侧本盘第 2 层完成后放一张垫板。", "devices": ["PadsN", "ArmN", "BayN1"], "after": ["n-layer2"]},
+    {"id": "n-layer3", "subject": "北侧本盘第 3 层，每次抓四盒，共十六盒。", "devices": ["BufferN1", "ArmN", "BayN1"], "after": ["n-pad2", "box-n"]},
+    {"id": "to-wrap-n", "subject": "北侧本盘装齐四十八盒和两张垫板后转运。", "devices": ["BayN1", "WrapDeck"], "after": ["n-layer3"]},
+    {"id": "wrap-n", "subject": "北侧满盘的缠膜工序。Wrap 提供带载转位，缠膜完成条件待核实。", "devices": ["WrapDeck", "Wrap"], "after": ["to-wrap-n"]},
+    {"id": "transport-n", "subject": "北侧本盘确认缠膜完成后转运到叉车取货处。", "devices": ["Through", "TurnDeck", "Turn", "RailDeck", "Rail", "Pickup"], "after": ["wrap-n"]},
+    {"id": "deliver-n", "subject": "北侧各盘由叉车交付，南北合计八盘、384 盒、16 张垫板。", "devices": ["Pickup", "Fork", "End"], "after": ["transport-n"], "destination": "End.exit"},
+    {"id": "pallet-s", "subject": "南侧四盘，由主线分配至 BayS1。", "devices": ["Main", "Gate", "BayS1"], "after": ["dispense"]},
+    {"id": "box-s", "subject": "南侧盒料经候选供料带段到达缓存，按本盘进度供盒。", "devices": ["FeedS", "InS", "BranchS11", "BufferS1"], "after": []},
+    {"id": "s-layer1", "subject": "南侧本盘第 1 层，每次抓四盒，共十六盒。", "devices": ["BufferS1", "ArmS", "BayS1"], "after": ["pallet-s", "box-s"]},
+    {"id": "s-pad1", "subject": "南侧本盘第 1 层完成后放一张垫板。", "devices": ["PadsS", "ArmS", "BayS1"], "after": ["s-layer1"]},
+    {"id": "s-layer2", "subject": "南侧本盘第 2 层，每次抓四盒，共十六盒。", "devices": ["BufferS1", "ArmS", "BayS1"], "after": ["s-pad1", "box-s"]},
+    {"id": "s-pad2", "subject": "南侧本盘第 2 层完成后放一张垫板。", "devices": ["PadsS", "ArmS", "BayS1"], "after": ["s-layer2"]},
+    {"id": "s-layer3", "subject": "南侧本盘第 3 层，每次抓四盒，共十六盒。", "devices": ["BufferS1", "ArmS", "BayS1"], "after": ["s-pad2", "box-s"]},
+    {"id": "to-wrap-s", "subject": "南侧本盘装齐四十八盒和两张垫板后转运。", "devices": ["BayS1", "WrapDeck"], "after": ["s-layer3"]},
+    {"id": "wrap-s", "subject": "南侧满盘的缠膜工序。Wrap 提供带载转位，缠膜完成条件待核实。", "devices": ["WrapDeck", "Wrap"], "after": ["to-wrap-s"]},
+    {"id": "transport-s", "subject": "南侧本盘确认缠膜完成后转运到叉车取货处。", "devices": ["Through", "TurnDeck", "Turn", "RailDeck", "Rail", "Pickup"], "after": ["wrap-s"]},
+    {"id": "deliver-s", "subject": "南侧各盘由叉车交付，南北合计八盘、384 盒、16 张垫板。", "devices": ["Pickup", "Fork", "End"], "after": ["transport-s"], "destination": "End.exit"}
+  ],
+  "unresolved": ["S16 的 connections 为空。T1、T2、T3 是双视图支持的候选运输段，缺少已发布接缝和逐段输送方向确认。", "双侧各取一处装载位（BayN1、BayS1）是本例分配。FeedN、FeedS 在两张图上均无可见标签，首段来料接续及分支带的实际导向仍待核实。", "W3 的 Wrap 仅发布带载转位能力。缠膜执行机构及完成反馈仍需确认，L7 是有条件的后继关系。"]
+}

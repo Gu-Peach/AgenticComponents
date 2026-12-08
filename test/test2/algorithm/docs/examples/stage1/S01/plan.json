@@ -1,0 +1,45 @@
+{
+  "scene_id": "S01",
+  "task_id": "S01-sort-001",
+  "provenance": "人工设计示例",
+  "work_areas": [
+    {
+      "id": "W1",
+      "name": "双臂分拣区",
+      "device_skills": {"C2": ["定距输送并停稳"], "R1": ["抓放"], "R2": ["抓放"], "C4": ["接收物料"], "C3": ["接收物料"]},
+      "route_ids": ["sort-a", "sort-b"],
+      "parallel": [
+        ["sort-a", "sort-b"]
+      ]
+    }
+  ],
+  "transport_chains": [
+    {
+      "id": "T1",
+      "name": "托盘进出主线",
+      "role": "main",
+      "route_ids": ["in", "empty"],
+      "evidence": [
+        {"devices": ["F1", "C1"], "views": ["oblique"]},
+        {"devices": ["C1", "C2"], "connection": "C1-C2"}
+      ]
+    },
+    {"id": "T2", "name": "A 件出料支线", "role": "branch", "route_ids": ["out-a"], "evidence": []},
+    {"id": "T3", "name": "B 件出料支线", "role": "branch", "route_ids": ["out-b"], "evidence": []}
+  ],
+  "links": [
+    {"id": "L1", "from": "T1", "to": "W1", "subject": "满盘到达分拣区", "via": ["C2"], "route_ids": ["in", "sort-a", "sort-b"]},
+    {"id": "L2", "from": "W1", "to": "T2", "subject": "A 件交付", "via": ["R1", "C4"], "route_ids": ["sort-a", "out-a"], "views": ["top", "oblique"]},
+    {"id": "L3", "from": "W1", "to": "T3", "subject": "B 件交付", "via": ["R2", "C3"], "route_ids": ["sort-b", "out-b"], "views": ["top", "oblique"]},
+    {"id": "L4", "from": "W1", "to": "T1", "subject": "两类工件取完后送走空盘", "via": ["C2"], "route_ids": ["sort-a", "sort-b", "empty"]}
+  ],
+  "routes": [
+    {"id": "in", "subject": "满盘来料。三盘复用，每盘 A、B 各六件，在分拣区仅停一次。", "devices": ["F1", "C1", "C2"], "after": []},
+    {"id": "sort-a", "subject": "同盘六个 A 件，由 R1 逐件交给 C4。", "devices": ["C2", "R1", "C4"], "after": ["in"]},
+    {"id": "sort-b", "subject": "同盘六个 B 件，由 R2 逐件交给 C3。", "devices": ["C2", "R2", "C3"], "after": ["in"]},
+    {"id": "out-a", "subject": "每个 A 件交付一次。", "devices": ["C4"], "after": ["sort-a"], "destination": "C4.exit"},
+    {"id": "out-b", "subject": "每个 B 件交付一次。", "devices": ["C3"], "after": ["sort-b"], "destination": "C3.exit"},
+    {"id": "empty", "subject": "该盘清空后从主线退出。", "devices": ["C2"], "after": ["sort-a", "sort-b"], "destination": "C2.exit"}
+  ],
+  "unresolved": ["L2、L3 的选臂依据是布局和抓放能力。两臂在同一停位的逐槽可达性留给第二阶段核实。"]
+}

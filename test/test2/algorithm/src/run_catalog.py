@@ -1,29 +1,25 @@
-"""Run a planning stage for published scene datasets and save per-scene evidence."""
+"""首轮单订单批量实验入口。按场景运行设备路线或工艺点规划，再保存模型选择、几何结果和图件。"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
-import json
 import os
 from pathlib import Path
 import shutil
-from tempfile import NamedTemporaryFile, TemporaryDirectory
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from dotenv import load_dotenv
+from artifact_io import save
 from project_paths import ALGORITHM, DATASET, RESULTS, SOURCE
-from result_views import write_gallery, write_point_views, write_route
-from stage1 import fingerprint, make_request, read_json, send_request, strings_in, validate
-
-
-def save(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as f:
-        json.dump(data, f, ensure_ascii=False, indent=2, allow_nan=False)
-        f.write("\n")
-    Path(f.name).replace(path)
+from result_views import write_gallery
+from stage1.route_view import write_route
+from stage2.views import write_point_views
+from model_client import send_request
+from stage1.planner import fingerprint, make_request, read_json, strings_in, validate
 
 
 def ask(payload, check):
+    """发送请求并校验回答。结构校验失败时将错误交回模型修正，此处最多尝试三次。"""
     endpoint = os.getenv("VLM_ENDPOINT") or os.environ["VLM_BASE_URL"].rstrip("/") + "/chat/completions"
     if "dashscope" in endpoint:
         payload["enable_thinking"] = True
@@ -41,7 +37,7 @@ def ask(payload, check):
 
 
 def order_devices(scene, task):
-    """Collect explicit order participants and supply endpoints, without consulting the DSL."""
+    """从显式订单约束、供收料端点和库位访问配置中提取必须覆盖的设备实例。"""
     devices = {k for k, v in scene["instances"].items()
                if v["asset_kind"] == "device" and v["device_type"] != "workpiece"}
     access = [device.get("access", {}) for device in scene["instances"].values()]
@@ -50,6 +46,7 @@ def order_devices(scene, task):
 
 
 def run_one(scene_id, stage, root):
+    """为单个场景运行指定阶段，保存路线或点表。S01 的共享停位由专用求解器处理。"""
     dataset = DATASET.parent / scene_id
     task, = read_json(dataset / "tasks.json")
     model = os.environ["VLM_MODEL"]
@@ -75,7 +72,7 @@ def run_one(scene_id, stage, root):
                               for v in scene["views"]}})
         write_route(folder / stage, read_json(SOURCE.parent / scene_id / "scene.json"), plan)
     elif scene_id == "S01":
-        from stage2 import run
+        from stage2.sorting import run
         folder.mkdir(parents=True, exist_ok=True)
         args = SimpleNamespace(dataset=dataset, source=SOURCE, task=task["task_id"],
                                route=folder / "stage1/S01-route.json", send=True, use_declared_stop=False,
@@ -84,12 +81,13 @@ def run_one(scene_id, stage, root):
             run(args, Path(tmp))
             shutil.copytree(tmp, folder / stage, dirs_exist_ok=True)
     else:
-        from catalog_points import plan_points
+        from stage2.catalog_points import plan_points
         plan_points(dataset, SOURCE.parent / scene_id, task, folder, model, ask, save)
     print(f"{scene_id} {stage}: saved", flush=True)
 
 
 def main():
+    """并发处理所选场景，收集各场景的失败原因，再为成功产出点表的场景生成图册。"""
     load_dotenv(ALGORITHM / ".env", encoding="utf-8-sig")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("stage1", "stage2"))
@@ -110,7 +108,7 @@ def main():
                 failures.append(f"{runs[run]}: {exc}")
                 print(failures[-1], flush=True)
     if args.stage == "stage2":
-        # Render large triangle meshes one scene at a time, after the parallel model calls.
+        # 模型请求可以并发，大网格在请求结束后逐场渲染，以限制峰值内存。
         for scene_id in sorted(set(completed) - {"S01"}):
             source, folder = SOURCE.parent / scene_id, args.out / scene_id / "stage2"
             try:

@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 890" width="1280" height="890" role="img" aria-labelledby="title desc">
+  <title id="title">阶段一：从场景观测和订单到设备路线</title>
+  <desc id="desc">确定性和模糊输入使用同一组双视图，分别发给千问。结构有效的路线进入第二阶段，失败则保留原始证据并阻塞下游。</desc>
+  <style>text {font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;fill:#19373c} .title{font-size:34px;font-weight:700} .label{font-size:23px;font-weight:700} .body{font-size:19px} .meta{font-size:16px;fill:#4c686d}.code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:18px;fill:#35565d}.minor{font-size:17px;fill:#41626a}.ok{fill:#14674f}.bad{fill:#9c4f29}</style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#65868b" />
+    </marker>
+    <marker id="go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#268166" />
+    </marker>
+    <marker id="stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b16a43" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1280" height="890" rx="0" fill="#f6f9f8" />
+  <text x="38" y="49" class="title">阶段一如何得到设备路线</text>
+  <text x="40" y="81" class="body">S01–S18 双输入实验　·　每个场景的两种输入分别调用模型，共用同一对初态图。</text>
+  <rect x="38" y="105" width="1204" height="90" rx="12" fill="#e7efef" stroke="#bdcdcf" stroke-width="1.6" />
+  <text x="60" y="141" class="label">离线准备现场观测</text>
+  <text x="60" y="171" class="code">prepare_scene.py</text>
+  <text x="337" y="140" class="body">场景 GLB、实例与设备契约 → 场景观测 scene.json</text>
+  <text x="337" y="170" class="body">从同一初态渲染带实例标签的俯视图 top.png 和斜视图 oblique.png。</text>
+  <path d="M640 195 V211 H333 V233" fill="none" stroke="#65868b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <path d="M640 211 H946 V233" fill="none" stroke="#65868b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="38" y="236" width="592" height="117" rx="12" fill="#ffffff" stroke="#c0d2d5" stroke-width="1.6" />
+  <rect x="650" y="236" width="592" height="117" rx="12" fill="#ffffff" stroke="#c0d2d5" stroke-width="1.6" />
+  <text x="62" y="268" class="label">确定性输入</text>
+  <text x="62" y="299" class="code">tasks.json</text>
+  <text x="62" y="330" class="body">原订单约束 + 原场景观测（可含指定分工和去向）</text>
+  <text x="674" y="268" class="label">模糊输入</text>
+  <text x="674" y="299" class="code">tasks.vague.json</text>
+  <text x="674" y="330" class="body">生产目标 + 过滤预设分工、已编排路线后的观测</text>
+  <path d="M333 353 V373 H640" fill="none" stroke="#65868b" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M946 353 V373 H640 V396" fill="none" stroke="#65868b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="38" y="399" width="1204" height="112" rx="12" fill="#e1f1eb" stroke="#9dbeb1" stroke-width="1.6" />
+  <text x="62" y="434" class="label">组装本组多模态请求</text>
+  <text x="62" y="466" class="body">订单、设备能力、物理连接、初态、双图</text>
+  <text x="62" y="492" class="code">stage1.make_request</text>
+  <path d="M479 453 H522" fill="none" stroke="#268166" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#go)" />
+  <text x="550" y="434" class="label">千问生成候选设备路线</text>
+  <text x="550" y="466" class="body">从交付目标反推载荷经过的设备，给出共用段、分支和前序依赖。</text>
+  <text x="550" y="492" class="code">routes[]　 /　 subject　 devices　 after　 [destination]</text>
+  <path d="M640 511 V548" fill="none" stroke="#65868b" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="38" y="551" width="1204" height="107" rx="12" fill="#fff" stroke="#c0d2d5" stroke-width="1.6" />
+  <text x="62" y="590" class="label">解析返回的 JSON，校验路线结构</text>
+  <text x="62" y="625" class="body">检查路线 ID、设备实例、字段和前序引用，用拓扑排序检查依赖环。</text>
+  <text x="888" y="590" class="code">stage1.validate</text>
+  <text x="888" y="625" class="minor">配对入口另检查空路线和工件 ID。</text>
+  <path d="M640 658 V677 H333 V703" fill="none" stroke="#268166" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#go)" />
+  <path d="M640 677 H946 V703" fill="none" stroke="#b16a43" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#stop)" />
+  <rect x="38" y="706" width="592" height="115" rx="12" fill="#e7f4ee" stroke="#a8c9b9" stroke-width="1.6" />
+  <rect x="650" y="706" width="592" height="115" rx="12" fill="#faf0e8" stroke="#d7b79f" stroke-width="1.6" />
+  <text x="62" y="740" class="label ok">通过 → 交给第二阶段求点</text>
+  <text x="62" y="771" class="code">stage1/Sxx-route.json</text>
+  <text x="62" y="800" class="minor">status.json 记录 produced，可另行绘制设备路线图。</text>
+  <text x="674" y="740" class="label bad">调用、解析或校验失败 → 下游阻塞</text>
+  <text x="674" y="771" class="code">stage1/status.json</text>
+  <text x="674" y="800" class="minor">记录原始错误；stage2/status.json 标为 blocked_by_stage1。</text>
+  <text x="40" y="857" class="minor">追溯每次调用：request.json 保存请求，attempt-1/response.txt 保存收到的回答，receipt.json 保存服务回执。</text>
+</svg>

@@ -1,4 +1,4 @@
-/** Replay the published reference program against its independent order for comparison. */
+/** 按独立任务书回放工作台已发布的参考程序，将终态、仿真步数及来源哈希写入 reference-replay.json。 */
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -13,6 +13,7 @@ const source = resolve("public/scene", scene);
 const bundle = sceneBundleSchema.parse(JSON.parse(readFileSync(join(source, ".generated/scene.bundle.json"), "utf8")));
 const goal = JSON.parse(readFileSync(join(source, "task-spec.json"), "utf8"));
 const raw = readFileSync(join("public", decodeURIComponent(bundle.model_url)));
+// 场景编号和 GLB 哈希必须与编译包匹配，回执才可用于同一版本的实验对照。
 if (bundle.id !== scene || goal.scene_id !== scene ||
     createHash("sha256").update(raw).digest("hex") !== bundle.model_sha256)
   throw new Error("Fixture identity mismatch");
@@ -22,6 +23,7 @@ const { program } = await assembleSceneRuntime(scene, "test2-reference", compile
 try {
   program.start();
   let ticks = 0;
+  // 每步推进 1/60 仿真秒。到达步数上限时也如实记录当前状态，只有 succeeded 才算完成订单。
   while (program.needsStep() && ticks < 500000) {
     program.advance(1 / 60);
     ticks++;

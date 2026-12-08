@@ -2,7 +2,11 @@
 
 给定已搭建的数字孪生工作站和生产订单，算法先确定**物料沿途经过哪些设备**，再确定**上游将物料送到什么位置，下游才能接着取走或加工**。交付物是设备路径和带坐标系、参考物体与求解证据的工艺点表。研究点三接收这两项结果，由 Agent 生成行为 DSL 并验证程序鲁棒性。[研究点二方法路线](docs/研究点二方法路线_基于双视角场景图的工艺路线规划与工艺点求解.md) · [研究点三任务基线](../test3/docs/研究.md)
 
-S01–S18 已各完成一份订单的两阶段规划。点击汇总表中的数字可查看各场景的路线、点表和回放终态。本轮共生成 174 段路线、667 条工艺点记录。S01 将求出的停位用于回放，S02–S18 另行运行工作台参考程序作为对照。[18 场实验结果与已知路线偏差](algorithm/results/README.md)
+算法主入口是 [algorithm/main.py](algorithm/main.py)。沿 [Stage 1 的 plan_case](algorithm/src/stage1/planner.py) → [Stage 2 的 plan_case](algorithm/src/stage2/planner.py) 可跟踪一份订单。批量调度、请求存证和阶段状态转移在 [paired_experiment.py](algorithm/src/paired_experiment.py)。
+
+**[新实验 · 18 场景 × 两种订单的结果与失败反馈](algorithm/results-input-comparison/README.md)**。每个场景的 `deterministic/` 保留原始订单，`vague/` 仅给生产目标。两组各有 15 份结构有效的设备路线，最终分别生成 10 份和 11 份点表。每组均可追溯到实际请求和模型原文。[配对主路线图册](algorithm/results-input-comparison/结果视图.md) · [分类几何规则](algorithm/src/stage2/rules/README.md)
+
+上一轮每个场景使用一份订单，共生成 174 段路线、667 条工艺点记录。S01 将求出的停位用于回放，S02–S18 另行运行工作台参考程序作为对照。[上一轮 18 场实验](algorithm/results/README.md)
 
 **[查看 S01–S18 的主路线图、设备路线图和工艺点双视图](algorithm/results/结果视图.md)**。每个场景的 `stage2/views/main-route-top.png` 用箭头标出关键工位间的物料流向。`stage1/device-route.svg` 展示各段设备顺序，`stage2/截图索引.md` 可查工艺点及图上编号。
 
@@ -13,8 +17,8 @@ S01–S18 已各完成一份订单的两阶段规划。点击汇总表中的数�
 | 阶段 | 主要输入与计算 | 交付物 |
 | --- | --- | --- |
 | 准备场景观测 | 从 GLB 和实例绑定渲染同一初态的俯视、斜视图，只标当时可见的设备；将实例 ID 对应到模型节点、类型及物理端口 | 双图、场景描述和独立的订单清单。[数据集输入格式](dataset/README.md) |
-| 一、选沿途设备 | 视觉语言模型结合双图、订单、能力和连接，从交付端反推载荷的设备序列。检查设备身份、分支和依赖。供料口、收料口和 C1/C2 的接缝提供拓扑依据 | 设备路径 `routes[]`。已有点的适用性、新点搜索和动作选择留给后续阶段。[第一阶段实现](algorithm/src/stage1.py) |
-| 二、确定工艺点 | LLM 按路线段提出工艺点需求。Python 解析具名点和局部接口，按支承位姿变换槽位，计算交接抓取位置、分度位置、仓储轴目标或切割角点。S01 另做逐槽 IK 搜索及整盘回放 | 带坐标系和来源的点表、逐段引用和待求约束。[跨场景求点](algorithm/src/catalog_points.py) · [S01 共享停位求解](algorithm/src/stage2.py) |
+| 一、选沿途设备 | 视觉语言模型结合双图、订单、能力和连接，从交付端反推载荷的设备序列。检查设备身份、分支和依赖。供料口、收料口和 C1/C2 的接缝提供拓扑依据 | 设备路径 `routes[]`。已有点的适用性、新点搜索和动作选择留给后续阶段。[第一阶段实现](algorithm/src/stage1/planner.py) |
+| 二、确定工艺点 | LLM 按路线段提出工艺点需求。Python 解析具名点和局部接口，按支承位姿变换槽位，计算交接抓取位置、分度位置、仓储轴目标或切割角点。S01 另做逐槽 IK 搜索及整盘回放 | 带坐标系和来源的点表、逐段引用和待求约束。[跨场景求点](algorithm/src/stage2/catalog_points.py) · [S01 共享停位求解](algorithm/src/stage2/sorting.py) |
 
 ## S01 实验结果
 
@@ -41,7 +45,8 @@ S01–S18 已各完成一份订单的两阶段规划。点击汇总表中的数�
 | 路径 | 用途 |
 | --- | --- |
 | [dataset/](dataset/README.md) | S01–S18 各自的场景观测、订单、俯视图和斜视图 |
-| [algorithm/src/](algorithm/src/) | 观测生成、两个阶段的命令入口、可达性、回放和绘图源码 |
+| [algorithm/src/stage1/](algorithm/src/stage1/) | 准备双视图、按输入类型组装请求、生成和校验设备路线、绘制设备路线图 |
+| [algorithm/src/stage2/](algorithm/src/stage2/) | 点位需求、目录解析、分类几何规则、S01 共享停位求解与回放、工艺点绘图 |
 | [algorithm/tests/](algorithm/tests/) | 请求输入边界、物理连接、路径结构和逐槽求点回归测试 |
 | [algorithm/results/](algorithm/results/README.md) | 每个场景单独一个目录，`stage1/` 保存设备路线，`stage2/` 保存点位需求、求解结果和回放记录。[S01 历史输出](algorithm/results/S01/history/) |
 | [algorithm/docs/](algorithm/docs/) | [第一阶段开发文档](algorithm/docs/第一阶段算法开发文档.md)与[第二阶段开发方案](algorithm/docs/第二阶段算法开发方案.md) |
@@ -66,6 +71,38 @@ npm --prefix ../../../apps ci
 python -B -X utf8 src/verify_catalog.py
 python -B -X utf8 src/stage2.py --intent results/S01/stage2/intent.json
 ```
+
+### 双输入对照实验
+
+在 `test/test2/algorithm` 下执行。主入口支持 `stage1`、`stage2` 和 `both`，默认覆盖 S01–S18 的两种订单。用 `--scenes`、`--variants` 可缩小运行范围。例如分两次运行 S12 的模糊订单：
+
+```powershell
+python main.py stage1 --scenes S12 --variants vague --out runs/s12-vague
+python main.py stage2 --scenes S12 --variants vague --out runs/s12-vague
+```
+
+两次使用同一 `--out`。Stage 2 读取该目录中的 Stage 1 状态和路线文件。省略 `--out` 时，新主入口将在线实验写入 `algorithm/runs/paired/`。使用 `python main.py --help` 查看命令，`python main.py prepare --scene S12` 可重建双视图。
+
+在线推理使用项目的 `.env` 和已就绪的本地依赖。新试验可另选空目录，完成的阶段有独立状态文件。程序冻结模型参数、36 组输入及规划代码的哈希，语义校验失败会保留首次原始回答并终止相应分支。原始模型文本和回执在各阶段的 `attempt-1/` 中。
+
+```powershell
+$pairDir = Join-Path $PWD ("paired-" + (Get-Date -Format yyyyMMdd-HHmmss))
+python -B -X utf8 main.py both --out $pairDir
+Push-Location ../../../apps
+try {
+    foreach ($i in 1..18) {
+        $sid = 'S{0:D2}' -f $i
+        node node_modules/vite-node/vite-node.mjs --config vitest.config.ts ../test/test2/algorithm/src/reference_replay.ts $sid (Join-Path $pairDir "$sid/reference")
+        if ($LASTEXITCODE -ne 0) { throw "参考回放出错 $sid" }
+    }
+} finally { Pop-Location }
+python -B -X utf8 src/paired_views.py --out $pairDir
+python -B -X utf8 src/paired_report.py --out $pairDir
+```
+
+要只读核验已归档的 36 组结果，运行 `python main.py verify`。校验会重建实际请求、核对原始返回、复算已有点表并检查配图依据。需要重新写入报告时使用 `src/paired_report.py`。每个场景共用一次发布程序回放，候选路线的物理可行性单独报告。初步主图的事后选点保存在各组 `review.json`，只参与出图与反馈。
+
+已归档实验的 `planner-source.zip` 与调用开始时的源码哈希一致。运行结束后补充了跨磁盘保存图片引用、自动归档源码、单场命令行的 `--variant` 选项和向新目录导出模糊订单。归档的模型请求、原始回答及成对结果继续采用实际运行版本。
 
 **批量重新规划。** 在 `algorithm/.env` 配置 `VLM_MODEL`、`VLM_BASE_URL`、`VLM_API_KEY`。第一阶段发送带标签的双图与订单，第二阶段发送路线、订单约束及点位目录。以下命令将新结果按场景写入临时目录，单场也可用同一入口，例如将 `$scenes` 换为 `S06`。[配置模板](algorithm/.env.example) · [批量入口](algorithm/src/run_catalog.py)
 

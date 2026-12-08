@@ -1,3 +1,4 @@
+"""核验主路线图的证据范围：所画点必须属于引用段的世界系点表，分度与出货弯道按登记几何绘制。"""
 import copy
 from pathlib import Path
 import sys
@@ -6,13 +7,14 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from main_route_views import automatic_flows, belt_bend, check_flows, flow_selection, segment_geometry
-from prepare_scene import read_json
+from stage2.main_route_views import automatic_flows, belt_bend, check_flows, flow_selection, segment_geometry
+from stage1.prepare_scene import read_json
 from project_paths import RESULTS, SOURCE
 
 
 class MainRouteViewTests(unittest.TestCase):
     def test_catalog_flows_use_world_points_from_their_cited_segments(self):
+        """逐场核对图示选点的输入指纹及其与路线段的绑定。"""
         for i in range(2, 19):
             scene = f"S{i:02}"
             with self.subTest(scene=scene):
@@ -24,6 +26,7 @@ class MainRouteViewTests(unittest.TestCase):
                 self.assertTrue(check_flows(spec, result, plan))
 
     def test_rejects_local_grip_and_keeps_independent_infeeds_separate(self):
+        """验证局部抓点不能直接画到世界系图上，独立供料支路也不会被自动串接。"""
         folder = RESULTS / "S12"
         plan = read_json(folder / "stage1/S12-route.json")
         result = read_json(folder / "stage2/result.json")
@@ -37,6 +40,7 @@ class MainRouteViewTests(unittest.TestCase):
         self.assertFalse(any({"F1.out", "F2.out"} <= set(path) for f in auto["flows"] for path in f["paths"]))
 
     def test_return_index_continues_around_rotor_and_outlet_follows_bend(self):
+        """核对正向分度来回两段的中途位置，以及出货弯道的起止点和半径。"""
         points = {p["id"]: p for p in read_json(RESULTS / "S08/stage2/result.json")["points"]}
         bundle = read_json(SOURCE.parent / "S08/.generated/scene.bundle.json")
         indexer = {d["instance_id"]: d for d in bundle["devices"] if d["contract"]["device_type"] == "rotary_table"}

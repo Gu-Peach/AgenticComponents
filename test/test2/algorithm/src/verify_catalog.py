@@ -1,4 +1,4 @@
-"""Check the saved experiments offline, including their observation bytes and geometry."""
+"""首轮实验的只读核验脚本。按 S01–S18 检查观测、路线、几何结果和回放记录，并统计订单具名点的引用情况。"""
 import argparse
 import hashlib
 import math
@@ -6,11 +6,11 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from catalog_points import plan_points
-from prepare_scene import read_json
+from stage2.catalog_points import plan_points
+from stage1.prepare_scene import read_json
 from project_paths import DATASET, SOURCE, RESULTS
-from stage1 import fingerprint, make_request, strings_in, validate
-from stage2_intent import check_intent
+from stage1.planner import fingerprint, make_request, strings_in, validate
+from stage2.intent import check_intent
 
 
 def require(condition, message):
@@ -19,6 +19,7 @@ def require(condition, message):
 
 
 def same_value(saved, computed):
+    """递归比较 JSON 结构，浮点数使用绝对误差容限比较。"""
     if isinstance(saved, dict) and isinstance(computed, dict):
         return saved.keys() == computed.keys() and all(same_value(saved[k], computed[k]) for k in saved)
     if isinstance(saved, list) and isinstance(computed, list):
@@ -29,7 +30,7 @@ def same_value(saved, computed):
 
 
 def order_point_coverage(requirements, devices, points):
-    """Which explicit order locations appear in the table, directly or via a derived point?"""
+    """从订单中找出已登记位置名，检查点表是否通过点 ID、来源或锚点引用它们。运行实例允许匹配模板位置。"""
     locations = {}
     for device in devices:
         for key in device["locations"]:
@@ -42,6 +43,7 @@ def order_point_coverage(requirements, devices, points):
 
 
 def verify(scene_id, root):
+    """核验一个场景，返回路线段数、点数、参考程序终态，以及订单具名点的总数与缺项。"""
     dataset, source = DATASET.parent / scene_id, SOURCE.parent / scene_id
     folder = root / scene_id
     task, = read_json(dataset / "tasks.json")

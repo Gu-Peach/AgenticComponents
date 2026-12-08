@@ -1,15 +1,17 @@
+"""检查 S01 发布的输送线接缝如何从设备物理接口解析到第一阶段多模态请求。"""
 import json
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from prepare_scene import SOURCE, collect_scene
-from stage1 import DATASET, make_request
+from stage1.prepare_scene import SOURCE, collect_scene
+from stage1.planner import DATASET, make_request
 
 
 class SceneConnectionTests(unittest.TestCase):
     def test_s01_conveyor_joint_reaches_the_multimodal_request(self):
+        """核对接缝两端的实例、物理角色和登记位置，并确认请求包含两张观测图。"""
         prepared, *_ = collect_scene(SOURCE)
         _, request = make_request(DATASET, "S01-sort-001", "offline")
         content = request["messages"][1]["content"]

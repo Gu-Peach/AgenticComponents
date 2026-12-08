@@ -1,4 +1,4 @@
-"""Resolve shared research inputs and outputs independently of the working directory."""
+"""按本文件的位置定位仓库、数据集和实验目录。DATASET 和 SOURCE 默认指向 S01，其余场景使用同级目录。"""
 from pathlib import Path
 
 

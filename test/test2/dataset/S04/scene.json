@@ -474,6 +474,14 @@
     },
     "standard.workpiece_carrier": {
       "device_type": "workpiece_carrier",
+      "loading": {
+        "name": "装载",
+        "slot_source": "slots",
+        "accepts_by": "material_template",
+        "confirm_behavior": "confirm_load",
+        "effect": "实际放稳并完成交接时，建立载具槽位与物料实例的承载关系。",
+        "release_condition": "取件方完成接收，原槽位的物料已移出。"
+      },
       "behaviors": {
         "reserve_carrier_slot": {
           "name": "预留槽位",
@@ -1234,5 +1242,164 @@
         }
       ]
     }
-  ]
+  ],
+  "carriers": {
+    "P01": {
+      "prototype_ref": "Pallet",
+      "skill_ref": "standard.workpiece_carrier",
+      "load_state": "loaded",
+      "bindings": [
+        {
+          "location": "P01.A01",
+          "material": "M01_01",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A02",
+          "material": "M01_02",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A03",
+          "material": "M01_03",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A04",
+          "material": "M01_04",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A05",
+          "material": "M01_05",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A06",
+          "material": "M01_06",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A07",
+          "material": "M01_07",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A08",
+          "material": "M01_08",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A09",
+          "material": "M01_09",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A10",
+          "material": "M01_10",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A11",
+          "material": "M01_11",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.A12",
+          "material": "M01_12",
+          "prototype_ref": "Workpiece",
+          "category": "A"
+        },
+        {
+          "location": "P01.cover01",
+          "material": "M01_13",
+          "prototype_ref": "Cover",
+          "category": "cover"
+        },
+        {
+          "location": "P01.B01",
+          "material": "M01_14",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B02",
+          "material": "M01_15",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B03",
+          "material": "M01_16",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B04",
+          "material": "M01_17",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B05",
+          "material": "M01_18",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B06",
+          "material": "M01_19",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B07",
+          "material": "M01_20",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B08",
+          "material": "M01_21",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B09",
+          "material": "M01_22",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B10",
+          "material": "M01_23",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B11",
+          "material": "M01_24",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        },
+        {
+          "location": "P01.B12",
+          "material": "M01_25",
+          "prototype_ref": "Workpiece",
+          "category": "B"
+        }
+      ]
+    }
+  }
 }
