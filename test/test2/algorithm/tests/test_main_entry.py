@@ -34,7 +34,7 @@ class MainEntryTests(unittest.TestCase):
         model = read_json(source / "stage1/status.json")["model"]
         with TemporaryDirectory() as tmp, patch.dict(os.environ, VLM_MODEL=model, VLM_ENDPOINT="https://offline.invalid"), \
                 patch("paired_experiment.send_request", side_effect=recorded_response):
-            args = ["--scenes", "S12", "--variants", "deterministic", "--out", tmp]
+            args = ["--historical", "--scenes", "S12", "--variants", "deterministic", "--out", tmp]
             out = Path(tmp)
             main(["stage1", *args])
             self.assertFalse((out / "S12/deterministic/stage2").exists())

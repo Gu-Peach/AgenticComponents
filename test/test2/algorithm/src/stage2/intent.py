@@ -64,18 +64,73 @@ def check_intent(intent, scene, task, route, allow_reference=False):
         raise ValueError("Branches must cover each ordered category once")
     if len({b["deliver"] for b in branches}) != len(branches):
         raise ValueError("Sorting requires distinct delivery destinations")
+    used_routes = [inbound["route"], empty["route"]]
     for b in branches:
         r = routes[b["route"]]
         outfeed = b["deliver"].split(".")[0]
-        if (r["devices"] != [b["robot"], outfeed] or b["deliver"] != targets.get(b["category"], b["deliver"])
+        used_routes.append(b["route"])
+        if "delivery_route" in b:
+            delivery = routes[b["delivery_route"]]
+            if (delivery["devices"] != [outfeed] or b["route"] not in delivery["after"]
+                    or delivery.get("destination", b["deliver"]) != b["deliver"]):
+                raise ValueError(f"Independent delivery segment conflicts with pick/place: {b}")
+            used_routes.append(b["delivery_route"])
+        if (r["devices"] not in ([b["robot"], outfeed], [stop, b["robot"], outfeed])
+                or r.get("destination", b["deliver"]) != b["deliver"]
+                or b["deliver"] != targets.get(b["category"], b["deliver"])
                 or b["deliver"] not in scene["instances"][outfeed]["locations"]
                 or scene["instances"][outfeed]["device_type"] != "conveyor"
                 or b["place"] != outfeed + ".entry" or inbound["route"] not in r["after"]
                 or scene["instances"][b["robot"]]["device_type"] != "robot_arm"):
             raise ValueError(f"Branch conflicts with route or delivery requirement: {b}")
     exit_route = routes[empty["route"]]
-    used_routes = [inbound["route"], empty["route"], *(b["route"] for b in branches)]
     if (sorted(used_routes) != sorted(routes) or req["sorting_stops_per_pallet"] != 1
             or empty["deliver"] != req.get("empty_pallet_target", stop + ".exit") or exit_route["devices"] != [stop]
             or not all(b["route"] in exit_route["after"] for b in branches)):
         raise ValueError("Route coverage, common stop or empty-carrier exit is inconsistent")
+
+
+def instruction_request(scene, instruction, route, model):
+    """新版交接接收同一订单原文和路线投影。把批量及指定出口的原句一并交给本地核对。"""
+    payload = intent_request(scene, instruction, route, False, model)
+    payload["messages"][0]["content"] = SYSTEM + """
+分支的 route 指向抓放段，若后续另有独立出料段，另给 delivery_route 指向该原段。保留输入中的段 ID。
+另给 order_constraints，内含 pallet_count、sorting_stops_per_pallet、deliveries_per_item 三个整数，
+以及对应原句的 evidence 对象（同名键映射到逐字引文）。用 delivery_targets 对象列出订单点名的类别出口，
+订单点名空盘出口时给 empty_pallet_target。未说明的约束请留空。"""
+    return payload
+
+
+def instruction_task(scene, task, intent):
+    """将有原文依据的本单数量、指定终点及实际载荷转换成现有共享停位求解器的参数。"""
+    from collections import Counter
+    from stage1.planner import project_scene
+    instruction = task["instruction"]
+    chosen = intent["order_constraints"]
+    carrier, = project_scene(scene)["carriers"].values()
+    counts = Counter(item["category"] for item in carrier["bindings"])
+    if not counts or carrier["load_state"] != "loaded":
+        raise ValueError("Shared-stop solving requires an observed loaded carrier")
+    required = {"items_per_pallet": dict(counts)}
+    digits = "零一二三四五六七八九十"
+    for field in ("pallet_count","sorting_stops_per_pallet","deliveries_per_item"):
+        value = chosen.get(field)
+        quote = chosen.get("evidence", {}).get(field)
+        if type(value) != int or value <= 0 or not isinstance(quote,str) or not quote or quote not in instruction:
+            raise ValueError(f"Missing order evidence for {field}")
+        numerals = [str(value)] + ([digits[value]] if value < len(digits) else [])
+        if value == 1:
+            numerals += ["每盘只停", "每盘只在", "每件只", "一"]
+        if not any(number in quote for number in numerals):
+            raise ValueError(f"Order quantity lacks a matching quotation for {field}")
+        required[field] = value
+    targets = chosen.get("delivery_targets", {})
+    if not isinstance(targets,dict) or any(k not in counts or v not in instruction for k,v in targets.items()):
+        raise ValueError("Invalid quoted delivery target")
+    required["delivery_targets"] = targets
+    empty = chosen.get("empty_pallet_target")
+    if empty:
+        if empty not in instruction:
+            raise ValueError("Missing order evidence for empty pallet target")
+        required["empty_pallet_target"] = empty
+    return {**task, "requirements":required}

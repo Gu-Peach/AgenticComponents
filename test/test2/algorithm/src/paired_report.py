@@ -16,7 +16,8 @@ from stage1.prepare_scene import read_json
 from paired_views import LABELS
 from stage2.main_route_views import check_flows
 from stage2.rules.motion.shared_pallet_stop import SortingCell
-from stage1.planner import TASK_FILES, make_request, validate, validate_device_route
+from stage1.legacy import TASK_FILES, make_request
+from stage1.route_schema import validate, validate_device_route
 from stage2.intent import check_intent, intent_request
 from verify_catalog import order_point_coverage, same_value
 
@@ -71,12 +72,12 @@ def audit(root, sid, variant, frozen):
     if s1["status"]=="produced":
         plan = read_json(route_file)
         require(json.loads(raw)==plan and sha(route_file)==s1["artifact_sha256"], "Route differs from model output")
-        validate(plan,scene)
+        validate(plan,scene,fixtures=False)
     else:
         require(not route_file.exists() and s2["status"]=="blocked_by_stage1" and s2["attempts"]==0
                 and not (folder/"stage2/request.json").exists(), "Broken upstream failure propagation")
         if s1["phase"]=="validation":
-            verify_rejection(lambda data: validate_device_route(data,scene),raw,s1)
+            verify_rejection(lambda data: validate_device_route(data,scene,fixtures=False),raw,s1)
     if variant=="deterministic":
         baseline=read_json(ALGORITHM/"results"/sid/"stage1/run.json")
         require(fingerprint(req["messages"])==baseline["messages_sha256"], "Original deterministic input changed")
@@ -217,6 +218,10 @@ def case_page(root,row):
 def audit_archive(root):
     """只读核验源码快照、各场景输入和全部实验组，返回协议、源码差异和逐组核验记录。"""
     frozen=read_json(root/"protocol.json")
+    if frozen.get("schema_version","").startswith("work-area-experiment/"):
+        from work_area_report import audit
+        protocol, rows = audit(root)
+        return protocol, [], rows
     changed=[]
     # 归档沿用实验当时的模块路径，和当前源码比较时要先处理目录迁移。
     moved = {"stage1.py": "stage1/planner.py", "prepare_scene.py": "stage1/prepare_scene.py",

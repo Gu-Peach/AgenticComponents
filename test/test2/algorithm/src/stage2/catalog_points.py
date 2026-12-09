@@ -14,7 +14,9 @@ from stage2.rules.transfer.oriented_handoff import register_handoff
 from stage2.rules.process.indexed_fixture import register_indexed_fixture
 from stage2.rules.process.cutting_contour import cutting_contours
 from stage2.rules.motion.warehouse_axes import warehouse_targets
-from stage1.planner import fingerprint, observed_scene, validate
+from artifact_io import fingerprint
+from stage1.legacy import observed_scene
+from stage1.route_schema import validate
 from project_paths import DATASET, SOURCE, RESULTS
 
 
@@ -54,7 +56,9 @@ def geometry_catalog(scene, source):
 
 def make_experiment(dataset, source, task, folder, variant="deterministic"):
     """将订单、上游路线和候选点名称整理为模型输入，用输入指纹约束离线复算。"""
-    scene = observed_scene(read_json(dataset / "scene.json"), variant)
+    scene = read_json(dataset / "scene.json")
+    if variant is not None:
+        scene = observed_scene(scene, variant)
     plan = read_json(folder / "stage1" / f'{scene["scene_id"]}-route.json')
     if task["scene_id"] != scene["scene_id"]:
         raise ValueError("Order belongs to another observation")
@@ -63,7 +67,7 @@ def make_experiment(dataset, source, task, folder, variant="deterministic"):
     # 模型选择点名、点组与用途，实际坐标由下游几何规则解析。
     menu = {k: {f: row[f] for f in ("frame", "reference", "support_device", "anchor") if f in row}
             for k, row in points.items() if row["method"] != "carrier_at_stop"}
-    observation = {"task": task, "route": plan, "point_catalog": menu,
+    observation = {"task": task if variant is not None else task["instruction"], "route": plan, "point_catalog": menu,
                    "groups": {k: len(v) for k, v in groups.items()}}
     signature = fingerprint([task, plan, scene, bundle["source_hashes"]])
     return scene, plan, points, groups, bundle, observation, signature

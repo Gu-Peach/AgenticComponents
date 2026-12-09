@@ -10,6 +10,19 @@
       "Z"
     ]
   },
+  "defaultTemplates": {
+    "agv": "/modles/agv/default-template.json",
+    "conveyor": "/modles/conveyor/default-template.json",
+    "human_operator": "/modles/human_operator/default-template.json",
+    "lift_table": "/modles/lift_table/default-template.json",
+    "linear_rail": "/modles/linear_rail/default-template.json",
+    "machine_tool": "/modles/machine_tool/default-template.json",
+    "material_source_station": "/modles/material_source_station/default-template.json",
+    "robot_arm": "/modles/robot_arm/default-template.json",
+    "rotary_table": "/modles/rotary_table/default-template.json",
+    "storage_rack": "/modles/storage_rack/default-template.json",
+    "workpiece": "/modles/workpiece/default-template.json"
+  },
   "scenes": {
     "S01": "c68cc1ea4219a6616e13b9c036da871ac0886be3e76f8ec3202c22faffda0249",
     "S02": "9133e33ca8bc22852edaf3cbfef27fbfdbb00d504f516ae1f8d6d534a3f03ac4",
@@ -68,25 +81,6 @@
       "sha256": "d8f83af7fa701b9ca61bc0fd5a9739868a7fee530af856cdb04784a03518892f"
     },
     {
-      "id": "bin-outfeed-belt-3000",
-      "deviceType": "conveyor",
-      "name": "料箱出料皮带输送机 · 3000 mm",
-      "modelUrl": "/modles/conveyor/bin-outfeed-belt-3000.glb",
-      "reference": "S17.OutputMid",
-      "sources": {
-        "S17": [
-          "OutputMid",
-          "OutputEnd"
-        ]
-      },
-      "sizeM": [
-        3.001,
-        0.7,
-        0.926
-      ],
-      "sha256": "209283424958b62d6cead5c24a1bafd200e53df6b41e4034b8a8e960b10fdbc6"
-    },
-    {
       "id": "bin-transfer-belt-1836",
       "deviceType": "conveyor",
       "name": "料箱转运皮带输送机 · 1836 mm",
@@ -105,45 +99,6 @@
       "sha256": "4a6d3a6597a1c1a3f60fc1dc17013adff292c449dcba3b209205541e68d5f8bc"
     },
     {
-      "id": "body-skid-process-rail-8000",
-      "deviceType": "conveyor",
-      "name": "白车身工位滑橇输送轨 · 带中间支承",
-      "modelUrl": "/modles/conveyor/body-skid-process-rail-8000.glb",
-      "reference": "S15.C2",
-      "sources": {
-        "S15": [
-          "C2"
-        ]
-      },
-      "sizeM": [
-        8.001,
-        0.403841,
-        1.463475
-      ],
-      "sha256": "fc7604f21ca6bd9fd3719aae1b79fd9dc34a705c78495e7d9ee90d6c09aa78a5"
-    },
-    {
-      "id": "body-skid-rail-8000",
-      "deviceType": "conveyor",
-      "name": "白车身滑橇输送轨 · 8000 mm",
-      "modelUrl": "/modles/conveyor/body-skid-rail-8000.glb",
-      "reference": "S15.C1",
-      "sources": {
-        "S15": [
-          "C1",
-          "C3",
-          "@Rail_#7_00Ln",
-          "@Rail_#6_00Mn"
-        ]
-      },
-      "sizeM": [
-        8.0,
-        0.401573,
-        1.463475
-      ],
-      "sha256": "a26a39bc88002953e7c3c9083ca96681dfe156bd02a021593335899d2d7f1ad2"
-    },
-    {
       "id": "carton-belt-3500",
       "deviceType": "conveyor",
       "name": "纸箱平带输送机 · 3500 mm",
@@ -160,24 +115,6 @@
         0.85
       ],
       "sha256": "f924716363f2183f109bbcd1743b728ff1a6f3bc99d8cf20a26b686c8a9464cc"
-    },
-    {
-      "id": "carton-belt-700",
-      "deviceType": "conveyor",
-      "name": "纸箱短皮带输送机 · 700 mm",
-      "modelUrl": "/modles/conveyor/carton-belt-700.glb",
-      "reference": "S13.C4",
-      "sources": {
-        "S13": [
-          "C4"
-        ]
-      },
-      "sizeM": [
-        0.701,
-        1.05,
-        0.85
-      ],
-      "sha256": "958bafd03126286c87fe4500c2d76f6954045ae27a02fa64391e0a3d9f4782ef"
     },
     {
       "id": "carton-branch-roller-1250",
@@ -205,27 +142,6 @@
       "sha256": "224d9d37912718770b0aa9da2befa2aea6af2bd2e0add4ffe24d69c4729ec688"
     },
     {
-      "id": "carton-group-buffer",
-      "deviceType": "conveyor",
-      "name": "四箱成组缓存辊台",
-      "modelUrl": "/modles/conveyor/carton-group-buffer.glb",
-      "reference": "S16.BufferN1",
-      "sources": {
-        "S16": [
-          "BufferN1",
-          "BufferN2",
-          "BufferS1",
-          "BufferS2"
-        ]
-      },
-      "sizeM": [
-        0.801,
-        1.164179,
-        1.126
-      ],
-      "sha256": "a93d4129a02e2e5256653c1f8e4982742cbb61b25223212eaae16aacf279f26d"
-    },
-    {
       "id": "carton-infeed-2500",
       "deviceType": "conveyor",
       "name": "箱体进料输送机 · 2500 mm",
@@ -243,105 +159,6 @@
         0.5499
       ],
       "sha256": "0caa5f140af89ec9103a457d151a54caf072cb5ed54d9949df40dc262e7cea29"
-    },
-    {
-      "id": "carton-infeed-3050",
-      "deviceType": "conveyor",
-      "name": "箱体进料输送机 · 3050 mm",
-      "modelUrl": "/modles/conveyor/carton-infeed-3050.glb",
-      "reference": "S16.InN",
-      "sources": {
-        "S16": [
-          "InN",
-          "InS"
-        ]
-      },
-      "sizeM": [
-        3.05,
-        0.9144,
-        0.5499
-      ],
-      "sha256": "e6acebf262d5f47624dd5a6714a18d1d1ff3ab0998e430d79f1ba49f62028a97"
-    },
-    {
-      "id": "carton-transfer-belt-500",
-      "deviceType": "conveyor",
-      "name": "箱体工位短输送段 · 500 mm",
-      "modelUrl": "/modles/conveyor/carton-transfer-belt-500.glb",
-      "reference": "S18.Belt",
-      "sources": {
-        "S18": [
-          "Belt",
-          "Belt4"
-        ]
-      },
-      "sizeM": [
-        0.501,
-        0.199945,
-        0.459934
-      ],
-      "sha256": "57ce4fed37f1b9832ff522843150b3eded838531c90c505a27e4c30b50814e95"
-    },
-    {
-      "id": "crossing-conveyor-1373x1582",
-      "deviceType": "conveyor",
-      "name": "宽幅交叉移载输送机 · 1373 × 1582 mm",
-      "modelUrl": "/modles/conveyor/crossing-conveyor-1373x1582.glb",
-      "reference": "S16.@Crossing Conveyor #6 [009n]",
-      "sources": {
-        "S16": [
-          "@Crossing Conveyor #6 [009n]",
-          "@Crossing Conveyor #5 [00Bn]"
-        ]
-      },
-      "sizeM": [
-        1.3726,
-        0.60949,
-        1.5816
-      ],
-      "sha256": "e9e27a9c532f3375ab246e8626a8261d6fad073b432616f1f16d2e6e15846709"
-    },
-    {
-      "id": "crossing-conveyor-500x596",
-      "deviceType": "conveyor",
-      "name": "交叉移载输送机 · 宽 596 mm",
-      "modelUrl": "/modles/conveyor/crossing-conveyor-500x596.glb",
-      "reference": "S16.@Crossing Conveyor #2 [00Hn]",
-      "sources": {
-        "S16": [
-          "@Crossing Conveyor #2 [00Hn]",
-          "@Crossing Conveyor [03Rn]"
-        ]
-      },
-      "sizeM": [
-        0.501,
-        0.91429,
-        0.5959
-      ],
-      "sha256": "2774211363530950366f25d5650f74909071229c49d27adfea334beaaa9cabf5"
-    },
-    {
-      "id": "crossing-conveyor-500x626",
-      "deviceType": "conveyor",
-      "name": "交叉移载输送机 · 宽 626 mm",
-      "modelUrl": "/modles/conveyor/crossing-conveyor-500x626.glb",
-      "reference": "S16.@Crossing Conveyor #10 [001n]",
-      "sources": {
-        "S16": [
-          "@Crossing Conveyor #10 [001n]",
-          "@Crossing Conveyor #9 [003n]",
-          "@Crossing Conveyor #8 [005n]",
-          "@Crossing Conveyor #7 [007n]",
-          "@Crossing Conveyor #4 [00Dn]",
-          "@Crossing Conveyor #3 [00Fn]"
-        ]
-      },
-      "sizeM": [
-        0.501,
-        0.91429,
-        0.626
-      ],
-      "sha256": "ab08dba0fb34c2ba75e654028d567ca50dfd44ded877ce277dd15f1616683763"
     },
     {
       "id": "curved-pallet-roller-90",
@@ -381,24 +198,6 @@
       "sha256": "72fcdc615644177408fc26a9924efb13acd7cfa1c66a2c8b27e72486c30745b8"
     },
     {
-      "id": "flat-belt-1500x326",
-      "deviceType": "conveyor",
-      "name": "窄幅平带输送机 · 1500 × 326 mm",
-      "modelUrl": "/modles/conveyor/flat-belt-1500x326.glb",
-      "reference": "S07.C1",
-      "sources": {
-        "S07": [
-          "C1"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        0.7,
-        0.326
-      ],
-      "sha256": "012d051070f5cdd0b5919e2af596a4e0b5252748da85f1f1f131c18c60d30c84"
-    },
-    {
       "id": "flat-belt-1500x626",
       "deviceType": "conveyor",
       "name": "平带输送机 · 1500 × 626 mm",
@@ -420,60 +219,6 @@
         0.626
       ],
       "sha256": "851667118b85ec76fa3d7d5af39540040f7f08411cb78700411ae15db62bd2fb"
-    },
-    {
-      "id": "flat-belt-2000x626",
-      "deviceType": "conveyor",
-      "name": "平带输送机 · 2000 × 626 mm",
-      "modelUrl": "/modles/conveyor/flat-belt-2000x626.glb",
-      "reference": "S14.C1",
-      "sources": {
-        "S14": [
-          "C1"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        0.7,
-        0.626
-      ],
-      "sha256": "7b83275b317a61d65e0dc9d02655c74b7702ded12813fe5a4d3101b7da021974"
-    },
-    {
-      "id": "flat-belt-2500x626",
-      "deviceType": "conveyor",
-      "name": "平带输送机 · 2500 × 626 mm",
-      "modelUrl": "/modles/conveyor/flat-belt-2500x626.glb",
-      "reference": "S14.C2",
-      "sources": {
-        "S14": [
-          "C2"
-        ]
-      },
-      "sizeM": [
-        2.501,
-        0.7,
-        0.626
-      ],
-      "sha256": "c8ceabed1ecd8731ee223d603b0891b0ecc543a77947053240b9d8075b753d7d"
-    },
-    {
-      "id": "flat-belt-900x326",
-      "deviceType": "conveyor",
-      "name": "窄幅平带输送机 · 900 × 326 mm",
-      "modelUrl": "/modles/conveyor/flat-belt-900x326.glb",
-      "reference": "S07.C2",
-      "sources": {
-        "S07": [
-          "C2"
-        ]
-      },
-      "sizeM": [
-        0.901,
-        0.7,
-        0.326
-      ],
-      "sha256": "bc46a032a7145509f704647a8385d4e61d4d333ab0768abe894d9299d46cb623"
     },
     {
       "id": "guided-belt-1500x323",
@@ -507,171 +252,6 @@
       "sha256": "37ee7ba32262482f649a0b61aa8f9ef8e82d935c9721e3ad211641b7eeb30bbf"
     },
     {
-      "id": "guided-belt-2000x318-h1016",
-      "deviceType": "conveyor",
-      "name": "高侧导轨皮带输送机 · 宽 318，高 1016 mm",
-      "modelUrl": "/modles/conveyor/guided-belt-2000x318-h1016.glb",
-      "reference": "S12.C4",
-      "sources": {
-        "S12": [
-          "C4"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        1.015643,
-        0.318
-      ],
-      "sha256": "0c55c856efc946613c0ff86f3a73037838418c83e2af2cb3b3dd36eed9a46127"
-    },
-    {
-      "id": "guided-belt-2000x318-h970",
-      "deviceType": "conveyor",
-      "name": "导向皮带输送机 · 宽 318，高 970 mm",
-      "modelUrl": "/modles/conveyor/guided-belt-2000x318-h970.glb",
-      "reference": "S12.C1",
-      "sources": {
-        "S12": [
-          "C1"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        0.969978,
-        0.318
-      ],
-      "sha256": "0790cf7f74d6307dc61bfce8646d5008873a5c89677c0e35e9446c6df882a472"
-    },
-    {
-      "id": "guided-belt-2000x418-h970",
-      "deviceType": "conveyor",
-      "name": "导向皮带输送机 · 宽 418，高 970 mm",
-      "modelUrl": "/modles/conveyor/guided-belt-2000x418-h970.glb",
-      "reference": "S12.C2",
-      "sources": {
-        "S12": [
-          "C2"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        0.969978,
-        0.418
-      ],
-      "sha256": "7b9a42ed7a3a5ddbc4733c4abc25bff6b8e19496a04260c1570ae40b0793112b"
-    },
-    {
-      "id": "guided-belt-2000x730-h1010",
-      "deviceType": "conveyor",
-      "name": "导向皮带输送机 · 宽 730，高 1010 mm",
-      "modelUrl": "/modles/conveyor/guided-belt-2000x730-h1010.glb",
-      "reference": "S12.C3",
-      "sources": {
-        "S12": [
-          "C3",
-          "C5"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        1.009878,
-        0.729912
-      ],
-      "sha256": "7a95b2badabe369e0b013596d65ce0976d0705e2ab0431a42d3e8d7fa106f2ad"
-    },
-    {
-      "id": "guided-carton-belt-1500",
-      "deviceType": "conveyor",
-      "name": "带侧导轨的纸箱输送机 · 1500 mm",
-      "modelUrl": "/modles/conveyor/guided-carton-belt-1500.glb",
-      "reference": "S13.C1",
-      "sources": {
-        "S13": [
-          "C1",
-          "C2"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        1.23908,
-        0.725
-      ],
-      "sha256": "5912f7bb6f501326a72ece56f69c94355bbe28b0ca36706aaf8822b017e3e13e"
-    },
-    {
-      "id": "guided-carton-infeed-2000",
-      "deviceType": "conveyor",
-      "name": "带导轨箱体进料线 · 2000 mm",
-      "modelUrl": "/modles/conveyor/guided-carton-infeed-2000.glb",
-      "reference": "S18.Belt1",
-      "sources": {
-        "S18": [
-          "Belt1",
-          "Belt2"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        0.599945,
-        0.526
-      ],
-      "sha256": "7cda682a638c4a637666d5d1c019bfa4f1bee7b1adb043777761f3a4ae1c3ea5"
-    },
-    {
-      "id": "guided-carton-infeed-3500",
-      "deviceType": "conveyor",
-      "name": "带导轨箱体进料线 · 3500 mm",
-      "modelUrl": "/modles/conveyor/guided-carton-infeed-3500.glb",
-      "reference": "S18.Belt3",
-      "sources": {
-        "S18": [
-          "Belt3"
-        ]
-      },
-      "sizeM": [
-        3.501,
-        0.599945,
-        0.526
-      ],
-      "sha256": "8eb6597769eb9ab2adf058f54774ff073163a490c820ffc1b1dfc30b5f5fd88b"
-    },
-    {
-      "id": "guided-pallet-belt-1500",
-      "deviceType": "conveyor",
-      "name": "带侧导轨的托盘输送机 · 1500 mm",
-      "modelUrl": "/modles/conveyor/guided-pallet-belt-1500.glb",
-      "reference": "S13.P1",
-      "sources": {
-        "S13": [
-          "P1"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        1.27908,
-        1.475
-      ],
-      "sha256": "a467318ed03451567506d2632c7258962e52603a57e1f0f196c137dcbebd8f04"
-    },
-    {
-      "id": "guided-pallet-belt-3500",
-      "deviceType": "conveyor",
-      "name": "带侧导轨的托盘输送机 · 3500 mm",
-      "modelUrl": "/modles/conveyor/guided-pallet-belt-3500.glb",
-      "reference": "S13.P2",
-      "sources": {
-        "S13": [
-          "P2"
-        ]
-      },
-      "sizeM": [
-        3.501,
-        1.27908,
-        1.475
-      ],
-      "sha256": "8ac7e5826429ffefad388f38cad2c4c02e8809aa324c822306e36619bde31b6a"
-    },
-    {
       "id": "inclined-pallet-conveyor",
       "deviceType": "conveyor",
       "name": "托盘爬坡输送机",
@@ -690,139 +270,6 @@
       "sha256": "a00a9abb5af697d1940927815c07822362d65e270fe0753d044d85012fe10a0a"
     },
     {
-      "id": "kes-54in-roller-1524",
-      "deviceType": "conveyor",
-      "name": "KES 54 英寸滚筒输送机 · 长 1524 mm",
-      "modelUrl": "/modles/conveyor/kes-54in-roller-1524.glb",
-      "reference": "S16.@KES 54 inch Roller Conveyor #7 [02Nn]",
-      "sources": {
-        "S16": [
-          "@KES 54 inch Roller Conveyor #7 [02Nn]"
-        ]
-      },
-      "sizeM": [
-        1.524,
-        0.61595,
-        1.55575
-      ],
-      "sha256": "83a4f8491c045f34224ca74ace6563e776200b58cc44ed8395d813e28ff35e11"
-    },
-    {
-      "id": "kes-54in-roller-1905",
-      "deviceType": "conveyor",
-      "name": "KES 54 英寸滚筒输送机 · 长 1905 mm",
-      "modelUrl": "/modles/conveyor/kes-54in-roller-1905.glb",
-      "reference": "S16.@KES 54 inch Roller Conveyor [02On]",
-      "sources": {
-        "S16": [
-          "@KES 54 inch Roller Conveyor [02On]"
-        ]
-      },
-      "sizeM": [
-        1.905,
-        0.61595,
-        1.55575
-      ],
-      "sha256": "4b4299a5dcebb61293945cd6156c1864fc7de715db1e95b7139d3a3d67d1cf7a"
-    },
-    {
-      "id": "kes-pallet-roller-1524",
-      "deviceType": "conveyor",
-      "name": "KES 托盘滚筒输送机 · 1524 mm",
-      "modelUrl": "/modles/conveyor/kes-pallet-roller-1524.glb",
-      "reference": "S16.Pickup",
-      "sources": {
-        "S16": [
-          "Pickup",
-          "End",
-          "@KES Roller Conveyor #9 [01En]",
-          "@KES Roller Conveyor #8 [01Gn]",
-          "@KES Roller Conveyor #2 [01Ln]",
-          "@KES Roller Conveyor #3 [01dn]"
-        ]
-      },
-      "sizeM": [
-        1.524,
-        0.61607,
-        1.55575
-      ],
-      "sha256": "1dc9dd69923bac5fab6016c27606adcf3dc8817821bff063619f0d22f71c4171"
-    },
-    {
-      "id": "kes-pallet-roller-1905",
-      "deviceType": "conveyor",
-      "name": "KES 托盘滚筒输送机 · 1905 mm",
-      "modelUrl": "/modles/conveyor/kes-pallet-roller-1905.glb",
-      "reference": "S16.Main",
-      "sources": {
-        "S16": [
-          "Main"
-        ]
-      },
-      "sizeM": [
-        1.905,
-        0.61607,
-        1.55575
-      ],
-      "sha256": "5ff507e86d34ff706497442c4e666e173a9d6d6d4c8ed67ec4f5df6e63d9f762"
-    },
-    {
-      "id": "kes-pallet-roller-2667",
-      "deviceType": "conveyor",
-      "name": "KES 托盘滚筒输送机 · 2667 mm",
-      "modelUrl": "/modles/conveyor/kes-pallet-roller-2667.glb",
-      "reference": "S16.Gate",
-      "sources": {
-        "S16": [
-          "Gate"
-        ]
-      },
-      "sizeM": [
-        2.667,
-        0.61607,
-        1.55575
-      ],
-      "sha256": "d4861990145763eb4c3094021d4611b6f01493286f1596a30017170257ea29c7"
-    },
-    {
-      "id": "kes-pallet-roller-3048",
-      "deviceType": "conveyor",
-      "name": "KES 托盘滚筒输送机 · 3048 mm",
-      "modelUrl": "/modles/conveyor/kes-pallet-roller-3048.glb",
-      "reference": "S16.Supply",
-      "sources": {
-        "S16": [
-          "Supply",
-          "WrapDeck",
-          "Through"
-        ]
-      },
-      "sizeM": [
-        3.048,
-        0.61607,
-        1.55575
-      ],
-      "sha256": "45ec7a61069537a86a31f6b6e531ba55cb6cfddb82c3759244765f341082cef3"
-    },
-    {
-      "id": "kes-shuttle-deck",
-      "deviceType": "conveyor",
-      "name": "KES 横移小车输送台面",
-      "modelUrl": "/modles/conveyor/kes-shuttle-deck.glb",
-      "reference": "S16.RailDeck",
-      "sources": {
-        "S16": [
-          "RailDeck"
-        ]
-      },
-      "sizeM": [
-        1.4462,
-        0.57723,
-        1.732038
-      ],
-      "sha256": "630de9663e2b7ce3e60ae8d629c5a0c52003f8a145ca2048c6ebe7c55b21ed55"
-    },
-    {
       "id": "kes-turntable-roller-deck",
       "deviceType": "conveyor",
       "name": "KES 回转滚筒台面",
@@ -839,477 +286,6 @@
         2.1844
       ],
       "sha256": "f82fd405270fca85d4a65a8187bc7f9098e9d75bbfd5856948d85922496dc761"
-    },
-    {
-      "id": "laser-exchange-bed",
-      "deviceType": "conveyor",
-      "name": "激光切割交换床面",
-      "modelUrl": "/modles/conveyor/laser-exchange-bed.glb",
-      "reference": "S17.C3",
-      "sources": {
-        "S17": [
-          "C3"
-        ]
-      },
-      "sizeM": [
-        3.200001,
-        0.175,
-        1.989997
-      ],
-      "sha256": "d1ff24c07a1626f307de624a1d03d8400e2d00edcc6b499a61176ea52b326388"
-    },
-    {
-      "id": "low-roller-1500x926",
-      "deviceType": "conveyor",
-      "name": "低位滚筒输送机 · 1500 × 926 mm",
-      "modelUrl": "/modles/conveyor/low-roller-1500x926.glb",
-      "reference": "S18.Lane1In",
-      "sources": {
-        "S18": [
-          "Lane1In",
-          "Lane1",
-          "Lane2In",
-          "Lane2"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        0.19989,
-        0.926
-      ],
-      "sha256": "15797dad3f413e8b9a7894e0373ecff071636f896fb09945fd5752d952c8a5e0"
-    },
-    {
-      "id": "low-roller-2000x926",
-      "deviceType": "conveyor",
-      "name": "低位滚筒输送机 · 2000 × 926 mm",
-      "modelUrl": "/modles/conveyor/low-roller-2000x926.glb",
-      "reference": "S01.C1",
-      "sources": {
-        "S01": [
-          "C1",
-          "C2"
-        ],
-        "S02": [
-          "C1",
-          "C2",
-          "C3",
-          "C4",
-          "C5"
-        ],
-        "S04": [
-          "C1",
-          "C2",
-          "C3",
-          "C4",
-          "C5"
-        ],
-        "S05": [
-          "C1",
-          "C2",
-          "C3"
-        ]
-      },
-      "sizeM": [
-        2.001,
-        0.199889,
-        0.926
-      ],
-      "sha256": "c25ce667f7a1fd4eb361db34ef0afe2793be072dac87d3c0668c37d394af0a1a"
-    },
-    {
-      "id": "low-roller-3000x926",
-      "deviceType": "conveyor",
-      "name": "低位滚筒输送机 · 3000 × 926 mm",
-      "modelUrl": "/modles/conveyor/low-roller-3000x926.glb",
-      "reference": "S18.Lane1Out",
-      "sources": {
-        "S18": [
-          "Lane1Out",
-          "Lane2Out"
-        ]
-      },
-      "sizeM": [
-        3.001,
-        0.19989,
-        0.926
-      ],
-      "sha256": "825e587fb6e99bce79f180a8ed944be84d56d222348212e2aa2550af1825eaee"
-    },
-    {
-      "id": "low-roller-8600x926",
-      "deviceType": "conveyor",
-      "name": "长距离低位滚筒输送机 · 8600 × 926 mm",
-      "modelUrl": "/modles/conveyor/low-roller-8600x926.glb",
-      "reference": "S18.@Conveyor #9 [00ln]",
-      "sources": {
-        "S18": [
-          "@Conveyor #9 [00ln]"
-        ]
-      },
-      "sizeM": [
-        8.601,
-        0.199891,
-        0.926
-      ],
-      "sha256": "be96b10c5449c56153799410f955359fb3a471d8a0ce9d44fa38e8a9f77b9ca3"
-    },
-    {
-      "id": "narrow-outfeed-belt-3000",
-      "deviceType": "conveyor",
-      "name": "窄幅出料皮带输送机 · 3000 mm",
-      "modelUrl": "/modles/conveyor/narrow-outfeed-belt-3000.glb",
-      "reference": "S10.C2",
-      "sources": {
-        "S10": [
-          "C2"
-        ]
-      },
-      "sizeM": [
-        3.001,
-        0.7,
-        0.323004
-      ],
-      "sha256": "9d6235ee11836971c21db6be3e920e196617f2316382ca55dc477f400625701f"
-    },
-    {
-      "id": "pallet-belt-1250",
-      "deviceType": "conveyor",
-      "name": "托盘短皮带输送机 · 1250 mm",
-      "modelUrl": "/modles/conveyor/pallet-belt-1250.glb",
-      "reference": "S13.Out1",
-      "sources": {
-        "S13": [
-          "Out1"
-        ]
-      },
-      "sizeM": [
-        1.251,
-        1.16,
-        1.2
-      ],
-      "sha256": "6df06007fc7b5c63e1b8ef54017ef7df2d34d42bb365619c715a0444d06f0a7f"
-    },
-    {
-      "id": "pallet-belt-3000",
-      "deviceType": "conveyor",
-      "name": "托盘皮带输送机 · 3000 mm",
-      "modelUrl": "/modles/conveyor/pallet-belt-3000.glb",
-      "reference": "S13.Out2",
-      "sources": {
-        "S13": [
-          "Out2",
-          "Out3",
-          "Out4"
-        ]
-      },
-      "sizeM": [
-        3.001,
-        1.16,
-        1.2
-      ],
-      "sha256": "7f62fb707959d9f22139ebc9b9a0ccaf02eb1fb5790d773b9abe00cec5d054de"
-    },
-    {
-      "id": "pallet-lift-belt-deck",
-      "deviceType": "conveyor",
-      "name": "升降台托盘输送面",
-      "modelUrl": "/modles/conveyor/pallet-lift-belt-deck.glb",
-      "reference": "S13.Deck",
-      "sources": {
-        "S13": [
-          "Deck"
-        ]
-      },
-      "sizeM": [
-        1.201,
-        0.05,
-        1.2
-      ],
-      "sha256": "92166cb3c891dbebacda5f969273c9161a8386c8a3e1c0e02aa36a86d8a54108"
-    },
-    {
-      "id": "pallet-loading-bay",
-      "deviceType": "conveyor",
-      "name": "码垛装载位滚筒台",
-      "modelUrl": "/modles/conveyor/pallet-loading-bay.glb",
-      "reference": "S16.BayN1",
-      "sources": {
-        "S16": [
-          "BayN1",
-          "BayN2",
-          "BayS1",
-          "BayS2"
-        ]
-      },
-      "sizeM": [
-        1.801,
-        0.60949,
-        1.5816
-      ],
-      "sha256": "d2ccf445d6684e46dc73a90dfccc2ae4e64f1909686e9d7703467739086a351d"
-    },
-    {
-      "id": "pallet-roller-1500x926-h250",
-      "deviceType": "conveyor",
-      "name": "低位托盘滚筒线 · 高 250 mm",
-      "modelUrl": "/modles/conveyor/pallet-roller-1500x926-h250.glb",
-      "reference": "S07.C5",
-      "sources": {
-        "S07": [
-          "C5",
-          "C4",
-          "C3"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        0.249889,
-        0.926
-      ],
-      "sha256": "ef4dbcd76dbaa0d18d0c5180949415536fead1910b8f994c17ab62789da98442"
-    },
-    {
-      "id": "pallet-turning-conveyor",
-      "deviceType": "conveyor",
-      "name": "托盘转向输送机及侧导向机构",
-      "modelUrl": "/modles/conveyor/pallet-turning-conveyor.glb",
-      "reference": "S13.Turn",
-      "sources": {
-        "S13": [
-          "Turn"
-        ]
-      },
-      "sizeM": [
-        1.728357,
-        1.379269,
-        2.538481
-      ],
-      "sha256": "6280130b5add4b9be2adac74645d3b3be755ccb1c3b3664bb5c84aaee384946d"
-    },
-    {
-      "id": "roller-1500x926-h700",
-      "deviceType": "conveyor",
-      "name": "支腿式滚筒输送机 · 1500 × 926 mm",
-      "modelUrl": "/modles/conveyor/roller-1500x926-h700.glb",
-      "reference": "S02.S2A",
-      "sources": {
-        "S02": [
-          "S2A",
-          "S2B"
-        ],
-        "S04": [
-          "S2A",
-          "S2B"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        0.69989,
-        0.926
-      ],
-      "sha256": "6fcf797a6b3fbb611b1d50d80ebca16499e2c166a463d4ec18ff3be8c6f13725"
-    },
-    {
-      "id": "row-forming-roller-1600",
-      "deviceType": "conveyor",
-      "name": "纸箱成排滚筒输送机 · 1600 mm",
-      "modelUrl": "/modles/conveyor/row-forming-roller-1600.glb",
-      "reference": "S13.Roller",
-      "sources": {
-        "S13": [
-          "Roller"
-        ]
-      },
-      "sizeM": [
-        1.6,
-        1.05047,
-        0.85
-      ],
-      "sha256": "dcd02698f9a5daf50223ec50f2890399620cbe640ae3f48358a30afc8d1ddbda"
-    },
-    {
-      "id": "sheet-belt-5010",
-      "deviceType": "conveyor",
-      "name": "板料皮带输送机 · 5010 mm",
-      "modelUrl": "/modles/conveyor/sheet-belt-5010.glb",
-      "reference": "S17.Feed",
-      "sources": {
-        "S17": [
-          "Feed",
-          "WasteEnd"
-        ]
-      },
-      "sizeM": [
-        5.00957,
-        1.000002,
-        1.81
-      ],
-      "sha256": "a8df86f34c3a3c002ee8ba41395a3cb42b2ff2a308e418d2d88572380c5476a8"
-    },
-    {
-      "id": "sheet-belt-6002",
-      "deviceType": "conveyor",
-      "name": "板料皮带输送机 · 6002 mm",
-      "modelUrl": "/modles/conveyor/sheet-belt-6002.glb",
-      "reference": "S17.C1",
-      "sources": {
-        "S17": [
-          "C1"
-        ]
-      },
-      "sizeM": [
-        6.002,
-        1.000002,
-        1.81
-      ],
-      "sha256": "69c96062133fd90cbb3f952692c1d0d8d411ff9bf046c9bd0824ba66da0b6b61"
-    },
-    {
-      "id": "sheet-belt-6099",
-      "deviceType": "conveyor",
-      "name": "板料皮带输送机 · 6099 mm",
-      "modelUrl": "/modles/conveyor/sheet-belt-6099.glb",
-      "reference": "S17.C2",
-      "sources": {
-        "S17": [
-          "C2"
-        ]
-      },
-      "sizeM": [
-        6.098916,
-        1.000002,
-        1.81
-      ],
-      "sha256": "5aae1005b69ff3c24c3660e31e85baba102efb3e1d55fa159e9ac0b65f72ad72"
-    },
-    {
-      "id": "shuttle-roller-deck-1500",
-      "deviceType": "conveyor",
-      "name": "横移滚筒台面 · 1500 mm",
-      "modelUrl": "/modles/conveyor/shuttle-roller-deck-1500.glb",
-      "reference": "S18.Infeed",
-      "sources": {
-        "S18": [
-          "Infeed",
-          "@Shuttle [01In]"
-        ]
-      },
-      "sizeM": [
-        1.501,
-        0.11239,
-        0.859934
-      ],
-      "sha256": "0ee3cf098d885e98436ca48797975c07b4303c79fe56e451e41e61a4b63e399b"
-    },
-    {
-      "id": "single-post-belt-400",
-      "deviceType": "conveyor",
-      "name": "单柱短皮带输送机 · 400 mm",
-      "modelUrl": "/modles/conveyor/single-post-belt-400.glb",
-      "reference": "S10.C1",
-      "sources": {
-        "S10": [
-          "C1"
-        ]
-      },
-      "sizeM": [
-        0.401,
-        0.7,
-        0.323004
-      ],
-      "sha256": "1d94c23b577cd6405814a5cd1d0c2011e5a322871d97af0e77bb77a995420a6a"
-    },
-    {
-      "id": "truck-infeed-roller-1200",
-      "deviceType": "conveyor",
-      "name": "装车入口滚筒输送机 · 1200 mm",
-      "modelUrl": "/modles/conveyor/truck-infeed-roller-1200.glb",
-      "reference": "S18.EntryEnd",
-      "sources": {
-        "S18": [
-          "EntryEnd"
-        ]
-      },
-      "sizeM": [
-        1.201,
-        1.19989,
-        0.926
-      ],
-      "sha256": "132c0cca77f5a39ab38243805a15b3b6c11a46399ba5fa6a5dc4c24a130b32cb"
-    },
-    {
-      "id": "twin-belt-2100x626",
-      "deviceType": "conveyor",
-      "name": "双带输送机 · 2100 × 626 mm",
-      "modelUrl": "/modles/conveyor/twin-belt-2100x626.glb",
-      "reference": "S09.C1",
-      "sources": {
-        "S09": [
-          "C1",
-          "C2"
-        ]
-      },
-      "sizeM": [
-        2.104479,
-        0.7,
-        0.626
-      ],
-      "sha256": "ee4bea9b07385522dbd24403c5775031546e7e17b6d2207be591c2f0b939fb08"
-    },
-    {
-      "id": "wheel-transfer-deck",
-      "deviceType": "conveyor",
-      "name": "轮毂装配移载台面",
-      "modelUrl": "/modles/conveyor/wheel-transfer-deck.glb",
-      "reference": "S09.Transfer",
-      "sources": {
-        "S09": [
-          "Transfer"
-        ]
-      },
-      "sizeM": [
-        0.501,
-        0.1,
-        0.559934
-      ],
-      "sha256": "a738a1e36535f474cc0e512d19f731293f6ef141d6844f00264e6c63f2aa3024"
-    },
-    {
-      "id": "wide-roller-3000x2020",
-      "deviceType": "conveyor",
-      "name": "宽幅装车滚筒输送机 · 3000 × 2020 mm",
-      "modelUrl": "/modles/conveyor/wide-roller-3000x2020.glb",
-      "reference": "S18.Rollers",
-      "sources": {
-        "S18": [
-          "Rollers"
-        ]
-      },
-      "sizeM": [
-        3.001,
-        1.19989,
-        2.02
-      ],
-      "sha256": "9dd3e65915f41bdf236321043b13d0791662597343182b60d96cef1374b290e5"
-    },
-    {
-      "id": "wide-roller-7200x2020",
-      "deviceType": "conveyor",
-      "name": "宽幅装车滚筒输送机 · 7200 × 2020 mm",
-      "modelUrl": "/modles/conveyor/wide-roller-7200x2020.glb",
-      "reference": "S18.End",
-      "sources": {
-        "S18": [
-          "End"
-        ]
-      },
-      "sizeM": [
-        7.201,
-        1.19989,
-        2.02
-      ],
-      "sha256": "7e5fedcb9b2d20ce6f140b4c2fd3ffa27af2992c37e364f1b94e56286caf7d31"
     },
     {
       "id": "operator-anna",
@@ -1391,24 +367,6 @@
       "sha256": "1896854d4ca65ef5e555fcccc754d53f6af4567124f39996e2adbdec81285c19"
     },
     {
-      "id": "laser-head-z-slide",
-      "deviceType": "lift_table",
-      "name": "激光切割头升降轴",
-      "modelUrl": "/modles/lift_table/laser-head-z-slide.glb",
-      "reference": "S17.Head",
-      "sources": {
-        "S17": [
-          "Head"
-        ]
-      },
-      "sizeM": [
-        0.146527,
-        0.489703,
-        0.28
-      ],
-      "sha256": "6e88540c39e13e9e275f70ea51299f89febacae51312a2c7cde5277c317a4783"
-    },
-    {
       "id": "scissor-layer-loading-lift",
       "deviceType": "lift_table",
       "name": "剪叉式分层装载升降台",
@@ -1425,24 +383,6 @@
         1.305424
       ],
       "sha256": "ad7bb3e4a3498ab9e56346e5941a1bf2804789eb6a4520bf3c5c1ccf54a178fb"
-    },
-    {
-      "id": "speedfeeder-suction-lift",
-      "deviceType": "lift_table",
-      "name": "SpeedFeeder 升降吸盘机构",
-      "modelUrl": "/modles/lift_table/speedfeeder-suction-lift.glb",
-      "reference": "S17.Lift",
-      "sources": {
-        "S17": [
-          "Lift"
-        ]
-      },
-      "sizeM": [
-        2.799266,
-        2.83005,
-        1.422017
-      ],
-      "sha256": "73098124208b35328dd500c0f4c26490c3c4febbb3251745394492c3123b25bd"
     },
     {
       "id": "stacker-platform-lift",
@@ -1499,24 +439,6 @@
       "sha256": "8ec24f808776aae310533aa5d0ae37461ff1649dd46cfc2948ad0b0fb43706cf"
     },
     {
-      "id": "laser-cross-slide",
-      "deviceType": "linear_rail",
-      "name": "激光切割横向滑座",
-      "modelUrl": "/modles/linear_rail/laser-cross-slide.glb",
-      "reference": "S17.Cross",
-      "sources": {
-        "S17": [
-          "Cross"
-        ]
-      },
-      "sizeM": [
-        0.380001,
-        0.534656,
-        0.520005
-      ],
-      "sha256": "994efe73fe1054b9b332f54bf381af1b3db8abca7f1e470c266fbb82f5a1365f"
-    },
-    {
       "id": "laser-gantry-bridge",
       "deviceType": "linear_rail",
       "name": "激光切割龙门横梁",
@@ -1552,24 +474,6 @@
         2.367184
       ],
       "sha256": "7e0944fa13f502c9648c0145397d212818d439df8df4f8dc4cbe7ba0d759b8a0"
-    },
-    {
-      "id": "pallet-turn-pusher",
-      "deviceType": "linear_rail",
-      "name": "托盘转向推杆",
-      "modelUrl": "/modles/linear_rail/pallet-turn-pusher.glb",
-      "reference": "S13.@TurnPusher_00Pn",
-      "sources": {
-        "S13": [
-          "@TurnPusher_00Pn"
-        ]
-      },
-      "sizeM": [
-        0.375325,
-        0.050001,
-        0.862512
-      ],
-      "sha256": "5bc76d2c78fd590d24d16ffc56b099d3d60d23efda0104e4d8ab4e377b7940c3"
     },
     {
       "id": "row-forming-pusher",
@@ -1663,24 +567,6 @@
       "sha256": "f2f0c54d7a0368914e574df7c4b0c09f409091fb87646c4e4201e1f812ac8a94"
     },
     {
-      "id": "projection-welder",
-      "deviceType": "machine_tool",
-      "name": "固定式凸焊机",
-      "modelUrl": "/modles/machine_tool/projection-welder.glb",
-      "reference": "S11.@Projection_Welding_machine_01sn",
-      "sources": {
-        "S11": [
-          "@Projection_Welding_machine_01sn"
-        ]
-      },
-      "sizeM": [
-        0.746035,
-        1.6027,
-        0.988901
-      ],
-      "sha256": "b020ff59f818f96f8333b352ac73bced086ca5d52baf618666afd28b60802afd"
-    },
-    {
       "id": "prolathe-tending-centre",
       "deviceType": "machine_tool",
       "name": "ProLathe 车削加工中心",
@@ -1756,48 +642,6 @@
       "sha256": "2b063d5eaa59bb3d926968b8500e2edcee8a9e56ccfcb3f76ed4ba63235390d7"
     },
     {
-      "id": "half-pallet-support",
-      "deviceType": "material_source_station",
-      "name": "半托盘供料支架",
-      "modelUrl": "/modles/material_source_station/half-pallet-support.glb",
-      "reference": "S09.@Half_Pallet_Support_#2_02Fn",
-      "sources": {
-        "S09": [
-          "@Half_Pallet_Support_#2_02Fn",
-          "@Half_Pallet_Support_#3_02Hn",
-          "@Half_Pallet_Support_02Kn"
-        ],
-        "S12": [
-          "@Half_Pallet_Support_#3_01Un"
-        ]
-      },
-      "sizeM": [
-        0.88,
-        0.75,
-        0.6
-      ],
-      "sha256": "6af7d0db9d14a18765e063ce01fa6378ba4f478578bb109439551055a028ff8a"
-    },
-    {
-      "id": "layer-pad-magazine",
-      "deviceType": "material_source_station",
-      "name": "层间垫板供料架",
-      "modelUrl": "/modles/material_source_station/layer-pad-magazine.glb",
-      "reference": "S16.PadsN",
-      "sources": {
-        "S16": [
-          "PadsN",
-          "PadsS"
-        ]
-      },
-      "sizeM": [
-        1.400777,
-        0.980055,
-        1.201554
-      ],
-      "sha256": "790f1cfc3e5c1d5267c55825101793a2bb8a6683c90e96c9046c8a4166c8010c"
-    },
-    {
       "id": "pallet-feeder-1200x205",
       "deviceType": "material_source_station",
       "name": "低位托盘供料台 · 高 205 mm",
@@ -1823,24 +667,6 @@
         0.5
       ],
       "sha256": "7ee444fc0fda76c26e839e5be1888d34a06741998622aaf43f67ad22bde1a589"
-    },
-    {
-      "id": "pallet-feeder-1200x255",
-      "deviceType": "material_source_station",
-      "name": "托盘供料台 · 高 255 mm",
-      "modelUrl": "/modles/material_source_station/pallet-feeder-1200x255.glb",
-      "reference": "S07.F2",
-      "sources": {
-        "S07": [
-          "F2"
-        ]
-      },
-      "sizeM": [
-        1.2,
-        0.255,
-        0.5
-      ],
-      "sha256": "acd24db4cb4862ae2e61abc8aa1953b4f07be90ab28ddceaf745755ed328052a"
     },
     {
       "id": "pallet-holder-magazine",
@@ -1923,42 +749,6 @@
         0.5
       ],
       "sha256": "1a0db7d4b1928ef74e9e86e3cc055eb2f8c0f22044706fd1342d953726e21549"
-    },
-    {
-      "id": "roof-frame-magazine",
-      "deviceType": "material_source_station",
-      "name": "车顶骨架供料架",
-      "modelUrl": "/modles/material_source_station/roof-frame-magazine.glb",
-      "reference": "S15.Rack",
-      "sources": {
-        "S15": [
-          "Rack"
-        ]
-      },
-      "sizeM": [
-        0.88022,
-        2.52086,
-        1.28
-      ],
-      "sha256": "854e3f214d36e1f1a3b73238135a9f61dc50f42b078bcb0f37c9091940c44b66"
-    },
-    {
-      "id": "shaking-bin-feeder",
-      "deviceType": "material_source_station",
-      "name": "摇动式料箱供料机构",
-      "modelUrl": "/modles/material_source_station/shaking-bin-feeder.glb",
-      "reference": "S10.@ShakenSteven_007n",
-      "sources": {
-        "S10": [
-          "@ShakenSteven_007n"
-        ]
-      },
-      "sizeM": [
-        0.57,
-        0.555,
-        0.83
-      ],
-      "sha256": "e36f2d8b2131432be1e917c7739a7ff9fffa0a2b2a4ffd5f07796fdbd9bc0e9a"
     },
     {
       "id": "shape-feeder-carton",
@@ -2537,24 +1327,6 @@
         1.11
       ],
       "sha256": "42ae00c8aadd1145bdedc234d8420398fafbd426f8456f16abcf0ffc9c91c79c"
-    },
-    {
-      "id": "assembly-bench-1600",
-      "deviceType": "workpiece",
-      "name": "轮毂装配工作台 · 1600 mm",
-      "modelUrl": "/modles/workpiece/assembly-bench-1600.glb",
-      "reference": "S09.Bench",
-      "sources": {
-        "S09": [
-          "Bench"
-        ]
-      },
-      "sizeM": [
-        1.6,
-        0.84,
-        0.6
-      ],
-      "sha256": "9e3f407e5e43360cc39e88c77373b6e5b30e83c5583148c037b5ce020f9f53a4"
     },
     {
       "id": "bin-picking-connecting-rod",
@@ -3202,24 +1974,6 @@
         0.2
       ],
       "sha256": "bb108ca50d9a53b76d3b2575e95bb11d745fb6150b86ea58847053d6d46db833"
-    },
-    {
-      "id": "sheet-sorting-bench-2300",
-      "deviceType": "workpiece",
-      "name": "板料分拣台 · 2300 mm",
-      "modelUrl": "/modles/workpiece/sheet-sorting-bench-2300.glb",
-      "reference": "S17.@TableB_018n",
-      "sources": {
-        "S17": [
-          "@TableB_018n"
-        ]
-      },
-      "sizeM": [
-        2.304016,
-        0.69,
-        0.85
-      ],
-      "sha256": "76015becd8b1fdb573c21b5f219695405b4e06319e17c670528e9fcfd887af60"
     },
     {
       "id": "shipping-box-400",

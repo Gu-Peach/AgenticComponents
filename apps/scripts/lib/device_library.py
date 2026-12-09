@@ -304,6 +304,39 @@ class DeviceLibrary:
         text = '{\n  "signatures": [\n' + entries + '\n  ],\n  "profiles": {\n' + profiles + "\n  }\n}\n"
         write_snapshot(confined(self.library, ".generated/dispatch-signatures.json"), text.encode("utf-8"))
 
+    def publish_model_templates(self, destination):
+        """Publish one unbound authoring contract per device type for the GLB library."""
+        # Keep the logical request protocol, including structured payloads used
+        # by the condition expressions. Geometry and scene adapters belong to models.
+        protocol_fields = (
+            "signal_management", "protocol", "signal_host", "signal_templates",
+            "payload_templates", "argument_variants", "semantic_ports", "speed_input_selection",
+            "distance_motion", "stop_policy", "transfer_policy", "payload_binding_status",
+            "raw_api_and_plc_simultaneous_writers",
+        )
+        snapshots = {}
+        for kind, template in self.templates.items():
+            execution = template["runtime_execution_contract"]
+            spec = {
+                **template,
+                "schema_id": f"default.{kind}",
+                "device_spec_id": f"default.{kind}",
+                "asset": {"model_format": "glb", "model_key": f"unbound/{kind}",
+                          "binding_status": "requires_instance_asset_mapping"},
+                "interfaces": [],
+                "type_specific_contract": {},
+                "runtime_execution_contract": {
+                    "execution_mode": "declaration_only", "calibration_required": True,
+                    "real_execution_available": False,
+                    **{key: execution[key] for key in protocol_fields if key in execution},
+                },
+            }
+            validate_contract(spec)
+            path = confined(destination, f"{kind}/default-template.json")
+            snapshots[path] = json_bytes(spec)
+        for path, contents in snapshots.items():
+            write_snapshot(path, contents)
+
     def publish(self, category, destination, scene=None):
         """Resolve everything before replacing files. Report both input and result hashes."""
         destination = Path(destination)
@@ -391,4 +424,6 @@ if __name__ == "__main__":
     parser.parse_args()
     library = DeviceLibrary()
     library.publish("modles", PUBLIC / "modles")
+    library.publish_model_templates(PUBLIC / "modles")
     library.publish_dispatch_index()
+    print(f"Published {len(library.templates)} device type templates")

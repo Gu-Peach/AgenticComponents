@@ -12,6 +12,29 @@ from device_library import DeviceLibrary, apply_override, digest, read_json
 
 
 class DeviceLibraryContracts(unittest.TestCase):
+    def test_selected_models_share_reproducible_type_defaults(self):
+        library = DeviceLibrary()
+        models = library.public / "modles"
+        catalog = read_json(models / "scene-models.json")
+        self.assertEqual(set(catalog["defaultTemplates"]), set(library.templates))
+        with tempfile.TemporaryDirectory() as temporary:
+            library.publish_model_templates(Path(temporary))
+            for kind, source in library.templates.items():
+                with self.subTest(device_type=kind):
+                    relative = Path(kind, "default-template.json")
+                    self.assertEqual(catalog["defaultTemplates"][kind], "/modles/" + relative.as_posix())
+                    default = read_json(models / relative)
+                    self.assertEqual(default, read_json(Path(temporary) / relative))
+                    for key in ("params_schema", "transport_behaviors", "signal_ports", "runtime_contract"):
+                        self.assertEqual(default[key], source[key])
+                    self.assertEqual(default["interfaces"], [])
+                    self.assertEqual(default["type_specific_contract"], {})
+        self.assertEqual(
+            sorted(entry["modelUrl"] for entry in catalog["entries"]),
+            sorted("/modles/" + p.relative_to(models).as_posix()
+                   for kind in library.templates for p in (models / kind).glob("*.glb")),
+        )
+
     def test_all_public_contracts_are_reproducible_from_the_library(self):
         library = DeviceLibrary()
         with tempfile.TemporaryDirectory() as temporary:

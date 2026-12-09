@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from stage1.capture_views import render_views
+from stage1.carriers import rebuild_carriers
 from project_paths import DATASET, ROOT, SOURCE
 
 sys.path.insert(0, str(ROOT / "apps/scripts/lib"))
@@ -125,6 +126,12 @@ def collect_scene(source):
     }
     if manifest["id"] != "S01":
         description["description"] = f'{manifest["id"]} 初态模型，双视角标签对应同一组实例。'
+    if any(item["asset_kind"] == "carrier_prefab" for item in instances.values()):
+        bundle = read_json(source / ".generated/scene.bundle.json")
+        for name, digest in bundle["source_hashes"].items():
+            if hashlib.sha256((source / name).read_bytes()).hexdigest() != digest:
+                raise ValueError(f"Stale published carrier source: {name}")
+        description["carriers"] = rebuild_carriers(description, bundle)
     return description, geometry, binary, owners
 
 

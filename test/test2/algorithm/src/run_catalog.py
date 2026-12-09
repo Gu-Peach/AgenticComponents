@@ -15,7 +15,9 @@ from result_views import write_gallery
 from stage1.route_view import write_route
 from stage2.views import write_point_views
 from model_client import send_request
-from stage1.planner import fingerprint, make_request, read_json, strings_in, validate
+from artifact_io import fingerprint
+from stage1.legacy import make_request, read_json, strings_in
+from stage1.route_schema import validate
 
 
 def ask(payload, check):

@@ -1,5 +1,7 @@
 # S01–S18 实验结果图
 
+[打开新版第一阶段工作区图册](../algorithm/results/stage1-work-areas-v3/index.html)。每个场景并排展示原始订单与目标订单，可打开完整规划、模型首答和校验反馈。[本轮实验解读](../algorithm/results/stage1-work-areas-v3/实验解读.md)
+
 [打开双输入对照图册](index.html)，可切换场景、阶段和视角，点击图片打开原图。
 
 [阶段一处理流程图与文件链路](stage1-pipeline.md)

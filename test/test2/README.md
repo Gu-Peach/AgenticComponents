@@ -2,7 +2,7 @@
 
 给定已搭建的数字孪生工作站和生产订单，算法先确定**物料沿途经过哪些设备**，再确定**上游将物料送到什么位置，下游才能接着取走或加工**。交付物是设备路径和带坐标系、参考物体与求解证据的工艺点表。研究点三接收这两项结果，由 Agent 生成行为 DSL 并验证程序鲁棒性。[研究点二方法路线](docs/研究点二方法路线_基于双视角场景图的工艺路线规划与工艺点求解.md) · [研究点三任务基线](../test3/docs/研究.md)
 
-算法主入口是 [algorithm/main.py](algorithm/main.py)。沿 [Stage 1 的 plan_case](algorithm/src/stage1/planner.py) → [Stage 2 的 plan_case](algorithm/src/stage2/planner.py) 可跟踪一份订单。批量调度、请求存证和阶段状态转移在 [paired_experiment.py](algorithm/src/paired_experiment.py)。
+算法主入口是 [algorithm/main.py](algorithm/main.py)。当前第一阶段从原文与双视图开始，推断工作区、运输链、交接和逐段依赖。可沿[请求投影](algorithm/src/stage1/planner.py)、[校验](algorithm/src/stage1/validation.py)、[实验调度](algorithm/src/stage1/experiment.py)追踪模型原文如何生成计划与结果图。[新版第一阶段结果索引](algorithm/results/stage1-work-areas-v3/README.md) · [逐单覆盖](algorithm/results/stage1-work-areas-v3/订单覆盖.md)
 
 **[新实验 · 18 场景 × 两种订单的结果与失败反馈](algorithm/results-input-comparison/README.md)**。每个场景的 `deterministic/` 保留原始订单，`vague/` 仅给生产目标。两组各有 15 份结构有效的设备路线，最终分别生成 10 份和 11 份点表。每组均可追溯到实际请求和模型原文。[配对主路线图册](algorithm/results-input-comparison/结果视图.md) · [分类几何规则](algorithm/src/stage2/rules/README.md)
 
@@ -81,13 +81,20 @@ python main.py stage1 --scenes S12 --variants vague --out runs/s12-vague
 python main.py stage2 --scenes S12 --variants vague --out runs/s12-vague
 ```
 
-两次使用同一 `--out`。Stage 2 读取该目录中的 Stage 1 状态和路线文件。省略 `--out` 时，新主入口将在线实验写入 `algorithm/runs/paired/`。使用 `python main.py --help` 查看命令，`python main.py prepare --scene S12` 可重建双视图。
+两次使用同一 `--out`。Stage 2 读取该目录中通过校验的路线文件。默认工作区实验目录为 `algorithm/results/stage1-work-areas-v3/`。以下命令依次运行三场配对试点、全量 18 场的两种订单并生成结果索引。已经取得的首答会复用，额外订单和路线基线仅在试点调用。需要重做独立实验时，各条命令传入相同的新 `--out`。
 
-在线推理使用项目的 `.env` 和已就绪的本地依赖。新试验可另选空目录，完成的阶段有独立状态文件。程序冻结模型参数、36 组输入及规划代码的哈希，语义校验失败会保留首次原始回答并终止相应分支。原始模型文本和回执在各阶段的 `attempt-1/` 中。
+```powershell
+python -B -X utf8 main.py stage1 --pilot
+python -B -X utf8 main.py stage1
+python -B -X utf8 src/work_area_report.py --handoff --report
+python -B -X utf8 main.py verify --out results/stage1-work-areas-v3
+```
+
+在线推理使用项目的 `.env`。各组的 `stage1/view.png` 为双栏结果图，`validation.json` 记录结构与证据诊断，`attempt-*/` 保留模型正文和服务回执。正式组的目录为 `Sxx/deterministic/` 与 `Sxx/vague/`，试点基线位于 `baseline/`。以下是历史双阶段协议的运行方式。
 
 ```powershell
 $pairDir = Join-Path $PWD ("paired-" + (Get-Date -Format yyyyMMdd-HHmmss))
-python -B -X utf8 main.py both --out $pairDir
+python -B -X utf8 main.py both --historical --out $pairDir
 Push-Location ../../../apps
 try {
     foreach ($i in 1..18) {
@@ -100,11 +107,11 @@ python -B -X utf8 src/paired_views.py --out $pairDir
 python -B -X utf8 src/paired_report.py --out $pairDir
 ```
 
-要只读核验已归档的 36 组结果，运行 `python main.py verify`。校验会重建实际请求、核对原始返回、复算已有点表并检查配图依据。需要重新写入报告时使用 `src/paired_report.py`。每个场景共用一次发布程序回放，候选路线的物理可行性单独报告。初步主图的事后选点保存在各组 `review.json`，只参与出图与反馈。
+旧双阶段归档的 `python main.py verify` 按原协议逐文件核对输入。应在使用归档输入与对应源码的独立目录中执行，其中九份载具场景的旧字节可从 `475edf7` 的检出版本取得。当前阶段一归档使用上面的显式 `--out`，直接从冻结快照重建实际消息。历史主图的事后选点记录只参与绘图与反馈。
 
 已归档实验的 `planner-source.zip` 与调用开始时的源码哈希一致。运行结束后补充了跨磁盘保存图片引用、自动归档源码、单场命令行的 `--variant` 选项和向新目录导出模糊订单。归档的模型请求、原始回答及成对结果继续采用实际运行版本。
 
-**批量重新规划。** 在 `algorithm/.env` 配置 `VLM_MODEL`、`VLM_BASE_URL`、`VLM_API_KEY`。第一阶段发送带标签的双图与订单，第二阶段发送路线、订单约束及点位目录。以下命令将新结果按场景写入临时目录，单场也可用同一入口，例如将 `$scenes` 换为 `S06`。[配置模板](algorithm/.env.example) · [批量入口](algorithm/src/run_catalog.py)
+**重现历史单订单批量实验。** 在 `algorithm/.env` 配置 `VLM_MODEL`、`VLM_BASE_URL`、`VLM_API_KEY`。以下命令使用首轮单订单协议，将历史方法的结果按场景写入临时目录。当前工作区方法使用上面的 `main.py stage1`。[配置模板](algorithm/.env.example) · [首轮批量入口](algorithm/src/run_catalog.py)
 
 ```powershell
 $scenes = 1..18 | ForEach-Object { 'S{0:D2}' -f $_ }

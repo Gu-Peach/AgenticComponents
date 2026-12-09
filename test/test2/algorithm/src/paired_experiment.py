@@ -16,7 +16,8 @@ from stage1.prepare_scene import read_json
 from project_paths import ALGORITHM, DATASET, SOURCE
 from artifact_io import fingerprint, save
 from model_client import send_request
-from stage1.planner import TASK_FILES, plan_case as plan_route
+from stage1.legacy import TASK_FILES, make_request
+from stage1.route_schema import validate_device_route
 from stage2.planner import plan_case as plan_workpoints
 
 
@@ -74,12 +75,12 @@ def compact_request(payload, dataset, stage):
     return {**payload, "messages": messages, "messages_sha256": fingerprint(payload["messages"])}
 
 
-def model_call(payload, endpoint, dataset, folder, meta):
+def model_call(payload, endpoint, dataset, folder, meta, *, first_attempt=1, options=None):
     """先归档请求，再调用模型。瞬时传输故障且尚未收到正文片段时才重试。每次尝试分别保存回执。"""
-    payload = {**payload, **MODEL_OPTIONS}
+    payload = {**payload, **(MODEL_OPTIONS if options is None else options)}
     save(folder/"request.json", compact_request(payload, dataset, folder))
     meta["phase"] = "model"
-    for i in (1, 2):
+    for i in range(first_attempt, first_attempt + 2):
         attempt = folder / f"attempt-{i}"
         attempt.mkdir(parents=True, exist_ok=False)
         capture = {}
@@ -92,7 +93,7 @@ def model_call(payload, endpoint, dataset, folder, meta):
         except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
             receipt["error"] = str(exc)
             transient = not isinstance(exc, HTTPError) or exc.code in (408, 429, 500, 502, 503, 504)
-            if i == 2 or not transient or capture.get("chunks"):
+            if i == first_attempt + 1 or not transient or capture.get("chunks"):
                 raise
         except Exception as exc:
             receipt["error"] = str(exc)
@@ -136,7 +137,8 @@ def run_case(root, sid, variant, stage, model, endpoint):
     try:
         if stage == "stage1":
             save(folder/"input.json", task)
-            route = plan_route(ds, task, model, variant, ask)
+            observed, request = make_request(ds, task["task_id"], model, variant=variant)
+            route, _ = ask(request, lambda answer: validate_device_route(answer, observed, fixtures=False))
             save(route_file, route)
             artifact = route_file
         else:

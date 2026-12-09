@@ -111,8 +111,9 @@ class SortingCell:
         records = [(ref, "01-inbound", inbound["route"]) for ref in
                    [inbound["origin"], inbound["entry"], *inbound["pass"]]]
         for category, branch in self.branches.items():
-            records.extend((ref, f"03-{category}-outfeed", branch["route"])
-                           for ref in (branch["place"], branch["deliver"]))
+            phase = f"03-{category}-outfeed"
+            records.append((branch["place"], phase, branch["route"]))
+            records.append((branch["deliver"], phase, branch.get("delivery_route", branch["route"])))
         empty = self.intent["empty"]
         records.append((empty["deliver"], "04-empty", empty["route"]))
         return [{"id": ref, "phase": phase, "role": "named", "position_m": self.location(ref).tolist(),
@@ -196,7 +197,7 @@ class SortingCell:
                 size = slot["source_world"]["bounds"]["size"]
                 exit_pos[1] = outfeed_surface["candidate_support_height_m"] + size[1]/2
                 add(f"{slot['id']}.exit_stop", phase, "derived", exit_pos, "supported_body_center",
-                    b["route"], slot=slot["id"], robot=b["robot"])
+                    b.get("delivery_route", b["route"]), slot=slot["id"], robot=b["robot"])
         ref, route = self.intent["empty"]["deliver"], self.intent["empty"]["route"]
         radius = np.linalg.norm(self.pallet["geometry"]["bounds"]["size"])/2
         add("EMPTY.stop", "04-empty", "derived", self.location(ref)-self.flow*(radius+.025),

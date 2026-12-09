@@ -2,10 +2,10 @@
 from types import SimpleNamespace
 
 from artifact_io import fingerprint, save
-from stage1.planner import observed_scene
+from stage1.legacy import observed_scene
 from stage1.prepare_scene import read_json
 from .catalog_points import plan_points
-from .intent import check_intent, intent_request
+from .intent import check_intent, instruction_request, instruction_task, intent_request
 from .sorting import solve_sorting
 
 
@@ -15,17 +15,22 @@ def plan_case(dataset, source, task, folder, model, variant, ask):
         plan_points(dataset, source, task, folder, model, ask, save, variant=variant)
         return
 
-    scene = observed_scene(read_json(dataset / "scene.json"), variant)
+    scene = read_json(dataset / "scene.json")
+    if variant is not None:
+        scene = observed_scene(scene, variant)
     route = read_json(folder / "stage1/S01-route.json")
     output = folder / "stage2"
-    payload = intent_request(scene, task, route, False, model)
+    payload = (intent_request(scene, task, route, False, model) if variant is not None
+               else instruction_request(scene, task["instruction"], route, model))
 
     def record_and_check(intent):
         """先保留模型对 S01 的点位需求，再检查它与已选路线是否相符，使校验失败也能追溯。"""
         save(output / "intent.json", {"model": model, "input_sha256": fingerprint([task, route, scene]),
                                      "intent": intent})
-        check_intent(intent, scene, task, route)
+        checked_task = task if variant is not None else instruction_task(scene, task, intent)
+        check_intent(intent, scene, checked_task, route)
 
     intent, _ = ask(payload, record_and_check)
     args = SimpleNamespace(source=source, use_declared_stop=False, replay_budget=5, probe_offset=.025)
-    solve_sorting(args, output, scene, task, route, intent, model, strict_reference=True)
+    checked_task = task if variant is not None else instruction_task(scene, task, intent)
+    solve_sorting(args, output, scene, checked_task, route, intent, model, strict_reference=True)

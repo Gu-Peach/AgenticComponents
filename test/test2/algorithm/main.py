@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
 from paired_experiment import OUTPUT, SCENES, add_run_options, run_experiment
 from project_paths import ALGORITHM, DATASET, SOURCE
+from stage1 import experiment
 
 
 def main(argv=None):
@@ -22,7 +23,12 @@ def main(argv=None):
     ):
         command = commands.add_parser(stage, help=description, description=description)
         command.set_defaults(stage=stage)
-        add_run_options(command, run_dir)
+        add_run_options(command, None)
+        command.add_argument("--method", choices=experiment.METHODS, default="work-areas")
+        command.add_argument("--pilot", action="store_true", help="执行三场四订单、两种方法的配对试点")
+        command.add_argument("--retry-transport", action="store_true", help="仅复试没有收到正文的传输失败")
+        command.add_argument("--control-from", type=Path, help="复用先前试点完全相同的路线基线首答")
+        command.add_argument("--historical", action="store_true", help="按旧协议重建双输入实验")
 
     prepare = commands.add_parser("prepare", help="从 GLB 重建单个场景的数据集观测")
     prepare.add_argument("--scene", choices=SCENES, default="S01")
@@ -43,7 +49,11 @@ def main(argv=None):
         _, _, rows = audit_archive(args.out.resolve())
         print(f"已核验 {len(rows)} 组实验：{args.out.resolve()}")
     else:
-        run_experiment(args, parser)
+        args.out = args.out or (run_dir if args.historical else experiment.ROOT)
+        if args.historical:
+            run_experiment(args, parser)
+        else:
+            experiment.run(args,parser)
 
 
 if __name__ == "__main__":

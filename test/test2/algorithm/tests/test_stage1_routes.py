@@ -6,24 +6,29 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from stage1.planner import DATASET, make_request, validate
+from stage1.planner import DATASET, make_request, validate, read_json
 
 
 class DeviceRouteTests(unittest.TestCase):
     def test_route_request_is_independent_of_candidate_stops(self):
         """修改场景中的候选停位与设备位置目录，检查第一阶段请求仍与原请求一致。"""
-        scene, original = make_request(DATASET, "S01-sort-001", "offline")
-        tasks = json.loads((DATASET / "tasks.json").read_text(encoding="utf-8"))
+        instruction = "将两类来料分别送到收料处"
+        scene, original = make_request(DATASET, instruction, "offline")
         scene["sorting_station"] = {"id": "sorting", "position_m": [1, 2, 3], "status": "candidate"}
         scene["instances"]["C2"]["locations"].append("C2.proposed_stop")
-        with patch("stage1.planner.read_json", side_effect=[scene, tasks]):
-            _, updated = make_request(DATASET, "S01-sort-001", "offline")
+        scene["instances"]["R1"]["access"] = {"inbound":"隐藏分配"}
+        scene["views"][0]["visible"][0]["anchor_px"] = [0,0]
+        scene["requirements"] = {"all":["秘密参考路线"]}
+        with patch("stage1.planner.read_json", return_value=scene) as load:
+            _, updated = make_request(DATASET, instruction, "offline")
+            self.assertEqual(load.call_args.args,(DATASET/"scene.json",))
         self.assertEqual(original, updated)
 
     def test_shared_transport_and_branches_use_only_devices(self):
         """用共用来料和双分支样例检验合法路线，并拒绝载荷冒充设备、未知前序等错误。"""
-        scene, request = make_request(DATASET, "S01-sort-001", "offline")
-        observed = json.loads(request["messages"][1]["content"][0]["text"])["scene"]
+        scene, request = make_request(DATASET, "请处理来料", "offline")
+        observed = json.loads(request["messages"][1]["content"][0]["text"])
+        self.assertEqual(set(observed),{"instruction","entities","skills","carriers","connections"})
         self.assertTrue(observed["skills"])
         for skill in observed["skills"].values():
             self.assertIn("capabilities", skill)

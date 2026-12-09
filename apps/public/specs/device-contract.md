@@ -18,6 +18,7 @@
 | 文件 | 内容 | 谁使用 |
 | --- | --- | --- |
 | `apps/src/devices/<device_type>/contract.json` | 该类型的通用参数、空间接口、信号、行为和条件 | 设备库发布器 |
+| `apps/public/modles/<device_type>/default-template.json` | 从源模板发布的参数、行为、条件与逻辑信号。空间接口和型号几何留待设备作者填写 | 场景搭建模型按类型查找，入口见[模型库索引](../modles/scene-models.json) |
 | 同目录的 `behavior.ts`、`index.ts` | 设备的行为实现及工厂 | 引擎通过 `apps/src/devices/registry.ts` 查找受支持的执行签名 |
 | `apps/src/devices/catalog.json` 中的型号配置及其引用的 `contract-overrides.json` | 选择本型号支持的行为和信号，补充型号专用字段或裁剪能力 | 发布器展开继承和差量覆盖 |
 | `apps/public/scene/Sxx/contracts/*.json` 或 `apps/public/modles/<型号>/schema.json` | 可独立读取的发布快照。同型实例可复用一个定义 | 场景构建器、独立型号导入器 |

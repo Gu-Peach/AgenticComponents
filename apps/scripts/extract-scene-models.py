@@ -374,8 +374,11 @@ def build(check):
         scene = Scene(PUBLIC / "scene" / scene_id, extras)
         if scene.digest != catalog["scenes"][scene_id]:
             raise ValueError(f"{scene_id}: source changed; recheck model equivalences")
-        if entries.keys() != scene.parts.keys():
-            raise ValueError(f"{scene_id}: missing or unknown sources: {entries.keys() ^ scene.parts.keys()}")
+        # A curated library can omit scene devices. Every retained binding
+        # must still resolve against the original scene and its ownership.
+        unknown = entries.keys() - scene.parts.keys()
+        if unknown:
+            raise ValueError(f"{scene_id}: unknown sources: {unknown}")
         for name, entry in entries.items():
             kind = scene.parts[name][0]
             if entry["deviceType"] != ("workpiece" if kind == "workpiece_carrier" else kind):

@@ -8,7 +8,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from paired_experiment import ALGORITHM, DATASET, SCENES, compact_request, model_call
-from stage1.planner import fingerprint, make_request, read_json
+from artifact_io import fingerprint
+from stage1.legacy import make_request, read_json
 
 
 class PairedExperimentTests(unittest.TestCase):

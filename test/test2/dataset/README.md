@@ -65,11 +65,11 @@ C1 与 C2 的接缝在输入中表示如下。第一阶段用它理解物料会�
 ]
 ```
 
-S01 保留原分拣订单，由规划器选臂。S02–S18 的 `requirements.expected` 与 `requirements.all` 分别取自工作台同场景独立任务书的数量、物料身份和验收条件。订单已经指定的设备、层序、加工接口或交付端按原值保留。统计自主设备选择能力时需考虑这些约束。例如 S12 的订单已明确四条来料支路的取件者和工位。[S12 订单](S12/tasks.json)
+S01 保留原分拣订单，由规划器选臂。S02–S18 的 `requirements.expected` 与 `requirements.all` 取自工作台独立任务书。S12 原始订单的文字描述四路并发进料、五个工区和五套完整轮毂，具体取件者与工位记录在结构化的 `requirements.all[].installation` 中。当前第一阶段只取 `instruction` 原文。[S12 订单](S12/tasks.json)
 
 ## 两阶段如何使用这些输入
 
-1. **路线规划**使用订单、两个 `image` 的实际 PNG 字节、设备类型与能力、初态、槽位、端口接缝和驱动组。候选停位与实例的点位目录留给第二阶段。输出 `routes[]`，每段含 `id, subject, devices, after`，可附订单指定的 `destination`；可选 `unresolved[]` 记录缺少的路线信息。每个设备 ID 都应是本场实例，每个前序 ID 都应存在，依赖应无环。[可用的第一阶段输出](../algorithm/results/S01/stage1/S01-route.json)
+1. **路线规划**使用订单原文、两张实际 PNG、实体及已发布能力、载具容量与初始占用、声明的连接。相同现场的各条订单共享全部观测。工作区方法输出 `work_areas, transport_chains, links, routes, unresolved`，按原段 ID 投影到下游路线文件。路线基线使用同样的输入。旧实验仍可按冻结的源码与输入复现。[输入与输出约定](../algorithm/docs/第一阶段优化方案.md)
 2. **点位求解**结合路线和对应工作台场景的具名点、发布契约、GLB 与编译几何。S01 默认隐藏参考分拣坐标并求解共享停位，点表使用世界系。S02–S18 按千问选定的用途解析具名点、接口或点组，将有确定姿态的派生点换算到世界系，随工件或托盘运动的局部点标明自身参考系。位置单位均为米，`intent.json` 可用于离线复算。[S01 搜索需求](../algorithm/results/S01/stage2/intent.json) · [S03 双臂交接点表](../algorithm/results/S03/stage2/result.json)
 
 在 `test2/algorithm` 下运行 `python -B -X utf8 src/prepare_scene.py --scene S17` 可重建该场景的观测与双图，现有订单可独立维护。模型配置位于 `algorithm/.env`。[批量规划与验证](../README.md#启动算法)

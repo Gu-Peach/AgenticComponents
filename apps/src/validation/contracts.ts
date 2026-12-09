@@ -20,6 +20,7 @@ export const parameterSchema = z.object({
   unit: z.string().optional(),
   description: z.string().optional(),
   options: z.array(value).optional(),
+  legacy_aliases: z.array(z.string()).optional(),
   required_when: z.object({ parameter: z.string(), equals: value }).optional(),
   mutability: z.enum(["stopped_only", "runtime_setpoint"]).optional(),
 });

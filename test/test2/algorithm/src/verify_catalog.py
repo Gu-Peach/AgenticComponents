@@ -9,7 +9,9 @@ from PIL import Image
 from stage2.catalog_points import plan_points
 from stage1.prepare_scene import read_json
 from project_paths import DATASET, SOURCE, RESULTS
-from stage1.planner import fingerprint, make_request, strings_in, validate
+from artifact_io import fingerprint
+from stage1.legacy import make_request, strings_in
+from stage1.route_schema import validate
 from stage2.intent import check_intent
 
 

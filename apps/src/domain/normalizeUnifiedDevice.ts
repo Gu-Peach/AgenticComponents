@@ -132,7 +132,14 @@ export function normalizeUnifiedDevice(raw: unknown) {
   signalManagementSchema.parse(s.runtime_execution_contract.signal_management);
   for (const p of s.signal_ports)
     if ("bound_to" in p) throw new Error("设备信号禁止绑定空间接口");
-  if (s.device_type === "conveyor") {
+  const typeTemplate =
+    s.contract_version === "1.1" &&
+    s.asset.model_key === `unbound/${s.device_type}` &&
+    s.asset.binding_status === "requires_instance_asset_mapping" &&
+    s.runtime_execution_contract.execution_mode === "declaration_only";
+  const geometryDeferred =
+    typeTemplate && Object.keys(s.type_specific_contract).length === 0;
+  if (s.device_type === "conveyor" && !geometryDeferred) {
     const model = conveyorModelSchema.parse(s.type_specific_contract);
     const surface = model.conveying_surface;
     if (
@@ -241,7 +248,7 @@ export function normalizeUnifiedDevice(raw: unknown) {
     name: s.display_name,
     deviceType: s.device_type,
     description: s.description,
-    template: false,
+    template: typeTemplate,
     asset: {
       sourceKey: s.asset.model_key,
       rootNode: s.asset.root_node_name,
@@ -283,7 +290,9 @@ export function normalizeUnifiedDevice(raw: unknown) {
     })),
     source: structuredClone(raw),
     diagnostics: [
-      `设备契约 ${s.contract_version} 已加载；运行前校验完整参数与已实现能力。`,
+      typeTemplate
+        ? "类型默认模板已加载，模型节点和物理接口待型号配置。"
+        : `设备契约 ${s.contract_version} 已加载；运行前校验完整参数与已实现能力。`,
     ],
   });
   const errors = semanticIssues(

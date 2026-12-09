@@ -13,9 +13,9 @@ class SceneConnectionTests(unittest.TestCase):
     def test_s01_conveyor_joint_reaches_the_multimodal_request(self):
         """核对接缝两端的实例、物理角色和登记位置，并确认请求包含两张观测图。"""
         prepared, *_ = collect_scene(SOURCE)
-        _, request = make_request(DATASET, "S01-sort-001", "offline")
+        _, request = make_request(DATASET, "根据现场规划一条路线", "offline")
         content = request["messages"][1]["content"]
-        observed = json.loads(content[0]["text"])["scene"]
+        observed = json.loads(content[0]["text"])
         self.assertEqual(observed["connections"], prepared["connections"])
         joint = next(c for c in observed["connections"] if c["id"] == "C1-C2")
         self.assertCountEqual(
@@ -24,5 +24,5 @@ class SceneConnectionTests(unittest.TestCase):
             [("C1", "end_positive_x", "conveyor_end", ["C1.exit"]),
              ("C2", "end_negative_x", "conveyor_end", ["C2.entry"])],
         )
-        self.assertEqual(observed["drive_groups"]["mainline"]["mode"], "coupled_motion")
+        self.assertNotIn("drive_groups",observed)
         self.assertEqual(sum(part["type"] == "image_url" for part in content), 2)

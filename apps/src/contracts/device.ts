@@ -29,6 +29,7 @@ export interface ParameterSpec {
   max?: number;
   unit?: string;
   options?: ParamValue[];
+  legacy_aliases?: string[];
   description?: string;
   required_when?: { parameter: string; equals: ParamValue };
   mutability?: "stopped_only" | "runtime_setpoint";
