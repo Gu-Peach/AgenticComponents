@@ -7,6 +7,8 @@ import struct
 import sys
 from tempfile import TemporaryDirectory
 
+from artifact_io import save
+from entity_labels import MAP_FILE, LabelMap, dataset_labels, make_label_map
 from stage1.capture_views import render_views
 from stage1.carriers import rebuild_carriers
 from project_paths import DATASET, ROOT, SOURCE
@@ -35,12 +37,35 @@ def read_model(path, expected_hash):
     return json.loads(raw[20:offset]), memoryview(raw)[offset + 8:]
 
 
-def collect_scene(source):
+def bind_roots(owners, roots, identity):
+    """一个几何根只属于一个物体；嵌套设备在遍历时由最近的根决定归属。"""
+    for root in roots:
+        if root in owners and owners[root] != identity:
+            raise ValueError(f"Ambiguous mesh ownership at node {root}")
+        owners[root] = identity
+
+
+def bind_material_samples(scene, geometry, prefab_roots, owner_roots):
+    """已装料模板采用实际槽内每件的独立网格，其余模板使用发布者绑定的 GLB 样件。"""
+    slots = {(s["carrier"], s["slot_id"]): s for s in scene["slots"]}
+    stocked = set()
+    for carrier in scene.get("carriers", {}).values():
+        for binding in carrier["bindings"]:
+            slot_id = binding["location"].split(".", 1)[1]
+            slot = slots[carrier["prototype_ref"], slot_id]
+            bind_roots(owner_roots, [geometry.resolve(slot["binding_name"])], binding["material"])
+            stocked.add(binding["prototype_ref"])
+    for template, roots in prefab_roots.items():
+        if template not in stocked:
+            bind_roots(owner_roots, roots, template)
+
+
+def collect_scene(source, *, material_samples=False):
     """解析实例、可调度行为、槽位、驱动组和物理接口，并建立可渲染网格到所属实例的映射。"""
     manifest = read_json(source / "scene.json")
     model, binary = read_model(source / manifest["model"], manifest["model_sha256"])
     geometry = SceneGeometry(model)
-    instances, owner_roots, skills = {}, {}, {}
+    instances, owner_roots, prefab_roots, skills = {}, {}, {}, {}
     ports = {}
     slots = []
     for filename in manifest["devices"]:
@@ -69,6 +94,8 @@ def collect_scene(source):
             "locations": list(device.get("locations", {})),
             "skill_ref": contract["device_spec_id"],
         }
+        if device.get("display_name"):
+            instances[name]["display_name"] = device["display_name"]
         access = device.get("model", {}).get("access", {})
         if access.get("inbound") and access.get("outbound"):
             instances[name]["access"] = {k: access[k] for k in ("inbound", "outbound")}
@@ -85,14 +112,13 @@ def collect_scene(source):
                 for a in contract["transport_behaviors"] if a["schedulable"]
             },
         }
-        # 按绑定的几何节点给实例分配可见标签。
-        # 槽内工件另由下方的槽位记录标识，保留载具与物料的区别。
-        if device.get("asset_kind") != "material_prefab":
+        is_template = device.get("asset_kind") == "material_prefab"
+        if material_samples or not is_template:
             roots = [geometry.resolve(n) for n in binding.get("geometry_nodes", [binding["node"]])]
-            for root in roots:
-                if root in owner_roots:
-                    raise ValueError(f"Ambiguous mesh ownership at node {root}")
-                owner_roots[root] = name
+            if is_template:
+                prefab_roots[name] = roots
+            else:
+                bind_roots(owner_roots, roots, name)
         for slot in device.get("prefab", {}).get("slots", []):
             row = {k: v for k, v in slot.items() if k not in ("node", "id")}
             if "node" in slot:
@@ -100,14 +126,6 @@ def collect_scene(source):
                 row["binding_name"] = slot["node"]
             row["material_template"] = slot.get("material_template") or device["prefab"]["material_template"]
             slots.append({**row, "slot_id": slot["id"], "carrier": name})
-    owners = {}
-    # 从网格向上找最近的归属节点，挂载子设备仍使用自己的实例 ID。
-    for mesh in geometry.meshes(model["scenes"][model["scene"]]["nodes"]):
-        node = mesh
-        while node not in owner_roots and node in geometry.parents:
-            node = geometry.parents[node]
-        if node in owner_roots:
-            owners[mesh] = owner_roots[node]
     environment = [{k: v for k, v in row.items() if k in
                     ("kind", "source_device", "target", "source", "sources", "carrier_template",
                      "material_template", "entry", "exit", "stock", "bin", "carton_source",
@@ -132,6 +150,15 @@ def collect_scene(source):
             if hashlib.sha256((source / name).read_bytes()).hexdigest() != digest:
                 raise ValueError(f"Stale published carrier source: {name}")
         description["carriers"] = rebuild_carriers(description, bundle)
+    if material_samples:
+        bind_material_samples(description, geometry, prefab_roots, owner_roots)
+    owners = {}
+    for mesh in geometry.meshes(model["scenes"][model["scene"]]["nodes"]):
+        node = mesh
+        while node not in owner_roots and node in geometry.parents:
+            node = geometry.parents[node]
+        if node in owner_roots:
+            owners[mesh] = owner_roots[node]
     return description, geometry, binary, owners
 
 
@@ -157,49 +184,68 @@ def describe_connections(links, ports):
     return connections
 
 
-def prepare(output, source=SOURCE):
-    """核对订单的场景身份，先在临时目录完成双视图渲染，再发布图像和引用它们的 scene.json。"""
-    scene, geometry, binary, owners = collect_scene(source)
+def prepare(output, source=SOURCE, *, typed=True):
+    """从源场景一次性生成编号、双图和两组订单。重建时先识别已有订单的命名版本。"""
+    scene, geometry, binary, owners = collect_scene(source, material_samples=typed)
     scene_id = scene["scene_id"]
-    task_path = output / "tasks.json"
-    authored = DATASET.parent / scene_id / "tasks.json"
-    if task_path.is_file() or authored.is_file():
-        tasks = read_json(task_path if task_path.is_file() else authored)
-        if not tasks or any(task["scene_id"] != scene_id for task in tasks):
+    labels = LabelMap(make_label_map(scene)) if typed else None
+    orders = {}
+    for name in ("tasks.json","tasks.vague.json"):
+        path = output/name
+        if not path.is_file():
+            path = DATASET.parent/scene_id/name
+        if path.is_file():
+            rows = read_json(path)
+            previous = dataset_labels(path.parent) if (path.parent/"scene.json").is_file() else None
+            if previous:
+                rows = previous.reversed().record_refs(rows)
+        elif name=="tasks.json":
+            manifest=read_json(source/"scene.json")
+            goal=read_json(source/manifest["goal"])
+            rows=[{"task_id":f"{scene_id}-order-001","scene_id":goal["scene_id"],
+                   "instruction":goal.get("description",manifest["name"]),
+                   "requirements":{"expected":goal["expected"],"all":goal["all"]}}]
+        else:
+            continue
+        if not rows or any(t["scene_id"] != scene_id for t in rows):
             raise ValueError("Order and layout belong to different scenes")
-    else:
-        manifest = read_json(source / "scene.json")
-        goal = read_json(source / manifest["goal"])
-        if goal["scene_id"] != scene_id:
-            raise ValueError("Order and layout belong to different scenes")
-        tasks = [{"task_id": f"{scene_id}-order-001", "scene_id": scene_id,
-                  "instruction": goal.get("description", manifest["name"]),
-                  "requirements": {"expected": goal["expected"], "all": goal["all"]}}]
-    vague_path = output / "tasks.vague.json"
-    vague_source = vague_path if vague_path.is_file() else authored.with_name("tasks.vague.json")
-    if vague_source.is_file():
-        vague_orders = read_json(vague_source)
-        if not vague_orders or any(t["scene_id"] != scene_id for t in vague_orders):
-            raise ValueError("Goal-only order and layout belong to different scenes")
+        orders[name]=labels.record_refs(rows) if labels else rows
+    sample_entities = {}
+    if labels:
+        scene=labels.scene(scene)
+        sample_entities = {b["material"]: b["prototype_ref"] for c in scene.get("carriers", {}).values()
+                           for b in c["bindings"]}
+        owners={mesh:labels.entities.get(name,name) for mesh,name in owners.items()}
     output.mkdir(parents=True, exist_ok=True)
     # 两个视角先在同一临时目录中生成，再将 PNG 和引用它们的场景信息写回。
     with TemporaryDirectory(dir=output) as tmp:
         stage = Path(tmp)
-        scene["views"] = render_views(stage, scene["instances"], geometry, binary, owners, scene["scene_id"])
-        if not task_path.is_file():
-            (stage / "tasks.json").write_text(json.dumps(tasks, ensure_ascii=False, indent=2)
-                                              + "\n", encoding="utf-8")
-        if vague_source.is_file() and not vague_path.is_file():
-            (stage / "tasks.vague.json").write_bytes(vague_source.read_bytes())
-        (stage / "scene.json").write_text(
-            json.dumps(scene, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        for view in scene["views"]:
-            (stage / view["image"]).replace(output / view["image"])
-        if (stage / "tasks.json").exists():
-            (stage / "tasks.json").replace(task_path)
-        if (stage / "tasks.vague.json").exists():
-            (stage / "tasks.vague.json").replace(vague_path)
-        (stage / "scene.json").replace(output / "scene.json")
+        scene["views"] = render_views(stage,scene["instances"],geometry,binary,owners,scene_id,
+                                      source_names=not typed,sample_entities=sample_entities)
+        names=[v["image"] for v in scene["views"]]
+        if labels:
+            for view in scene["views"]:
+                view["sha256"]=hashlib.sha256((stage/view["image"]).read_bytes()).hexdigest()
+            save(stage/MAP_FILE,labels.record)
+            names.append(MAP_FILE)
+        for name,rows in orders.items():
+            save(stage/name,rows)
+            names.append(name)
+        save(stage/"scene.json",scene)
+        names.append("scene.json")
+        originals={n:(output/n).read_bytes() if (output/n).exists() else None for n in names}
+        installed=[]
+        try:
+            for n in names:
+                (stage/n).replace(output/n)
+                installed.append(n)
+        except OSError:
+            for n in reversed(installed):
+                if originals[n] is None:
+                    (output/n).unlink(missing_ok=True)
+                else:
+                    (output/n).write_bytes(originals[n])
+            raise
     print(f"{scene['scene_id']}: {len(scene['instances'])} authored instances/templates, "
           f"{len(scene['slots'])} slots, {len(scene['views'])} views -> {output}")
 
@@ -211,6 +257,15 @@ def main(argv=None):
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     prepare(args.output or DATASET.parent / args.scene, SOURCE.parent / args.scene)
+
+
+def prepare_all(output):
+    """逐场发布，限制同时解码的大模型数量；两种订单共用每场的同一份编号。"""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs=[pool.submit(prepare,output/sid,SOURCE.parent/sid) for sid in (f"S{i:02}" for i in range(1,19))]
+        for job in jobs:
+            job.result()
 
 
 if __name__ == "__main__":

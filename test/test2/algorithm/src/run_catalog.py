@@ -10,7 +10,8 @@ from types import SimpleNamespace
 
 from dotenv import load_dotenv
 from artifact_io import save
-from project_paths import ALGORITHM, DATASET, RESULTS, SOURCE
+from project_paths import ALGORITHM, RESULTS, SOURCE
+from dataset_versions import historical_dataset
 from result_views import write_gallery
 from stage1.route_view import write_route
 from stage2.views import write_point_views
@@ -49,7 +50,7 @@ def order_devices(scene, task):
 
 def run_one(scene_id, stage, root):
     """为单个场景运行指定阶段，保存路线或点表。S01 的共享停位由专用求解器处理。"""
-    dataset = DATASET.parent / scene_id
+    dataset = historical_dataset(scene_id)
     task, = read_json(dataset / "tasks.json")
     model = os.environ["VLM_MODEL"]
     folder = root / scene_id

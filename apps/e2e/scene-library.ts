@@ -22,8 +22,12 @@ export async function importSceneFromLibrary(page: Page, sceneId: string) {
 
 export async function openProjectFolder(page: Page) {
   const project = page.getByRole("region", { name: "当前项目", exact: true });
+  await project.waitFor();
   const folder = project.locator(".project-folder-toggle");
-  if ((await folder.getAttribute("aria-expanded")) !== "true")
+  if (
+    (await folder.count()) &&
+    (await folder.getAttribute("aria-expanded")) !== "true"
+  )
     await folder.click();
   return project;
 }

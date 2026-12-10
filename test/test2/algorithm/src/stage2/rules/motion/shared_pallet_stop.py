@@ -12,7 +12,7 @@ from stage2.rules.transfer.sorting_grasp import slot_positions
 
 class SortingCell:
     """把订单分支与两台机械臂、载具槽位和分拣带面绑定，沿输送方向搜索所有槽位可以共用的一个停位。"""
-    def __init__(self, source, intent, task):
+    def __init__(self, source, intent, task, labels=None):
         bundle = read_json(source / ".generated/scene.bundle.json")
         manifest = read_json(source / "scene.json")
         for name, digest in bundle["source_hashes"].items():
@@ -23,8 +23,18 @@ class SortingCell:
         self.devices = {d["instance_id"]: d for d in bundle["devices"]}
         self.intent = intent
         carrier_id = manifest["initial"]["carrier_template"]
+        if labels:
+            # 几何、网格索引及契约均来自相同物体；求解和绘图使用订单中的实例编号。
+            self.devices = {
+                alias: {**self.devices[key], "instance_id": alias,
+                        "locations": {labels.ref(ref): loc for ref, loc in self.devices[key]["locations"].items()}}
+                for key, alias in labels.entities.items()
+            }
+            carrier_id = labels.entities[carrier_id]
         self.pallet = self.devices[carrier_id]
         self.slots = self.pallet["prefab"]["slots"]
+        if labels:
+            self.slots = [{**slot, "material_template": labels.entities[slot["material_template"]]} for slot in self.slots]
         self.origin = np.array(self.pallet["geometry"]["world_position"])
         self.support = intent["inbound"]["stop_on"]
         self.start = self.location(self.support + ".entry")

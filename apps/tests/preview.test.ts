@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { PreviewController } from "../src/runtime/PreviewController";
 import { ExecutorRegistry } from "../src/runtime/ExecutorRegistry";
 import { mockAdapter } from "../src/runtime/adapters/MockAdapter";
-import { createDemoProject } from "../src/domain/catalog";
+import { legacyWorkcell } from "./fixtures/projects";
 import type {
   AnimationAdapter,
   PreviewRequest,
@@ -19,7 +19,7 @@ function setup(
   adapter: AnimationAdapter = mockAdapter,
   mode: "mock" | "real" = "mock",
 ) {
-  const p = createDemoProject();
+  const p = legacyWorkcell();
   const def = p.definitions[0];
   if (mode === "real") {
     def.template = false;

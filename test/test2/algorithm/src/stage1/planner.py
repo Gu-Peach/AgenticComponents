@@ -1,6 +1,7 @@
-"""工作区规划入口。相同现场使用相同观测，订单只传原文，模型输出与归档身份分别处理。"""
+"""由自然语言订单和现场双图直接规划设备路径、主支线与挂点。"""
 import argparse
 import base64
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from artifact_io import fingerprint, save
+from entity_labels import dataset_labels
 from model_client import send_request
 from project_paths import ALGORITHM, DATASET
 from .carriers import payload_inventory, template_slots
@@ -16,7 +18,9 @@ from .route_schema import index_records, validate, validate_device_route
 
 
 TASK_FILES = {"deterministic": "tasks.json", "vague": "tasks.vague.json"}
-SKILL = ALGORITHM / "docs/skills/plan-work-areas/SKILL.md"
+CHAIN_METHOD = "transport-chains"
+SKILL = ALGORITHM / "docs/skills/plan-transport-chains/SKILL.md"
+WORK_AREA_SKILL = ALGORITHM / "docs/skills/plan-work-areas/SKILL.md"
 OPTIONS = {"stream": True, "temperature": 0, "enable_thinking": False, "max_tokens": 16384,
            "response_format": {"type":"json_object"}}
 OUTPUT_CUE = "请结合以上两张图与订单完成规划，按系统约定输出一个以 { 开头的 JSON 对象。将待核条件写入 unresolved。"
@@ -28,13 +32,13 @@ after 是同批前序段 ID 数组，无前序时为 []。不同物料的支路�
 只输出含 routes 和 unresolved 两个数组的 JSON 对象。unresolved 为字符串数组。"""
 
 
-def system_text(method="work-areas"):
+def system_text(method=CHAIN_METHOD):
     """读取实际发送的提示词，剥离技能文件的 YAML 文件头。"""
     if method == "route-only":
         return BASELINE
-    if method != "work-areas":
+    if method not in (CHAIN_METHOD, "work-areas"):
         raise ValueError(f"Unknown planning method {method!r}")
-    source = SKILL.read_text(encoding="utf-8-sig")
+    source = (SKILL if method == CHAIN_METHOD else WORK_AREA_SKILL).read_text(encoding="utf-8-sig")
     if source.startswith("---\n"):
         _, marker, source = source[4:].partition("\n---\n")
         if not marker:
@@ -45,9 +49,16 @@ def system_text(method="work-areas"):
 def project_scene(scene):
     """投影能力、初始占用与物理连接。源文件中其余字段留在调用之外。"""
     capacities, carriers = payload_inventory(scene, template_slots(scene))
+    marked_views = {}
+    for view in scene.get("views", []):
+        for item in view.get("visible", []):
+            if item.get("material_representative"):
+                marked_views.setdefault(item["instance_id"], []).append(view["view"])
     entities = {}
     for key, entity in scene["instances"].items():
-        row = {f: entity[f] for f in ("device_type", "asset_kind", "skill_ref")}
+        row = {f: entity[f] for f in ("device_type", "asset_kind", "skill_ref", "display_name") if f in entity}
+        if key in marked_views:
+            row["marked_views"] = marked_views[key]
         if key in capacities:
             row["capacity"] = capacities[key]
         entities[key] = row
@@ -68,7 +79,7 @@ def project_scene(scene):
     return {"entities": entities, "skills": skills, "carriers": carriers, "connections": connections}
 
 
-def make_request(dataset, instruction, model, *, method="work-areas", stream=True):
+def make_request(dataset, instruction, model, *, method=CHAIN_METHOD, stream=True):
     """直接接收自然语言。两图使用相同初态的实际字节，不读取任何任务标识或分组。"""
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("An order instruction is required")
@@ -82,6 +93,8 @@ def make_request(dataset, instruction, model, *, method="work-areas", stream=Tru
         png = (dataset / view["image"]).read_bytes()
         if not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError(f"Invalid PNG for {view['view']}")
+        if "id_namespace" in scene and sha256(png).hexdigest() != view.get("sha256"):
+            raise ValueError(f"视图与场景编号版本不一致 {view['image']}")
         content.extend([{"type": "text", "text": view["view"]}, {"type": "image_url", "image_url":
                         {"url": "data:image/png;base64," + base64.b64encode(png).decode("ascii")}}])
     content.append({"type":"text","text":OUTPUT_CUE})
@@ -92,6 +105,7 @@ def make_request(dataset, instruction, model, *, method="work-areas", stream=Tru
 def main(argv=None):
     """单场景调试。可直接传入现场指令，未给出时才由调用层选择数据集里的订单。"""
     from .validation import inspect_plan
+    from .transport import case_reference
     load_dotenv(ALGORITHM/".env", encoding="utf-8-sig")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DATASET)
@@ -99,7 +113,7 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--task")
     group.add_argument("--instruction")
-    parser.add_argument("--method", choices=("work-areas", "route-only"), default="work-areas")
+    parser.add_argument("--method", choices=(CHAIN_METHOD, "work-areas", "route-only"), default=CHAIN_METHOD)
     parser.add_argument("--model", default=os.getenv("VLM_MODEL"))
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--endpoint")
@@ -107,6 +121,7 @@ def main(argv=None):
     parser.add_argument("--no-stream", action="store_true")
     parser.add_argument("--request-out", type=Path)
     parser.add_argument("--plan-out", type=Path)
+    parser.add_argument("--expected", type=Path, help="仅用于首答完成后的逻辑链路对照")
     args = parser.parse_args(argv)
     instruction = args.instruction
     if instruction is None:
@@ -124,9 +139,17 @@ def main(argv=None):
         return
     endpoint = args.endpoint or os.getenv("VLM_ENDPOINT") or os.environ["VLM_BASE_URL"].rstrip("/") + "/chat/completions"
     answer = send_request(endpoint, payload, args.timeout)
-    result = inspect_plan(answer, scene, args.method)
+    expected=None
+    if args.method==CHAIN_METHOD and (args.expected or args.instruction is None):
+        references=read_json(args.expected or ALGORITHM/"experiments/transport-examples.json")
+        expected=case_reference(references,scene["scene_id"],args.variant,dataset_labels(args.dataset,scene))
+    result = inspect_plan(answer, scene, args.method, expected=expected)
     if result["errors"]:
         raise ValueError(result["errors"])
+    if args.method==CHAIN_METHOD and result["passed"] is None:
+        import sys
+        message="所查必经接续均出现，完整线路仍待对照。" if result["expected_check"] else "链路结构可读，尚无该订单的预期对照。"
+        print(message,file=sys.stderr)
     if args.plan_out:
         save(args.plan_out, answer)
     else:

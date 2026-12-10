@@ -3,10 +3,12 @@ import { withModelMount } from "@/domain/spatial/modelMount";
 import { runtimeController } from "@/services/RuntimeController";
 import { sceneRuntimeController } from "@/services/SceneRuntimeController";
 import type { CatalogEntry } from "@/contracts/catalog";
+import type { Vec3 } from "@/contracts/device";
 import {
   fetchPublicCatalog,
   fetchPublicDefinition,
   fetchPublicModel,
+  fetchSceneModelCatalog,
 } from "@/services/PublicModelCatalog";
 import { validateGlb } from "@/domain/validateGlb";
 import { instantiate } from "@/domain/catalog";
@@ -17,7 +19,7 @@ import {
   download,
 } from "@/services/BrowserProjectRepository";
 import { normalizeDeviceSpec } from "@/domain/normalizeDeviceSpec";
-import { parseProject } from "@/validation/contracts";
+import { restoreProject } from "@/domain/restoreProject";
 import { ZodError } from "zod";
 
 function requireSceneReleased() {
@@ -59,21 +61,10 @@ export async function newProject() {
   await preview.reset();
   requireSceneReleased();
   useWorkspace.getState().initialize();
-  useWorkspace.setState((s) => ({
-    project: {
-      ...s.project!,
-      id: crypto.randomUUID(),
-      name: "未命名项目",
-      instances: [],
-      plc: "",
-    },
-    selectedId: null,
-    selectedSceneDeviceId: null,
-    dirty: true,
-  }));
+  useWorkspace.setState({ dirty: true });
 }
 export async function importProject(file: File) {
-  const project = parseProject(JSON.parse(await file.text()));
+  const project = await restoreProject(JSON.parse(await file.text()));
   requireSceneReleased();
   if (
     useWorkspace.getState().dirty &&
@@ -224,17 +215,28 @@ let catalogGeneration = 0;
 export async function refreshPublicCatalog() {
   const generation = ++catalogGeneration;
   useWorkspace.setState({ catalogStatus: "loading", catalogError: "" });
-  try {
-    const entries = await fetchPublicCatalog();
-    if (generation === catalogGeneration)
-      useWorkspace.setState({ publicEntries: entries, catalogStatus: "ready" });
-  } catch (e) {
-    if (generation === catalogGeneration)
-      useWorkspace.setState({
-        catalogStatus: "error",
-        catalogError: e instanceof Error ? e.message : String(e),
-      });
-  }
+  const [models, packages] = await Promise.allSettled([
+    fetchSceneModelCatalog(),
+    fetchPublicCatalog(),
+  ]);
+  if (generation !== catalogGeneration) return;
+  const errors = [models, packages].flatMap((result) =>
+    result.status === "rejected"
+      ? [String(result.reason?.message ?? result.reason)]
+      : [],
+  );
+  useWorkspace.setState(({ publicEntries }) => ({
+    publicEntries: [
+      ...(models.status === "fulfilled"
+        ? models.value
+        : publicEntries.filter((e) => "templateUrl" in e)),
+      ...(packages.status === "fulfilled"
+        ? packages.value
+        : publicEntries.filter((e) => !("templateUrl" in e))),
+    ],
+    catalogStatus: errors.length ? "error" : "ready",
+    catalogError: errors.join(" · "),
+  }));
 }
 let selectionGeneration = 0;
 export async function selectPublicAsset(e: CatalogEntry) {
@@ -247,7 +249,7 @@ export async function selectPublicAsset(e: CatalogEntry) {
     }));
 }
 const inserting = new Set<string>();
-export async function addPublicAsset(e: CatalogEntry) {
+export async function addPublicAsset(e: CatalogEntry, position?: Vec3) {
   if (useWorkspace.getState().addingAsset) return;
   const selection = useWorkspace.getState();
   useWorkspace.setState({ addingAsset: e.specId });
@@ -278,6 +280,7 @@ export async function addPublicAsset(e: CatalogEntry) {
       asset: { ...def.asset, assetId: id },
     };
     const instance = instantiate(definition, initial.instances.length);
+    if (position) instance.transform.position = position;
     state.updateProject((p) => ({
       ...p,
       definitions: existing ? p.definitions : [...p.definitions, definition],

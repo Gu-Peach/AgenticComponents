@@ -1,18 +1,24 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { normalizeDeviceSpec } from "../src/domain/normalizeDeviceSpec";
-import { createDemoProject } from "../src/domain/catalog";
+import { createEmptyProject } from "../src/domain/catalog";
+import { projectWithConveyor } from "./fixtures/projects";
 import {
   parseProject,
   semanticIssues,
   validateParameters,
 } from "../src/validation/contracts";
 describe("contract boundaries", () => {
-  it("loads all eight parameter templates and validates a round-tripped project", () => {
-    const p = createDemoProject();
-    expect(p.definitions).toHaveLength(8);
-    for (const def of p.definitions)
-      expect(semanticIssues(def), def.name).toEqual([]);
+  it("creates independently identified empty workspaces and round-trips them", () => {
+    const p = createEmptyProject();
+    expect(p).toMatchObject({
+      name: "未命名项目",
+      definitions: [],
+      instances: [],
+      assets: [],
+      plc: "",
+    });
+    expect(createEmptyProject().id).not.toBe(p.id);
     expect(parseProject(JSON.parse(JSON.stringify(p)))).toEqual(p);
   });
   it.each(["conveyor_1", "robot_arm_1", "workpiece_1", "carrier_tray_1"])(
@@ -31,7 +37,7 @@ describe("contract boundaries", () => {
     expect(() =>
       normalizeDeviceSpec({ device_type: "robot_arm", params_schema: {} }),
     ).toThrow();
-    const p = createDemoProject();
+    const p = projectWithConveyor();
     p.instances[0].specRevision = "stale";
     expect(() => parseProject(p)).toThrow("版本");
   });
@@ -52,14 +58,14 @@ describe("contract boundaries", () => {
       ),
     ).not.toEqual([]);
     expect(
-      semanticIssues(createDemoProject().definitions[0], {
+      semanticIssues(projectWithConveyor().definitions[0], {
         capacity: 3,
         resume_threshold: 3,
       }),
     ).toContain("resume_threshold 必须小于 capacity");
   });
   it("rejects duplicate instance IDs and NaN transforms", () => {
-    const p = createDemoProject();
+    const p = projectWithConveyor();
     p.instances.push(p.instances[0]);
     expect(() => parseProject(p)).toThrow("重复");
     p.instances.pop();

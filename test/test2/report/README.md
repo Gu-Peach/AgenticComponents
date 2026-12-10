@@ -1,6 +1,10 @@
 # S01–S18 实验结果图
 
-[打开新版第一阶段工作区图册](../algorithm/results/stage1-work-areas-v3/index.html)。每个场景并排展示原始订单与目标订单，可打开完整规划、模型首答和校验反馈。[本轮实验解读](../algorithm/results/stage1-work-areas-v3/实验解读.md)
+[打开工艺路径与运输链图册](../algorithm/results/stage1-transport-chains-v1/index.html)。18 份原始订单分别展示主线、支线与副支线、绑定设备、需求和计划判定。
+
+[逐场链路复核总表](../algorithm/results/stage1-transport-chains-v1/逐场链路复核.md)列出每场判定、首答中的具体差异，以及发布工艺或场景说明中的对应行。
+
+[打开历史第一阶段工作区图册](../algorithm/results/stage1-work-areas-v3/index.html)。每个场景并排展示原始订单与目标订单，可打开完整规划、模型首答和校验反馈。[该版实验解读](../algorithm/results/stage1-work-areas-v3/实验解读.md)
 
 [打开双输入对照图册](index.html)，可切换场景、阶段和视角，点击图片打开原图。
 

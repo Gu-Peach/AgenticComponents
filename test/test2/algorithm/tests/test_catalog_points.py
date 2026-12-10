@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from stage2.catalog_points import geometry_catalog, resolve
 from stage1.prepare_scene import read_json
 from project_paths import DATASET, SOURCE
+from entity_labels import dataset_labels
 
 
 def catalog(scene_id):
@@ -20,18 +21,20 @@ class CatalogPointTests(unittest.TestCase):
     def test_midpoint_and_separation_of_two_oriented_grasps(self):
         """检查变换后的两抓点仍以指定交接位置为中点，并保持原间距。"""
         p, _, _ = catalog("S03")
-        a, b = (np.array(p[f"Bottle/grasping/{k}@R1.handoff"]["position_m"]) for k in ("head", "tail"))
-        np.testing.assert_allclose((a+b)/2, p["R1.handoff"]["position_m"])
+        ref = dataset_labels(DATASET.parent/"S03").ref
+        a, b = (np.array(p[ref(f"Bottle/grasping/{k}@R1.handoff")]["position_m"]) for k in ("head", "tail"))
+        np.testing.assert_allclose((a+b)/2, p[ref("R1.handoff")]["position_m"])
         np.testing.assert_allclose(np.linalg.norm(a-b), np.linalg.norm(
-            np.subtract(p["Bottle/grasping/head"]["position_m"], p["Bottle/grasping/tail"]["position_m"])))
+            np.subtract(p[ref("Bottle/grasping/head")]["position_m"], p[ref("Bottle/grasping/tail")]["position_m"])))
 
     def test_stop_changes_world_slots_without_moving_local_slots(self):
         """验证同一模板在不同工位的世界系槽位平移量等于停位差。"""
         points, groups, _ = catalog("S02")
+        ref = dataset_labels(DATASET.parent/"S02").ref
         for key in ("Pallet:lower", "Pallet:lower@C5.station1", "Pallet:lower@C5.station3"):
-            self.assertEqual(len(groups[key]), 12)
-        delta = np.subtract(points["C5.station3"]["position_m"], points["C5.station1"]["position_m"])
-        for first, last in zip(groups["Pallet:lower@C5.station1"], groups["Pallet:lower@C5.station3"]):
+            self.assertEqual(len(groups[ref(key)]), 12)
+        delta = np.subtract(points[ref("C5.station3")]["position_m"], points[ref("C5.station1")]["position_m"])
+        for first, last in zip(groups[ref("Pallet:lower@C5.station1")], groups[ref("Pallet:lower@C5.station3")]):
             np.testing.assert_allclose(np.subtract(points[last]["position_m"], points[first]["position_m"]), delta)
             self.assertEqual(points[points[first]["source"]]["frame"], "carrier_local_m")
 

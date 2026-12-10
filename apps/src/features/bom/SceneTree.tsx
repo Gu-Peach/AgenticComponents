@@ -13,6 +13,7 @@ import {
   FolderOpen,
 } from "lucide-react";
 import { useWorkspace } from "@/stores/workspace";
+import { projectDisplayName } from "@/domain/catalog";
 import { DeviceIcon } from "@/components/ui/DeviceIcon";
 import { removeSelected, reportError } from "@/commands/workspaceCommands";
 import {
@@ -80,7 +81,11 @@ export function SceneTree() {
   );
   const query = search.trim().toLowerCase();
   const open = query ? closedSearch !== query : projectOpen;
-  const deviceQuery = project?.name.toLowerCase().includes(query) ? "" : query;
+  const projectName = projectDisplayName(project?.name);
+  const deviceQuery = projectName.toLowerCase().includes(query) ? "" : query;
+  const devices = project?.instances.filter((i) =>
+    `${i.name} ${i.instanceId}`.toLowerCase().includes(deviceQuery),
+  );
   return (
     <aside className="panel bom" aria-label="资产与场景">
       <AssetPanel />
@@ -147,28 +152,32 @@ export function SceneTree() {
           />
         </div>
         <div className="sidebar-pane-body">
-          <section className="asset-tree-group" aria-label="当前项目">
-            <button
-              className="scene-folder-toggle project-folder-toggle"
-              aria-expanded={open}
-              onClick={() =>
-                query
-                  ? setClosedSearch(open ? query : "")
-                  : setProjectOpen(!open)
-              }
-            >
-              {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
-              {open ? <FolderOpen size={15} /> : <Folder size={15} />}
-              <span>{project?.name}</span>
-            </button>
-            <div className="asset-tree-branches" hidden={!open}>
-              {project?.instances
-                .filter((i) =>
-                  `${i.name} ${i.instanceId}`
-                    .toLowerCase()
-                    .includes(deviceQuery),
-                )
-                .map((i) => {
+          {project && devices && devices.length > 0 && (
+            <section className="asset-tree-group" aria-label="当前项目">
+              {projectName && (
+                <button
+                  className="scene-folder-toggle project-folder-toggle"
+                  aria-expanded={open}
+                  onClick={() =>
+                    query
+                      ? setClosedSearch(open ? query : "")
+                      : setProjectOpen(!open)
+                  }
+                >
+                  {open ? (
+                    <ChevronDown size={13} />
+                  ) : (
+                    <ChevronRight size={13} />
+                  )}
+                  {open ? <FolderOpen size={15} /> : <Folder size={15} />}
+                  <span>{projectName}</span>
+                </button>
+              )}
+              <div
+                className="asset-tree-branches"
+                hidden={!!projectName && !open}
+              >
+                {devices.map((i) => {
                   const def = project.definitions.find(
                     (d) => d.specId === i.specId,
                   );
@@ -214,11 +223,9 @@ export function SceneTree() {
                     </div>
                   );
                 })}
-              {project?.instances.length === 0 && (
-                <div className="empty-state">此场景暂无独立设备</div>
-              )}
-            </div>
-          </section>
+              </div>
+            </section>
+          )}
           {project?.scenePackages?.map((scene) => (
             <ProjectSceneFolder
               key={scene.id}

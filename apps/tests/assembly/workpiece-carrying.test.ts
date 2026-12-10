@@ -7,7 +7,7 @@ import {
 } from "../../src/devices/workpiece/behavior";
 import { normalizeDeviceSpec } from "../../src/domain/normalizeDeviceSpec";
 import { parseProject } from "../../src/validation/contracts";
-import { createDemoProject } from "../../src/domain/catalog";
+import { legacyWorkcell } from "../fixtures/projects";
 import { compileSceneRuntime } from "../../src/domain/runtime/compileSceneRuntime";
 import { sceneFixture } from "./fixtures";
 import type { PhysicsPort } from "../../src/contracts/physics";
@@ -29,7 +29,7 @@ describe("workpiece carrying profiles", () => {
       slots: [],
     });
     expect(normalized.source).toEqual(legacy);
-    const project = createDemoProject();
+    const project = legacyWorkcell();
     const old = project.definitions.find(
       (d) => d.specId === "template.workpiece_carrier",
     )!;

@@ -8,8 +8,9 @@ from unittest.mock import patch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from stage1.prepare_scene import DATASET, SOURCE, read_json
+from stage1.prepare_scene import SOURCE, read_json
 from project_paths import S01_ROUTE
+from dataset_versions import historical_dataset
 from stage2.rules.motion.arm_workspace import SampledArm
 from stage2.rules.motion.shared_pallet_stop import SortingCell
 from stage2.intent import check_intent
@@ -19,8 +20,9 @@ class SortingPointTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.route = read_json(S01_ROUTE)
-        cls.task = read_json(DATASET/"tasks.json")[0]
-        cls.scene = read_json(DATASET/"scene.json")
+        original = historical_dataset("S01")
+        cls.task = read_json(original/"tasks.json")[0]
+        cls.scene = read_json(original/"scene.json")
         loaded, gray, brown, empty = cls.route["routes"]
         cls.intent = {
             "inbound": {"route":loaded["id"], "origin":"F1.work", "entry":"C1.entry",

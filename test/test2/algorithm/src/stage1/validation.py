@@ -2,7 +2,7 @@
 from graphlib import TopologicalSorter
 import re
 
-from .planner import project_scene
+from .planner import CHAIN_METHOD, project_scene
 from .route_schema import index_records, validate_device_route
 
 
@@ -11,8 +11,11 @@ def route_projection(answer):
     return {key: answer[key] for key in ("routes", "unresolved")}
 
 
-def inspect_plan(answer, scene, method="work-areas", *, revision=3):
+def inspect_plan(answer, scene, method=CHAIN_METHOD, *, revision=3, expected=None):
     """结构、证据和路线投影分别核对。视觉候选和未解前提可随合法计划一起归档。"""
+    if method == CHAIN_METHOD:
+        from .transport import inspect_transport
+        return inspect_transport(answer,scene,expected)
     errors, observations = [], []
     result = {"route_valid": False, "errors": errors, "evidence": observations}
     if not isinstance(answer, dict):
@@ -105,7 +108,8 @@ def inspect_plan(answer, scene, method="work-areas", *, revision=3):
                     raise ValueError("device_skills 应为实例到能力数组的映射")
                 members[key] = (members[key] | set(choices)) if revision>=3 else set(choices)
                 for d, picked in choices.items():
-                    published = projection["skills"][devices[d]["skill_ref"]]["capabilities"]
+                    ref = devices[d].get("skill_ref")
+                    published = projection["skills"][ref]["capabilities"] if ref else []
                     refs(d, picked, published, empty=not published)
                 for group in node.get("parallel",[]):
                     refs("parallel",group,segments)

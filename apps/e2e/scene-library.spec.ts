@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { openAssetFolder } from "./asset-library";
+import { openProjectFolder } from "./scene-library";
+import { typeLabels, type DeviceType } from "../src/contracts/device";
 
 test("keeps the asset and scene trees in separate panes and exposes the categorized catalog", async ({
   page,
@@ -14,47 +16,103 @@ test("keeps the asset and scene trees in separate panes and exposes the categori
     lower = await scenes.boundingBox();
   if (!upper || !lower) throw new Error("左侧面板未显示");
   expect(upper.y + upper.height).toBeLessThanOrEqual(lower.y + 1);
-  for (const category of [
-    "全部资产",
-    "传送带",
-    "升降台",
-    "直线滑轨",
-    "出料口",
-    "机械臂",
-    "旋转台",
-    "仓储柜",
-    "加工机床",
-    "搬运人员",
-    "物料",
-  ]) {
-    await expect(
-      assets.getByRole("button", { name: category, exact: true }),
-    ).toHaveAttribute("aria-expanded", "false");
+  const catalog: { entries: { deviceType: DeviceType }[] } = JSON.parse(
+    await readFile("public/modles/scene-models.json", "utf8"),
+  );
+  const counts = new Map([["全部资产", catalog.entries.length]]);
+  for (const entry of catalog.entries) {
+    const label = typeLabels[entry.deviceType];
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  for (const [label, count] of counts) {
+    const folder = assets.getByRole("button", { name: label, exact: true });
+    await expect(folder).toHaveAttribute("aria-expanded", "false");
+    await expect(folder.locator(".folder-count")).toHaveText(String(count));
   }
 
   const cargo = await openAssetFolder(page, "物料");
-  await expect(
-    cargo.getByRole("button", { name: "物料", exact: true }),
-  ).toBeVisible();
-  await expect(
-    cargo.getByRole("button", { name: "物料托盘", exact: true }),
-  ).toBeVisible();
-  await expect(
-    cargo.getByRole("button", { name: /Engine block/ }),
-  ).toBeVisible();
+  const bottle = cargo.getByRole("button", {
+    name: "带瓶盖的套标瓶",
+    exact: true,
+  });
+  await expect(bottle).toBeVisible();
   const search = assets.getByRole("textbox", { name: "搜索资产目录" });
   await search.fill("UR10");
+  await expect(
+    assets.getByRole("button", { name: /UR10 六轴机械臂及底座/ }),
+  ).toBeVisible();
   await expect(assets.getByRole("button", { name: /robot_UR10/ })).toHaveCount(
     1,
   );
   await expect(cargo).toBeHidden();
   await expect(scenes.getByRole("button", { name: /^S06：/ })).toBeVisible();
   await search.clear();
-  await cargo.getByRole("button", { name: "物料托盘", exact: true }).dblclick();
-  await expect(page.getByLabel("设备名称")).toHaveValue(/物料托盘 09/);
+  await bottle.dblclick();
+  await expect(page.getByLabel("设备名称")).toHaveValue("带瓶盖的套标瓶 01");
   await expect(
-    scenes.getByRole("button", { name: "物料托盘 09", exact: true }),
+    scenes.getByRole("button", { name: "带瓶盖的套标瓶 01", exact: true }),
   ).toBeVisible();
+});
+
+test("drags a catalog GLB onto the floor and restores the model after saving", async ({
+  page,
+}) => {
+  const models: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/modles/") && path.endsWith(".glb")) models.push(path);
+  });
+  await page.goto("/");
+  const assets = page.getByRole("region", { name: "资产库", exact: true });
+  const search = assets.getByRole("textbox", { name: "搜索资产目录" });
+  await search.fill("S03.C1");
+  await expect(
+    assets.getByRole("button", { name: /平带输送机/ }),
+  ).toBeVisible();
+  await search.fill("kuka-kmp-200");
+  const name = "KMP 200 移动运输平台";
+  const row = assets.getByRole("button", { name, exact: true });
+  await row.click();
+  await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  expect(models).toEqual([]);
+  const canvas = page.locator("canvas");
+  await expect(page.locator("[data-scene-ready]")).toHaveAttribute(
+    "data-scene-ready",
+    "true",
+  );
+  const rect = (await canvas.boundingBox())!;
+  await row.dragTo(canvas, {
+    targetPosition: { x: rect.width * 0.55, y: rect.height * 0.62 },
+  });
+  await expect(page.getByLabel("设备名称")).toHaveValue(name + " 01");
+  await page.getByText("模型节点与类型结构", { exact: true }).click();
+  await expect(page.locator(".node-list")).toContainText("kuka-kmp-200");
+  expect(models).toEqual(["/modles/agv/kuka-kmp-200.glb"]);
+  await search.clear();
+  await openAssetFolder(page, "AGV 运输车");
+  await page.screenshot({ path: "test-results/asset-library-models.png" });
+  const position = await Promise.all(
+    ["X", "Y", "Z"].map((axis) =>
+      page
+        .getByLabel("position-" + axis, { exact: true })
+        .inputValue()
+        .then(Number),
+    ),
+  );
+  expect(position[1]).toBe(0);
+  expect(position).not.toEqual([-3, 0, -2]); // Default button placement of the first instance.
+  await page.getByText("文件", { exact: true }).click();
+  await page.getByRole("button", { name: /保存到浏览器/ }).click();
+  await expect(page.locator(".statusbar")).toContainText("本地项目");
+  await page.reload();
+  await (
+    await openProjectFolder(page)
+  )
+    .getByRole("button", { name: name + " 01", exact: true })
+    .click();
+  await page.getByText("模型节点与类型结构", { exact: true }).click();
+  await expect(page.locator(".node-list")).toContainText("kuka-kmp-200");
+  expect(models).toHaveLength(1);
 });
 
 test("browses and searches scene folders in the asset tree before importing a scene", async ({

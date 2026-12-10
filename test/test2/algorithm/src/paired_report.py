@@ -11,7 +11,8 @@ from PIL import Image
 from stage2.catalog_points import SYSTEM as POINT_SYSTEM, make_experiment, plan_points, resolve
 from paired_experiment import MODEL_OPTIONS, OUTPUT, SCENES, compact_request, sha
 from artifact_io import fingerprint, save
-from project_paths import ALGORITHM, DATASET, SOURCE
+from dataset_versions import historical_dataset
+from project_paths import ALGORITHM, SOURCE
 from stage1.prepare_scene import read_json
 from paired_views import LABELS
 from stage2.main_route_views import check_flows
@@ -38,9 +39,9 @@ def verify_rejection(check, raw, state):
         raise ValueError("Recorded rejection cannot be reproduced")
 
 
-def check_call(stage, payload, ds, status):
+def check_call(stage, payload, ds, status, image_scheme):
     """重建归档格式的请求，核对尝试记录、原文哈希及传输重试条件，返回已保存的回答。"""
-    require(read_json(stage/"request.json") == compact_request({**payload, **MODEL_OPTIONS},ds,stage),
+    require(read_json(stage/"request.json") == compact_request({**payload, **MODEL_OPTIONS},ds,stage,image_scheme=image_scheme),
             f"{stage}: stored prompt differs from the reconstructed input")
     content = None
     for i in range(1,status["attempts"]+1):
@@ -57,7 +58,8 @@ def check_call(stage, payload, ds, status):
 
 def audit(root, sid, variant, frozen):
     """核对单组订单的身份、阶段依赖、原始回答、点表和回放来源，再统计参考订单的具名点覆盖。"""
-    ds, source = DATASET.parent/sid, SOURCE.parent/sid
+    ds, source = historical_dataset(sid), SOURCE.parent/sid
+    image_scheme = frozen.get("source_input_scheme", "historical")
     folder = root/sid/variant
     task, = read_json(ds/TASK_FILES[variant])
     require(read_json(folder/"input.json")==task, "Archived order mismatch")
@@ -66,7 +68,7 @@ def audit(root, sid, variant, frozen):
         require((state["scene_id"],state["variant"],state["task_id"],state["stage"],state["model"]) ==
                 (sid,variant,task["task_id"],name,frozen["model"]), f"{folder}: mismatched run identity")
     scene, req = make_request(ds,task["task_id"],frozen["model"],variant=variant)
-    raw = check_call(folder/"stage1",req,ds,s1)
+    raw = check_call(folder/"stage1",req,ds,s1,image_scheme)
     plan = None
     route_file = folder/"stage1"/f"{sid}-route.json"
     if s1["status"]=="produced":
@@ -94,7 +96,7 @@ def audit(root, sid, variant, frozen):
                        {"role":"user","content":json.dumps(observation,ensure_ascii=False)}]}
             def check_points(obj):
                 resolve(plan,catalog,groups,obj)
-        raw = check_call(stage,request,ds,s2)
+        raw = check_call(stage,request,ds,s2,image_scheme)
         if s2["status"]=="failed" and s2["phase"]=="validation":
             verify_rejection(check_points,raw,s2)
         if (stage/"intent.json").is_file():
@@ -218,9 +220,13 @@ def case_page(root,row):
 def audit_archive(root):
     """只读核验源码快照、各场景输入和全部实验组，返回协议、源码差异和逐组核验记录。"""
     frozen=read_json(root/"protocol.json")
+    if frozen.get("schema_version","").startswith("transport-chain-experiment/"):
+        from stage1.chain_assessment import verify
+        protocol,rows=verify(root)
+        return protocol, [], rows
     if frozen.get("schema_version","").startswith("work-area-experiment/"):
-        from work_area_report import audit
-        protocol, rows = audit(root)
+        from work_area_report import audit as audit_work_areas
+        protocol, rows = audit_work_areas(root)
         return protocol, [], rows
     changed=[]
     # 归档沿用实验当时的模块路径，和当前源码比较时要先处理目录迁移。
@@ -237,7 +243,7 @@ def audit_archive(root):
     rows=[]
     for sid in SCENES:
         for name,h in frozen["inputs"][sid].items():
-            f=SOURCE.parent/sid/".generated/scene.bundle.json" if name=="scene.bundle.json" else DATASET.parent/sid/name
+            f=SOURCE.parent/sid/".generated/scene.bundle.json" if name=="scene.bundle.json" else historical_dataset(sid)/name
             require(sha(f)==h,f"Frozen input changed: {f}")
         for variant in TASK_FILES:
             row=audit(root,sid,variant,frozen)

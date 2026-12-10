@@ -93,7 +93,13 @@ def payload_inventory(scene, slots):
                 raise ValueError(f"Conflicting observed binding {item['location']}")
             occupied.add(key)
             materials.add(item["material"])
-            bindings.append({k: item[k] for k in ("location", "material", "prototype_ref", "category")})
+            binding = {k: item[k] for k in ("location", "material", "prototype_ref", "category")}
+            template_name = scene["instances"][item["prototype_ref"]].get("display_name")
+            if template_name:
+                if "material_name" in item and item["material_name"] != template_name:
+                    raise ValueError(f"装载物料的名称与模板不符 {item['material']}")
+                binding["material_name"] = template_name
+            bindings.append(binding)
         state = carrier["load_state"]
         if (state not in ("loaded", "empty", "unknown") or bool(bindings) != (state == "loaded")
                 or scene["instances"][proto]["skill_ref"] != carrier["skill_ref"]):

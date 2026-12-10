@@ -3,11 +3,13 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
-def warehouse_targets(scene, bundle, plan, bindings, points):
+def warehouse_targets(scene, bundle, plan, bindings, points, labels=None):
     """仅处理当前路线中成对出现的挂载轨道与升降台，按其允许接驳的位置生成轴目标和行程检查结果。"""
     if bundle.get("runtime_profile") != "warehouse.virtual-linear@1":
         return []
     devices = {d["instance_id"]: d for d in bundle["devices"]}
+    if labels:
+        devices = {alias: devices[source] for source, alias in labels.entities.items()}
     routes = {s["id"]: s["devices"] for s in plan["routes"]}
     targets = []
     for link in scene["connections"]:
@@ -21,15 +23,15 @@ def warehouse_targets(scene, bundle, plan, bindings, points):
         axis /= np.linalg.norm(axis)
         platform = lift_sim["platform_geometry"]
         anchor = platform["world_position"] + Rotation.from_quat(platform["world_rotation"]).apply(lift_sim["anchor_local_m"])
-        docks = {key for transfer in devices[lift]["transfer_routes"] for side in ("sources", "targets")
-                 for key in transfer[side] if points[key]["owner"] != lift}
+        docks = {labels.ref(key) if labels else key for transfer in devices[lift]["transfer_routes"]
+                 for side in ("sources", "targets") for key in transfer[side]}
         for seg in bindings:
             if not {rail, lift}.issubset(routes[seg["route"]]):
                 continue
             names = dict.fromkeys(k for use in seg["uses"] for k in use["point_ids"])
             for key in names:
                 point = points[key]
-                if key not in docks:
+                if key not in docks or point["owner"] == lift:
                     continue
                 delta = np.asarray(point["position_m"]) - anchor
                 s = float(delta @ axis)

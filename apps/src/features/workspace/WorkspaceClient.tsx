@@ -33,6 +33,8 @@ import { Inspector } from "@/features/inspector/Inspector";
 import { PlcPanel } from "@/features/plc/PlcPanel";
 import { TerminalPanel } from "@/features/terminal/TerminalPanel";
 import { useWorkspace } from "@/stores/workspace";
+import { projectDisplayName } from "@/domain/catalog";
+import { useActiveScene } from "@/hooks/useActiveScene";
 import { usePreview } from "@/hooks/usePreview";
 import { preview } from "@/runtime/services";
 import { startPreviewClock } from "@/runtime/PreviewClock";
@@ -60,11 +62,10 @@ function SceneRuntimeLabel() {
       scenes?.map((s) => sceneRuntimeController.snapshot(s.id)).find(Boolean),
     () => undefined,
   );
+  if (!runtime) return null;
   return (
-    <span className="mock-watermark">
-      {runtime
-        ? `场景仿真 ${runtime.status} · tick ${runtime.tick} · 其他资产未参与`
-        : "示意资产 · 非物理仿真"}
+    <span className="scene-runtime-status">
+      场景仿真 {runtime.status} · tick {runtime.tick} · 其他资产未参与
     </span>
   );
 }
@@ -143,6 +144,9 @@ function Splitter({
 export default function WorkspaceClient() {
   const { project, selectedId, dock, dockOpen, dirty, notice, logs } =
     useWorkspace();
+  const activeScene = useActiveScene();
+  const viewportTitle =
+    projectDisplayName(project?.name) || activeScene?.bundle.name;
   const state = usePreview();
   const runtime = useSyncExternalStore(
     runtimeController.subscribe,
@@ -169,7 +173,7 @@ export default function WorkspaceClient() {
             .log(
               p
                 ? "已恢复浏览器保存的项目"
-                : "工作台就绪。示例设备使用占位模型；真实动画接口待接入。",
+                : "空白项目已就绪，可从资产库添加设备或导入场景。",
             );
           setReady(true);
         }
@@ -314,13 +318,14 @@ export default function WorkspaceClient() {
               )}
             </button>
           </div>
-          <div className="viewport-title">
-            <span className="eyebrow">SCENE / 01</span>
-            <span>{project?.name}</span>
-            <small>
-              建模工作区 <i /> Y ↑ · m
-            </small>
-          </div>
+          {viewportTitle && (
+            <div className="viewport-title">
+              <span>{viewportTitle}</span>
+              <small>
+                建模工作区 <i /> Y ↑ · m
+              </small>
+            </div>
+          )}
           <div className="viewport-footer">
             <span>
               <span className="led green" />

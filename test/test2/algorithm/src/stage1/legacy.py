@@ -65,7 +65,7 @@ def make_request(dataset, task_id, model, *, stream=True, variant="deterministic
                    if k in scene}
     route_scene["instances"] = {
         name: {k: instance[k] for k in ("instance_id", "device_type", "node_name", "binding_name",
-                                        "asset_kind", "skill_ref", "access") if k in instance}
+                                        "asset_kind", "skill_ref", "access", "display_name") if k in instance}
         for name, instance in scene["instances"].items()
     }
     route_scene["skills"] = {

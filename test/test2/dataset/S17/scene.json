@@ -3,33 +3,25 @@
   "model_sha256": "04fe2b90e6761176bf91216bd0fa38b0c2fce78d2bf527b987846b14840fcc13",
   "description": "S17 初态模型，双视角标签对应同一组实例。",
   "instances": {
-    "Feed": {
-      "instance_id": "Feed",
-      "device_type": "conveyor",
-      "node_name": "Conveyor_#9_003n",
-      "binding_name": "Conveyor_#9_003n",
+    "A1": {
+      "instance_id": "A1",
+      "device_type": "agv",
       "asset_kind": "device",
       "locations": [
-        "Feed.entry"
+        "A1.unload"
       ],
-      "skill_ref": "standard.conveyor"
+      "skill_ref": "standard.agv"
     },
     "C1": {
       "instance_id": "C1",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#4_00An",
-      "binding_name": "Conveyor_#4_00An",
       "asset_kind": "device",
-      "locations": [
-        "C1.pick"
-      ],
+      "locations": [],
       "skill_ref": "standard.conveyor"
     },
     "C2": {
       "instance_id": "C2",
       "device_type": "conveyor",
-      "node_name": "Conveyor_013n",
-      "binding_name": "Conveyor_013n",
       "asset_kind": "device",
       "locations": [
         "C2.drop",
@@ -37,208 +29,174 @@
       ],
       "skill_ref": "standard.conveyor"
     },
-    "WasteEnd": {
-      "instance_id": "WasteEnd",
-      "device_type": "conveyor",
-      "node_name": "Conveyor_#8_009n",
-      "binding_name": "Conveyor_#8_009n",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.conveyor"
-    },
     "C3": {
       "instance_id": "C3",
       "device_type": "conveyor",
-      "node_name": "Link_2_01Jn",
-      "binding_name": "Link_2_01Jn",
       "asset_kind": "device",
       "locations": [
-        "C3.sort",
-        "C3.cut"
+        "C3.entry"
       ],
       "skill_ref": "standard.conveyor"
     },
     "C4": {
       "instance_id": "C4",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#2_016n",
-      "binding_name": "Conveyor_#2_016n",
+      "asset_kind": "device",
+      "locations": [],
+      "skill_ref": "standard.conveyor"
+    },
+    "C5": {
+      "instance_id": "C5",
+      "device_type": "conveyor",
       "asset_kind": "device",
       "locations": [
-        "C4.drop",
-        "C4.exit"
+        "C5.drop",
+        "C5.exit"
       ],
       "skill_ref": "standard.conveyor"
     },
-    "OutputMid": {
-      "instance_id": "OutputMid",
+    "C6": {
+      "instance_id": "C6",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#3_00Dn",
-      "binding_name": "Conveyor_#3_00Dn",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.conveyor"
-    },
-    "OutputEnd": {
-      "instance_id": "OutputEnd",
-      "device_type": "conveyor",
-      "node_name": "Conveyor_#5_00Cn",
-      "binding_name": "Conveyor_#5_00Cn",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.conveyor"
-    },
-    "Rail": {
-      "instance_id": "Rail",
-      "device_type": "linear_rail",
-      "node_name": "SpeedFeeder_60-T2_3A_00Mn",
-      "binding_name": "SpeedFeeder_60-T2_3A_00Mn",
       "asset_kind": "device",
       "locations": [
-        "Rail.feed",
-        "Rail.table",
-        "Rail.waste"
+        "C6.pick"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "C7": {
+      "instance_id": "C7",
+      "device_type": "conveyor",
+      "asset_kind": "device",
+      "locations": [],
+      "skill_ref": "standard.conveyor"
+    },
+    "C8": {
+      "instance_id": "C8",
+      "device_type": "conveyor",
+      "asset_kind": "device",
+      "locations": [
+        "C8.sort",
+        "C8.cut"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "G1": {
+      "instance_id": "G1",
+      "device_type": "linear_rail",
+      "asset_kind": "device",
+      "locations": [],
+      "skill_ref": "standard.linear_rail"
+    },
+    "G2": {
+      "instance_id": "G2",
+      "device_type": "linear_rail",
+      "asset_kind": "device",
+      "locations": [],
+      "skill_ref": "standard.linear_rail"
+    },
+    "G3": {
+      "instance_id": "G3",
+      "device_type": "linear_rail",
+      "asset_kind": "device",
+      "locations": [
+        "G3.feed",
+        "G3.table",
+        "G3.waste"
       ],
       "skill_ref": "standard.linear_rail"
     },
-    "Lift": {
-      "instance_id": "Lift",
+    "K1": {
+      "instance_id": "K1",
+      "device_type": "storage_rack",
+      "asset_kind": "device",
+      "locations": [
+        "K1.load",
+        "K1.pickup"
+      ],
+      "skill_ref": "standard.storage_rack"
+    },
+    "K2": {
+      "instance_id": "K2",
+      "device_type": "storage_rack",
+      "asset_kind": "device",
+      "locations": [
+        "K2.load",
+        "K2.pickup"
+      ],
+      "skill_ref": "standard.storage_rack"
+    },
+    "K3": {
+      "instance_id": "K3",
+      "device_type": "storage_rack",
+      "asset_kind": "device",
+      "locations": [
+        "K3.load",
+        "K3.pickup"
+      ],
+      "skill_ref": "standard.storage_rack"
+    },
+    "L1": {
+      "instance_id": "L1",
       "device_type": "lift_table",
-      "node_name": "LinkZ_00Yn",
-      "binding_name": "LinkZ_00Yn",
       "asset_kind": "device",
       "locations": [],
       "skill_ref": "standard.lift_table"
     },
-    "CutRail": {
-      "instance_id": "CutRail",
-      "device_type": "linear_rail",
-      "node_name": "Link_5_01Ln",
-      "binding_name": "Link_5_01Ln",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.linear_rail"
-    },
-    "Cross": {
-      "instance_id": "Cross",
-      "device_type": "linear_rail",
-      "node_name": "Link_4_01Mn",
-      "binding_name": "Link_4_01Mn",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.linear_rail"
-    },
-    "Head": {
-      "instance_id": "Head",
+    "L2": {
+      "instance_id": "L2",
       "device_type": "lift_table",
-      "node_name": "Link_6_01Nn",
-      "binding_name": "Link_6_01Nn",
       "asset_kind": "device",
       "locations": [],
       "skill_ref": "standard.lift_table"
     },
-    "Laser": {
-      "instance_id": "Laser",
+    "M1": {
+      "instance_id": "M1",
       "device_type": "machine_tool",
-      "node_name": "Fiber_laser_cutting_machine_01Hn",
-      "binding_name": "Fiber_laser_cutting_machine_01Hn",
       "asset_kind": "device",
       "locations": [],
       "skill_ref": "standard.machine_tool"
     },
-    "Sheet": {
-      "instance_id": "Sheet",
-      "device_type": "workpiece",
-      "node_name": "BigPart1_004n",
-      "binding_name": "BigPart1_004n",
-      "asset_kind": "material_prefab",
-      "locations": [],
-      "skill_ref": "standard.workpiece"
-    },
-    "A": {
-      "instance_id": "A",
-      "device_type": "workpiece",
-      "node_name": "SmallPart1_#2_006n",
-      "binding_name": "SmallPart1_#2_006n",
-      "asset_kind": "material_prefab",
-      "locations": [],
-      "skill_ref": "standard.workpiece"
-    },
-    "B": {
-      "instance_id": "B",
-      "device_type": "workpiece",
-      "node_name": "SmallPart2_#2_007n",
-      "binding_name": "SmallPart2_#2_007n",
-      "asset_kind": "material_prefab",
-      "locations": [],
-      "skill_ref": "standard.workpiece"
-    },
-    "C": {
-      "instance_id": "C",
-      "device_type": "workpiece",
-      "node_name": "SmallPart3_#2_005n",
-      "binding_name": "SmallPart3_#2_005n",
-      "asset_kind": "material_prefab",
-      "locations": [],
-      "skill_ref": "standard.workpiece"
-    },
     "R1": {
       "instance_id": "R1",
       "device_type": "robot_arm",
-      "node_name": "IRB_4600-40255_00sn",
-      "binding_name": "IRB_4600-40255_00sn",
       "asset_kind": "device",
       "locations": [
         "R1.home"
       ],
       "skill_ref": "standard.robot_arm"
     },
-    "BinA": {
-      "instance_id": "BinA",
-      "device_type": "storage_rack",
-      "node_name": "Box_#3_01Cn",
-      "binding_name": "Box_#3_01Cn",
-      "asset_kind": "device",
-      "locations": [
-        "BinA.load",
-        "BinA.pickup"
-      ],
-      "skill_ref": "standard.storage_rack"
+    "W1": {
+      "instance_id": "W1",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "激光切件 A"
     },
-    "BinB": {
-      "instance_id": "BinB",
-      "device_type": "storage_rack",
-      "node_name": "Box_01An",
-      "binding_name": "Box_01An",
-      "asset_kind": "device",
-      "locations": [
-        "BinB.load",
-        "BinB.pickup"
-      ],
-      "skill_ref": "standard.storage_rack"
+    "W2": {
+      "instance_id": "W2",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "激光切件 B"
     },
-    "BinC": {
-      "instance_id": "BinC",
-      "device_type": "storage_rack",
-      "node_name": "Box_#3_01En",
-      "binding_name": "Box_#3_01En",
-      "asset_kind": "device",
-      "locations": [
-        "BinC.load",
-        "BinC.pickup"
-      ],
-      "skill_ref": "standard.storage_rack"
+    "W3": {
+      "instance_id": "W3",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "切割板料"
     },
-    "AGV": {
-      "instance_id": "AGV",
-      "device_type": "agv",
-      "node_name": "KMP_200_02tn",
-      "binding_name": "KMP_200_02tn",
-      "asset_kind": "device",
-      "locations": [
-        "AGV.unload"
-      ],
-      "skill_ref": "standard.agv"
+    "W4": {
+      "instance_id": "W4",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "激光切件 C"
     }
   },
   "skills": {
@@ -645,28 +603,32 @@
   ],
   "connections": [],
   "drive_groups": {
-    "infeed": {
+    "D1": {
       "members": [
-        "Feed",
-        "C1"
+        "C3",
+        "C6"
       ],
       "mode": "coupled_motion"
     },
-    "waste": {
+    "D2": {
       "members": [
         "C2",
-        "WasteEnd"
+        "C4"
       ],
       "mode": "coupled_motion"
     },
-    "outfeed": {
+    "D3": {
       "members": [
-        "C4",
-        "OutputMid",
-        "OutputEnd"
+        "C5",
+        "C1",
+        "C7"
       ],
       "mode": "coupled_motion"
     }
+  },
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "2458ae36cb495c2af1d78f241f44e10b9960f9a63b96808e760ed464d8300123"
   },
   "views": [
     {
@@ -681,20 +643,20 @@
       ],
       "visible": [
         {
-          "instance_id": "Feed",
+          "instance_id": "A1",
           "anchor_px": [
-            345,
-            504
+            539,
+            116
           ],
-          "visible_pixels": 5728
+          "visible_pixels": 942
         },
         {
           "instance_id": "C1",
           "anchor_px": [
-            607,
-            504
+            376,
+            323
           ],
-          "visible_pixels": 13480
+          "visible_pixels": 3592
         },
         {
           "instance_id": "C2",
@@ -705,7 +667,15 @@
           "visible_pixels": 12107
         },
         {
-          "instance_id": "WasteEnd",
+          "instance_id": "C3",
+          "anchor_px": [
+            345,
+            504
+          ],
+          "visible_pixels": 5728
+        },
+        {
+          "instance_id": "C4",
           "anchor_px": [
             392,
             413
@@ -713,15 +683,7 @@
           "visible_pixels": 11752
         },
         {
-          "instance_id": "C3",
-          "anchor_px": [
-            682,
-            308
-          ],
-          "visible_pixels": 1068
-        },
-        {
-          "instance_id": "C4",
+          "instance_id": "C5",
           "anchor_px": [
             467,
             323
@@ -729,15 +691,15 @@
           "visible_pixels": 2222
         },
         {
-          "instance_id": "OutputMid",
+          "instance_id": "C6",
           "anchor_px": [
-            376,
-            323
+            607,
+            504
           ],
-          "visible_pixels": 3592
+          "visible_pixels": 13480
         },
         {
-          "instance_id": "OutputEnd",
+          "instance_id": "C7",
           "anchor_px": [
             264,
             323
@@ -745,31 +707,15 @@
           "visible_pixels": 3592
         },
         {
-          "instance_id": "Rail",
+          "instance_id": "C8",
           "anchor_px": [
-            599,
-            423
+            682,
+            308
           ],
-          "visible_pixels": 6157
+          "visible_pixels": 1068
         },
         {
-          "instance_id": "Lift",
-          "anchor_px": [
-            617,
-            417
-          ],
-          "visible_pixels": 1164
-        },
-        {
-          "instance_id": "CutRail",
-          "anchor_px": [
-            731,
-            318
-          ],
-          "visible_pixels": 967
-        },
-        {
-          "instance_id": "Cross",
+          "instance_id": "G1",
           "anchor_px": [
             733,
             273
@@ -777,7 +723,55 @@
           "visible_pixels": 236
         },
         {
-          "instance_id": "Head",
+          "instance_id": "G2",
+          "anchor_px": [
+            731,
+            318
+          ],
+          "visible_pixels": 967
+        },
+        {
+          "instance_id": "G3",
+          "anchor_px": [
+            599,
+            423
+          ],
+          "visible_pixels": 6157
+        },
+        {
+          "instance_id": "K1",
+          "anchor_px": [
+            622,
+            175
+          ],
+          "visible_pixels": 700
+        },
+        {
+          "instance_id": "K2",
+          "anchor_px": [
+            649,
+            175
+          ],
+          "visible_pixels": 500
+        },
+        {
+          "instance_id": "K3",
+          "anchor_px": [
+            676,
+            175
+          ],
+          "visible_pixels": 532
+        },
+        {
+          "instance_id": "L1",
+          "anchor_px": [
+            617,
+            417
+          ],
+          "visible_pixels": 1164
+        },
+        {
+          "instance_id": "L2",
           "anchor_px": [
             742,
             275
@@ -785,7 +779,7 @@
           "visible_pixels": 7
         },
         {
-          "instance_id": "Laser",
+          "instance_id": "M1",
           "anchor_px": [
             782,
             307
@@ -801,38 +795,43 @@
           "visible_pixels": 658
         },
         {
-          "instance_id": "BinA",
+          "instance_id": "W1",
           "anchor_px": [
-            649,
-            175
+            374,
+            511
           ],
-          "visible_pixels": 500
+          "visible_pixels": 418,
+          "material_representative": true
         },
         {
-          "instance_id": "BinB",
+          "instance_id": "W2",
           "anchor_px": [
-            676,
-            175
+            397,
+            500
           ],
-          "visible_pixels": 532
+          "visible_pixels": 221,
+          "material_representative": true
         },
         {
-          "instance_id": "BinC",
+          "instance_id": "W3",
           "anchor_px": [
-            622,
-            175
+            401,
+            507
           ],
-          "visible_pixels": 700
+          "visible_pixels": 5039,
+          "material_representative": true
         },
         {
-          "instance_id": "AGV",
+          "instance_id": "W4",
           "anchor_px": [
-            539,
-            116
+            430,
+            504
           ],
-          "visible_pixels": 942
+          "visible_pixels": 594,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "9c1dc1aacfea4f1a341cccd0954f649aea435f6364e290286e894ad192783a7a"
     },
     {
       "view": "oblique",
@@ -846,20 +845,12 @@
       ],
       "visible": [
         {
-          "instance_id": "Feed",
-          "anchor_px": [
-            279,
-            406
-          ],
-          "visible_pixels": 4342
-        },
-        {
           "instance_id": "C1",
           "anchor_px": [
-            414,
-            422
+            387,
+            367
           ],
-          "visible_pixels": 1446
+          "visible_pixels": 652
         },
         {
           "instance_id": "C2",
@@ -870,7 +861,15 @@
           "visible_pixels": 147
         },
         {
-          "instance_id": "WasteEnd",
+          "instance_id": "C3",
+          "anchor_px": [
+            279,
+            406
+          ],
+          "visible_pixels": 4342
+        },
+        {
+          "instance_id": "C4",
           "anchor_px": [
             340,
             379
@@ -878,15 +877,15 @@
           "visible_pixels": 4897
         },
         {
-          "instance_id": "OutputMid",
+          "instance_id": "C6",
           "anchor_px": [
-            387,
-            367
+            414,
+            422
           ],
-          "visible_pixels": 652
+          "visible_pixels": 1446
         },
         {
-          "instance_id": "OutputEnd",
+          "instance_id": "C7",
           "anchor_px": [
             254,
             356
@@ -894,7 +893,7 @@
           "visible_pixels": 1459
         },
         {
-          "instance_id": "Rail",
+          "instance_id": "G3",
           "anchor_px": [
             563,
             324
@@ -902,7 +901,7 @@
           "visible_pixels": 14240
         },
         {
-          "instance_id": "Lift",
+          "instance_id": "L1",
           "anchor_px": [
             600,
             343
@@ -910,7 +909,7 @@
           "visible_pixels": 3644
         },
         {
-          "instance_id": "Laser",
+          "instance_id": "M1",
           "anchor_px": [
             876,
             395
@@ -924,8 +923,45 @@
             320
           ],
           "visible_pixels": 538
+        },
+        {
+          "instance_id": "W1",
+          "anchor_px": [
+            272,
+            395
+          ],
+          "visible_pixels": 132,
+          "material_representative": true
+        },
+        {
+          "instance_id": "W2",
+          "anchor_px": [
+            305,
+            395
+          ],
+          "visible_pixels": 68,
+          "material_representative": true
+        },
+        {
+          "instance_id": "W3",
+          "anchor_px": [
+            304,
+            397
+          ],
+          "visible_pixels": 1629,
+          "material_representative": true
+        },
+        {
+          "instance_id": "W4",
+          "anchor_px": [
+            338,
+            400
+          ],
+          "visible_pixels": 186,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "151cc68c34cf3718ff221596f6e4faa7f24127cd70410948f141a8d59481e5b8"
     }
   ]
 }

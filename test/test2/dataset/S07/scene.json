@@ -6,8 +6,6 @@
     "C1": {
       "instance_id": "C1",
       "device_type": "conveyor",
-      "node_name": "Conveyor(1)",
-      "binding_name": "Conveyor(1)",
       "asset_kind": "device",
       "locations": [
         "C1.entry",
@@ -18,45 +16,16 @@
     "C2": {
       "instance_id": "C2",
       "device_type": "conveyor",
-      "node_name": "Conveyor(2)",
-      "binding_name": "Conveyor(2)",
       "asset_kind": "device",
       "locations": [
         "C2.entry",
-        "C2.exit",
-        "C2.pick"
-      ],
-      "skill_ref": "standard.conveyor"
-    },
-    "C5": {
-      "instance_id": "C5",
-      "device_type": "conveyor",
-      "node_name": "Conveyor(5)",
-      "binding_name": "Conveyor(5)",
-      "asset_kind": "device",
-      "locations": [
-        "C5.entry",
-        "C5.exit"
-      ],
-      "skill_ref": "standard.conveyor"
-    },
-    "C4": {
-      "instance_id": "C4",
-      "device_type": "conveyor",
-      "node_name": "Conveyor(4)",
-      "binding_name": "Conveyor(4)",
-      "asset_kind": "device",
-      "locations": [
-        "C4.entry",
-        "C4.exit"
+        "C2.exit"
       ],
       "skill_ref": "standard.conveyor"
     },
     "C3": {
       "instance_id": "C3",
       "device_type": "conveyor",
-      "node_name": "Conveyor(3)",
-      "binding_name": "Conveyor(3)",
       "asset_kind": "device",
       "locations": [
         "C3.entry",
@@ -65,11 +34,30 @@
       ],
       "skill_ref": "standard.conveyor"
     },
+    "C4": {
+      "instance_id": "C4",
+      "device_type": "conveyor",
+      "asset_kind": "device",
+      "locations": [
+        "C4.entry",
+        "C4.exit",
+        "C4.pick"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
+    "C5": {
+      "instance_id": "C5",
+      "device_type": "conveyor",
+      "asset_kind": "device",
+      "locations": [
+        "C5.entry",
+        "C5.exit"
+      ],
+      "skill_ref": "standard.conveyor"
+    },
     "F1": {
       "instance_id": "F1",
       "device_type": "material_source_station",
-      "node_name": "Feeder(1)",
-      "binding_name": "Feeder(1)",
       "asset_kind": "device",
       "locations": [],
       "skill_ref": "standard.material_source_station"
@@ -77,50 +65,44 @@
     "F2": {
       "instance_id": "F2",
       "device_type": "material_source_station",
-      "node_name": "Feeder(2)",
-      "binding_name": "Feeder(2)",
       "asset_kind": "device",
       "locations": [],
       "skill_ref": "standard.material_source_station"
     },
+    "P1": {
+      "instance_id": "P1",
+      "device_type": "workpiece_carrier",
+      "asset_kind": "carrier_prefab",
+      "locations": [
+        "P1.slot1",
+        "P1.slot2",
+        "P1.slot3",
+        "P1.slot4",
+        "P1.slot5",
+        "P1.slot6",
+        "P1.slot7",
+        "P1.slot8",
+        "P1.slot9"
+      ],
+      "skill_ref": "standard.workpiece_carrier",
+      "display_name": "欧标托盘"
+    },
     "R1": {
       "instance_id": "R1",
       "device_type": "robot_arm",
-      "node_name": "robot(center)",
-      "binding_name": "robot(center)",
       "asset_kind": "device",
       "locations": [
         "R1.home"
       ],
       "skill_ref": "standard.robot_arm"
     },
-    "Block": {
-      "instance_id": "Block",
+    "W1": {
+      "instance_id": "W1",
       "device_type": "workpiece",
-      "node_name": "Block",
-      "binding_name": "Block",
       "asset_kind": "material_prefab",
       "locations": [],
-      "skill_ref": "standard.workpiece"
-    },
-    "Pallet": {
-      "instance_id": "Pallet",
-      "device_type": "workpiece_carrier",
-      "node_name": "Pallet",
-      "binding_name": "Pallet",
-      "asset_kind": "carrier_prefab",
-      "locations": [
-        "Pallet.slot1",
-        "Pallet.slot2",
-        "Pallet.slot3",
-        "Pallet.slot4",
-        "Pallet.slot5",
-        "Pallet.slot6",
-        "Pallet.slot7",
-        "Pallet.slot8",
-        "Pallet.slot9"
-      ],
-      "skill_ref": "standard.workpiece_carrier"
+      "skill_ref": "standard.workpiece",
+      "display_name": "码垛方块"
     }
   },
   "skills": {
@@ -384,14 +366,6 @@
     },
     "standard.workpiece_carrier": {
       "device_type": "workpiece_carrier",
-      "loading": {
-        "name": "装载",
-        "slot_source": "slots",
-        "accepts_by": "material_template",
-        "confirm_behavior": "confirm_load",
-        "effect": "实际放稳并完成交接时，建立载具槽位与物料实例的承载关系。",
-        "release_condition": "取件方完成接收，原槽位的物料已移出。"
-      },
       "behaviors": {
         "reserve_carrier_slot": {
           "name": "预留槽位",
@@ -421,72 +395,80 @@
             "物料实际位于槽位并完成交接，预留转占用，增加 load_count"
           ]
         }
+      },
+      "loading": {
+        "name": "装载",
+        "slot_source": "slots",
+        "accepts_by": "material_template",
+        "confirm_behavior": "confirm_load",
+        "effect": "实际放稳并完成交接时，建立载具槽位与物料实例的承载关系。",
+        "release_condition": "取件方完成接收，原槽位的物料已移出。"
       }
     }
   },
   "slots": [
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot1",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot2",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot3",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot4",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot5",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot6",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot7",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot8",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
-      "material_template": "Block",
+      "material_template": "W1",
       "category": "block",
-      "source_device": "F1",
+      "source_device": "F2",
       "slot_id": "slot9",
-      "carrier": "Pallet"
+      "carrier": "P1"
     }
   ],
   "initial": {
@@ -497,39 +479,20 @@
   "environment": [
     {
       "kind": "finite_material_supply",
-      "source_device": "F1",
-      "target": "C1.entry",
-      "material_template": "Block"
+      "source_device": "F2",
+      "target": "C5.entry",
+      "material_template": "W1"
     },
     {
       "kind": "external_pallet_exchange",
-      "source_device": "F2",
-      "entry": "C5.entry",
+      "source_device": "F1",
+      "entry": "C2.entry",
       "source": "C3.exit"
     }
   ],
   "connections": [
     {
-      "id": "C1-C2",
-      "a": {
-        "instanceId": "C1",
-        "interfaceId": "end_positive_x",
-        "role": "conveyor_end",
-        "locations": [
-          "C1.exit"
-        ]
-      },
-      "b": {
-        "instanceId": "C2",
-        "interfaceId": "end_negative_x",
-        "role": "conveyor_end",
-        "locations": [
-          "C2.entry"
-        ]
-      }
-    },
-    {
-      "id": "C5-C4",
+      "id": "E1",
       "a": {
         "instanceId": "C5",
         "interfaceId": "end_positive_x",
@@ -548,13 +511,32 @@
       }
     },
     {
-      "id": "C4-C3",
+      "id": "E2",
       "a": {
-        "instanceId": "C4",
+        "instanceId": "C2",
         "interfaceId": "end_positive_x",
         "role": "conveyor_end",
         "locations": [
-          "C4.exit"
+          "C2.exit"
+        ]
+      },
+      "b": {
+        "instanceId": "C1",
+        "interfaceId": "end_negative_x",
+        "role": "conveyor_end",
+        "locations": [
+          "C1.entry"
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "a": {
+        "instanceId": "C1",
+        "interfaceId": "end_positive_x",
+        "role": "conveyor_end",
+        "locations": [
+          "C1.exit"
         ]
       },
       "b": {
@@ -568,21 +550,33 @@
     }
   ],
   "drive_groups": {
-    "material_line": {
+    "D1": {
       "members": [
-        "C1",
-        "C2"
+        "C5",
+        "C4"
       ],
       "mode": "coupled_motion"
     },
-    "pallet_line": {
+    "D2": {
       "members": [
-        "C5",
-        "C4",
+        "C2",
+        "C1",
         "C3"
       ],
       "mode": "coupled_motion"
     }
+  },
+  "carriers": {
+    "P01": {
+      "prototype_ref": "P1",
+      "skill_ref": "standard.workpiece_carrier",
+      "load_state": "empty",
+      "bindings": []
+    }
+  },
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "7da8317954792220135a9a7d2b3003834674d6f722297a0c43cad052cb728498"
   },
   "views": [
     {
@@ -599,34 +593,18 @@
         {
           "instance_id": "C1",
           "anchor_px": [
-            722,
-            429
+            457,
+            261
           ],
-          "visible_pixels": 11980
+          "visible_pixels": 16453
         },
         {
           "instance_id": "C2",
-          "anchor_px": [
-            513,
-            429
-          ],
-          "visible_pixels": 7310
-        },
-        {
-          "instance_id": "C5",
           "anchor_px": [
             716,
             264
           ],
           "visible_pixels": 16488
-        },
-        {
-          "instance_id": "C4",
-          "anchor_px": [
-            457,
-            261
-          ],
-          "visible_pixels": 16453
         },
         {
           "instance_id": "C3",
@@ -637,12 +615,36 @@
           "visible_pixels": 17051
         },
         {
-          "instance_id": "F2",
+          "instance_id": "C4",
+          "anchor_px": [
+            513,
+            429
+          ],
+          "visible_pixels": 7310
+        },
+        {
+          "instance_id": "C5",
+          "anchor_px": [
+            722,
+            429
+          ],
+          "visible_pixels": 11980
+        },
+        {
+          "instance_id": "F1",
           "anchor_px": [
             961,
             250
           ],
           "visible_pixels": 6
+        },
+        {
+          "instance_id": "P1",
+          "anchor_px": [
+            947,
+            263
+          ],
+          "visible_pixels": 24876
         },
         {
           "instance_id": "R1",
@@ -653,14 +655,16 @@
           "visible_pixels": 20051
         },
         {
-          "instance_id": "Pallet",
+          "instance_id": "W1",
           "anchor_px": [
-            947,
-            263
+            877,
+            429
           ],
-          "visible_pixels": 24876
+          "visible_pixels": 1505,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "ab3de83defb9c05b3f320f5bd8244832c3cf39280f39f57999c80a95b0d88611"
     },
     {
       "view": "oblique",
@@ -676,34 +680,18 @@
         {
           "instance_id": "C1",
           "anchor_px": [
-            614,
-            440
+            437,
+            452
           ],
-          "visible_pixels": 12880
+          "visible_pixels": 8531
         },
         {
           "instance_id": "C2",
-          "anchor_px": [
-            423,
-            418
-          ],
-          "visible_pixels": 10009
-        },
-        {
-          "instance_id": "C5",
           "anchor_px": [
             674,
             482
           ],
           "visible_pixels": 10617
-        },
-        {
-          "instance_id": "C4",
-          "anchor_px": [
-            437,
-            452
-          ],
-          "visible_pixels": 8531
         },
         {
           "instance_id": "C3",
@@ -714,7 +702,31 @@
           "visible_pixels": 8924
         },
         {
+          "instance_id": "C4",
+          "anchor_px": [
+            423,
+            418
+          ],
+          "visible_pixels": 10009
+        },
+        {
+          "instance_id": "C5",
+          "anchor_px": [
+            614,
+            440
+          ],
+          "visible_pixels": 12880
+        },
+        {
           "instance_id": "F1",
+          "anchor_px": [
+            913,
+            497
+          ],
+          "visible_pixels": 55
+        },
+        {
+          "instance_id": "F2",
           "anchor_px": [
             776,
             437
@@ -722,12 +734,12 @@
           "visible_pixels": 5
         },
         {
-          "instance_id": "F2",
+          "instance_id": "P1",
           "anchor_px": [
-            913,
-            497
+            918,
+            479
           ],
-          "visible_pixels": 55
+          "visible_pixels": 12652
         },
         {
           "instance_id": "R1",
@@ -738,22 +750,16 @@
           "visible_pixels": 25634
         },
         {
-          "instance_id": "Pallet",
+          "instance_id": "W1",
           "anchor_px": [
-            918,
-            479
+            761,
+            416
           ],
-          "visible_pixels": 12652
+          "visible_pixels": 2377,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "9040a03520fd44acc8a74a0f2c342a27e2a1ec7e4ac5f9425eeb2c2112e3c5d8"
     }
-  ],
-  "carriers": {
-    "P01": {
-      "prototype_ref": "Pallet",
-      "skill_ref": "standard.workpiece_carrier",
-      "load_state": "empty",
-      "bindings": []
-    }
-  }
+  ]
 }

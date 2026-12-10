@@ -20,7 +20,8 @@ def intent_request(scene, task, route, allow_reference, model):
     """将当前订单、已选路线、具名位置和连接交给模型，由模型选择要引用或搜索的工艺点。"""
     observation = {
         "task": task, "route": route,
-        "instances": {key: {"type": item["device_type"], "locations": item["locations"]}
+        "instances": {key: {"type": item["device_type"], "locations": item["locations"],
+                            **({"display_name": item["display_name"]} if "display_name" in item else {})}
                       for key, item in scene["instances"].items()},
         "connections": scene["connections"], "environment": scene["environment"],
         "groups": scene["drive_groups"], "available_stop_reference": allow_reference,

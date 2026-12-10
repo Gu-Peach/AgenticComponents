@@ -2,6 +2,7 @@
 from types import SimpleNamespace
 
 from artifact_io import fingerprint, save
+from entity_labels import dataset_labels
 from stage1.legacy import observed_scene
 from stage1.prepare_scene import read_json
 from .catalog_points import plan_points
@@ -33,4 +34,5 @@ def plan_case(dataset, source, task, folder, model, variant, ask):
     intent, _ = ask(payload, record_and_check)
     args = SimpleNamespace(source=source, use_declared_stop=False, replay_budget=5, probe_offset=.025)
     checked_task = task if variant is not None else instruction_task(scene, task, intent)
-    solve_sorting(args, output, scene, checked_task, route, intent, model, strict_reference=True)
+    solve_sorting(args, output, scene, checked_task, route, intent, model,
+                  strict_reference=True, labels=dataset_labels(dataset, scene))

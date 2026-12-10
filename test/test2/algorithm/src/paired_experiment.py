@@ -15,10 +15,10 @@ from dotenv import load_dotenv
 from stage1.prepare_scene import read_json
 from project_paths import ALGORITHM, DATASET, SOURCE
 from artifact_io import fingerprint, save
+from dataset_versions import historical_dataset
 from model_client import send_request
 from stage1.legacy import TASK_FILES, make_request
 from stage1.route_schema import validate_device_route
-from stage2.planner import plan_case as plan_workpoints
 
 
 OUTPUT = ALGORITHM / "results-input-comparison"
@@ -35,20 +35,22 @@ def sha(path):
 def protocol(model):
     """冻结模型参数、各场景输入文件和参与规划的源文件哈希，供同目录续跑时核对。"""
     src = ALGORITHM / "src"
-    files = [src / name for name in ("artifact_io.py", "model_client.py", "paired_experiment.py", "project_paths.py")]
+    files = [src / name for name in ("artifact_io.py", "model_client.py", "paired_experiment.py", "project_paths.py",
+                                     "entity_labels.py", "dataset_versions.py")]
     for package in ("stage1", "stage2"):
         files.extend(sorted((src / package).rglob("*.py")))
     inputs = {}
     for sid in SCENES:
-        ds = DATASET.parent / sid
+        ds = historical_dataset(sid)
         inputs[sid] = {name: sha(ds/name) for name in ("scene.json", "top.png", "oblique.png", *TASK_FILES.values())}
         inputs[sid]["scene.bundle.json"] = sha(SOURCE.parent/sid/".generated/scene.bundle.json")
-    return {"model": model, "options": MODEL_OPTIONS, "semantic_attempts_per_stage": 1,
+    return {"model": model, "options": MODEL_OPTIONS, "source_input_scheme": "workbench",
+            "semantic_attempts_per_stage": 1,
             "transport_attempts": 2, "reference_stop_visible": False, "inputs": inputs,
             "planner_sha256": {p.relative_to(src).as_posix(): sha(p) for p in files}}
 
 
-def compact_request(payload, dataset, stage):
+def compact_request(payload, dataset, stage, *, image_scheme=None):
     """保留提示词全文，将 PNG 字节替换为文件引用和哈希，并记录原始消息指纹。"""
     messages = []
     for message in payload["messages"]:
@@ -62,10 +64,16 @@ def compact_request(payload, dataset, stage):
                     if (dataset/name).read_bytes() != image_bytes:
                         raise ValueError("Mismatched observation bytes")
                     # Windows 跨盘时用数据集标识定位图片，同盘则保存相对路径。
-                    try:
-                        image_path = Path(os.path.relpath(dataset/name, stage)).as_posix()
-                    except ValueError:
-                        image_path = f"dataset://{dataset.name}/{name}"
+                    if image_scheme == "snapshot":
+                        image_path = f"inputs.zip#{dataset.name}/{name}"
+                    elif image_scheme == "workbench":
+                        image_path = f"dataset://source/{dataset.name}/{name}"
+                    else:
+                        image_root = DATASET.parent/dataset.name if image_scheme == "historical" else dataset
+                        try:
+                            image_path = Path(os.path.relpath(image_root/name, stage)).as_posix()
+                        except ValueError:
+                            image_path = f"dataset://{dataset.name}/{name}"
                     parts.append({"type": "image_file", "path": image_path,
                                   "sha256": hashlib.sha256(image_bytes).hexdigest()})
                 else:
@@ -75,10 +83,10 @@ def compact_request(payload, dataset, stage):
     return {**payload, "messages": messages, "messages_sha256": fingerprint(payload["messages"])}
 
 
-def model_call(payload, endpoint, dataset, folder, meta, *, first_attempt=1, options=None):
+def model_call(payload, endpoint, dataset, folder, meta, *, first_attempt=1, options=None, image_scheme=None):
     """先归档请求，再调用模型。瞬时传输故障且尚未收到正文片段时才重试。每次尝试分别保存回执。"""
     payload = {**payload, **(MODEL_OPTIONS if options is None else options)}
-    save(folder/"request.json", compact_request(payload, dataset, folder))
+    save(folder/"request.json", compact_request(payload, dataset, folder, image_scheme=image_scheme))
     meta["phase"] = "model"
     for i in range(first_attempt, first_attempt + 2):
         attempt = folder / f"attempt-{i}"
@@ -111,7 +119,7 @@ def model_call(payload, endpoint, dataset, folder, meta, *, first_attempt=1, opt
 
 def run_case(root, sid, variant, stage, model, endpoint):
     """运行一个场景、一种订单的一段规划。已有终态时复用记录。上游失败时记录第二阶段阻塞。"""
-    ds, source = DATASET.parent/sid, SOURCE.parent/sid
+    ds, source = historical_dataset(sid), SOURCE.parent/sid
     folder = root/sid/variant
     path = folder/stage
     status = path/"status.json"
@@ -129,7 +137,7 @@ def run_case(root, sid, variant, stage, model, endpoint):
             save(status, {**record, "status": "blocked_by_stage1", "error": read_json(previous).get("error")})
             return read_json(status)
     def ask(payload, check):
-        data = model_call(payload, endpoint, ds, path, record)
+        data = model_call(payload, endpoint, ds, path, record, image_scheme="workbench")
         check(data)
         if stage == "stage2" and sid == "S01":
             record["phase"] = "geometry_or_replay"
@@ -142,6 +150,7 @@ def run_case(root, sid, variant, stage, model, endpoint):
             save(route_file, route)
             artifact = route_file
         else:
+            from stage2.planner import plan_case as plan_workpoints
             plan_workpoints(ds, source, task, folder, model, variant, ask)
             artifact = path/"result.json"
         record.update(status="produced", artifact=artifact.name, artifact_sha256=sha(artifact))

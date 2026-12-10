@@ -11,6 +11,6 @@ export async function openAssetFolder(page: Page, name = "全部资产") {
 }
 
 export async function assetModel(page: Page, name: string) {
-  const all = await openAssetFolder(page);
-  return all.getByRole("button", { name });
+  const packages = await openAssetFolder(page, "独立设备包");
+  return packages.getByRole("button", { name });
 }

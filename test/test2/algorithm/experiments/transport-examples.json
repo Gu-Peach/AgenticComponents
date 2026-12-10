@@ -1,0 +1,600 @@
+{
+  "S01": {
+    "main": [
+      "C1",
+      "C2"
+    ],
+    "bindings": [
+      {
+        "at": "C2",
+        "devices": [
+          "R1",
+          "C4"
+        ]
+      },
+      {
+        "at": "C2",
+        "devices": [
+          "R2",
+          "C3"
+        ]
+      }
+    ],
+    "basis": {
+      "description": "沿用已确认的两条分拣支线。F1 向 C1.entry 供盘，两臂在 C2 接件；灰件由 R1 交 C4，棕件由 R2 交 C3。",
+      "sources": [
+        "process.py:10",
+        "process.py:17",
+        "scene.json:52"
+      ]
+    }
+  },
+  "S02": {
+    "main": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "bindings": [
+      {
+        "at": "C2",
+        "line": "l1"
+      },
+      {
+        "at": "C3",
+        "line": "l2"
+      },
+      {
+        "at": "C4",
+        "line": "l3"
+      }
+    ],
+    "basis": {
+      "description": "沿用用户明确给出的五段主线和三个挂点。C5 负责整线定位，三个工位分别在 C2、C3、C4。",
+      "sources": [
+        "README.md:13",
+        "scene.json:38",
+        "process.py:8"
+      ]
+    }
+  },
+  "S03": {
+    "main": [
+      "C1",
+      "R1",
+      "R2",
+      "C2"
+    ],
+    "bindings": [],
+    "basis": {
+      "description": "S 在 C1 供瓶，R1 从第一带接件，交给 R2，再由 R2 放到第二带送出。S 可以作为供料端并入主线。",
+      "sources": [
+        "scene.json:24",
+        "process.py:13",
+        "process.py:18"
+      ]
+    }
+  },
+  "S04": {
+    "main": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "bindings": [
+      {
+        "at": "C2",
+        "devices": [
+          "S1A",
+          "S1B"
+        ],
+        "also_devices": [
+          [
+            "R1",
+            "S1A",
+            "S1B"
+          ]
+        ]
+      },
+      {
+        "at": "C3",
+        "devices": [
+          "S2A",
+          "S2B"
+        ],
+        "also_devices": [
+          [
+            "R2",
+            "S2A",
+            "S2B"
+          ]
+        ]
+      },
+      {
+        "at": "C4",
+        "devices": [
+          "S3A",
+          "S3B"
+        ],
+        "also_devices": [
+          [
+            "R3",
+            "S3A",
+            "S3B"
+          ]
+        ]
+      }
+    ],
+    "basis": {
+      "description": "主线上的三个卸料工位分别位于 C2、C3、C4，对应 S1、S2、S3 出料带。出料支线可由一对带段表示，也可在臂侧带上相应搬运者。",
+      "sources": [
+        "README.md:7",
+        "README.md:8",
+        "README.md:9",
+        "scene.json:65"
+      ]
+    }
+  },
+  "S05": {
+    "main": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "bindings": [
+      {
+        "at": "C2",
+        "devices": [
+          "R1",
+          "MC1"
+        ]
+      }
+    ],
+    "basis": {
+      "description": "三段主线中，C3.station 的 support_device 明确为 C2。R1 从盘上送件到 MC1，再把同一件放回原槽。",
+      "sources": [
+        "README.md:3",
+        "device/C3.json:68",
+        "process.py:9",
+        "process.py:12"
+      ]
+    }
+  },
+  "S06": {
+    "required_paths": [
+      [
+        "T1",
+        "L1",
+        "STORE",
+        "L2",
+        "T2"
+      ]
+    ],
+    "basis": {
+      "description": "T1 搭载 L1 从 C1 接货，L1 与货架 STORE 交接，出库侧由 L2 和 T2 送往 C2。两侧共用同一座货架。每条独立线路中的设备只归属一次。",
+      "sources": [
+        "scene.json:105",
+        "scene.json:116",
+        "process.py:15",
+        "process.py:18",
+        "process.py:23",
+        "process.py:26"
+      ]
+    }
+  },
+  "S07": {
+    "main": [
+      "C5",
+      "C4",
+      "C3"
+    ],
+    "bindings": [
+      {
+        "at": "C4",
+        "devices": [
+          "C1",
+          "C2"
+        ],
+        "also_devices": [
+          [
+            "C1",
+            "C2",
+            "R1"
+          ]
+        ]
+      }
+    ],
+    "basis": {
+      "description": "托盘线由 F2 供入 C5、C4、C3。物料由 F1 供入 C1、C2，在 C4 的装盘工位汇合。R1 可写在支线末端，也可在工艺段表达由 C2 取件。",
+      "sources": [
+        "README.md:7",
+        "README.md:8",
+        "process.py:13",
+        "scene.json:93"
+      ]
+    }
+  },
+  "S08": {
+    "main": [
+      "F1",
+      "H1",
+      "T1",
+      "R1"
+    ],
+    "bindings": [],
+    "basis": {
+      "description": "小车 F1 与转台 T1 之间由 H1 搬件，R1 在转台上焊接。卸料沿 T1、H1、F1 返回，同批往返复用相同的逻辑设备。",
+      "sources": [
+        "process.py:10",
+        "process.py:14",
+        "process.py:18"
+      ]
+    }
+  },
+  "S09": {
+    "required_paths": [
+      [
+        "H1",
+        "Bench"
+      ],
+      [
+        "R1",
+        "Bench"
+      ],
+      [
+        "R1",
+        "Stand"
+      ],
+      [
+        "R1",
+        "C2"
+      ]
+    ],
+    "basis": {
+      "description": "三个料架分别通过 H1 到 Bench。R1 在工作台上装轮毂、从 Stand 取还工具，最后把整个总成从 Bench 放上 C2。Spacer、Disc、Gear 属于载荷。",
+      "sources": [
+        "process.py:12",
+        "process.py:16",
+        "process.py:21",
+        "process.py:27"
+      ]
+    }
+  },
+  "S10": {
+    "required_paths": [
+      [
+        "R1",
+        "C1",
+        "C2"
+      ]
+    ],
+    "basis": {
+      "description": "R1 把箱内活塞放到短带 C1.place，C1 和 C2 联动，经 C2 出口交付。短带是实际承接设备。",
+      "sources": [
+        "process.py:7",
+        "process.py:9",
+        "process.py:11",
+        "README.md:9"
+      ]
+    }
+  },
+  "S11": {
+    "required_paths": [
+      [
+        "H1",
+        "T1"
+      ],
+      [
+        "T1",
+        "R1"
+      ],
+      [
+        "T1",
+        "R2"
+      ],
+      [
+        "T1",
+        "R3",
+        "C1",
+        "C2"
+      ]
+    ],
+    "basis": {
+      "description": "H1 在 T1 装配，两道转台加工分别由 R1、R2 执行。成品由 R3 从 T1 卸到 C1，经 C2 交付。",
+      "sources": [
+        "README.md:11",
+        "README.md:12",
+        "README.md:13",
+        "README.md:14",
+        "process.py:65"
+      ]
+    }
+  },
+  "S12": {
+    "required_paths": [
+      [
+        "C1",
+        "H1",
+        "T1"
+      ],
+      [
+        "C2",
+        "H1",
+        "T1"
+      ],
+      [
+        "C3",
+        "R1",
+        "T1"
+      ],
+      [
+        "C4",
+        "H2",
+        "T1"
+      ],
+      [
+        "T1",
+        "R2"
+      ],
+      [
+        "T1",
+        "R3",
+        "C5"
+      ]
+    ],
+    "basis": {
+      "description": "发布工艺中，前两路由 H1 接料，第三路由 R1 从 C3 接料，第四路由 H2 从 C4 接料。R2 在 T1 紧固，R3 从 T1 向 C5 卸料。",
+      "sources": [
+        "README.md:7",
+        "README.md:8",
+        "README.md:9",
+        "README.md:10",
+        "README.md:11",
+        "scene.json:104"
+      ]
+    }
+  },
+  "S13": {
+    "required_paths": [
+      [
+        "P1",
+        "P2",
+        "Deck",
+        "Out1",
+        "Turn",
+        "Out2",
+        "Out3",
+        "Out4"
+      ],
+      [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "Roller"
+      ],
+      [
+        "Roller",
+        "Push",
+        "Deck"
+      ]
+    ],
+    "basis": {
+      "description": "托盘主线经过 Deck 再出料。纸箱输送线以 Roller 结束，Push 把成排纸箱推入停在 Deck 的托盘，L1 负责托盘调平。",
+      "sources": [
+        "scene.json:37",
+        "scene.json:44",
+        "README.md:7",
+        "README.md:9",
+        "process.py:14"
+      ]
+    }
+  },
+  "S14": {
+    "main": [
+      "C1",
+      "R1",
+      "C2"
+    ],
+    "bindings": [
+      {
+        "at": "R1",
+        "devices": [
+          "MC2"
+        ]
+      },
+      {
+        "at": "R1",
+        "devices": [
+          "MC1"
+        ]
+      }
+    ],
+    "basis": {
+      "description": "F1 向 C1 供料，共用 R1 分别给 MC2 和 MC1 上下料，成品放至 C2。两台车床各是一条挂到 R1 的支线。",
+      "sources": [
+        "scene.json:27",
+        "process.py:16",
+        "process.py:18",
+        "process.py:23",
+        "process.py:25"
+      ]
+    }
+  },
+  "S15": {
+    "required_paths": [
+      [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      [
+        "Rack",
+        "R1",
+        "C2"
+      ],
+      [
+        "C2",
+        "R2"
+      ],
+      [
+        "C2",
+        "R3"
+      ]
+    ],
+    "basis": {
+      "description": "吸盘臂 R1 从 Rack 取车顶架并装到 C2 上的车身，R2、R3 在 C2 执行两处点焊，车身走 C1、C2、C3 共线。Shell 和 Roof 是工件。",
+      "sources": [
+        "scene.json:57",
+        "process.py:7",
+        "process.py:10",
+        "process.py:11"
+      ]
+    }
+  },
+  "S16": {
+    "required_paths": [
+      [
+        "Supply",
+        "Fork",
+        "Main"
+      ],
+      [
+        "BufferN1",
+        "ArmN"
+      ],
+      [
+        "BufferN2",
+        "ArmN"
+      ],
+      [
+        "PadsN",
+        "ArmN"
+      ],
+      [
+        "BufferS1",
+        "ArmS"
+      ],
+      [
+        "BufferS2",
+        "ArmS"
+      ],
+      [
+        "PadsS",
+        "ArmS"
+      ],
+      [
+        "Pickup",
+        "Fork",
+        "End"
+      ]
+    ],
+    "basis": {
+      "description": "叉车先把整垛从 Supply 转入主线，末端再从 Pickup 取满盘送 End。南北两侧各自从缓存取盒、从垫板料架取板，交给同侧机械臂。",
+      "sources": [
+        "README.md:7",
+        "README.md:8",
+        "README.md:11",
+        "process.py:5",
+        "process.py:12",
+        "process.py:19",
+        "process.py:74"
+      ]
+    }
+  },
+  "S17": {
+    "required_paths": [
+      [
+        "Lift",
+        "C3"
+      ],
+      [
+        "C3",
+        "R1",
+        "BinA"
+      ],
+      [
+        "R1",
+        "BinB"
+      ],
+      [
+        "R1",
+        "BinC"
+      ],
+      [
+        "BinA",
+        "AGV",
+        "C4"
+      ],
+      [
+        "BinB",
+        "AGV"
+      ],
+      [
+        "BinC",
+        "AGV"
+      ],
+      [
+        "Lift",
+        "C2"
+      ]
+    ],
+    "basis": {
+      "description": "板材进入 C3 加工床，R1 由 C3 分别送入三只料箱，余料经 Lift 进 C2。每只满箱独立交给 AGV，卸到 C4 出料。",
+      "sources": [
+        "process.py:31",
+        "process.py:35",
+        "process.py:36",
+        "process.py:37",
+        "process.py:41",
+        "process.py:46",
+        "process.py:50",
+        "process.py:54"
+      ]
+    }
+  },
+  "S18": {
+    "required_paths": [
+      [
+        "Belt1",
+        "Belt2",
+        "Belt",
+        "Belt3",
+        "Belt4"
+      ],
+      [
+        "Belt",
+        "R1",
+        "Lane1"
+      ],
+      [
+        "Belt",
+        "R2",
+        "Lane2"
+      ],
+      [
+        "Return",
+        "Ramp",
+        "Bend",
+        "EntryEnd",
+        "Rollers",
+        "End"
+      ]
+    ],
+    "basis": {
+      "description": "一条箱线向两个取料侧供箱，R1、R2 分别上 Lane1 与 Lane2。Transfer 属于空盘入口分线，两路满盘经 Return 合流后进入 Ramp 至 End 的公共出料段。",
+      "sources": [
+        "scene.json:50",
+        "scene.json:56",
+        "scene.json:75",
+        "process.py:15",
+        "process.py:20",
+        "process.py:26"
+      ]
+    }
+  }
+}

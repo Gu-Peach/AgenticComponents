@@ -5,6 +5,8 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image, ImageDraw
+from dataset_versions import result_dataset
+from entity_labels import dataset_labels
 
 from stage1.capture_views import HEIGHT, WIDTH, VIEWS, apply_projection, camera_projection, rasterize, triangles
 from stage1.prepare_scene import SceneGeometry, read_json, read_model
@@ -67,6 +69,7 @@ def write_point_views(folder, source, manifest, result, *, selection=None):
     if manifest["id"] != result["scene_id"] or manifest["model_sha256"] != result["model_sha256"]:
         raise ValueError("Point table and background model do not match")
     plan = read_json(folder.parent / "stage1" / f"{result['scene_id']}-route.json")
+    aliases = dataset_labels(result_dataset(folder,result)) if "id_namespace" in result else None
     spec = flow_selection(folder, result, plan) if selection is None else selection
     gltf, binary = read_model(source / manifest["model"], result["model_sha256"])
     faces, colors, ids = triangles(SceneGeometry(gltf), binary, {})
@@ -87,6 +90,9 @@ def write_point_views(folder, source, manifest, result, *, selection=None):
             if view == "top":
                 bundle = read_json(source / ".generated/scene.bundle.json")
                 devices = {d["instance_id"]: d for d in bundle["devices"]}
+                if aliases:
+                    devices = {alias: devices[key] for key, alias in aliases.entities.items()}
+                    manifest = {**manifest, "environment": aliases.record_refs(manifest["environment"])}
                 layout = layout_camera(camera, devices, world, plan, spec)
                 background = rgb if layout is camera else rasterize(apply_projection(faces, layout), colors, ids)[0]
                 draw_main_route(tmp / "main-route-top.png", manifest, devices, result, plan, spec,

@@ -15,6 +15,8 @@ from stage2.rules.process.indexed_fixture import register_indexed_fixture
 from stage2.rules.process.cutting_contour import cutting_contours
 from stage2.rules.motion.warehouse_axes import warehouse_targets
 from artifact_io import fingerprint
+from dataset_versions import historical_dataset, result_dataset
+from entity_labels import dataset_labels
 from stage1.legacy import observed_scene
 from stage1.route_schema import validate
 from project_paths import DATASET, SOURCE, RESULTS
@@ -26,8 +28,12 @@ SYSTEM = """根据订单和已选路线推导每段的工艺点需求。你可�
 只返回目录中存在的键；目标用途、支承或姿态不相容时写入 unresolved。无已标定点的纯输送可以只说明缺口，不得用设备原点代替抓取点。自由运动、避障或协同可达性仍需求解时说明。不要输出坐标、代码或新的设备路线。"""
 
 
-def geometry_catalog(scene, source):
+def geometry_catalog(scene, source, labels=None):
     """核对 GLB 与编译包来源哈希，按实例和适用工艺调用几何规则，返回点目录、点组和编译包。"""
+    if "id_namespace" in scene:
+        # 几何规则查发布模型的真实拥有者，输出时将每个点及其锚点投影回同一观测。
+        labels = labels or dataset_labels(DATASET.parent / scene["scene_id"], scene)
+        scene = labels.reversed().scene(scene)
     manifest = read_json(source / "scene.json")
     bundle = read_json(source / ".generated/scene.bundle.json")
     model_hash = hashlib.sha256((source / manifest["model"]).read_bytes()).hexdigest()
@@ -51,6 +57,9 @@ def geometry_catalog(scene, source):
     for env in manifest["environment"]:
         if env["kind"] == "sheet_cutting":
             cutting_contours(env, source, manifest, devices, points, groups)
+    if labels:
+        points = {labels.ref(key): labels.record_refs(row) for key, row in points.items()}
+        groups = {labels.ref(key): [labels.ref(ref) for ref in members] for key, members in groups.items()}
     return points, dict(groups), bundle
 
 
@@ -63,12 +72,16 @@ def make_experiment(dataset, source, task, folder, variant="deterministic"):
     if task["scene_id"] != scene["scene_id"]:
         raise ValueError("Order belongs to another observation")
     validate(plan, scene)
-    points, groups, bundle = geometry_catalog(scene, source)
+    points, groups, bundle = geometry_catalog(scene, source, dataset_labels(dataset, scene))
     # 模型选择点名、点组与用途，实际坐标由下游几何规则解析。
     menu = {k: {f: row[f] for f in ("frame", "reference", "support_device", "anchor") if f in row}
             for k, row in points.items() if row["method"] != "carrier_at_stop"}
     observation = {"task": task if variant is not None else task["instruction"], "route": plan, "point_catalog": menu,
                    "groups": {k: len(v) for k, v in groups.items()}}
+    named = {key: {"device_type": row["device_type"], "display_name": row["display_name"]}
+             for key, row in scene["instances"].items() if "display_name" in row}
+    if named:
+        observation["named_entities"] = named
     signature = fingerprint([task, plan, scene, bundle["source_hashes"]])
     return scene, plan, points, groups, bundle, observation, signature
 
@@ -110,6 +123,8 @@ def plan_points(dataset, source, task, folder, model, ask, save, recorded=None, 
                    {"role": "user", "content": json.dumps(observation, ensure_ascii=False)}]}
         intent, attempts = ask(payload, lambda obj: resolve(plan, points, groups, obj))
         record = {"model": model, "attempts": attempts, "input_sha256": signature, "intent": intent}
+        if "id_namespace" in scene:
+            record.update({k: scene[k] for k in ("scene_id", "model_sha256", "id_namespace")})
     else:
         record = read_json(recorded)
         if record["input_sha256"] != signature:
@@ -119,7 +134,9 @@ def plan_points(dataset, source, task, folder, model, ask, save, recorded=None, 
               "model_sha256": bundle["model_sha256"], "source_hashes": bundle["source_hashes"], "unit": "m",
               "scope": "Route-specific nominal geometry. Local points require the owner's operation-time pose.",
               "points": selected, "segments": bindings, "stage1_unresolved": plan.get("unresolved", [])}
-    targets = warehouse_targets(scene, bundle, plan, bindings, points)
+    if "id_namespace" in scene:
+        result["id_namespace"] = scene["id_namespace"]
+    targets = warehouse_targets(scene, bundle, plan, bindings, points, dataset_labels(dataset, scene))
     if targets:
         result["axis_targets"] = targets
     save(folder / "stage2" / "intent.json", record)
@@ -133,7 +150,11 @@ def main(argv=None):
     parser.add_argument("scene", choices=[f"S{i:02}" for i in range(2,19)])
     parser.add_argument("--results", type=Path, default=RESULTS)
     args = parser.parse_args(argv)
-    ds, folder = DATASET.parent / args.scene, args.results / args.scene
+    folder = args.results / args.scene
+    stage = folder / "stage2"
+    # 保存的需求本身即可复算，即使上次尚未来得及写出点表。
+    record = read_json(stage / "intent.json")
+    ds = result_dataset(stage, record) if "id_namespace" in record else historical_dataset(args.scene)
     task, = read_json(ds / "tasks.json")
     plan_points(ds, SOURCE.parent / args.scene, task, folder, None, None, save, folder / "stage2/intent.json")
 

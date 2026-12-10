@@ -14,6 +14,8 @@ from stage1.planner import fingerprint, validate
 from stage2.intent import infer, check_intent
 from stage2.replay import replay, write_json
 from project_paths import ALGORITHM, RESULTS, S01_ROUTE
+from dataset_versions import historical_dataset
+from entity_labels import dataset_labels
 
 
 def run(args, output):
@@ -36,10 +38,10 @@ def run(args, output):
         if "input_sha256" in record and record["input_sha256"] != signature:
             raise ValueError("Recorded intent belongs to different route, observation or order")
         intent, model = record["intent"], record["model"]
-    solve_sorting(args, output, scene, task, route, intent, model)
+    solve_sorting(args, output, scene, task, route, intent, model, labels=dataset_labels(args.dataset, scene))
 
 
-def solve_sorting(args, output, scene, task, route, intent, model, *, strict_reference=False):
+def solve_sorting(args, output, scene, task, route, intent, model, *, strict_reference=False, labels=None):
     """保存搜索证据，按回放预算试验候选。名义停位通过后生成点表、示意图和可选的沿线偏移回放记录。"""
     manifest = read_json(args.source / "scene.json")
     if manifest["id"] != scene["scene_id"] or manifest["model_sha256"] != scene["model_sha256"]:
@@ -47,7 +49,16 @@ def solve_sorting(args, output, scene, task, route, intent, model, *, strict_ref
     signature = fingerprint([task, route, scene])
     check_intent(intent, scene, task, route, args.use_declared_stop)
     write_json(output/"intent.json", {"input_sha256": signature, "model": model, "intent": intent})
-    cell = SortingCell(args.source, intent, task)
+    cell = SortingCell(args.source, intent, task, labels)
+    # 只有注入工作台的目标及回放参数使用发布场景的原名。
+    native = labels.reversed() if labels else None
+    replay_intent = native.record_refs(intent) if native else intent
+    replay_task = native.record_refs(task) if native else task
+    replay_arms = {native.ref(k): arm for k, arm in cell.arms.items()} if native else cell.arms
+
+    def replay_target(target):
+        station = native.record_refs(target) if native else target
+        return replay(args.source, station, replay_intent, replay_arms, replay_task, strict_reference=strict_reference)
     named = cell.named_points()
     known_views = render_point_views(output, args.source, cell, named)
     write_json(output/"resolved-locations.json", {"frame": "scene_world_m", "points": named,
@@ -55,6 +66,8 @@ def solve_sorting(args, output, scene, task, route, intent, model, *, strict_ref
     reference = None
     if intent["inbound"]["mode"] == "reuse":
         station = manifest.get("sorting_station", {})
+        if labels:
+            station = labels.record_refs(station)
         if (station.get("support_device") == cell.support and station.get("frame") == "scene_world_m"
                 and station.get("reference") == "carrier_origin"
                 and set(station.get("robots", [])) == set(cell.arms)):
@@ -79,7 +92,7 @@ def solve_sorting(args, output, scene, task, route, intent, model, *, strict_ref
                    "carrier_template": cell.pallet["instance_id"], "robots": list(cell.arms),
                    "capacity": 1, "status": "candidate"}
         print(f"Testing all-slot IK candidate at {s:.6f} m in the three-pallet engine replay…", flush=True)
-        evidence = replay(args.source, station, intent, cell.arms, task, strict_reference=strict_reference)
+        evidence = replay_target(station)
         attempts.append({"s_m": s, **evidence})
         write_json(output/"replays.json", attempts)
         if evidence["passed"]:
@@ -95,14 +108,13 @@ def solve_sorting(args, output, scene, task, route, intent, model, *, strict_ref
     points = cell.process_points(s)
     views = known_views + search_views + render_point_views(output, args.source, cell, points, pos, search,
                                                             main_route=True)
-    write_json(output/"scene-target.json", {"sorting_station": station})
+    write_json(output/"scene-target.json", {"sorting_station": native.record_refs(station) if native else station})
     probes = []
     for offset in (-args.probe_offset, args.probe_offset) if args.probe_offset else ():
         if cell.domain[0] <= s+offset <= cell.domain[1]:
             shifted = {**station, "position_m": (pos+offset*cell.flow).tolist()}
             print(f"Replaying stop offset {offset:+.3f} m…", flush=True)
-            probes.append({"offset_m": offset, **replay(args.source, shifted, intent, cell.arms, task,
-                                                        strict_reference=strict_reference)})
+            probes.append({"offset_m": offset, **replay_target(shifted)})
             write_json(output/"offset-replays.json", probes)
     result = {"scene_id": scene["scene_id"], "task_id": task["task_id"], "input_sha256": signature,
               "model_sha256": cell.model_hash, "source_hashes": cell.source_hashes,
@@ -113,6 +125,8 @@ def solve_sorting(args, output, scene, task, route, intent, model, *, strict_ref
               "points": points, "screenshots": views, "replay": "replays.json",
               "tested_replay_offsets": [{"offset_m": p["offset_m"], "passed": p["passed"]} for p in probes],
               "scope": "Planned nominal positions; simulator uses support/contact feedback and virtual tooling."}
+    if labels:
+        result["id_namespace"] = scene["id_namespace"]
     write_json(output/"result.json", result)
     write_gallery(output, views)
     print(f"Saved {len(points)} process points and {len(views)} scene images to {output}")
@@ -126,7 +140,7 @@ def main():
     inputs.add_argument("--send", action="store_true", help="Infer the point request with the configured VLM")
     inputs.add_argument("--intent", type=Path, help="Repeat a saved model intent without a new VLM call")
     parser.add_argument("--source", type=Path, default=SOURCE)
-    parser.add_argument("--dataset", type=Path, default=DATASET)
+    parser.add_argument("--dataset", type=Path)
     parser.add_argument("--task", default="S01-sort-001")
     parser.add_argument("--route", type=Path, default=S01_ROUTE)
     parser.add_argument("--out", type=Path, help="New result directory (default: timestamped)")
@@ -135,6 +149,7 @@ def main():
     parser.add_argument("--probe-offset", type=float, default=.025,
                         help="Replay offsets in metres on both sides of the selected stop (0 disables)")
     args = parser.parse_args()
+    args.dataset = args.dataset or (historical_dataset("S01") if args.route.resolve() == S01_ROUTE else DATASET)
     if args.replay_budget < 1:
         parser.error("--replay-budget must be positive")
     if not np.isfinite(args.probe_offset) or args.probe_offset < 0:

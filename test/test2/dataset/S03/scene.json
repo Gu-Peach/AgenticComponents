@@ -6,8 +6,6 @@
     "C1": {
       "instance_id": "C1",
       "device_type": "conveyor",
-      "node_name": "Conveyor(1)",
-      "binding_name": "Conveyor(1)",
       "asset_kind": "device",
       "locations": [
         "C1.entry",
@@ -18,8 +16,6 @@
     "C2": {
       "instance_id": "C2",
       "device_type": "conveyor",
-      "node_name": "Conveyor(2)",
-      "binding_name": "Conveyor(2)",
       "asset_kind": "device",
       "locations": [
         "C2.entry",
@@ -27,48 +23,41 @@
       ],
       "skill_ref": "standard.conveyor"
     },
-    "S": {
-      "instance_id": "S",
+    "F1": {
+      "instance_id": "F1",
       "device_type": "material_source_station",
-      "node_name": "__Geometry__ [00Cc]",
-      "binding_name": "__Geometry___00Cc",
       "asset_kind": "device",
       "locations": [
-        "S.work"
+        "F1.work"
       ],
       "skill_ref": "standard.material_source_station"
-    },
-    "Bottle": {
-      "instance_id": "Bottle",
-      "device_type": "workpiece",
-      "node_name": "Sleeved Bottle [00En]",
-      "binding_name": "Sleeved_Bottle_00En",
-      "asset_kind": "material_prefab",
-      "locations": [],
-      "skill_ref": "standard.workpiece"
     },
     "R1": {
       "instance_id": "R1",
       "device_type": "robot_arm",
-      "node_name": "robot(UR10)(2)",
-      "binding_name": "robot(UR10)(2)",
       "asset_kind": "device",
       "locations": [
-        "R1.home",
-        "R1.handoff"
+        "R1.home"
       ],
       "skill_ref": "standard.robot_arm"
     },
     "R2": {
       "instance_id": "R2",
       "device_type": "robot_arm",
-      "node_name": "robot(UR10)(1)(center)",
-      "binding_name": "robot(UR10)(1)(center)",
       "asset_kind": "device",
       "locations": [
-        "R2.home"
+        "R2.home",
+        "R2.handoff"
       ],
       "skill_ref": "standard.robot_arm"
+    },
+    "W1": {
+      "instance_id": "W1",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "带瓶盖的套标瓶"
     }
   },
   "skills": {
@@ -356,19 +345,23 @@
   "environment": [
     {
       "kind": "finite_material_supply",
-      "source_device": "S",
-      "target": "C1.entry",
-      "material_template": "Bottle"
+      "source_device": "F1",
+      "target": "C2.entry",
+      "material_template": "W1"
     },
     {
       "kind": "material_takeaway",
       "sources": [
-        "C2.exit"
+        "C1.exit"
       ]
     }
   ],
   "connections": [],
   "drive_groups": {},
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "a0f15fee08d234ec15e00960e3ff45c4ead3a3381dc18f3572fe4dda6b55c636"
+  },
   "views": [
     {
       "view": "top",
@@ -384,21 +377,21 @@
         {
           "instance_id": "C1",
           "anchor_px": [
-            795,
-            295
-          ],
-          "visible_pixels": 57653
-        },
-        {
-          "instance_id": "C2",
-          "anchor_px": [
             257,
             295
           ],
           "visible_pixels": 57472
         },
         {
-          "instance_id": "S",
+          "instance_id": "C2",
+          "anchor_px": [
+            795,
+            295
+          ],
+          "visible_pixels": 57653
+        },
+        {
+          "instance_id": "F1",
           "anchor_px": [
             1031,
             295
@@ -408,20 +401,30 @@
         {
           "instance_id": "R1",
           "anchor_px": [
+            433,
+            449
+          ],
+          "visible_pixels": 12339
+        },
+        {
+          "instance_id": "R2",
+          "anchor_px": [
             652,
             454
           ],
           "visible_pixels": 11952
         },
         {
-          "instance_id": "R2",
+          "instance_id": "W1",
           "anchor_px": [
-            433,
-            449
+            1023,
+            297
           ],
-          "visible_pixels": 12339
+          "visible_pixels": 199,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "dda97234f3ce4bfa7480ce40e9ff8bae85b852ae2ce0cb620e56faed079342f2"
     },
     {
       "view": "oblique",
@@ -437,21 +440,21 @@
         {
           "instance_id": "C1",
           "anchor_px": [
-            814,
-            375
-          ],
-          "visible_pixels": 38276
-        },
-        {
-          "instance_id": "C2",
-          "anchor_px": [
             271,
             319
           ],
           "visible_pixels": 37130
         },
         {
-          "instance_id": "S",
+          "instance_id": "C2",
+          "anchor_px": [
+            814,
+            375
+          ],
+          "visible_pixels": 38276
+        },
+        {
+          "instance_id": "F1",
           "anchor_px": [
             1025,
             374
@@ -461,20 +464,30 @@
         {
           "instance_id": "R1",
           "anchor_px": [
+            342,
+            391
+          ],
+          "visible_pixels": 30400
+        },
+        {
+          "instance_id": "R2",
+          "anchor_px": [
             562,
             420
           ],
           "visible_pixels": 29901
         },
         {
-          "instance_id": "R2",
+          "instance_id": "W1",
           "anchor_px": [
-            342,
-            391
+            1020,
+            345
           ],
-          "visible_pixels": 30400
+          "visible_pixels": 960,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "b6f8fab5e0ee259c524400b15984082ce58d1bd4bdd28d609e994a464efab941"
     }
   ]
 }

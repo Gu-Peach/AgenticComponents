@@ -3,20 +3,9 @@
   "model_sha256": "fc956e9876bba60447ffa9119e81469f0c3886ab7bc0afcd88538c633ea9d548",
   "description": "S14 初态模型，双视角标签对应同一组实例。",
   "instances": {
-    "F1": {
-      "instance_id": "F1",
-      "device_type": "material_source_station",
-      "node_name": "Feeder_01an",
-      "binding_name": "Feeder_01an",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.material_source_station"
-    },
     "C1": {
       "instance_id": "C1",
       "device_type": "conveyor",
-      "node_name": "Conveyor_01Yn",
-      "binding_name": "Conveyor_01Yn",
       "asset_kind": "device",
       "locations": [
         "C1.entry",
@@ -27,8 +16,6 @@
     "C2": {
       "instance_id": "C2",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#3_00fn",
-      "binding_name": "Conveyor_#3_00fn",
       "asset_kind": "device",
       "locations": [
         "C2.place",
@@ -36,56 +23,55 @@
       ],
       "skill_ref": "standard.conveyor"
     },
-    "Blank": {
-      "instance_id": "Blank",
-      "device_type": "workpiece",
-      "node_name": "Lathe_Comp_1_01bn",
-      "binding_name": "Lathe_Comp_1_01bn",
-      "asset_kind": "material_prefab",
+    "F1": {
+      "instance_id": "F1",
+      "device_type": "material_source_station",
+      "asset_kind": "device",
       "locations": [],
-      "skill_ref": "standard.workpiece"
+      "skill_ref": "standard.material_source_station"
     },
-    "Finished": {
-      "instance_id": "Finished",
-      "device_type": "workpiece",
-      "node_name": "Lathe_Comp_2_#2_01dn",
-      "binding_name": "Lathe_Comp_2_#2_01dn",
-      "asset_kind": "material_prefab",
-      "locations": [],
-      "skill_ref": "standard.workpiece"
+    "M1": {
+      "instance_id": "M1",
+      "device_type": "machine_tool",
+      "asset_kind": "device",
+      "locations": [
+        "M1.chuck"
+      ],
+      "skill_ref": "standard.machine_tool"
+    },
+    "M2": {
+      "instance_id": "M2",
+      "device_type": "machine_tool",
+      "asset_kind": "device",
+      "locations": [
+        "M2.chuck"
+      ],
+      "skill_ref": "standard.machine_tool"
     },
     "R1": {
       "instance_id": "R1",
       "device_type": "robot_arm",
-      "node_name": "RobotController_01Gn",
-      "binding_name": "RobotController_01Gn",
       "asset_kind": "device",
       "locations": [
         "R1.home"
       ],
       "skill_ref": "standard.robot_arm"
     },
-    "MC1": {
-      "instance_id": "MC1",
-      "device_type": "machine_tool",
-      "node_name": "Process_Machine_-_ProLathe_00zn",
-      "binding_name": "Process_Machine_-_ProLathe_00zn",
-      "asset_kind": "device",
-      "locations": [
-        "MC1.chuck"
-      ],
-      "skill_ref": "standard.machine_tool"
+    "W1": {
+      "instance_id": "W1",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "实心阶梯车削成品"
     },
-    "MC2": {
-      "instance_id": "MC2",
-      "device_type": "machine_tool",
-      "node_name": "Process_Machine_-_ProLathe_#2_00hn",
-      "binding_name": "Process_Machine_-_ProLathe_#2_00hn",
-      "asset_kind": "device",
-      "locations": [
-        "MC2.chuck"
-      ],
-      "skill_ref": "standard.machine_tool"
+    "W2": {
+      "instance_id": "W2",
+      "device_type": "workpiece",
+      "asset_kind": "material_prefab",
+      "locations": [],
+      "skill_ref": "standard.workpiece",
+      "display_name": "圆柱车削毛坯"
     }
   },
   "skills": {
@@ -376,6 +362,10 @@
   ],
   "connections": [],
   "drive_groups": {},
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "f65c2fcf629bdf5b295d9a5e078c202c5eb2d8e3478e65d44760d05cb91141f2"
+  },
   "views": [
     {
       "view": "top",
@@ -388,14 +378,6 @@
         0
       ],
       "visible": [
-        {
-          "instance_id": "F1",
-          "anchor_px": [
-            687,
-            509
-          ],
-          "visible_pixels": 203
-        },
         {
           "instance_id": "C1",
           "anchor_px": [
@@ -413,6 +395,30 @@
           "visible_pixels": 2095
         },
         {
+          "instance_id": "F1",
+          "anchor_px": [
+            687,
+            509
+          ],
+          "visible_pixels": 203
+        },
+        {
+          "instance_id": "M1",
+          "anchor_px": [
+            501,
+            472
+          ],
+          "visible_pixels": 8147
+        },
+        {
+          "instance_id": "M2",
+          "anchor_px": [
+            596,
+            577
+          ],
+          "visible_pixels": 8156
+        },
+        {
           "instance_id": "R1",
           "anchor_px": [
             569,
@@ -421,22 +427,25 @@
           "visible_pixels": 1046
         },
         {
-          "instance_id": "MC1",
+          "instance_id": "W1",
           "anchor_px": [
-            596,
-            577
+            461,
+            449
           ],
-          "visible_pixels": 8156
+          "visible_pixels": 38,
+          "material_representative": true
         },
         {
-          "instance_id": "MC2",
+          "instance_id": "W2",
           "anchor_px": [
-            501,
-            472
+            684,
+            507
           ],
-          "visible_pixels": 8147
+          "visible_pixels": 37,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "7415748a170d297ccf3903538db630c75ad77dc786876c7ba9b83dbeee4e9763"
     },
     {
       "view": "oblique",
@@ -450,6 +459,14 @@
       ],
       "visible": [
         {
+          "instance_id": "C1",
+          "anchor_px": [
+            776,
+            462
+          ],
+          "visible_pixels": 1186
+        },
+        {
           "instance_id": "F1",
           "anchor_px": [
             822,
@@ -458,12 +475,20 @@
           "visible_pixels": 5433
         },
         {
-          "instance_id": "C1",
+          "instance_id": "M1",
           "anchor_px": [
-            776,
-            462
+            441,
+            262
           ],
-          "visible_pixels": 1186
+          "visible_pixels": 22653
+        },
+        {
+          "instance_id": "M2",
+          "anchor_px": [
+            457,
+            549
+          ],
+          "visible_pixels": 7622
         },
         {
           "instance_id": "R1",
@@ -474,22 +499,16 @@
           "visible_pixels": 3863
         },
         {
-          "instance_id": "MC1",
+          "instance_id": "W2",
           "anchor_px": [
-            457,
-            549
+            817,
+            443
           ],
-          "visible_pixels": 7622
-        },
-        {
-          "instance_id": "MC2",
-          "anchor_px": [
-            441,
-            262
-          ],
-          "visible_pixels": 22653
+          "visible_pixels": 583,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "0b806afa2a181618b0872a4edb4e1c460fb945995a056a52c295921029b427ea"
     }
   ]
 }

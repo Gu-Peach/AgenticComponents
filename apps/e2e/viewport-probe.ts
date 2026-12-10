@@ -1,9 +1,10 @@
 import { expect, type Page } from "@playwright/test";
-import type { Camera, Object3D, Scene, WebGLRenderer } from "three";
+import type { Camera, Mesh, Object3D, Scene, WebGLRenderer } from "three";
 
 type ProbeWindow = Window & {
   __THREE_DEVTOOLS__?: EventTarget;
   measurePackage?: () => { fraction: number; calls: number };
+  visibleMeshTypes?: () => string[] | undefined;
 };
 
 /** Test-only. Compare the same camera frame with and without the package.
@@ -26,6 +27,15 @@ export async function installViewportProbe(page: Page) {
           !renderer.getRenderTarget()
         )
           main = { scene: scene as Scene, camera };
+      };
+      w.visibleMeshTypes = () => {
+        if (!main || renderer.getContext().isContextLost()) return;
+        const types: string[] = [];
+        main.scene.traverseVisible((object) => {
+          const mesh = object as Mesh;
+          if (mesh.isMesh) types.push(mesh.geometry.type);
+        });
+        return types;
       };
       w.measurePackage = () => {
         const gl = renderer.getContext();
@@ -86,6 +96,14 @@ export async function installViewportProbe(page: Page) {
       };
     });
   });
+}
+
+export async function expectOnlyFloor(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as ProbeWindow).visibleMeshTypes?.()),
+    )
+    .toEqual(["PlaneGeometry"]);
 }
 
 export async function expectVisiblePackage(page: Page) {

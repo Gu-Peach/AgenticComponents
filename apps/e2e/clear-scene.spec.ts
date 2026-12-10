@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { importSceneFromLibrary } from "./scene-library";
+import { openAssetFolder } from "./asset-library";
 
 interface ExportedProject {
   id: string;
@@ -30,6 +31,12 @@ test("replaces a scene only after a valid import and clears placed content while
   await page.goto("/");
   const scenes = page.getByRole("region", { name: "场景库" });
   const clear = scenes.getByRole("button", { name: "清理场景", exact: true });
+  await expect(clear).toBeDisabled();
+  await (
+    await openAssetFolder(page, "AGV 运输车")
+  )
+    .getByRole("button", { name: "叉车搬运车", exact: true })
+    .dblclick();
   await expect(clear).toBeEnabled();
   await page.getByLabel("PLC 程序").fill("PROGRAM Previous\nEND_PROGRAM");
   const initial = await exported(page);

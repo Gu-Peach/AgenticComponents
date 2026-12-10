@@ -6,8 +6,6 @@
     "C1": {
       "instance_id": "C1",
       "device_type": "conveyor",
-      "node_name": "Conveyor_00Jn",
-      "binding_name": "Conveyor_00Jn",
       "asset_kind": "device",
       "locations": [
         "C1.entry",
@@ -18,87 +16,74 @@
     "C2": {
       "instance_id": "C2",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#2_001n",
-      "binding_name": "Conveyor_#2_001n",
       "asset_kind": "device",
       "locations": [
         "C2.entry",
-        "C2.exit"
+        "C2.exit",
+        "C2.station"
       ],
       "skill_ref": "standard.conveyor"
     },
     "C3": {
       "instance_id": "C3",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#4_000n",
-      "binding_name": "Conveyor_#4_000n",
       "asset_kind": "device",
       "locations": [
         "C3.entry",
-        "C3.exit",
-        "C3.station"
+        "C3.exit"
       ],
       "skill_ref": "standard.conveyor"
-    },
-    "R1": {
-      "instance_id": "R1",
-      "device_type": "robot_arm",
-      "node_name": "RobotController_00bn",
-      "binding_name": "RobotController_00bn",
-      "asset_kind": "device",
-      "locations": [
-        "R1.home"
-      ],
-      "skill_ref": "standard.robot_arm"
     },
     "F1": {
       "instance_id": "F1",
       "device_type": "material_source_station",
-      "node_name": "__Geometry___006c",
-      "binding_name": "__Geometry___006c",
       "asset_kind": "device",
       "locations": [
         "F1.work"
       ],
       "skill_ref": "standard.material_source_station"
     },
-    "MC1": {
-      "instance_id": "MC1",
+    "M1": {
+      "instance_id": "M1",
       "device_type": "machine_tool",
-      "node_name": "Parametric_Vertical_Mill_00Kn",
-      "binding_name": "Parametric_Vertical_Mill_00Kn",
       "asset_kind": "device",
       "locations": [
-        "MC1.work"
+        "M1.work"
       ],
       "skill_ref": "standard.machine_tool"
     },
-    "Pallet": {
-      "instance_id": "Pallet",
+    "P1": {
+      "instance_id": "P1",
       "device_type": "workpiece_carrier",
-      "node_name": "AssemblyBaseComponent_007n",
-      "binding_name": "AssemblyBaseComponent_007n",
       "asset_kind": "carrier_prefab",
       "locations": [],
-      "skill_ref": "standard.workpiece_carrier"
+      "skill_ref": "standard.workpiece_carrier",
+      "display_name": "欧标托盘带承载板"
     },
-    "Workpiece": {
-      "instance_id": "Workpiece",
+    "R1": {
+      "instance_id": "R1",
+      "device_type": "robot_arm",
+      "asset_kind": "device",
+      "locations": [
+        "R1.home"
+      ],
+      "skill_ref": "standard.robot_arm"
+    },
+    "W1": {
+      "instance_id": "W1",
       "device_type": "workpiece",
-      "node_name": "Lathe_Comp_1_00nn",
-      "binding_name": "Lathe_Comp_1_00nn",
       "asset_kind": "material_prefab",
       "locations": [],
-      "skill_ref": "standard.workpiece"
+      "skill_ref": "standard.workpiece",
+      "display_name": "带中心孔的阶梯车削成品"
     },
-    "Finished": {
-      "instance_id": "Finished",
+    "W2": {
+      "instance_id": "W2",
       "device_type": "workpiece",
-      "node_name": "Lathe_Comp_3_004n",
-      "binding_name": "Lathe_Comp_3_004n",
       "asset_kind": "material_prefab",
       "locations": [],
-      "skill_ref": "standard.workpiece"
+      "skill_ref": "standard.workpiece",
+      "display_name": "圆柱车削毛坯"
     }
   },
   "skills": {
@@ -373,14 +358,6 @@
     },
     "standard.workpiece_carrier": {
       "device_type": "workpiece_carrier",
-      "loading": {
-        "name": "装载",
-        "slot_source": "slots",
-        "accepts_by": "material_template",
-        "confirm_behavior": "confirm_load",
-        "effect": "实际放稳并完成交接时，建立载具槽位与物料实例的承载关系。",
-        "release_condition": "取件方完成接收，原槽位的物料已移出。"
-      },
       "behaviors": {
         "reserve_carrier_slot": {
           "name": "预留槽位",
@@ -410,6 +387,14 @@
             "物料实际位于槽位并完成交接，预留转占用，增加 load_count"
           ]
         }
+      },
+      "loading": {
+        "name": "装载",
+        "slot_source": "slots",
+        "accepts_by": "material_template",
+        "confirm_behavior": "confirm_load",
+        "effect": "实际放稳并完成交接时，建立载具槽位与物料实例的承载关系。",
+        "release_condition": "取件方完成接收，原槽位的物料已移出。"
       }
     },
     "standard.workpiece": {
@@ -421,112 +406,170 @@
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00An",
-      "binding_name": "Lathe_Comp_1_00An",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot1",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00Bn",
-      "binding_name": "Lathe_Comp_1_00Bn",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot2",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00Cn",
-      "binding_name": "Lathe_Comp_1_00Cn",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot3",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00Dn",
-      "binding_name": "Lathe_Comp_1_00Dn",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot4",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00En",
-      "binding_name": "Lathe_Comp_1_00En",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot5",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00Fn",
-      "binding_name": "Lathe_Comp_1_00Fn",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot6",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00Gn",
-      "binding_name": "Lathe_Comp_1_00Gn",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot7",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00Hn",
-      "binding_name": "Lathe_Comp_1_00Hn",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot8",
-      "carrier": "Pallet"
+      "carrier": "P1"
     },
     {
       "category": "raw",
       "variant": "raw",
-      "node_name": "Lathe_Comp_1_00In",
-      "binding_name": "Lathe_Comp_1_00In",
-      "material_template": "Workpiece",
+      "material_template": "W2",
       "slot_id": "slot9",
-      "carrier": "Pallet"
+      "carrier": "P1"
     }
   ],
   "initial": {
     "existing_carrier": "P01",
-    "carrier_template": "Pallet",
+    "carrier_template": "P1",
     "placement": "from_glb"
   },
   "environment": [
     {
       "kind": "finite_loaded_carrier_supply",
-      "carrier_template": "Pallet",
+      "carrier_template": "P1",
       "source_device": "F1",
-      "target": "C1.entry"
+      "target": "C3.entry"
     },
     {
       "kind": "loaded_carrier_takeaway",
-      "source": "C3.exit"
+      "source": "C2.exit"
     }
   ],
   "connections": [],
   "drive_groups": {
-    "mainline": {
+    "D1": {
       "members": [
+        "C3",
         "C1",
-        "C2",
-        "C3"
+        "C2"
       ],
       "mode": "coupled_motion"
     }
+  },
+  "carriers": {
+    "P01": {
+      "prototype_ref": "P1",
+      "skill_ref": "standard.workpiece_carrier",
+      "load_state": "loaded",
+      "bindings": [
+        {
+          "location": "P01.slot1",
+          "material": "M01_01",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot2",
+          "material": "M01_02",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot3",
+          "material": "M01_03",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot4",
+          "material": "M01_04",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot5",
+          "material": "M01_05",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot6",
+          "material": "M01_06",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot7",
+          "material": "M01_07",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot8",
+          "material": "M01_08",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        },
+        {
+          "location": "P01.slot9",
+          "material": "M01_09",
+          "prototype_ref": "W2",
+          "category": "raw",
+          "material_name": "圆柱车削毛坯"
+        }
+      ]
+    }
+  },
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "00cdca39ebb54867f3d6099ac5ab78b6b932c62b893025ea39a31ff18c2e780e"
   },
   "views": [
     {
@@ -543,21 +586,13 @@
         {
           "instance_id": "C1",
           "anchor_px": [
-            688,
-            130
-          ],
-          "visible_pixels": 9156
-        },
-        {
-          "instance_id": "C2",
-          "anchor_px": [
             496,
             130
           ],
           "visible_pixels": 9829
         },
         {
-          "instance_id": "C3",
+          "instance_id": "C2",
           "anchor_px": [
             273,
             130
@@ -565,12 +600,12 @@
           "visible_pixels": 9912
         },
         {
-          "instance_id": "R1",
+          "instance_id": "C3",
           "anchor_px": [
-            540,
-            261
+            688,
+            130
           ],
-          "visible_pixels": 7581
+          "visible_pixels": 9156
         },
         {
           "instance_id": "F1",
@@ -581,7 +616,7 @@
           "visible_pixels": 416
         },
         {
-          "instance_id": "MC1",
+          "instance_id": "M1",
           "anchor_px": [
             557,
             506
@@ -589,14 +624,42 @@
           "visible_pixels": 85320
         },
         {
-          "instance_id": "Pallet",
+          "instance_id": "P1",
           "anchor_px": [
             850,
             135
           ],
           "visible_pixels": 8111
+        },
+        {
+          "instance_id": "R1",
+          "anchor_px": [
+            540,
+            261
+          ],
+          "visible_pixels": 7581
+        },
+        {
+          "instance_id": "W1",
+          "anchor_px": [
+            872,
+            281
+          ],
+          "visible_pixels": 275,
+          "material_representative": true
+        },
+        {
+          "instance_id": "W2",
+          "anchor_px": [
+            838,
+            149
+          ],
+          "visible_pixels": 279,
+          "material_representative": true,
+          "sample_id": "M01_01"
         }
-      ]
+      ],
+      "sha256": "7f9cc221fba6e20a4c480e575f628552a65d289e6fb445b330e0028e61918caf"
     },
     {
       "view": "oblique",
@@ -612,26 +675,18 @@
         {
           "instance_id": "C1",
           "anchor_px": [
-            748,
-            451
-          ],
-          "visible_pixels": 9282
-        },
-        {
-          "instance_id": "C2",
-          "anchor_px": [
             631,
             426
           ],
           "visible_pixels": 1139
         },
         {
-          "instance_id": "R1",
+          "instance_id": "C3",
           "anchor_px": [
-            344,
-            191
+            748,
+            451
           ],
-          "visible_pixels": 1
+          "visible_pixels": 9282
         },
         {
           "instance_id": "F1",
@@ -642,7 +697,7 @@
           "visible_pixels": 4997
         },
         {
-          "instance_id": "MC1",
+          "instance_id": "M1",
           "anchor_px": [
             342,
             364
@@ -650,77 +705,42 @@
           "visible_pixels": 219468
         },
         {
-          "instance_id": "Pallet",
+          "instance_id": "P1",
           "anchor_px": [
             956,
             459
           ],
           "visible_pixels": 5887
+        },
+        {
+          "instance_id": "R1",
+          "anchor_px": [
+            344,
+            191
+          ],
+          "visible_pixels": 1
+        },
+        {
+          "instance_id": "W1",
+          "anchor_px": [
+            864,
+            518
+          ],
+          "visible_pixels": 633,
+          "material_representative": true
+        },
+        {
+          "instance_id": "W2",
+          "anchor_px": [
+            914,
+            433
+          ],
+          "visible_pixels": 703,
+          "material_representative": true,
+          "sample_id": "M01_01"
         }
-      ]
+      ],
+      "sha256": "7e9a2f0a358dbcab4dec68578b2b78c6a33aa18e496b44a3c8194272512d3aa0"
     }
-  ],
-  "carriers": {
-    "P01": {
-      "prototype_ref": "Pallet",
-      "skill_ref": "standard.workpiece_carrier",
-      "load_state": "loaded",
-      "bindings": [
-        {
-          "location": "P01.slot1",
-          "material": "M01_01",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot2",
-          "material": "M01_02",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot3",
-          "material": "M01_03",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot4",
-          "material": "M01_04",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot5",
-          "material": "M01_05",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot6",
-          "material": "M01_06",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot7",
-          "material": "M01_07",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot8",
-          "material": "M01_08",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        },
-        {
-          "location": "P01.slot9",
-          "material": "M01_09",
-          "prototype_ref": "Workpiece",
-          "category": "raw"
-        }
-      ]
-    }
-  }
+  ]
 }

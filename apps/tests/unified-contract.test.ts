@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createDemoProject } from "../src/domain/catalog";
+import { createEmptyProject } from "../src/domain/catalog";
 import { readFileSync } from "node:fs";
 import { normalizeDeviceSpec } from "../src/domain/normalizeDeviceSpec";
 import {
@@ -41,7 +41,7 @@ describe("unified device contract", () => {
       def,
     );
     expect(semanticIssues(def)).toEqual([]);
-    const project = createDemoProject();
+    const project = createEmptyProject();
     project.definitions = [def];
     project.instances = [];
     expect(parseProject(JSON.parse(JSON.stringify(project)))).toEqual(project);

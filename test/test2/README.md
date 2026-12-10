@@ -2,7 +2,7 @@
 
 给定已搭建的数字孪生工作站和生产订单，算法先确定**物料沿途经过哪些设备**，再确定**上游将物料送到什么位置，下游才能接着取走或加工**。交付物是设备路径和带坐标系、参考物体与求解证据的工艺点表。研究点三接收这两项结果，由 Agent 生成行为 DSL 并验证程序鲁棒性。[研究点二方法路线](docs/研究点二方法路线_基于双视角场景图的工艺路线规划与工艺点求解.md) · [研究点三任务基线](../test3/docs/研究.md)
 
-算法主入口是 [algorithm/main.py](algorithm/main.py)。当前第一阶段从原文与双视图开始，推断工作区、运输链、交接和逐段依赖。可沿[请求投影](algorithm/src/stage1/planner.py)、[校验](algorithm/src/stage1/validation.py)、[实验调度](algorithm/src/stage1/experiment.py)追踪模型原文如何生成计划与结果图。[新版第一阶段结果索引](algorithm/results/stage1-work-areas-v3/README.md) · [逐单覆盖](algorithm/results/stage1-work-areas-v3/订单覆盖.md)
+算法主入口是 [algorithm/main.py](algorithm/main.py)。第一阶段依据订单与现场双图选设备，推理主线、支线和副支线。`links` 记录支线挂到父线的哪台设备。按预期对照设备链和挂点即可判定第一阶段，第二阶段负责交接落点、位姿与可达性。[统一提示词](algorithm/docs/skills/plan-transport-chains/SKILL.md) · [链路判定代码](algorithm/src/stage1/transport.py) · [本次 18 场结果图册](algorithm/results/stage1-transport-chains-v1/index.html)
 
 **[新实验 · 18 场景 × 两种订单的结果与失败反馈](algorithm/results-input-comparison/README.md)**。每个场景的 `deterministic/` 保留原始订单，`vague/` 仅给生产目标。两组各有 15 份结构有效的设备路线，最终分别生成 10 份和 11 份点表。每组均可追溯到实际请求和模型原文。[配对主路线图册](algorithm/results-input-comparison/结果视图.md) · [分类几何规则](algorithm/src/stage2/rules/README.md)
 
@@ -17,12 +17,12 @@
 | 阶段 | 主要输入与计算 | 交付物 |
 | --- | --- | --- |
 | 准备场景观测 | 从 GLB 和实例绑定渲染同一初态的俯视、斜视图，只标当时可见的设备；将实例 ID 对应到模型节点、类型及物理端口 | 双图、场景描述和独立的订单清单。[数据集输入格式](dataset/README.md) |
-| 一、选沿途设备 | 视觉语言模型结合双图、订单、能力和连接，从交付端反推载荷的设备序列。检查设备身份、分支和依赖。供料口、收料口和 C1/C2 的接缝提供拓扑依据 | 设备路径 `routes[]`。已有点的适用性、新点搜索和动作选择留给后续阶段。[第一阶段实现](algorithm/src/stage1/planner.py) |
+| 一、选沿途设备 | 视觉语言模型给出设备链和支线挂点。检查设备身份和线路归属，据主线的挂接树核对逻辑链路。 | `transport_chains` 和 `links` 用于阶段一对照。`routes` 等字段供下游读取。[阶段一实现](algorithm/src/stage1/planner.py) |
 | 二、确定工艺点 | LLM 按路线段提出工艺点需求。Python 解析具名点和局部接口，按支承位姿变换槽位，计算交接抓取位置、分度位置、仓储轴目标或切割角点。S01 另做逐槽 IK 搜索及整盘回放 | 带坐标系和来源的点表、逐段引用和待求约束。[跨场景求点](algorithm/src/stage2/catalog_points.py) · [S01 共享停位求解](algorithm/src/stage2/sorting.py) |
 
-## S01 实验结果
+## S01 源编号实验结果
 
-订单要求处理三盘，每盘 6 件灰色 A 件和 6 件棕色 B 件。每盘只在分拣区停一次，A 件交付到 `C4.exit`，B 件交付到 `C3.exit`，清空的托盘从 `C2.exit` 退出。选臂权交给规划器。[订单原文](dataset/S01/tasks.json)
+本节图表沿用采集时的工作台源编号。订单要求处理三盘，每盘 6 件灰色 A 件和 6 件棕色 B 件，且只在分拣区停一次。灰件、棕件、空盘的出口在旧实验中依次为 `C4.exit`、`C3.exit`、`C2.exit`，在当前数据集中依次为 `C3.exit`、`C2.exit`、`C1.exit`。选臂权交给规划器。[当前订单](dataset/S01/tasks.json) · [两套编号对照](dataset/S01/id-map.json)
 
 **第一阶段得到四段路径。** 满盘经过 F1、C1、C2；R1 接灰件并送 C4，R2 接棕件并送 C3；两条分支清空托盘后，空盘从 C2 退出。三盘复用这一结构。[模型输出 JSON](algorithm/results/S01/stage1/S01-route.json)
 
@@ -72,21 +72,32 @@ python -B -X utf8 src/verify_catalog.py
 python -B -X utf8 src/stage2.py --intent results/S01/stage2/intent.json
 ```
 
-### 双输入对照实验
+### 第一阶段运输链实验
 
-在 `test/test2/algorithm` 下执行。主入口支持 `stage1`、`stage2` 和 `both`，默认覆盖 S01–S18 的两种订单。用 `--scenes`、`--variants` 可缩小运行范围。例如分两次运行 S12 的模糊订单：
+S01–S18 原始订单的链路已逐场复核。Codex 以冻结双图、发布的工艺脚本、任务书和设备归属为依据整理预期，再由程序对照原始首答。S01、S02 沿用已确认的用户示例，另 16 场的依据是在本轮推理完成后补录。对只能可靠确定必经接续的复杂路径，缺失该接续即可判为未通过，满足必要条件仍需完整对照才能判为通过。[18 场复核总表及来源行号](algorithm/results/stage1-transport-chains-v1/逐场链路复核.md) · [可复算对照表](algorithm/experiments/transport-examples.json)
+
+`transport_chains[].devices` 表示沿线设备的邻接次序。整条线反向列写时，逻辑邻接相同。`links` 用 `from`、`to` 和 `at` 表达“父线上的设备 — 子线”，也兼容早期 `via` 记录。以 l0 为根，直接挂接为一级支线，挂在支线上的通道为副支线。图上位置用于标注设备。实际输送方向、接口间距、抓取位姿与 IK 由第二阶段处理。
+
+千问给出线路，评测程序将其与维护者登记的预期逐项比较。按工作台源编号，S01 的参考工艺由 R1 向 C4 放件、R2 向 C3 放件，两条支线均挂在 C2。场景登记 F1 向 C1.entry 供盘，因此 `C1—C2` 和 `F1—C1—C2` 作为等价主线参与比较。评测新实验时，程序使用该次冻结的映射表将设备及挂点换为当前编号，然后执行同一判据。[参考工艺](../../apps/public/scene/S01/process.py) · [评测对照表](algorithm/experiments/transport-examples.json)
+
+在 `test/test2/algorithm` 下执行。默认方法为 `transport-chains`，默认组为 S01–S18 的原始订单。可用 `--scenes`、`--variants` 选择场景与订单类型。以下命令使用同一目录核验结果，重新生成图册时无需调用模型。
 
 ```powershell
-python main.py stage1 --scenes S12 --variants vague --out runs/s12-vague
-python main.py stage2 --scenes S12 --variants vague --out runs/s12-vague
+python -B -X utf8 main.py stage1 --variants deterministic --workers 4
+python -B -X utf8 main.py verify
+python -B -X utf8 main.py report
 ```
 
-两次使用同一 `--out`。Stage 2 读取该目录中通过校验的路线文件。默认工作区实验目录为 `algorithm/results/stage1-work-areas-v3/`。以下命令依次运行三场配对试点、全量 18 场的两种订单并生成结果索引。已经取得的首答会复用，额外订单和路线基线仅在试点调用。需要重做独立实验时，各条命令传入相同的新 `--out`。
+使用具名物料和工作台编号的新输入运行时，结果默认写入 `results/stage1-transport-chains-type-ids-v2/`。源编号的 18 场实验保存在 `results/stage1-transport-chains-v1/`，可用 `python main.py verify --out results/stage1-transport-chains-v1` 独立核验。每次实验的 `inputs.zip` 固定当次观测和订单，新快照一并保存实际使用的编号映射和物料术语表。[编号与输入格式](dataset/README.md)
+
+`stage1/result.json` 给出每单设备链、挂点及判定，`validation.json` 可逐项查看预期与实际，`attempt-1/response.txt` 保存模型原文。链路完全匹配即通过，冲突时列出差异。未登记预期的可读线路显示“待预期对照”。新增对照表使用工作台源实例名，按 `python main.py report --out <实验目录> --expected <对照表路径>` 离线复评。[对照表格式](algorithm/experiments/transport-examples.json)
+
+### 历史工作区与双输入对照
+
+历史方法以 `--method work-areas` 显式选择。重跑时使用新的输出目录，旧归档可直接离线核验。
 
 ```powershell
-python -B -X utf8 main.py stage1 --pilot
-python -B -X utf8 main.py stage1
-python -B -X utf8 src/work_area_report.py --handoff --report
+python -B -X utf8 main.py stage1 --method work-areas --pilot --out runs/work-area-repeat
 python -B -X utf8 main.py verify --out results/stage1-work-areas-v3
 ```
 
@@ -107,11 +118,11 @@ python -B -X utf8 src/paired_views.py --out $pairDir
 python -B -X utf8 src/paired_report.py --out $pairDir
 ```
 
-旧双阶段归档的 `python main.py verify` 按原协议逐文件核对输入。应在使用归档输入与对应源码的独立目录中执行，其中九份载具场景的旧字节可从 `475edf7` 的检出版本取得。当前阶段一归档使用上面的显式 `--out`，直接从冻结快照重建实际消息。历史主图的事后选点记录只参与绘图与反馈。
+旧双阶段归档使用 `python main.py verify --out results-input-comparison` 按原协议逐文件核对输入。应在使用归档输入与对应源码的独立目录中执行，其中九份载具场景的旧字节可从 `475edf7` 的检出版本取得。当前阶段一直接从冻结快照重建实际消息。历史主图的事后选点记录只参与绘图与反馈。
 
 已归档实验的 `planner-source.zip` 与调用开始时的源码哈希一致。运行结束后补充了跨磁盘保存图片引用、自动归档源码、单场命令行的 `--variant` 选项和向新目录导出模糊订单。归档的模型请求、原始回答及成对结果继续采用实际运行版本。
 
-**重现历史单订单批量实验。** 在 `algorithm/.env` 配置 `VLM_MODEL`、`VLM_BASE_URL`、`VLM_API_KEY`。以下命令使用首轮单订单协议，将历史方法的结果按场景写入临时目录。当前工作区方法使用上面的 `main.py stage1`。[配置模板](algorithm/.env.example) · [首轮批量入口](algorithm/src/run_catalog.py)
+**重现历史单订单批量实验。** 在 `algorithm/.env` 配置 `VLM_MODEL`、`VLM_BASE_URL`、`VLM_API_KEY`。以下命令使用首轮单订单协议，将历史方法的结果按场景写入临时目录。当前运输链方法使用上面的 `main.py stage1`。[配置模板](algorithm/.env.example) · [首轮批量入口](algorithm/src/run_catalog.py)
 
 ```powershell
 $scenes = 1..18 | ForEach-Object { 'S{0:D2}' -f $_ }

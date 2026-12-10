@@ -1,4 +1,4 @@
-"""运行并冻结工作区规划实验。试点与全量共用相同请求，已有首答直接复用。"""
+"""运行并冻结工艺路径规划实验。运输链方法和历史对照分别归档。"""
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 import json
@@ -12,29 +12,36 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from dotenv import load_dotenv
 
 from artifact_io import fingerprint, save
+from dataset_versions import INPUT_FILES, frozen_dataset
+from entity_labels import MAP_FILE, MATERIAL_TERMS, dataset_labels
 from paired_experiment import MODEL_OPTIONS, SCENES, compact_request, model_call, sha
 from project_paths import ALGORITHM, DATASET, RESULTS, SOURCE
-from .planner import OPTIONS, OUTPUT_CUE, SKILL, TASK_FILES, make_request, read_json, system_text
+from .planner import CHAIN_METHOD, OPTIONS, OUTPUT_CUE, SKILL, WORK_AREA_SKILL, TASK_FILES, make_request, read_json, system_text
 from .plan_view import write_view
 from .route_view import write_route
 from .validation import inspect_plan, route_projection
 
 
-ROOT = RESULTS / "stage1-work-areas-v3"
+PREVIOUS_ROOT = RESULTS / "stage1-transport-chains-v1"
+PREVIOUS_TYPED_ROOT = RESULTS / "stage1-transport-chains-type-ids-v1"
+ROOT = RESULTS / "stage1-transport-chains-type-ids-v2"
+WORK_AREA_ROOT = RESULTS / "stage1-work-areas-v3"
 REGISTRY = ALGORITHM / "experiments/stage1-orders.json"
+EXAMPLES = ALGORITHM / "experiments/transport-examples.json"
 PILOT = ("S01","S12","S16")
-METHODS = ("work-areas","route-only")
+WORK_AREA_METHODS = ("work-areas","route-only")
+METHODS = (CHAIN_METHOD,*WORK_AREA_METHODS)
 PILOT_VARIANTS = (*TASK_FILES, "paraphrase", "constraint")
 
 
 def case_path(root, sid, variant, method):
     """工作区主结果按场景、订单存放。配对基线另设子目录。"""
-    return (root if method == "work-areas" else root/"baseline") / sid / variant
+    return (root/"baseline" if method == "route-only" else root) / sid / variant
 
 
 def load_order(ds, variant, registry):
     """在调用层读取分组与评测条件，规划器只取得 instruction。"""
-    entry = registry[ds.name][variant]
+    entry = registry_order(registry[ds.name][variant], dataset_labels(ds))
     if variant in TASK_FILES:
         row, = read_json(ds / TASK_FILES[variant])
         if row["scene_id"] != ds.name:
@@ -46,24 +53,51 @@ def load_order(ds, variant, registry):
             "criteria":entry["criteria"], "reference":entry.get("reference")}
 
 
-def snapshot(root, model):
-    """冻结实际源码、两份系统正文、评测登记、36 条原始订单、现场 JSON 和双图字节。"""
-    source = [ALGORITHM/"main.py", SKILL, REGISTRY]
+def registry_order(entry, labels):
+    """登记表在工作台编号下维护，只有文本中的实体引用需要转换。"""
+    if not labels:
+        return entry
+    order = {**entry, "criteria": [labels.text(text) for text in entry["criteria"]]}
+    if "instruction" in entry:
+        order["instruction"] = labels.text(entry["instruction"])
+    return order
+
+
+def snapshot(root, model, jobs):
+    """冻结源码、实际提示词、订单、双图与仅用于事后链路对照的预期。"""
+    chain_run = all(m == CHAIN_METHOD for _,_,m in jobs)
+    methods = (CHAIN_METHOD,) if chain_run else WORK_AREA_METHODS
+    source = [ALGORITHM/"main.py", SKILL if chain_run else WORK_AREA_SKILL, REGISTRY]
+    if chain_run:
+        source.append(EXAMPLES)
     src = ALGORITHM/"src"
-    source.extend(src / n for n in ("artifact_io.py","paired_experiment.py","project_paths.py","model_client.py"))
+    if chain_run:
+        source.extend([src/"work_area_report.py",src/"paired_report.py"])
+    source.extend(src / n for n in ("artifact_io.py","paired_experiment.py","project_paths.py","model_client.py",
+                                    "entity_labels.py","dataset_versions.py"))
     for package in ("stage1","stage2"):
         source.extend(sorted((src/package).rglob("*.py")))
-    inputs = [DATASET.parent/s/name for s in SCENES for name in
-              ("scene.json","top.png","oblique.png",*TASK_FILES.values())]
+    inputs = [MATERIAL_TERMS]
+    for sid in SCENES:
+        dataset = DATASET.parent / sid
+        names = (*INPUT_FILES, MAP_FILE) if dataset_labels(dataset) else INPUT_FILES
+        inputs.extend(dataset / name for name in names)
     archives = {"planner-source.zip": (ALGORITHM, source), "inputs.zip": (DATASET.parent, inputs)}
     files = {name:{p.relative_to(base).as_posix():sha(p) for p in paths} for name,(base,paths) in archives.items()}
-    protocol = {"schema_version":"work-area-experiment/3", "model":model, "options":OPTIONS,
+    protocol = {"schema_version":"transport-chain-experiment/2" if chain_run else "work-area-experiment/3", "model":model, "options":OPTIONS,
                 "output_cue":OUTPUT_CUE, "stage2_options":MODEL_OPTIONS,
                 "semantic_attempts":1, "transport_attempts_per_invocation":2,
-                "methods":{m:{"system":system_text(m),"sha256":fingerprint(system_text(m))} for m in METHODS},
+                "methods":{m:{"system":system_text(m),"sha256":fingerprint(system_text(m))} for m in methods},
                 "pilot_scenes":PILOT, "pilot_variants":PILOT_VARIANTS, "files":files}
-    protocol = json.loads(json.dumps(protocol))
     manifest = root/"protocol.json"
+    if chain_run:
+        requested={(s,v) for s,v,_ in jobs}
+        previous=read_json(manifest) if manifest.exists() else {}
+        cases=previous.get("cases",sorted(requested))
+        if not requested <= set(map(tuple,cases)):
+            raise ValueError("所选订单不在本次冻结实验中，请使用新的实验目录")
+        protocol.update(cases=cases,example_checks=read_json(EXAMPLES))
+    protocol = json.loads(json.dumps(protocol))
     if manifest.exists() and protocol != read_json(manifest):
         raise ValueError("模型、提示词、源码或输入版本已变化，请使用新的实验目录")
     for name,(base,paths) in archives.items():
@@ -91,7 +125,6 @@ def snapshot(root, model):
             temp.unlink(missing_ok=True)
     if not manifest.exists():
         save(manifest,protocol)
-    return protocol
 
 
 @contextmanager
@@ -115,7 +148,7 @@ def writer(root):
 def reuse_control(source, stage, ds, request):
     """只复用同模型、同参数、同多模态消息的原始对照回执。新目录重新从首答评分和绘图。"""
     old = read_json(source/"request.json")
-    compact = compact_request(request,ds,stage)
+    compact = compact_request(request,ds,stage,image_scheme="snapshot")
     settings = lambda r: {k:v for k,v in r.items() if k!="messages"}
     if settings(old)!=settings(compact):
         raise ValueError(f"Control model, options or messages differ: {source}")
@@ -131,13 +164,13 @@ def reuse_control(source, stage, ds, request):
 
 def infer_case(root, sid, variant, method, model, endpoint, registry, retry_transport, control_from=None):
     """每个组合只接纳首份正文。进程中断后根据回执恢复，结构或语义失败直接保留。"""
-    ds = DATASET.parent/sid
     folder = case_path(root,sid,variant,method)
     stage = folder/"stage1"
     status_path = stage/"status.json"
     prior = read_json(status_path) if status_path.exists() else {}
     if prior and not (retry_transport and prior["status"]=="transport_error"):
         return prior
+    ds = frozen_dataset(root,sid)
     order = load_order(ds,variant,registry)
     save(folder/"input.json",order)
     scene, request = make_request(ds,order["instruction"],model,method=method)
@@ -160,24 +193,32 @@ def infer_case(root, sid, variant, method, model, endpoint, registry, retry_tran
         else:
             if attempts and not retry_transport:
                 raise ConnectionError("先前尝试无正文；使用 --retry-transport 续传")
-            answer = model_call(request,endpoint,ds,stage,record,first_attempt=len(attempts)+1,options=OPTIONS)
-        check = inspect_plan(answer,scene,method)
+            answer = model_call(request,endpoint,ds,stage,record,first_attempt=len(attempts)+1,
+                                options=OPTIONS,image_scheme="snapshot")
         if isinstance(answer,dict):
             # 身份与来源最后写入，模型即便误带元数据也无法替换真实身份。原始正文另存。
-            save(stage/"plan.json",{**answer, "schema_version":"work-area-plan/1","scene_id":sid,
+            save(stage/"plan.json",{**answer, "schema_version":"transport-chain-plan/1" if method==CHAIN_METHOD else "work-area-plan/1","scene_id":sid,
                  "task_id":order["task_id"],"provenance":{"source":"model","model":model,"method":method,
                  "messages_sha256":record["messages_sha256"]}})
-        if check["errors"]:
-            raise ValueError("；".join(check["errors"][:3]))
-        projected=route_projection(answer)
-        route_path=stage/f"{sid}-route.json"
-        save(route_path,projected)
-        record.update(status="produced",artifact=route_path.name,artifact_sha256=sha(route_path))
+        if method==CHAIN_METHOD:
+            # 先存采集终态，由与离线复评相同的入口生成判定。
+            record.update(status="received")
+        else:
+            check = inspect_plan(answer,scene,method)
+            if check["errors"]:
+                raise ValueError("；".join(check["errors"][:3]))
+            route_path=stage/f"{sid}-route.json"
+            save(route_path,route_projection(answer))
+            record.update(status="produced",artifact=route_path.name,artifact_sha256=sha(route_path))
     except (HTTPError, URLError, TimeoutError, ConnectionError) as exc:
         status="interrupted_response" if list(stage.glob("attempt-*/response.txt")) else "transport_error"
         record.update(status=status,error=str(exc))
     except (ValueError, KeyError, TypeError, RuntimeError) as exc:
         record.update(status="failed",error=str(exc))
+    if method==CHAIN_METHOD:
+        save(status_path,record)
+        print(f"{sid}/{variant}/{method}  {record['status']}",flush=True)
+        return record
     if record["status"]!="produced" and not check["errors"]:
         check["errors"].append(record["error"])
     save(stage/"validation.json",check)
@@ -198,21 +239,27 @@ def run_stage2(root, sid, variant, method, model, endpoint, registry):
     from stage2.planner import plan_case
     folder=case_path(root,sid,variant,method)
     stage=folder/"stage2"
-    if (stage/"status.json").is_file():
-        return read_json(stage/"status.json")
     stage1=read_json(folder/"stage1/status.json")
-    order=load_order(DATASET.parent/sid,variant,registry)
+    if (stage/"status.json").is_file():
+        prior=read_json(stage/"status.json")
+        if method!=CHAIN_METHOD or prior["status"] not in ("blocked_by_stage1","blocked_by_route_projection"):
+            return prior
+    order=read_json(folder/"input.json")
     task={k:order[k] for k in ("scene_id","task_id","instruction")}
     state={"scene_id":sid,"variant":variant,"method":method,"model":model,"stage":"stage2","attempts":0}
-    if stage1["status"]!="produced":
-        state.update(status="blocked_by_stage1",error=stage1.get("error"))
+    ready_states=("produced","awaiting_reference") if method==CHAIN_METHOD else ("produced",)
+    if stage1["status"] not in ready_states:
+        state.update(status="blocked_by_stage1",error=stage1.get("error") or "预期链路尚待对照")
+    elif method==CHAIN_METHOD and not stage1["route_valid"]:
+        state.update(status="blocked_by_route_projection",error="链路结构可读，工艺段尚无法导入阶段二")
     else:
         def ask(payload, check):
-            answer=model_call(payload,endpoint,DATASET.parent/sid,stage,state)
+            answer=model_call(payload,endpoint,ds,stage,state)
             check(answer)
             return answer,state["attempts"]
         try:
-            plan_case(DATASET.parent/sid,SOURCE.parent/sid,task,folder,model,None,ask)
+            ds=frozen_dataset(root,sid)
+            plan_case(ds,SOURCE.parent/sid,task,folder,model,None,ask)
             state.update(status="produced",artifact="result.json",artifact_sha256=sha(stage/"result.json"))
         except Exception as exc:
             state.update(status="failed",error=str(exc))
@@ -225,25 +272,48 @@ def run(args, parser):
     if args.workers<1:
         parser.error("--workers must be positive")
     registry=read_json(REGISTRY)
-    jobs=([(s,v,m) for s in PILOT for v in PILOT_VARIANTS for m in METHODS] if args.pilot else
-          [(s,v,args.method) for s in dict.fromkeys(args.scenes) for v in dict.fromkeys(args.variants)])
+    if args.pilot and args.method!=CHAIN_METHOD:
+        jobs=[(s,v,m) for s in PILOT for v in PILOT_VARIANTS for m in WORK_AREA_METHODS]
+    else:
+        scenes=PILOT if args.pilot else dict.fromkeys(args.scenes)
+        jobs=[(s,v,args.method) for s in scenes for v in dict.fromkeys(args.variants)]
     for s,v,_ in jobs:
         if v not in registry[s]:
             parser.error(f"{s} 没有登记订单 {v}")
     root=args.out.resolve()
     if args.stage=="stage2" and any(not (case_path(root,s,v,m)/"stage1/status.json").is_file() for s,v,m in jobs):
         parser.error("先在同一目录运行所选订单的阶段一")
-    load_dotenv(ALGORITHM/".env",encoding="utf-8-sig")
-    model=os.environ["VLM_MODEL"]
-    endpoint=os.getenv("VLM_ENDPOINT") or os.environ["VLM_BASE_URL"].rstrip("/")+"/chat/completions"
     with writer(root):
-        if not (root/"protocol.json").exists() and any(p.name not in (".experiment.lock","inputs.zip","planner-source.zip") for p in root.iterdir()):
-            parser.error("选择新实验目录，或继续已有的工作区协议")
-        snapshot(root,model)
-        for stage in (("stage1","stage2") if args.stage=="both" else (args.stage,)):
+        manifest = root/"protocol.json"
+        if not manifest.exists() and any(p.name not in (".experiment.lock","inputs.zip","planner-source.zip") for p in root.iterdir()):
+            parser.error("选择新实验目录，或继续已有的冻结协议")
+        stages=("stage1","stage2") if args.stage=="both" else (args.stage,)
+        protocol=read_json(manifest) if manifest.exists() else {}
+        cases=protocol.get("cases",[])
+        archived=(args.method==CHAIN_METHOD and protocol.get("schema_version","").startswith("transport-chain-experiment/") and
+                  {(s,v) for s,v,_ in jobs}<=set(map(tuple,cases)) and
+                  all((root/s/v/"stage1/status.json").is_file() for s,v in cases) and
+                  not (args.retry_transport and any(read_json(root/s/v/"stage1/status.json")["status"]=="transport_error" for s,v,_ in jobs)))
+        if archived:
+            from .chain_assessment import reassess
+            rows=reassess(root)
+            print(f"已按链路口径复核 {len(rows)} 份归档")
+            if args.stage=="stage1":
+                return
+            stages=("stage2",)
+        load_dotenv(ALGORITHM/".env",encoding="utf-8-sig")
+        model=os.environ["VLM_MODEL"]
+        endpoint=os.getenv("VLM_ENDPOINT") or os.environ["VLM_BASE_URL"].rstrip("/")+"/chat/completions"
+        if not archived:
+            snapshot(root,model,jobs)
+        for stage in stages:
             fn=infer_case if stage=="stage1" else run_stage2
-            extra=(args.retry_transport,args.control_from) if stage=="stage1" else ()
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
-                results=[pool.submit(fn,root,s,v,m,model,endpoint,registry,*extra) for s,v,m in jobs]
+                results=[pool.submit(fn,root,s,v,m,model,endpoint,registry,
+                                     *((args.retry_transport,args.control_from) if stage=="stage1" else ()))
+                         for s,v,m in jobs]
                 records=[f.result() for f in as_completed(results)]
             print(stage,{s:sum(r["status"]==s for r in records) for s in sorted({r["status"] for r in records})})
+            if stage=="stage1" and args.method==CHAIN_METHOD:
+                from .chain_assessment import reassess
+                reassess(root)

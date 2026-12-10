@@ -9,6 +9,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from paired_experiment import ALGORITHM, DATASET, SCENES, compact_request, model_call
 from artifact_io import fingerprint
+from dataset_versions import historical_dataset
 from stage1.legacy import make_request, read_json
 
 
@@ -17,7 +18,7 @@ class PairedExperimentTests(unittest.TestCase):
         """逐场比对原请求指纹和两组图片，检查模糊订单及观测中允许出现的字段。"""
         for sid in SCENES:
             with self.subTest(scene=sid):
-                ds = DATASET.parent/sid
+                ds = historical_dataset(sid)
                 old = read_json(ALGORITHM/"results"/sid/"stage1/run.json")
                 _, original = make_request(ds, old["task_id"], old["model"])
                 self.assertEqual(fingerprint(original["messages"]), old["messages_sha256"])

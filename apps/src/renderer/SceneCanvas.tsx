@@ -1,5 +1,6 @@
 "use client";
 import { ImportedModel } from "./ImportedModel";
+import { CatalogDropTarget } from "./CatalogDropTarget";
 import { ScenePackageObject } from "./ScenePackageObject";
 import { RobotDebugOverlay } from "./RobotDebugOverlay";
 import { RuntimeSceneBridge } from "./RuntimeSceneBridge";
@@ -23,16 +24,17 @@ type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
 import { InterfaceMarkers } from "./InterfaceMarkers";
 import { useWorkspace } from "@/stores/workspace";
 import type { DeviceDefinition, DeviceInstance } from "@/contracts/device";
-import { DeviceShape } from "./DeviceShape";
 import { sceneObjects } from "./SceneObjectRegistry";
 
 function Device({
   instance,
   definition,
+  assetId,
   selected,
 }: {
   instance: DeviceInstance;
   definition: DeviceDefinition;
+  assetId: string;
   selected: boolean;
 }) {
   const root = useRef<Group>(null!);
@@ -102,23 +104,12 @@ function Device({
           scale={definition.asset.importTransform?.scale}
         >
           <group ref={body}>
-            {definition.asset.assetId ? (
-              <ImportedModel
-                key={definition.asset.assetId}
-                assetId={definition.asset.assetId}
-                instanceId={instance.instanceId}
-                selected={selected}
-              />
-            ) : (
-              <DeviceShape
-                type={
-                  definition.deviceType === "workpiece" &&
-                  definition.typeSpecificContract.carrying
-                    ? "workpiece_carrier"
-                    : definition.deviceType
-                }
-              />
-            )}
+            <ImportedModel
+              key={assetId}
+              assetId={assetId}
+              instanceId={instance.instanceId}
+              selected={selected}
+            />
           </group>
           {selected && (
             <InterfaceMarkers
@@ -137,12 +128,12 @@ function Device({
 }
 function CameraRig({ token }: { token: number }) {
   const controls = useRef<OrbitControlsImpl>(null);
-  const camera = useThree((s) => s.camera);
-  const scene = useThree((s) => s.scene);
+  const getSceneState = useThree((s) => s.get);
   const lastToken = useRef(token);
   useEffect(() => {
     if (token === lastToken.current) return;
     lastToken.current = token;
+    const { camera, scene } = getSceneState();
     const id = useWorkspace.getState().selectedId;
     const root = id ? sceneObjects.node(id, "$root") : null;
     if (!controls.current) return;
@@ -192,7 +183,7 @@ function CameraRig({ token }: { token: number }) {
     }
     controls.current.target.copy(center);
     controls.current.update();
-  }, [token, camera, scene]);
+  }, [token, getSceneState]);
   return (
     <OrbitControls
       ref={controls}
@@ -227,7 +218,13 @@ export default function SceneCanvas() {
   const selectedId = useWorkspace((s) => s.selectedId);
   const focusToken = useWorkspace((s) => s.focusToken);
   const [ready, setReady] = useState(false);
-  const selected = project?.instances.find((i) => i.instanceId === selectedId);
+  const selected = project?.instances.find(
+    (i) => i.instanceId === selectedId && i.visible,
+  );
+  const selectedAsset =
+    selected &&
+    project?.definitions.find((d) => d.specId === selected.specId)?.asset
+      .assetId;
   return (
     <CanvasBoundary>
       <Canvas
@@ -273,16 +270,18 @@ export default function SceneCanvas() {
         />
         {project?.instances.map((i) => {
           const d = project.definitions.find((d) => d.specId === i.specId);
-          return d ? (
+          return d?.asset.assetId ? (
             <Device
               key={i.instanceId}
               instance={i}
               definition={d}
+              assetId={d.asset.assetId}
               selected={selectedId === i.instanceId}
             />
           ) : null;
         })}
         <RuntimeSceneBridge />
+        <CatalogDropTarget />
         {project?.scenePackages?.map((scene) => (
           <ScenePackageObject key={scene.id} scene={scene} />
         ))}
@@ -297,7 +296,7 @@ export default function SceneCanvas() {
           />
         </GizmoHelper>
       </Canvas>
-      {ready && selected && (
+      {ready && selected && selectedAsset && (
         <div className="viewport-selection">
           <div className="scene-label">
             {selected.name}

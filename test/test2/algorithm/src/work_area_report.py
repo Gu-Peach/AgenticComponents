@@ -12,9 +12,11 @@ from zipfile import ZipFile
 from PIL import Image
 
 from artifact_io import fingerprint, save
-from project_paths import DATASET, SOURCE
-from stage1.experiment import METHODS, PILOT, PILOT_VARIANTS, ROOT, SCENES, case_path
-from stage1.planner import TASK_FILES, project_scene, read_json
+from dataset_versions import frozen_dataset
+from entity_labels import frozen_labels
+from project_paths import SOURCE
+from stage1.experiment import WORK_AREA_METHODS as METHODS, WORK_AREA_ROOT as ROOT, PILOT, PILOT_VARIANTS, SCENES, case_path, registry_order
+from stage1.planner import CHAIN_METHOD, TASK_FILES, project_scene, read_json
 from stage1.validation import inspect_plan, route_projection
 
 
@@ -23,10 +25,18 @@ def require(ok,message):
         raise ValueError(message)
 
 
-def audit(root, *, pilot=False, full=True):
+def audit(root, *, pilot=False, full=True, inference_only=False):
     """根据冻结副本重建实际消息并比对 SHA；仅通过回执和原文认定是否获得首答。"""
     protocol=read_json(root/"protocol.json")
-    require(protocol["schema_version"] in ("work-area-experiment/1","work-area-experiment/2","work-area-experiment/3"),"协议版本不符")
+    chain_run=protocol["schema_version"] in ("transport-chain-experiment/1","transport-chain-experiment/2")
+    require(chain_run or protocol["schema_version"] in ("work-area-experiment/1","work-area-experiment/2","work-area-experiment/3"),"协议版本不符")
+    if inference_only and not chain_run:
+        raise ValueError("离线链路复评需要运输链实验归档")
+    examples=protocol.get("example_checks",{})
+    if chain_run and not inference_only:
+        from stage1.chain_assessment import evaluation_references
+        examples=evaluation_references(root,protocol)
+        scoring_version=read_json(root/"evaluation.json")["version"]
     files=protocol["files"]
     for name,entries in files.items():
         with ZipFile(root/name) as z:
@@ -35,21 +45,29 @@ def audit(root, *, pilot=False, full=True):
                 require(sha256(z.read(path)).hexdigest()==digest,f"快照字节变化 {path}")
     with ZipFile(root/"planner-source.zip") as src:
         registry=json.loads(src.read("experiments/stage1-orders.json"))
-        skill=src.read("docs/skills/plan-work-areas/SKILL.md").decode("utf-8-sig").replace("\r\n","\n")
-        require(skill.split("\n---\n",1)[1].strip()==protocol["methods"]["work-areas"]["system"],"系统正文与冻结技能不符")
+        active=CHAIN_METHOD if chain_run else "work-areas"
+        skill=src.read(f"docs/skills/plan-{active}/SKILL.md").decode("utf-8-sig").replace("\r\n","\n")
+        require(skill.split("\n---\n",1)[1].strip()==protocol["methods"][active]["system"],"系统正文与冻结技能不符")
+        if chain_run:
+            require(json.loads(src.read("experiments/transport-examples.json"))==protocol["example_checks"],"示例对照不符")
     for name,method in protocol["methods"].items():
         require(fingerprint(method["system"])==method["sha256"],f"系统正文指纹失配 {name}")
     wanted = {(s,v,m) for s in PILOT for v in PILOT_VARIANTS for m in METHODS} if pilot or full else set()
     if full and not pilot:
         wanted |= {(s,v,"work-areas") for s in SCENES for v in TASK_FILES}
+    if chain_run:
+        wanted={(s,v,CHAIN_METHOD) for s,v in protocol["cases"]}
     rows=[]
     with ZipFile(root/"inputs.zip") as inputs:
         for sid in SCENES:
             scene=json.loads(inputs.read(f"{sid}/scene.json"))
+            labels=frozen_labels(inputs,sid,scene)
             obs=project_scene(scene)
             pngs={name:inputs.read(f"{sid}/{name}.png") for name in ("top","oblique")}
             for v in registry[sid]:
-                for method in METHODS:
+                for method in ((CHAIN_METHOD,) if chain_run else METHODS):
+                    if chain_run and (sid,v,method) not in wanted:
+                        continue
                     folder=case_path(root,sid,v,method)
                     stage=folder/"stage1"
                     if not (stage/"status.json").exists():
@@ -62,10 +80,11 @@ def audit(root, *, pilot=False, full=True):
                     def check(ok,note):
                         require(ok,key+" · "+note)
                     order=read_json(folder/"input.json")
+                    entry=registry_order(registry[sid][v],labels)
                     authored=(json.loads(inputs.read(f"{sid}/{TASK_FILES[v]}"))[0] if v in TASK_FILES
-                              else {"task_id":f"{sid}-{v}", "instruction":registry[sid][v]["instruction"]})
+                              else {"task_id":f"{sid}-{v}", "instruction":entry["instruction"]})
                     check(order["instruction"]==authored["instruction"] and order["task_id"]==authored["task_id"],"订单失配")
-                    check(order["criteria"]==registry[sid][v]["criteria"],"评测登记失配")
+                    check(order["criteria"]==entry["criteria"],"评测登记失配")
                     check((row["scene_id"],row["task_id"],row["variant"],row["method"],row["model"])==
                           (sid,order["task_id"],v,method,protocol["model"]),"身份失配")
                     req=read_json(stage/"request.json")
@@ -97,28 +116,45 @@ def audit(root, *, pilot=False, full=True):
                             check(sha256(body.read_bytes()).hexdigest()==receipt["response_sha256"],"原文哈希失配")
                             responses.append((body,receipt))
                     check(len(responses)<=1,"一组出现多份正文")
-                    report=read_json(stage/"validation.json")
                     raw=None
                     if responses and not responses[0][1].get("error"):
                         raw=json.loads(responses[0][0].read_text(encoding="utf-8"))
-                        version=int(protocol["schema_version"].split("/")[-1])
-                        check(inspect_plan(raw,scene,method,revision=version)==report,"结构或证据判定无法复现")
                     if isinstance(raw,dict):
                         envelope=read_json(stage/"plan.json")
                         check({k:v for k,v in envelope.items() if k not in ("schema_version","scene_id","task_id","provenance")}
                               =={k:v for k,v in raw.items() if k not in ("schema_version","scene_id","task_id","provenance")},"完整计划与首答不同")
-                        check(envelope["schema_version"]=="work-area-plan/1" and envelope["scene_id"]==sid and envelope["task_id"]==order["task_id"] and
+                        check(envelope["schema_version"]==("transport-chain-plan/1" if chain_run else "work-area-plan/1") and envelope["scene_id"]==sid and envelope["task_id"]==order["task_id"] and
                               envelope["provenance"]=={"source":"model","model":row["model"],"method":method,
                               "messages_sha256":row["messages_sha256"]},"计划来源失配")
+                    if inference_only:
+                        rows.append({"scene_id":sid,"variant":v,"state":row,"order":order,"answer":raw,
+                                     "response_error":receipts[-1].get("error") if receipts else None})
+                        continue
+                    report=read_json(stage/"validation.json")
+                    if chain_run:
+                        from stage1.transport import case_reference, downstream_projection, inspect_transport, state_for
+                        check(inspect_transport(raw,scene,case_reference(examples,sid,v,labels),evaluation_version=scoring_version)==report,
+                              "链路对照无法从首答复现")
+                        checker_state=state_for(report)
+                        check((row["status"]==checker_state or (not responses and row["status"]=="transport_error")
+                               or (raw is None and row["status"]=="interrupted_response")) and
+                              row["route_valid"]==report["route_valid"] and row["path_passed"] is report["passed"],
+                              "阶段一状态与链路对照不符")
+                    elif raw is not None:
+                        version=int(protocol["schema_version"].split("/")[-1])
+                        check(inspect_plan(raw,scene,method,revision=version)==report,"结构或证据判定无法复现")
                     route_path=stage/f"{sid}-route.json"
                     produced=row["status"]=="produced"
-                    check(produced==(bool(responses) and report["route_valid"] and not report["errors"]),"产出状态失配")
-                    check(route_path.exists()==produced,"下游投影状态失配")
+                    if not chain_run:
+                        check(produced==(bool(responses) and report["route_valid"] and not report["errors"]),"产出状态失配")
+                    exported=(row["status"] in ("produced","awaiting_reference") if chain_run else produced) and report["route_valid"]
+                    projection=(downstream_projection(raw) if chain_run else route_projection(raw)) if report["route_valid"] else None
+                    check(route_path.exists()==exported,"下游投影状态失配")
                     candidate=stage/"candidate-route.json"
-                    if protocol["schema_version"]=="work-area-experiment/3":
-                        check(candidate.exists()==(report["route_valid"] and not produced),"候选投影状态失配")
+                    if chain_run or protocol["schema_version"]=="work-area-experiment/3":
+                        check(candidate.exists()==(report["route_valid"] and not exported),"候选投影状态失配")
                         if candidate.exists():
-                            check(read_json(candidate)==route_projection(raw),"候选投影与首答不同")
+                            check(read_json(candidate)==projection,"候选投影与首答不同")
                     control=stage/"control-source.json"
                     if control.is_file():
                         reused=read_json(control)
@@ -129,8 +165,8 @@ def audit(root, *, pilot=False, full=True):
                             originals=list(origin.glob("attempt-*/response.txt"))
                             check(len(originals)==1 and originals[0].read_bytes()==responses[0][0].read_bytes()
                                   and read_json(originals[0].parent/"receipt.json")==responses[0][1],"复用基线与来源归档不同")
-                    if produced:
-                        check(read_json(route_path)==route_projection(raw) and sha256(route_path.read_bytes()).hexdigest()==row["artifact_sha256"],"路线投影失配")
+                    if exported:
+                        check(read_json(route_path)==projection and sha256(route_path.read_bytes()).hexdigest()==row["artifact_sha256"],"路线投影失配")
                     if report["route_valid"]:
                         svg=ET.parse(stage/"device-route.svg")
                         check([g.attrib["data-route"] for g in svg.iter() if "data-route" in g.attrib]
@@ -150,6 +186,9 @@ def audit(root, *, pilot=False, full=True):
 
 def render(root, rows):
     """生成场景与方法对照索引，同时列出失败原文、诊断和绘图入口。"""
+    if read_json(root/"protocol.json").get("schema_version","").startswith("transport-chain-experiment/"):
+        from stage1.chain_report import render as render_chains
+        return render_chains(root)
     labels={"deterministic":"原始订单","vague":"目标订单","paraphrase":"等义改写","constraint":"单约束增补"}
     def format_case(r):
         path=r["relative"]+"/stage1"
@@ -294,7 +333,7 @@ def check_handoff(root,rows):
             output[row["relative"]]={"state":"上游完整计划未通过","route_structure_valid":row["route_valid"]}
             continue
         sid=row["scene_id"]
-        ds=DATASET.parent/sid
+        ds=frozen_dataset(root,sid)
         order=read_json(folder/"input.json")
         task={k:order[k] for k in ("scene_id","task_id","instruction")}
         route=read_json(folder/"stage1"/f"{sid}-route.json")

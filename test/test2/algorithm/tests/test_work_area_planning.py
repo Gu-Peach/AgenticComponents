@@ -8,6 +8,8 @@ from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from project_paths import ALGORITHM, DATASET, SOURCE
+from dataset_versions import source_dataset
+from entity_labels import dataset_labels
 from stage1.experiment import REGISTRY, SCENES, load_order
 from stage1.planner import make_request, project_scene, read_json
 from stage1.validation import inspect_plan, route_projection
@@ -25,11 +27,12 @@ class WorkAreaTests(unittest.TestCase):
     def test_fixture_and_workpiece_roles(self):
         """固定台面能承接工件，普通工件与工具仍只作载荷。"""
         scene=read_json(DATASET.parent/"S09/scene.json")
-        route={"id":"support","subject":"工件在支承面交接","devices":["Bench","Stand"],"after":[]}
+        ref=dataset_labels(DATASET.parent/"S09",scene).ref
+        route={"id":"support","subject":"工件在支承面交接","devices":[ref("Bench"),ref("Stand")],"after":[]}
         validate_device_route({"routes":[route]},scene)
         for material in ("Wheel","Fastener"):
             with self.assertRaises(ValueError):
-                validate_device_route({"routes":[{**route,"devices":[material]}]},scene)
+                validate_device_route({"routes":[{**route,"devices":[ref(material)]}]},scene)
 
     def test_identical_scene_projection_for_every_pair_and_methods(self):
         """逐场比较实际消息、图像字节与评测元信息的隔离。"""
@@ -62,7 +65,8 @@ class WorkAreaTests(unittest.TestCase):
         """空盘容量与当前装载分开，重复绑定即报错。"""
         scene=read_json(DATASET.parent/"S16/scene.json")
         observed=project_scene(scene)
-        self.assertEqual(observed["entities"]["Pallet"]["capacity"],{"total":50,"by_material_template":{"Box":48,"Pad":2}})
+        ref=dataset_labels(DATASET.parent/"S16",scene).ref
+        self.assertEqual(observed["entities"][ref("Pallet")]["capacity"],{"total":50,"by_material_template":{ref("Box"):48,ref("Pad"):2}})
         self.assertEqual(observed["carriers"]["P01"]["bindings"],[])
         scene=read_json(DATASET/"scene.json")
         bindings=scene["carriers"]["P01"]["bindings"]
@@ -74,9 +78,9 @@ class WorkAreaTests(unittest.TestCase):
     def test_graphs_and_evidence(self):
         """拒绝伪造接缝、不可见的视觉依据、虚构能力和无效前序。"""
         for sid in ("S01","S16"):
-            self.assertEqual(inspect_plan(example(sid),read_json(DATASET.parent/sid/"scene.json"))["errors"],[])
+            self.assertEqual(inspect_plan(example(sid),read_json(source_dataset(sid)/"scene.json"),"work-areas")["errors"],[])
         source=example("S01")
-        scene=read_json(DATASET/"scene.json")
+        scene=read_json(source_dataset("S01")/"scene.json")
         for kind in ("edge","hidden","capability","cycle","shared"):
             plan=copy.deepcopy(source)
             if kind=="edge":
@@ -89,13 +93,14 @@ class WorkAreaTests(unittest.TestCase):
                 plan["routes"][0]["after"]=["empty"]
             else:
                 plan["links"][0]["via"]=["R1"]
-            self.assertTrue(inspect_plan(plan,scene)["errors"],kind)
+            self.assertTrue(inspect_plan(plan,scene,"work-areas")["errors"],kind)
 
     def test_old_and_split_handoff_and_mutants(self):
         """共享停位接受两种合法分段、保留交付点来源；换名保持有效，错接和漏段被拒。"""
         folder=ALGORITHM/"results/S01"
-        scene=read_json(DATASET/"scene.json")
-        task,=read_json(DATASET/"tasks.json")
+        ds=source_dataset("S01")
+        scene=read_json(ds/"scene.json")
+        task,=read_json(ds/"tasks.json")
         intent=read_json(folder/"stage2/intent.json")["intent"]
         check_intent(intent,scene,task,read_json(folder/"stage1/S01-route.json"))
         route=route_projection(example("S01"))
@@ -127,7 +132,7 @@ class WorkAreaTests(unittest.TestCase):
                 check_intent(intent,scene,task,bad)
         raw=instruction_request(scene,task["instruction"],route,"offline")
         self.assertNotIn("requirements",raw["messages"][1]["content"])
-        vague,=read_json(DATASET/"tasks.vague.json")
+        vague,=read_json(ds/"tasks.vague.json")
         choices={"pallet_count":3,"sorting_stops_per_pallet":1,"deliveries_per_item":1,
                  "evidence":{"pallet_count":"分拣三盘来料","sorting_stops_per_pallet":"每盘只停一次",
                              "deliveries_per_item":"每件只交付一次"}}

@@ -178,7 +178,7 @@ export function Inspector() {
           </div>
         </div>
         <div className="device-chips">
-          <span className="pill">{def.asset.assetId ? "GLB" : "示意模型"}</span>
+          <span className="pill">{def.asset.assetId ? "GLB" : "待关联 GLB"}</span>
           <span className="pill warning">
             {def.template ? "待配置模板" : "定义已加载"}
           </span>

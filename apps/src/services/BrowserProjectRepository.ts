@@ -1,6 +1,6 @@
 import { useWorkspace } from "@/stores/workspace";
 import type { AssetRecord, ProjectDocument } from "@/contracts/device";
-import { parseProject } from "@/validation/contracts";
+import { restoreProject } from "@/domain/restoreProject";
 async function database() {
   return new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open("agentic-workbench", 1);
@@ -82,7 +82,7 @@ export const projectRepository = {
     const value = await transaction("project", "readonly", (s) =>
       s.get("current"),
     );
-    return value ? parseProject(value) : null;
+    return value ? restoreProject(value) : null;
   },
   async save(project: ProjectDocument) {
     const pending = pendingAssets(project);

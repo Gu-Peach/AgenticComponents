@@ -1,4 +1,5 @@
 import { clearScene } from "../src/commands/sceneCommands";
+import { projectWithConveyor } from "./fixtures/projects";
 import { useInteraction } from "../src/stores/interaction";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -101,7 +102,7 @@ describe("scene packages", () => {
   });
   it("replaces placed content while retaining project identity and the asset catalog", async () => {
     serve();
-    useWorkspace.getState().initialize();
+    useWorkspace.getState().initialize(projectWithConveyor());
     useWorkspace
       .getState()
       .updateProject((p) => ({
@@ -169,7 +170,7 @@ describe("scene packages", () => {
   });
   it("clears scene state and lets catalog assets be added again", async () => {
     serve();
-    useWorkspace.getState().initialize();
+    useWorkspace.getState().initialize(projectWithConveyor());
     vi.spyOn(projectRepository, "putAsset").mockResolvedValue();
     await importScenePackage(entries[0]);
     const before = useWorkspace.getState().project!;

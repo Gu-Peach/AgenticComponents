@@ -1,11 +1,140 @@
 import { openAssetFolder } from "./asset-library";
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import type { ProjectDocument } from "../src/contracts/device";
+import earlyProfiles from "../tests/fixtures/legacy-workcell-early-profiles.json";
+import { expectOnlyFloor, installViewportProbe } from "./viewport-probe";
+
+async function reopenLegacySave(page: Page, armOnly = false) {
+  const legacy: ProjectDocument = JSON.parse(
+    await readFile("tests/fixtures/legacy-workcell.json", "utf8"),
+  );
+  const arm = legacy.definitions.find(
+    (d) => d.specId === "template.robot_arm",
+  )!;
+  Object.assign(arm, earlyProfiles["template.robot_arm"]);
+  if (armOnly) {
+    legacy.name = "未命名项目";
+    legacy.plc = "";
+    legacy.definitions = [arm];
+    legacy.instances = legacy.instances.filter((i) => i.specId === arm.specId);
+  }
+  await page.evaluate(
+    (old) =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("agentic-workbench", 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction("project", "readwrite");
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onabort = () => {
+            db.close();
+            reject(tx.error);
+          };
+          const store = tx.objectStore("project");
+          const current = store.get("current");
+          current.onsuccess = () => {
+            const saved = current.result;
+            store.put(
+              {
+                ...old,
+                ...saved,
+                id: old.id,
+                name: old.name,
+                plc: old.plc,
+                definitions: [
+                  ...old.definitions,
+                  ...(saved?.definitions ?? []),
+                ],
+                instances: [...old.instances, ...(saved?.instances ?? [])],
+              },
+              "current",
+            );
+          };
+        };
+      }),
+    legacy,
+  );
+
+  await page.reload();
+}
+
+test("an old arm-only draft opens with just the grid and available scenes", async ({
+  page,
+}) => {
+  await installViewportProbe(page);
+  await page.goto("/");
+  await expect(page.getByLabel("项目名称")).toHaveValue("");
+  await reopenLegacySave(page, true);
+  await expect(page.locator(".statusbar")).toContainText("0 个实例");
+  await expect(page.getByLabel("项目名称")).toHaveValue("");
+  await expect(
+    page.getByRole("region", { name: "当前项目", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".viewport-title")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "可导入场景", exact: true }),
+  ).toBeVisible();
+  await expectOnlyFloor(page);
+  await page.screenshot({ path: "test-results/legacy-arm-cleaned.png" });
+});
+
+test("restores a saved forklift from the retired workstation and starts the next project empty", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await (
+    await openAssetFolder(page, "AGV 运输车")
+  )
+    .getByRole("button", { name: "叉车搬运车", exact: true })
+    .dblclick();
+  await page.getByLabel("设备名称").fill("叉车搬运车 09");
+  await page.keyboard.press("Control+s");
+  await expect(page.locator(".statusbar")).toContainText("本地项目");
+  await reopenLegacySave(page);
+  await expect(page.locator(".statusbar")).toContainText("1 个实例");
+  await expect(page.locator(".project-folder-toggle")).toHaveCount(0);
+  await expect(
+    page
+      .getByRole("region", { name: "当前项目", exact: true })
+      .getByRole("button", { name: "叉车搬运车 09", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByLabel("设备名称")).toHaveValue("叉车搬运车 09");
+  await expect(page.getByLabel("PLC 程序")).toHaveValue("");
+  await expect(page.getByText("柔性搬运工作站", { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("button", { name: "项目定义", exact: true }),
+  ).toHaveCount(0);
+  await page.getByText("模型节点与类型结构", { exact: true }).click();
+  await expect(page.locator(".node-list")).toContainText("forklift-resource");
+
+  await page.getByText("文件", { exact: true }).click();
+  await page.getByRole("button", { name: "新建项目", exact: true }).click();
+  await expect(page.locator(".statusbar")).toContainText("0 个实例");
+  await expect(page.getByLabel("设备名称")).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: "当前项目", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".viewport-title")).toHaveCount(0);
+});
 test("selection, parameters, preview, docking and persistence", async ({
   page,
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await (
+    await openAssetFolder(page, "传送带")
+  )
+    .getByRole("button", { name: "平带输送机 · 1500 × 626 mm", exact: true })
+    .dblclick();
+  await page.getByLabel("选择设备行为").selectOption("start_conveying");
   await expect(
     page.getByRole("button", { name: "待接入动作实现" }),
   ).toBeVisible();
@@ -33,24 +162,48 @@ test("selection, parameters, preview, docking and persistence", async ({
   await page.reload();
   await expect(page.getByLabel("capacity", { exact: true })).toHaveValue("5");
   await page.getByRole("tab", { name: /终端/ }).click();
-  await expect(page.getByLabel("设备名称")).toHaveValue("传送带 01");
+  await expect(page.getByLabel("设备名称")).toHaveValue(
+    "平带输送机 · 1500 × 626 mm 01",
+  );
   expect(errors).toEqual([]);
 });
 test("asset insertion, old spec import, project export and responsive shell", async ({
   page,
 }) => {
   await page.goto("/");
-  const all = await openAssetFolder(page);
-  await expect(all.locator("button[aria-pressed]")).toHaveCount(11);
+  await expect(page.locator(".statusbar")).toContainText("0 个实例");
+  await expect(
+    page.getByRole("button", { name: "项目定义", exact: true }),
+  ).toHaveCount(0);
+  await expect(page.getByText("柔性搬运工作站", { exact: true })).toHaveCount(
+    0,
+  );
   await expect(page.locator("canvas")).toBeVisible();
-  await expect(page.locator(".scene-label")).toBeVisible();
+  await expect(page.locator(".scene-label")).toHaveCount(0);
+  await expect(page.locator("[data-scene-ready]")).toHaveAttribute(
+    "data-scene-ready",
+    "true",
+  );
+  await expect(
+    page.getByText("示意资产 · 非物理仿真", { exact: true }),
+  ).toHaveCount(0);
   await page.screenshot({ path: "test-results/workbench-1440.png" });
-  await all.getByRole("button", { name: "机械臂", exact: true }).click();
+  await (
+    await openAssetFolder(page, "机械臂")
+  )
+    .getByRole("button", { name: "通用六轴机械臂 V4", exact: true })
+    .click();
   await page.getByRole("button", { name: "添加到现场" }).click();
-  await expect(page.locator(".statusbar")).toContainText("9 个实例");
-  await expect(page.getByLabel("设备名称")).toHaveValue("机械臂 09");
+  await expect(page.locator(".statusbar")).toContainText("1 个实例");
+  await expect(page.getByLabel("设备名称")).toHaveValue("通用六轴机械臂 V4 01");
+  await page.getByLabel("项目名称").fill("装配验证线");
+  await expect(page.locator(".viewport-title")).toContainText("装配验证线");
+  await expect(
+    page.getByRole("button", { name: "装配验证线", exact: true }),
+  ).toBeVisible();
   await page.getByLabel("导入已有样例").selectOption("robot_arm_1");
-  await expect(all.locator("button[aria-pressed]")).toHaveCount(12);
+  const definitions = await openAssetFolder(page, "项目定义");
+  await expect(definitions.locator("button[aria-pressed]")).toHaveCount(1);
   await expect(
     page.getByRole("tab", { name: "PLC", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
@@ -112,8 +265,13 @@ test("GLB import survives local save and reload, invalid imports leave scene int
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  await installViewportProbe(page);
   await page.goto("/");
-  await expect(page.getByLabel("设备名称")).toHaveValue("传送带 01");
+  await page.getByLabel("导入已有样例").selectOption("robot_arm_1");
+  await page.getByRole("button", { name: "添加到现场", exact: true }).click();
+  await expect(page.getByLabel("设备名称")).toHaveValue("Fanuc 机械臂 1 01");
+  await expect(page.getByText("待关联 GLB", { exact: true })).toBeVisible();
+  await expectOnlyFloor(page);
   await page.getByText("文件", { exact: true }).click();
   const chooser = page.waitForEvent("filechooser");
   await page.getByRole("button", { name: "为选中设备关联 GLB" }).click();
@@ -143,6 +301,6 @@ test("GLB import survives local save and reload, invalid imports leave scene int
     buffer: Buffer.from('{"version":999}'),
   });
   await expect(page.locator(".toast")).toBeVisible();
-  await expect(page.locator(".statusbar")).toContainText("8 个实例");
+  await expect(page.locator(".statusbar")).toContainText("1 个实例");
   expect(errors).toEqual([]);
 });

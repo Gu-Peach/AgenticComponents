@@ -6,8 +6,6 @@
     "C1": {
       "instance_id": "C1",
       "device_type": "conveyor",
-      "node_name": "Conveyor_00In",
-      "binding_name": "Conveyor_00In",
       "asset_kind": "device",
       "locations": [
         "C1.entry",
@@ -18,8 +16,6 @@
     "C2": {
       "instance_id": "C2",
       "device_type": "conveyor",
-      "node_name": "Conveyor_#2_00Nn",
-      "binding_name": "Conveyor_#2_00Nn",
       "asset_kind": "device",
       "locations": [
         "C2.entry",
@@ -30,81 +26,51 @@
     "F1": {
       "instance_id": "F1",
       "device_type": "material_source_station",
-      "node_name": "Feeder_00Kn",
-      "binding_name": "Feeder_00Kn",
       "asset_kind": "device",
       "locations": [
         "F1.output"
       ],
       "skill_ref": "standard.material_source_station"
     },
-    "T1": {
-      "instance_id": "T1",
+    "G1": {
+      "instance_id": "G1",
       "device_type": "linear_rail",
-      "node_name": "Single_Rail_Transport_Controller_#2_009n",
-      "binding_name": "Single_Rail_Transport_Controller_#2_009n",
       "asset_kind": "device",
       "locations": [
-        "T1.home"
+        "G1.home"
       ],
       "skill_ref": "standard.linear_rail"
     },
-    "L1": {
-      "instance_id": "L1",
-      "device_type": "lift_table",
-      "node_name": "CraneA_00Bn",
-      "binding_name": "CraneA_00Bn",
-      "asset_kind": "device",
-      "locations": [
-        "L1.work"
-      ],
-      "skill_ref": "standard.lift_table"
-    },
-    "T2": {
-      "instance_id": "T2",
+    "G2": {
+      "instance_id": "G2",
       "device_type": "linear_rail",
-      "node_name": "Single_Rail_Transport_Controller_#3_000n",
-      "binding_name": "Single_Rail_Transport_Controller_#3_000n",
       "asset_kind": "device",
       "locations": [
-        "T2.home"
+        "G2.home"
       ],
       "skill_ref": "standard.linear_rail"
     },
-    "L2": {
-      "instance_id": "L2",
-      "device_type": "lift_table",
-      "node_name": "CraneA_002n",
-      "binding_name": "CraneA_002n",
-      "asset_kind": "device",
-      "locations": [
-        "L2.work"
-      ],
-      "skill_ref": "standard.lift_table"
-    },
-    "STORE": {
-      "instance_id": "STORE",
+    "K1": {
+      "instance_id": "K1",
       "device_type": "storage_rack",
-      "node_name": "Warehouse_Shelf_00Ln",
-      "binding_name": "Warehouse_Shelf_00Ln",
       "asset_kind": "device",
       "locations": [
-        "STORE.slot1",
-        "STORE.slot2",
-        "STORE.slot3",
-        "STORE.slot4",
-        "STORE.slot5",
-        "STORE.slot6",
-        "STORE.slot7",
-        "STORE.slot8",
-        "STORE.slot9",
-        "STORE.slot10",
-        "STORE.slot11",
-        "STORE.slot12",
-        "STORE.slot13",
-        "STORE.slot14",
-        "STORE.slot15",
-        "STORE.slot16"
+        "K1.slot1",
+        "K1.slot2",
+        "K1.slot3",
+        "K1.slot4",
+        "K1.slot5",
+        "K1.slot6",
+        "K1.slot7",
+        "K1.slot8",
+        "K1.slot9",
+        "K1.slot10",
+        "K1.slot11",
+        "K1.slot12",
+        "K1.slot13",
+        "K1.slot14",
+        "K1.slot15",
+        "K1.slot16"
       ],
       "skill_ref": "standard.storage_rack",
       "access": {
@@ -112,14 +78,31 @@
         "outbound": "L2"
       }
     },
-    "Workpiece": {
-      "instance_id": "Workpiece",
+    "L1": {
+      "instance_id": "L1",
+      "device_type": "lift_table",
+      "asset_kind": "device",
+      "locations": [
+        "L1.work"
+      ],
+      "skill_ref": "standard.lift_table"
+    },
+    "L2": {
+      "instance_id": "L2",
+      "device_type": "lift_table",
+      "asset_kind": "device",
+      "locations": [
+        "L2.work"
+      ],
+      "skill_ref": "standard.lift_table"
+    },
+    "W1": {
+      "instance_id": "W1",
       "device_type": "workpiece",
-      "node_name": "Visual_Components_Box_00Mn",
-      "binding_name": "Visual_Components_Box_00Mn",
       "asset_kind": "material_prefab",
       "locations": [],
-      "skill_ref": "standard.workpiece"
+      "skill_ref": "standard.workpiece",
+      "display_name": "物流纸箱"
     }
   },
   "skills": {
@@ -437,9 +420,9 @@
   ],
   "connections": [
     {
-      "id": "install-L1",
+      "id": "E1",
       "a": {
-        "instanceId": "T1",
+        "instanceId": "G2",
         "interfaceId": "carriage_mount",
         "role": "carriage_mount",
         "locations": []
@@ -452,9 +435,9 @@
       }
     },
     {
-      "id": "install-L2",
+      "id": "E2",
       "a": {
-        "instanceId": "T2",
+        "instanceId": "G1",
         "interfaceId": "carriage_mount",
         "role": "carriage_mount",
         "locations": []
@@ -468,6 +451,10 @@
     }
   ],
   "drive_groups": {},
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "3c34dd6850032ef36e22abd5a2718359e5ac0adb70bae4940673697e93d7e7a5"
+  },
   "views": [
     {
       "view": "top",
@@ -505,12 +492,28 @@
           "visible_pixels": 700
         },
         {
-          "instance_id": "T1",
+          "instance_id": "G1",
+          "anchor_px": [
+            525,
+            246
+          ],
+          "visible_pixels": 9957
+        },
+        {
+          "instance_id": "G2",
           "anchor_px": [
             525,
             452
           ],
           "visible_pixels": 9957
+        },
+        {
+          "instance_id": "K1",
+          "anchor_px": [
+            566,
+            355
+          ],
+          "visible_pixels": 21247
         },
         {
           "instance_id": "L1",
@@ -521,14 +524,6 @@
           "visible_pixels": 4638
         },
         {
-          "instance_id": "T2",
-          "anchor_px": [
-            525,
-            246
-          ],
-          "visible_pixels": 9957
-        },
-        {
           "instance_id": "L2",
           "anchor_px": [
             699,
@@ -537,14 +532,16 @@
           "visible_pixels": 4634
         },
         {
-          "instance_id": "STORE",
+          "instance_id": "W1",
           "anchor_px": [
-            566,
-            355
+            629,
+            554
           ],
-          "visible_pixels": 21247
+          "visible_pixels": 1024,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "d9c39f5a9c571d9e214d03a6f62e67a1a0c32db764e84912dc4765a60414aabe"
     },
     {
       "view": "oblique",
@@ -582,12 +579,28 @@
           "visible_pixels": 6680
         },
         {
-          "instance_id": "T1",
+          "instance_id": "G1",
+          "anchor_px": [
+            553,
+            485
+          ],
+          "visible_pixels": 5801
+        },
+        {
+          "instance_id": "G2",
           "anchor_px": [
             364,
             543
           ],
           "visible_pixels": 10195
+        },
+        {
+          "instance_id": "K1",
+          "anchor_px": [
+            520,
+            320
+          ],
+          "visible_pixels": 111279
         },
         {
           "instance_id": "L1",
@@ -598,14 +611,6 @@
           "visible_pixels": 34334
         },
         {
-          "instance_id": "T2",
-          "anchor_px": [
-            553,
-            485
-          ],
-          "visible_pixels": 5801
-        },
-        {
           "instance_id": "L2",
           "anchor_px": [
             892,
@@ -614,14 +619,16 @@
           "visible_pixels": 28016
         },
         {
-          "instance_id": "STORE",
+          "instance_id": "W1",
           "anchor_px": [
-            520,
-            320
+            453,
+            579
           ],
-          "visible_pixels": 111279
+          "visible_pixels": 1776,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "ec5d0da2ff943415e1d16d811c6fb8f177e211dccdaf8dc819966187c9296bd4"
     }
   ]
 }

@@ -3,56 +3,47 @@
   "model_sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11",
   "description": "S08 初态模型，双视角标签对应同一组实例。",
   "instances": {
-    "H1": {
-      "instance_id": "H1",
-      "device_type": "human_operator",
-      "node_name": "Human",
-      "binding_name": "Human",
-      "asset_kind": "device",
-      "locations": [],
-      "skill_ref": "standard.human_operator"
-    },
-    "T1": {
-      "instance_id": "T1",
-      "device_type": "rotary_table",
-      "node_name": "Indexing Table(center)",
-      "binding_name": "Indexing_Table(center)",
-      "asset_kind": "device",
-      "locations": [
-        "T1.slot1"
-      ],
-      "skill_ref": "standard.rotary_table"
-    },
-    "R1": {
-      "instance_id": "R1",
-      "device_type": "robot_arm",
-      "node_name": "robot(ARC-2000i)",
-      "binding_name": "robot(ARC-2000i)",
-      "asset_kind": "device",
-      "locations": [
-        "R1.home"
-      ],
-      "skill_ref": "standard.robot_arm"
-    },
     "F1": {
       "instance_id": "F1",
       "device_type": "material_source_station",
-      "node_name": "Pallet Trolley",
-      "binding_name": "Pallet_Trolley",
       "asset_kind": "device",
       "locations": [
         "F1.work"
       ],
       "skill_ref": "standard.material_source_station"
     },
-    "Workpiece": {
-      "instance_id": "Workpiece",
+    "H1": {
+      "instance_id": "H1",
+      "device_type": "human_operator",
+      "asset_kind": "device",
+      "locations": [],
+      "skill_ref": "standard.human_operator"
+    },
+    "R1": {
+      "instance_id": "R1",
+      "device_type": "robot_arm",
+      "asset_kind": "device",
+      "locations": [
+        "R1.home"
+      ],
+      "skill_ref": "standard.robot_arm"
+    },
+    "T1": {
+      "instance_id": "T1",
+      "device_type": "rotary_table",
+      "asset_kind": "device",
+      "locations": [
+        "T1.slot1"
+      ],
+      "skill_ref": "standard.rotary_table"
+    },
+    "W1": {
+      "instance_id": "W1",
       "device_type": "workpiece",
-      "node_name": "Workpiece",
-      "binding_name": "Workpiece",
       "asset_kind": "material_prefab",
       "locations": [],
-      "skill_ref": "standard.workpiece"
+      "skill_ref": "standard.workpiece",
+      "display_name": "焊接工装配套工件"
     }
   },
   "skills": {
@@ -288,7 +279,7 @@
       "kind": "finite_material_supply",
       "source_device": "F1",
       "target": "F1.work",
-      "material_template": "Workpiece"
+      "material_template": "W1"
     },
     {
       "kind": "material_takeaway",
@@ -299,6 +290,10 @@
   ],
   "connections": [],
   "drive_groups": {},
+  "id_namespace": {
+    "scheme": "type-index/1",
+    "map_sha256": "3153a442186b35be5ecf6793470449faebb10eff9f3ee1bac550ed99d65ab3c5"
+  },
   "views": [
     {
       "view": "top",
@@ -312,20 +307,20 @@
       ],
       "visible": [
         {
+          "instance_id": "F1",
+          "anchor_px": [
+            178,
+            433
+          ],
+          "visible_pixels": 11908
+        },
+        {
           "instance_id": "H1",
           "anchor_px": [
             337,
             439
           ],
           "visible_pixels": 1996
-        },
-        {
-          "instance_id": "T1",
-          "anchor_px": [
-            628,
-            439
-          ],
-          "visible_pixels": 11455
         },
         {
           "instance_id": "R1",
@@ -336,14 +331,24 @@
           "visible_pixels": 7563
         },
         {
-          "instance_id": "F1",
+          "instance_id": "T1",
           "anchor_px": [
-            178,
-            433
+            628,
+            439
           ],
-          "visible_pixels": 11908
+          "visible_pixels": 11455
+        },
+        {
+          "instance_id": "W1",
+          "anchor_px": [
+            184,
+            449
+          ],
+          "visible_pixels": 3771,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "1a997dc56cbe5df56448306000fc19b5dfdcee742873b5f76611137e2593f565"
     },
     {
       "view": "oblique",
@@ -357,20 +362,20 @@
       ],
       "visible": [
         {
+          "instance_id": "F1",
+          "anchor_px": [
+            169,
+            398
+          ],
+          "visible_pixels": 16621
+        },
+        {
           "instance_id": "H1",
           "anchor_px": [
             295,
             371
           ],
           "visible_pixels": 7682
-        },
-        {
-          "instance_id": "T1",
-          "anchor_px": [
-            542,
-            468
-          ],
-          "visible_pixels": 6753
         },
         {
           "instance_id": "R1",
@@ -381,14 +386,24 @@
           "visible_pixels": 10101
         },
         {
-          "instance_id": "F1",
+          "instance_id": "T1",
           "anchor_px": [
-            169,
-            398
+            542,
+            468
           ],
-          "visible_pixels": 16621
+          "visible_pixels": 6753
+        },
+        {
+          "instance_id": "W1",
+          "anchor_px": [
+            157,
+            345
+          ],
+          "visible_pixels": 2231,
+          "material_representative": true
         }
-      ]
+      ],
+      "sha256": "611d9678ef87697c46d4da3496dadbdb7887da52319b65012648c4e32fe30032"
     }
   ]
 }

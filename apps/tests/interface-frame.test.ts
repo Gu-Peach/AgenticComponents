@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { normalizeDeviceSpec } from "../src/domain/normalizeDeviceSpec";
 import { resolveInterfaceFrame } from "../src/domain/resolveInterfaceFrame";
 import { resolveParameters, parseProject } from "../src/validation/contracts";
-import { createDemoProject } from "../src/domain/catalog";
+import { createEmptyProject } from "../src/domain/catalog";
 const def = normalizeDeviceSpec(
   JSON.parse(readFileSync("public/modles/Conveyor_aankws/schema.json", "utf8")),
 );
@@ -61,7 +61,7 @@ describe("interface model coordinates", () => {
     expect(() => resolveInterfaceFrame(rule, def, {})).toThrow();
   });
   it("retains public asset identity and import transform through project save", () => {
-    const p = createDemoProject();
+    const p = createEmptyProject();
     p.definitions.push({
       ...def,
       asset: { ...def.asset, sha256: "test", sourceUrl: "/modles/test.glb" },

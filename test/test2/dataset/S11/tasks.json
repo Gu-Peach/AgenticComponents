@@ -2,40 +2,40 @@
   {
     "task_id": "S11-order-001",
     "scene_id": "S11",
-    "instruction": "按库存完成十套车门。每套依次装配门体及两种支架，R1 和 R2 分别在第二、第三工区加工，R3 在第四工区卸料至输送线。",
+    "instruction": "按库存完成十套车门。每套依次装配门体及两种支架，R1 和 R3 分别在第二、第三工区加工，R2 在第四工区卸料至输送线。",
     "requirements": {
       "expected": {
         "material_ids": [
-          "Door01",
-          "Left01",
-          "Right01",
-          "Door02",
-          "Left02",
-          "Right02",
-          "Door03",
-          "Left03",
-          "Right03",
-          "Door04",
-          "Left04",
-          "Right04",
-          "Door05",
-          "Left05",
-          "Right05",
-          "Door06",
-          "Left06",
-          "Right06",
-          "Door07",
-          "Left07",
-          "Right07",
-          "Door08",
-          "Left08",
-          "Right08",
-          "Door09",
-          "Left09",
-          "Right09",
-          "Door10",
-          "Left10",
-          "Right10"
+          "W13",
+          "W11",
+          "W15",
+          "W19",
+          "W7",
+          "W20",
+          "W25",
+          "W26",
+          "W24",
+          "W1",
+          "W18",
+          "W4",
+          "W29",
+          "W21",
+          "W17",
+          "W23",
+          "W30",
+          "W3",
+          "W9",
+          "W2",
+          "W6",
+          "W22",
+          "W10",
+          "W5",
+          "W28",
+          "W12",
+          "W16",
+          "W8",
+          "W27",
+          "W14"
         ],
         "material_count": 30,
         "pallet_ids": [],
@@ -46,54 +46,54 @@
           "kind": "complete_assemblies",
           "sets": [
             [
-              "Door01",
-              "Left01",
-              "Right01"
+              "W13",
+              "W11",
+              "W15"
             ],
             [
-              "Door02",
-              "Left02",
-              "Right02"
+              "W19",
+              "W7",
+              "W20"
             ],
             [
-              "Door03",
-              "Left03",
-              "Right03"
+              "W25",
+              "W26",
+              "W24"
             ],
             [
-              "Door04",
-              "Left04",
-              "Right04"
+              "W1",
+              "W18",
+              "W4"
             ],
             [
-              "Door05",
-              "Left05",
-              "Right05"
+              "W29",
+              "W21",
+              "W17"
             ],
             [
-              "Door06",
-              "Left06",
-              "Right06"
+              "W23",
+              "W30",
+              "W3"
             ],
             [
-              "Door07",
-              "Left07",
-              "Right07"
+              "W9",
+              "W2",
+              "W6"
             ],
             [
-              "Door08",
-              "Left08",
-              "Right08"
+              "W22",
+              "W10",
+              "W5"
             ],
             [
-              "Door09",
-              "Left09",
-              "Right09"
+              "W28",
+              "W12",
+              "W16"
             ],
             [
-              "Door10",
-              "Left10",
-              "Right10"
+              "W8",
+              "W27",
+              "W14"
             ]
           ],
           "operations": [
@@ -105,7 +105,7 @@
               "point": "work"
             },
             {
-              "robot": "R2",
+              "robot": "R3",
               "station": "T1.second",
               "part": 1,
               "tool": "torch",
@@ -113,7 +113,7 @@
             }
           ],
           "receiver": "C2.exit",
-          "handler": "R3",
+          "handler": "R2",
           "assembly_station": "T1.load",
           "unload_station": "T1.unload",
           "operator": "H1"
@@ -123,8 +123,8 @@
           "participants": [
             "H1",
             "R1",
-            "R2",
-            "R3"
+            "R3",
+            "R2"
           ]
         },
         {

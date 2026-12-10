@@ -1,0 +1,336 @@
+{
+  "template.conveyor": {
+    "typeSpecificContract": {
+      "coordinate_system": {
+        "handedness": "right",
+        "up_axis": "Y",
+        "length_unit": "m",
+        "angle_unit": "rad",
+        "origin": "authored_device_root"
+      },
+      "conveyor_geometry": {
+        "length_param": "length_m",
+        "width_param": "width_m",
+        "surface_height_param": "surface_height_m"
+      },
+      "motion_model": {
+        "axis": [
+          1,
+          0,
+          0
+        ],
+        "axis_frame": "device_local",
+        "speed_param": "speed_mps",
+        "accel_time_param": "accel_time_s",
+        "decel_time_param": "decel_time_s",
+        "reverse_permission_param": "allow_reverse"
+      },
+      "capacity_model": {
+        "capacity_param": "capacity",
+        "resume_threshold_param": "resume_threshold",
+        "counting_unit": "material_or_declared_unit_load"
+      },
+      "zone_model": {
+        "enabled_when": {
+          "parameter": "transport_mode",
+          "equals": "zoned"
+        },
+        "count_param": "stop_point_count",
+        "layout": "between_process_ports",
+        "entry_port": "flow_input",
+        "exit_port": "flow_output",
+        "drive_requirement": "independently_driven_sections",
+        "one_load_per_zone": true
+      },
+      "release_model": {
+        "gap_param": "release_gap_s",
+        "clock": "simulation_time"
+      },
+      "encoder_model": {
+        "enabled_if_parameter_present": "encoder_pitch_m",
+        "pitch_param": "encoder_pitch_m",
+        "measurement": "surface_travel"
+      }
+    }
+  },
+  "template.robot_arm": {
+    "paramsSchema": {
+      "cartesian_speed_mps": {
+        "type": "number",
+        "default": 1,
+        "required": true,
+        "min": 0.01,
+        "max": 3,
+        "unit": "m/s",
+        "description": "笛卡尔路径速度上限",
+        "mutability": "runtime_setpoint"
+      },
+      "joint_speed_rad_s": {
+        "type": "number",
+        "default": 1.2,
+        "required": true,
+        "min": 0.01,
+        "max": 6,
+        "unit": "rad/s",
+        "description": "各关节的默认速度上限，具体关节可更严格",
+        "mutability": "stopped_only"
+      },
+      "joint_accel_rad_s2": {
+        "type": "number",
+        "default": 2,
+        "required": true,
+        "min": 0.01,
+        "max": 20,
+        "unit": "rad/s²",
+        "description": "默认关节加速度上限",
+        "mutability": "stopped_only"
+      },
+      "max_payload_kg": {
+        "type": "number",
+        "default": 5,
+        "required": true,
+        "min": 0.01,
+        "max": 5,
+        "unit": "kg",
+        "description": "模型允许载荷上限；不同于当前物料实际质量",
+        "mutability": "stopped_only"
+      },
+      "lift_height": {
+        "type": "number",
+        "default": 0.3,
+        "required": true,
+        "min": 0,
+        "max": 1.5,
+        "unit": "m",
+        "description": "抓放路径的默认抬升高度",
+        "mutability": "stopped_only"
+      },
+      "ik_position_tolerance_m": {
+        "type": "number",
+        "default": 0.001,
+        "required": true,
+        "min": 0.00001,
+        "max": 0.05,
+        "unit": "m",
+        "description": "TCP 位置求解误差阈值",
+        "mutability": "stopped_only"
+      },
+      "ik_max_iterations": {
+        "type": "integer",
+        "default": 50,
+        "required": true,
+        "min": 1,
+        "max": 1000,
+        "description": "一次 IK 求解迭代预算",
+        "mutability": "stopped_only"
+      },
+      "ik_mode": {
+        "type": "enum",
+        "default": "position_only",
+        "required": true,
+        "description": "仅位置或位置及姿态；后者需执行器支持",
+        "options": [
+          "position_only",
+          "pose"
+        ],
+        "mutability": "stopped_only"
+      },
+      "orientation_tolerance_rad": {
+        "type": "number",
+        "default": 0.01,
+        "required": false,
+        "min": 0.0001,
+        "max": 0.2,
+        "unit": "rad",
+        "description": "姿态误差阈值",
+        "required_when": {
+          "parameter": "ik_mode",
+          "equals": "pose"
+        },
+        "mutability": "stopped_only"
+      },
+      "settle_speed_rad_s": {
+        "type": "number",
+        "default": 0.01,
+        "required": true,
+        "min": 0,
+        "max": 0.1,
+        "unit": "rad/s",
+        "description": "精确停稳完成时的关节速度阈值",
+        "mutability": "stopped_only"
+      }
+    },
+    "typeSpecificContract": {
+      "coordinate_system": {
+        "up_axis": "Y",
+        "length_unit": "m",
+        "joint_angle_unit": "rad",
+        "rest_pose_source": "asset_calibration"
+      },
+      "rootNodeName": "UR10_00Hn",
+      "urdf": {
+        "format": "project_urdf_like",
+        "structure_mode": "serial",
+        "rest_transform_source": "glb_calibrated",
+        "joints": [
+          {
+            "name": "joint_1",
+            "nodeName": "Link1_00In",
+            "type": "revolute",
+            "axis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "limit": {
+              "lower": -3.14,
+              "upper": 3.14
+            },
+            "parent_joint": null,
+            "axis_frame": "joint_local",
+            "velocity_limit_param": "joint_speed_rad_s",
+            "acceleration_limit_param": "joint_accel_rad_s2"
+          },
+          {
+            "name": "joint_2",
+            "nodeName": "Link2_00Jn",
+            "type": "revolute",
+            "axis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "limit": {
+              "lower": -1.57,
+              "upper": 2.36
+            },
+            "parent_joint": "joint_1",
+            "axis_frame": "joint_local",
+            "velocity_limit_param": "joint_speed_rad_s",
+            "acceleration_limit_param": "joint_accel_rad_s2"
+          },
+          {
+            "name": "joint_3",
+            "nodeName": "Link3_00Kn",
+            "type": "revolute",
+            "axis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "limit": {
+              "lower": -1.57,
+              "upper": 2.36
+            },
+            "parent_joint": "joint_2",
+            "axis_frame": "joint_local",
+            "velocity_limit_param": "joint_speed_rad_s",
+            "acceleration_limit_param": "joint_accel_rad_s2"
+          },
+          {
+            "name": "joint_4",
+            "nodeName": "Link4_00Ln",
+            "type": "revolute",
+            "axis": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "limit": {
+              "lower": -1.57,
+              "upper": 2.36
+            },
+            "parent_joint": "joint_3",
+            "axis_frame": "joint_local",
+            "velocity_limit_param": "joint_speed_rad_s",
+            "acceleration_limit_param": "joint_accel_rad_s2"
+          },
+          {
+            "name": "joint_5",
+            "nodeName": "Link5_00Mn",
+            "type": "revolute",
+            "axis": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "limit": {
+              "lower": -1.57,
+              "upper": 2.36
+            },
+            "parent_joint": "joint_4",
+            "axis_frame": "joint_local",
+            "velocity_limit_param": "joint_speed_rad_s",
+            "acceleration_limit_param": "joint_accel_rad_s2"
+          },
+          {
+            "name": "joint_6",
+            "nodeName": "Link6_00Nn",
+            "type": "revolute",
+            "axis": {
+              "x": 0,
+              "y": 1,
+              "z": 0
+            },
+            "limit": {
+              "lower": -1.57,
+              "upper": 2.36
+            },
+            "parent_joint": "joint_5",
+            "axis_frame": "joint_local",
+            "velocity_limit_param": "joint_speed_rad_s",
+            "acceleration_limit_param": "joint_accel_rad_s2"
+          }
+        ]
+      },
+      "tooling": {
+        "tcp_node_name": "Link6_00Nn",
+        "tcp_local_frame": {
+          "position": [
+            0,
+            0,
+            0.8
+          ],
+          "rotation_euler": [
+            0,
+            0,
+            0
+          ]
+        },
+        "calibration_required": true
+      },
+      "trajectoryConfig": {
+        "cartesian_speed_param": "cartesian_speed_mps",
+        "lift_height_param": "lift_height",
+        "joint_speed_param": "joint_speed_rad_s",
+        "joint_acceleration_param": "joint_accel_rad_s2"
+      },
+      "ik": {
+        "mode_param": "ik_mode",
+        "position_tolerance_param": "ik_position_tolerance_m",
+        "orientation_tolerance_param": "orientation_tolerance_rad",
+        "max_iterations_param": "ik_max_iterations",
+        "completion_requires_convergence": true
+      },
+      "workspace": {
+        "shape": "cylinder",
+        "radius_m": 1.2,
+        "height_m": 1.5,
+        "frame": "device_local",
+        "purpose": "coarse_candidate_filter"
+      },
+      "gripper": {
+        "type": "vacuum",
+        "supported_material_classes": [
+          "workpiece",
+          "workpiece_carrier"
+        ],
+        "max_payload_param": "max_payload_kg"
+      },
+      "completion": {
+        "settle_speed_param": "settle_speed_rad_s",
+        "tcp_required": true
+      }
+    }
+  }
+}

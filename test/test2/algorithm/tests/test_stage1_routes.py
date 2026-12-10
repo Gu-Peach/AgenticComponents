@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from stage1.planner import DATASET, make_request, validate, read_json
+from entity_labels import dataset_labels
 
 
 class DeviceRouteTests(unittest.TestCase):
@@ -39,8 +40,10 @@ class DeviceRouteTests(unittest.TestCase):
             {"id": "b", "subject": "棕件", "devices": ["R2", "C3"], "after": ["feed"]},
             {"id": "exit", "subject": "空盘", "devices": ["C2"], "after": ["a", "b"]},
         ]
+        labels = dataset_labels(DATASET, scene)
+        routes = labels.routes({"routes": routes})["routes"]
         validate({"routes": routes}, scene)
-        for change in ({"behavior": "transport_to_position"}, {"devices": ["Pallet"]},
+        for change in ({"behavior": "transport_to_position"}, {"devices": [labels.ref("Pallet")]},
                        {"devices": ["unknown"]}, {"after": ["exit"]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 validate({"routes": [dict(routes[0], **change), *routes[1:]]}, scene)

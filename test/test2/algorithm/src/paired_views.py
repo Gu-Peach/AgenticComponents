@@ -7,7 +7,8 @@ from PIL import Image, ImageDraw
 
 from stage1.capture_views import HEIGHT, WIDTH
 from stage2.main_route_views import FLOW_COLORS, automatic_flows, check_flows, draw_strokes, wrap
-from paired_experiment import DATASET, OUTPUT, SCENES, SOURCE, TASK_FILES, read_json, save
+from paired_experiment import OUTPUT, SCENES, SOURCE, TASK_FILES, read_json, save
+from dataset_versions import historical_dataset
 from stage2.point_views import INK, label_font, render_point_views
 from stage1.route_view import write_route
 from stage2.views import write_point_views
@@ -75,7 +76,7 @@ def device_map(folder, ds, name, variant, status1, status2, plan, review):
 
 def render_case(root, sid, variant):
     """读取一组实验的两阶段状态，选择相应图件，并用 figure.json 记录图片路径和证据范围。"""
-    folder, ds, source = root/sid/variant, DATASET.parent/sid, SOURCE.parent/sid
+    folder, ds, source = root/sid/variant, historical_dataset(sid), SOURCE.parent/sid
     first, second = (read_json(folder/s/"status.json") for s in ("stage1","stage2"))
     review = read_json(folder/"review.json") if (folder/"review.json").is_file() else {}
     manifest = read_json(source/"scene.json")

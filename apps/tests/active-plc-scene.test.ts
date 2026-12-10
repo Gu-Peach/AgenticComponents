@@ -6,6 +6,7 @@ import {
   importScenePackage,
 } from "../src/services/PublicSceneCatalog";
 import { useWorkspace } from "../src/stores/workspace";
+import { projectWithConveyor } from "./fixtures/projects";
 
 afterEach(() => {
   useWorkspace.setState({ documentLocked: false });
@@ -21,7 +22,7 @@ it("retains the PLC scene across viewport selections, locks, restore and removal
   );
   vi.spyOn(projectRepository, "putAsset").mockResolvedValue();
   const workspace = useWorkspace.getState;
-  workspace().initialize();
+  workspace().initialize(projectWithConveyor());
   useWorkspace.setState({ dock: "terminal", dockOpen: false });
   const entry = (await fetchSceneCatalog()).find((s) => s.id === "S02")!;
   const first = await importScenePackage(entry);

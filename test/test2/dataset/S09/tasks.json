@@ -6,10 +6,10 @@
     "requirements": {
       "expected": {
         "material_ids": [
-          "Spacer",
-          "Disc",
-          "Wheel",
-          "Gear"
+          "W1",
+          "W3",
+          "W2",
+          "W4"
         ],
         "pallet_ids": [],
         "pallet_count": 0,
@@ -20,45 +20,45 @@
           "kind": "ordered_assembly",
           "layers": [
             {
-              "material": "Spacer",
-              "target": "Bench.spacer",
+              "material": "W1",
+              "target": "J1.spacer",
               "handler": "H1"
             },
             {
-              "material": "Disc",
-              "target": "Bench.disc",
+              "material": "W3",
+              "target": "J1.disc",
               "handler": "H1"
             },
             {
-              "material": "Wheel",
-              "target": "Bench.wheel",
+              "material": "W2",
+              "target": "J1.wheel",
               "handler": "R1"
             },
             {
-              "material": "Gear",
-              "target": "Bench.gear",
+              "material": "W4",
+              "target": "J1.gear",
               "handler": "H1"
             }
           ]
         },
         {
           "kind": "tool_cycle",
-          "tool": "Fastener",
-          "rack": "Stand.rest",
-          "material": "Gear",
+          "tool": "W5",
+          "rack": "J2.rest",
+          "material": "W4",
           "interface": "grip",
           "robot": "R1"
         },
         {
           "kind": "assembly_delivered",
-          "material": "Wheel",
-          "target": "C2.exit",
+          "material": "W2",
+          "target": "C1.exit",
           "count": 1
         },
         {
           "kind": "concurrent_infeed",
           "human": "H1",
-          "conveyor": "C1"
+          "conveyor": "C3"
         }
       ]
     }

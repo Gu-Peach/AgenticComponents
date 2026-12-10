@@ -8,7 +8,8 @@ import numpy as np
 from PIL import Image
 from stage2.catalog_points import plan_points
 from stage1.prepare_scene import read_json
-from project_paths import DATASET, SOURCE, RESULTS
+from project_paths import SOURCE, RESULTS
+from dataset_versions import historical_dataset
 from artifact_io import fingerprint
 from stage1.legacy import make_request, strings_in
 from stage1.route_schema import validate
@@ -46,7 +47,7 @@ def order_point_coverage(requirements, devices, points):
 
 def verify(scene_id, root):
     """核验一个场景，返回路线段数、点数、参考程序终态，以及订单具名点的总数与缺项。"""
-    dataset, source = DATASET.parent / scene_id, SOURCE.parent / scene_id
+    dataset, source = historical_dataset(scene_id), SOURCE.parent / scene_id
     folder = root / scene_id
     task, = read_json(dataset / "tasks.json")
     run = read_json(folder / "stage1/run.json")

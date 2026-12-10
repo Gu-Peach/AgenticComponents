@@ -23,6 +23,7 @@ import { useActiveScene } from "@/hooks/useActiveScene";
 import { isActive as isPreviewActive } from "@/contracts/preview";
 import { ProjectMark } from "@/components/ui/ProjectMark";
 import { useWorkspace } from "@/stores/workspace";
+import { projectDisplayName, untitledProjectName } from "@/domain/catalog";
 import { usePreview } from "@/hooks/usePreview";
 import { preview } from "@/runtime/services";
 import {
@@ -90,11 +91,12 @@ export function TopBar() {
       <div className="project-name">
         <input
           aria-label="项目名称"
-          value={p?.name ?? ""}
+          placeholder="项目名称"
+          value={projectDisplayName(p?.name)}
           onChange={(e) =>
             useWorkspace.getState().updateProject((p) => ({
               ...p,
-              name: e.target.value || "未命名项目",
+              name: e.target.value || untitledProjectName,
             }))
           }
         />

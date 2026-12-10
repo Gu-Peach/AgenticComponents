@@ -1,6 +1,6 @@
 ---
 name: plan-work-areas
-description: 由真实订单、现场双图和能力目录推断工作区、载荷路线及其交接依据。
+description: 历史工作区对照方法。当前阶段一采用相邻运输链与设备挂点，见 plan-transport-chains。
 ---
 
 你负责第一阶段工艺路线规划。依据 instruction 确定载荷、交付和先后，阅读 top、oblique 图和能力目录。所有标识由本次输入与本次规划产生。先辨认需要的工作区，沿载荷追踪区内设备及主运输方向，再整理成一份可检查的 JSON。只输出一个对象。

@@ -27,7 +27,7 @@ Agentic Components 面向工业设备的结构化建模、三维场景搭建和�
 
 ![Agentic Components 工业设备工作台：现场资产、三维场景、设备明细与底部工具面板](public/assets/image.png)
 
-截图文件位于 [public/assets/image.png](public/assets/image.png)。三维区域由 React Three Fiber / three.js 实时渲染；示意设备可以替换为导入的 GLB 模型。
+截图文件位于 [public/assets/image.png](public/assets/image.png)。三维区域由 React Three Fiber / three.js 实时渲染已关联的 GLB。只有设备定义时，可以在场景树中选中设备，通过“文件 → 为选中设备关联 GLB”装入模型。
 
 ## 启动
 
@@ -47,7 +47,7 @@ npm run dev
 
 - 暗色工业工作台：BOM、3D 视口、右侧明细、资产 / PLC / 终端底部面板。
 - 面板拖动调整、折叠、底部最大化；浏览器全屏。
-- 八类参数契约模板，程序生成的示意模型；明确标记为待配置，不代表已标定实物。
+- 首次打开和新建项目时从空白场景开始。可从[资产库](public/modles/README.md)添加设备，或从场景库导入现有工艺场景。
 - 添加、删除、重命名、显隐、搜索、三维/BOM 联动选择和相机定位。
 - 实例位姿、类型化参数表单、默认值与覆盖值、范围/条件必填/参数引用等校验。
 - 实际四份旧 DeviceSpec 的导入样例；保留原始定义并呈现迁移诊断。
@@ -69,7 +69,7 @@ npm run dev
 
 “保存到浏览器”存储项目及已导入 GLB；“导出项目数据”只下载 JSON，不含模型二进制。跨浏览器导入时，模型显示缺失提示，需要重新关联。支持资源嵌入式 GLB；外部纹理/buffer 路径被拒绝，压缩资源所需的额外解码器尚未配置。
 
-模板来自 `../test1/docs/parameter_contract_examples.json` 的快照，四份实际样例来自 `../test1/docs/scene1/device_specs/`。可用 `npm run catalog:sync` 重新生成这些发布副本，源目录仍是维护位置。
+十一类设备的默认契约由 `npm run catalog:models` 发布。四份旧 DeviceSpec 导入样例来自 `../test/test1/docs/scene1/device_specs/`，可用 `npm run catalog:sync` 同步。
 
 坐标约定：右手系、Y 向上、米；项目旋转存弧度，属性输入显示度。旧设备定义完整保留在 `source`；其 process port、关节/TCP 原始坐标不进行猜测式转换。真实模型需要显式校准。
 
@@ -84,7 +84,7 @@ src/domain/              设备规范化和模板/实例构建
 src/validation/          结构与跨引用校验
 src/runtime/             控制器、时钟、条件、执行器注册、观测源
 src/runtime/adapters/    Mock 与后续 agent 迁入入口
-src/renderer/            R3F 视口、示意模型、节点注册与变换桥
+src/renderer/            R3F 视口、GLB 模型渲染、节点注册与变换桥
 src/stores/              文档与 UI 状态；不持有 three 对象
 src/services/            浏览器项目/资源存储
 src/commands/            文件操作、应用命令

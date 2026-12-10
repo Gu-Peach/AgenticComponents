@@ -1,6 +1,6 @@
 import type { CatalogEntry } from "@/contracts/catalog";
 import { create } from "zustand";
-import { createDemoProject, instantiate } from "@/domain/catalog";
+import { createEmptyProject, instantiate } from "@/domain/catalog";
 import type {
   DeviceDefinition,
   DeviceInstance,
@@ -77,7 +77,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   focusToken: 0,
   modelNodes: {},
   modelErrors: {},
-  initialize(project = createDemoProject()) {
+  initialize(project = createEmptyProject()) {
     const activeSceneId = project.scenePackages?.at(-1)?.id ?? null;
     set({
       project,
