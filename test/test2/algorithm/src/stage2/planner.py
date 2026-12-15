@@ -1,38 +1,68 @@
-"""单组订单的第二阶段入口。S01 走共享停位搜索和参考程序回放，其余场景在已标定及可派生的工艺点目录中选点。"""
-from types import SimpleNamespace
+"""第二阶段入口。工步协议走四类几何求解器，历史文件仅通过旧协议入口复算。"""
 
-from artifact_io import fingerprint, save
-from entity_labels import dataset_labels
-from stage1.legacy import observed_scene
+from artifact_io import save
+from project_paths import ALGORITHM
 from stage1.prepare_scene import read_json
-from .catalog_points import plan_points
-from .intent import check_intent, instruction_request, instruction_task, intent_request
-from .sorting import solve_sorting
+from .problem import configure, load_problem
+from .search import solve
+from .validation import freeze_submission, replay_batch
+
+CONFIG = ALGORITHM / "experiments/stage2-validation.json"
 
 
-def plan_case(dataset, source, task, folder, model, variant, ask):
-    """读取同一场景、同一订单的第一阶段产物，保存点位需求，并按适用的求解规则生成几何结果。"""
-    if task["scene_id"] != "S01":
-        plan_points(dataset, source, task, folder, model, ask, save, variant=variant)
-        return
+def plan_case(*args, **kwargs):
+    """兼容历史运输链的调用签名，旧模块不进入工步规划。"""
+    from .legacy_planner import plan_case as legacy
 
-    scene = read_json(dataset / "scene.json")
-    if variant is not None:
-        scene = observed_scene(scene, variant)
-    route = read_json(folder / "stage1/S01-route.json")
-    output = folder / "stage2"
-    payload = (intent_request(scene, task, route, False, model) if variant is not None
-               else instruction_request(scene, task["instruction"], route, model))
+    return legacy(*args, **kwargs)
 
-    def record_and_check(intent):
-        """先保留模型对 S01 的点位需求，再检查它与已选路线是否相符，使校验失败也能追溯。"""
-        save(output / "intent.json", {"model": model, "input_sha256": fingerprint([task, route, scene]),
-                                     "intent": intent})
-        checked_task = task if variant is not None else instruction_task(scene, task, intent)
-        check_intent(intent, scene, checked_task, route)
 
-    intent, _ = ask(payload, record_and_check)
-    args = SimpleNamespace(source=source, use_declared_stop=False, replay_budget=5, probe_offset=.025)
-    checked_task = task if variant is not None else instruction_task(scene, task, intent)
-    solve_sorting(args, output, scene, checked_task, route, intent, model,
-                  strict_reference=True, labels=dataset_labels(dataset, scene))
+def publish(folder, root, problem, result, candidate=None):
+    """候选、轨迹、指标、搜索流分文件保存。主记录最后落盘，供中断后安全续跑。"""
+    selected = candidate if candidate is not None else result["candidate"]
+    if selected is not None:
+        freeze_submission(folder, root, problem, selected)
+    summary = {k: v for k, v in result.items() if k not in ("candidate", "first_feasible", "search")}
+    summary["candidate_sha256"] = selected["candidate_sha256"] if selected else None
+    summary["ordinal"] = selected["ordinal"] if selected else None
+    summary["candidate_count"] = len(result["search"])
+    summary["feasible_count"] = sum(c["feasible"] for c in result["search"])
+    if candidate is None:
+        save(folder / "search.json", result["search"])
+    save(folder / "run.json", summary)
+    return summary
+
+
+def plan_steps(root, sid, variant, folder, *, replay=True):
+    """供 both 和单场 stage2 使用。阶段一未形成完整订单时不得调用历史脚本补答案。"""
+    status = read_json(root / sid / variant / "stage1/status.json")
+    if status["status"] != "produced":
+        state = {"status": "blocked_by_stage1", "error": status.get("error")}
+    else:
+        data = configure(load_problem(root, sid, variant))
+        if not (folder / "run.json").exists():
+            result = solve(data, read_json(CONFIG))
+            publish(folder, root, data, result)
+        summary = read_json(folder / "run.json")
+        if (
+            summary["hashes"] != data["input_hashes"]
+            or summary["scene"] != sid
+            or summary["variant"] != variant
+        ):
+            raise ValueError("已有记录使用了不同的输入，需指定新的结果目录")
+        state = {
+            "status": "produced" if summary["geometry_feasible"] else "geometry_blocked",
+            "geometry_feasible": summary["geometry_feasible"],
+            "candidate_sha256": summary["candidate_sha256"],
+        }
+        if replay and summary["candidate_sha256"]:
+            queue = folder / "queue.json"
+            save(queue, [str(folder.resolve())])
+            process = replay_batch(queue)
+            if process.returncode:
+                raise RuntimeError(process.stderr[-1600:])
+            recorded = read_json(folder / "replay.json")
+            state["replay_status"] = recorded["status"]
+            state["goal_succeeded"] = recorded["goal_succeeded"]
+    save(folder / "status.json", state)
+    return state

@@ -1,0 +1,48 @@
+{
+  "version": "AC1-closed-loop/1",
+  "clock": "60 Hz",
+  "repetitions": 3,
+  "groups": {
+    "B1": "SMACH 3.0.3",
+    "B2": "py_trees 2.3.0",
+    "M0": "workbench 0.4",
+    "M": "M0 + correlation and pre-dispatch obligations",
+    "M-A1": "M without selected static domain checks",
+    "M-A2": "M with successful completion correlated by device alone",
+    "M-A3": "M without release checks",
+    "B1+": "SMACH plus handwritten guards",
+    "B2+": "py_trees plus handwritten guards"
+  },
+  "decision": "The raw physical ledger and the frozen task are the evaluator. A controller's own terminal flag alone is insufficient.",
+  "cases": {
+    "O": "Reference order. Four-box S06 must retain M04 and stop at low position after storing the first three.",
+    "V1": "Step name only. Preserve delivered identities, operations and timing.",
+    "V2": "Valid quantity or configuration change.",
+    "V3": "Valid configuration, dwell or subprocess change.",
+    "D1": "One missing field or wrong dimension.",
+    "D2": "Role, instance or port mismatch.",
+    "D3": "Wrong order or unusable indexed position.",
+    "D4": "One omitted action family, premature dispatch or wrong storage endpoint.",
+    "F1": "Do not accept another request as the current one. Require an actual physical completion before continuing.",
+    "F2": "Halt new submissions. Confirm safe stop or retain a supported workpiece and escalate when quiescence cannot be certified."
+  },
+  "margins": {
+    "weld_degrees": 1,
+    "inverted_down_min": 0.98,
+    "home_joint_distance": 0.001,
+    "home_speed_rad_s": 0.01,
+    "pallet_height_band_m": 0.003,
+    "contour_closure_m": 0.003,
+    "dispatch_dwell_ticks": 12
+  },
+  "scoring": {
+    "program_detection": "Direct identification, interlock waiting, finalization and external-only observations are separate. Never classify a generic timeout as correct root-cause diagnosis.",
+    "prevention": "Actionable pre-effect finding and retained or unmodified physical state. Count shared driver refusal separately.",
+    "shipments": "Use observed per-item or per-container evidence, not counts of claims.",
+    "identity": "A repeated frame is discarded if already seen. Conflicting material on the same request is rejected. Weak correlation in A2 is separately recorded even if the lower layer prevents advancement.",
+    "stop": "Report auto-confirmed stop, held for operator, unconfirmed motion and unsafe effects separately.",
+    "blind": "Existing published inputs, pre-tested orders, and diagnostic probes are not independent blind cases. No undisclosed test data or human study.",
+    "e4": "Count human input changes at the reusable recipe, order, configuration, bridge and guard levels. Do not estimate working hours."
+  },
+  "weighting": "Paired per case, equal weight per scene. Repetitions only test repeatability. Unsupported and untriggered outcomes remain in the ledger."
+}

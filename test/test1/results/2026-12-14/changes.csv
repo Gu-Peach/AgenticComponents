@@ -1,0 +1,19 @@
+﻿id,kind,description,files,control,parameters,configuration,order_rows,removed_goal_items,static_before,static_after,baseline_before,baseline_after,device_code,checked,ok
+S01-V1,标识改名,仅将 R1_pick_place 的工步标识改为 R1_pick_place_renamed，同步内部引用。,"[""process.py""]",1,0,0,0,0,12,12,186,186,0,4,4
+S01-V2,订单子集,订单改为一盘，任务书只保留该盘及其 12 件。,"[""process.py"",""task-spec.json""]",0,0,0,1,24,12,12,186,62,0,4,4
+S01-V3,设备参数,C4 速度由 0.20 调为 0.18 m/s，任务书不变。,"[""device/C4.json""]",0,0,1,0,0,12,12,186,186,0,4,4
+S03-V1,标识改名,仅将 head_to_tail_handoff 的工步标识改为 head_to_tail_handoff_renamed，同步内部引用。,"[""process.py""]",1,0,0,0,0,9,9,36,36,0,4,4
+S03-V2,订单子集,只保留前两件及其交付义务。,"[""process.py"",""task-spec.json""]",0,0,0,2,2,9,9,36,18,0,4,4
+S03-V3,设备参数,C2 速度由 0.15 调为 0.12 m/s，仍需倒置输送。,"[""device/C2.json""]",0,0,1,0,0,9,9,36,36,0,4,4
+S05-V1,标识改名,仅将 machine_workpiece 的工步标识改为 machine_workpiece_renamed，同步内部引用。,"[""process.py""]",1,0,0,0,0,9,9,49,49,0,4,4
+S05-V2,设备参数,把 MC1 加工周期由 2 s 调为 3 s，原槽映射不变。,"[""device/MC1.json""]",0,0,1,0,0,9,9,49,49,0,4,4
+S05-V3,新增等待,增加末件回槽且机械臂归位后至少等待 200 ms 才能发盘的工艺义务。,"[""process.py""]",1,1,0,0,0,9,10,49,50,0,4,4
+S06-V1,标识改名,仅将 inbound_rail_to_dock 的工步标识改为 inbound_rail_to_dock_renamed，同步内部引用。,"[""process.py""]",1,0,0,0,0,17,17,68,68,0,4,4
+S06-V2,订单子集,单独建立一件订单和任务书，要求完整入库后出库。,"[""process.py"",""task-spec.json""]",0,0,0,3,3,17,17,68,17,0,4,4
+S06-V3,订单子集,单独建立前三件订单和任务书，要求三件完整入出库。,"[""process.py"",""task-spec.json""]",0,0,0,1,1,17,17,68,51,0,4,4
+S08-V1,标识改名,仅将 index_to_robot 的工步标识改为 index_to_robot_renamed，同步内部引用。,"[""process.py""]",1,0,0,0,0,5,5,20,20,0,4,4
+S08-V2,订单子集,只保留前两件及其加工、交付义务。,"[""process.py"",""task-spec.json""]",0,0,0,2,2,5,5,20,10,0,4,4
+S08-V3,改分度工艺,T1 新增 30° 中间位，加工位改为 90°，同步修改工艺与配置，每件实测顺序为 30°、90°、0°。,"[""device/T1.json"",""process.py""]",1,2,2,0,0,5,6,20,24,0,4,4
+S14-V1,标识改名,仅将 unload_MC2 的工步标识改为 unload_MC2_renamed，同步内部引用。,"[""process.py""]",1,0,0,0,0,12,12,37,37,0,4,4
+S14-V2,订单子集,只保留前四件，仍需交替、重叠和优先卸料。,"[""process.py"",""task-spec.json""]",0,0,0,2,2,12,12,37,25,0,4,4
+S14-V3,设备参数,将 MC1 的周期由 20 s 调为 22 s，仍需交替、重叠和优先卸料。,"[""device/MC1.json""]",0,0,1,0,0,12,12,37,37,0,4,4

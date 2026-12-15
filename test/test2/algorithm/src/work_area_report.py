@@ -46,7 +46,9 @@ def audit(root, *, pilot=False, full=True, inference_only=False):
     with ZipFile(root/"planner-source.zip") as src:
         registry=json.loads(src.read("experiments/stage1-orders.json"))
         active=CHAIN_METHOD if chain_run else "work-areas"
-        skill=src.read(f"docs/skills/plan-{active}/SKILL.md").decode("utf-8-sig").replace("\r\n","\n")
+        # 新实验登记实际使用的文件，较早的协议沿用当时的 SKILL.md。
+        skill_file=protocol["methods"][active].get("skill_file",f"docs/skills/plan-{active}/SKILL.md")
+        skill=src.read(skill_file).decode("utf-8-sig").replace("\r\n","\n")
         require(skill.split("\n---\n",1)[1].strip()==protocol["methods"][active]["system"],"系统正文与冻结技能不符")
         if chain_run:
             require(json.loads(src.read("experiments/transport-examples.json"))==protocol["example_checks"],"示例对照不符")

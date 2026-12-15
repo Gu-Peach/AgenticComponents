@@ -19,7 +19,8 @@ from .route_schema import index_records, validate, validate_device_route
 
 TASK_FILES = {"deterministic": "tasks.json", "vague": "tasks.vague.json"}
 CHAIN_METHOD = "transport-chains"
-SKILL = ALGORITHM / "docs/skills/plan-transport-chains/SKILL.md"
+SKILL = ALGORITHM / "docs/skills/plan-transport-chains/SKILL-guided.md"
+CHAIN_SKILLS = {"guided": SKILL, "original": SKILL.with_name("SKILL.md")}
 WORK_AREA_SKILL = ALGORITHM / "docs/skills/plan-work-areas/SKILL.md"
 OPTIONS = {"stream": True, "temperature": 0, "enable_thinking": False, "max_tokens": 16384,
            "response_format": {"type":"json_object"}}
@@ -32,13 +33,13 @@ after 是同批前序段 ID 数组，无前序时为 []。不同物料的支路�
 只输出含 routes 和 unresolved 两个数组的 JSON 对象。unresolved 为字符串数组。"""
 
 
-def system_text(method=CHAIN_METHOD):
+def system_text(method=CHAIN_METHOD, *, skill="guided"):
     """读取实际发送的提示词，剥离技能文件的 YAML 文件头。"""
     if method == "route-only":
         return BASELINE
     if method not in (CHAIN_METHOD, "work-areas"):
         raise ValueError(f"Unknown planning method {method!r}")
-    source = (SKILL if method == CHAIN_METHOD else WORK_AREA_SKILL).read_text(encoding="utf-8-sig")
+    source = (CHAIN_SKILLS[skill] if method == CHAIN_METHOD else WORK_AREA_SKILL).read_text(encoding="utf-8-sig")
     if source.startswith("---\n"):
         _, marker, source = source[4:].partition("\n---\n")
         if not marker:
@@ -79,8 +80,8 @@ def project_scene(scene):
     return {"entities": entities, "skills": skills, "carriers": carriers, "connections": connections}
 
 
-def make_request(dataset, instruction, model, *, method=CHAIN_METHOD, stream=True):
-    """直接接收自然语言。两图使用相同初态的实际字节，不读取任何任务标识或分组。"""
+def make_request(dataset, instruction, model, *, method=CHAIN_METHOD, stream=True, system_prompt=None):
+    """直接接收自然语言与双图。批量运行时使用本次协议已经冻结的系统提示词。"""
     if not isinstance(instruction, str) or not instruction.strip():
         raise ValueError("An order instruction is required")
     scene = read_json(dataset / "scene.json")
@@ -99,7 +100,8 @@ def make_request(dataset, instruction, model, *, method=CHAIN_METHOD, stream=Tru
                         {"url": "data:image/png;base64," + base64.b64encode(png).decode("ascii")}}])
     content.append({"type":"text","text":OUTPUT_CUE})
     return scene, {"model":model, **OPTIONS, "stream": stream, "messages": [
-        {"role": "system", "content": system_text(method)}, {"role": "user", "content": content}]}
+        {"role": "system", "content": system_text(method) if system_prompt is None else system_prompt},
+        {"role": "user", "content": content}]}
 
 
 def main(argv=None):
@@ -114,6 +116,7 @@ def main(argv=None):
     group.add_argument("--task")
     group.add_argument("--instruction")
     parser.add_argument("--method", choices=(CHAIN_METHOD, "work-areas", "route-only"), default=CHAIN_METHOD)
+    parser.add_argument("--skill", choices=CHAIN_SKILLS, help="运输链提示词版本，默认 guided")
     parser.add_argument("--model", default=os.getenv("VLM_MODEL"))
     parser.add_argument("--send", action="store_true")
     parser.add_argument("--endpoint")
@@ -123,13 +126,16 @@ def main(argv=None):
     parser.add_argument("--plan-out", type=Path)
     parser.add_argument("--expected", type=Path, help="仅用于首答完成后的逻辑链路对照")
     args = parser.parse_args(argv)
+    if args.skill and args.method != CHAIN_METHOD:
+        parser.error("--skill 仅适用于运输链方法")
     instruction = args.instruction
     if instruction is None:
         orders = [o for o in read_json(args.dataset/TASK_FILES[args.variant]) if not args.task or o["task_id"] == args.task]
         if len(orders) != 1:
             parser.error("Select exactly one order with --task or provide --instruction")
         instruction = orders[0]["instruction"]
-    scene, payload = make_request(args.dataset, instruction, args.model, method=args.method, stream=not args.no_stream)
+    scene, payload = make_request(args.dataset, instruction, args.model, method=args.method, stream=not args.no_stream,
+                                  system_prompt=system_text(args.method, skill=args.skill or "guided"))
     if args.request_out:
         save(args.request_out, payload)
     if not (args.send or args.endpoint):

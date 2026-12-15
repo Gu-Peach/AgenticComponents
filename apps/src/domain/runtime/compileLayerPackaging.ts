@@ -315,4 +315,7 @@ export function compileLayerPackaging(
 }
 export type LayerPackaging = ReturnType<
   typeof compileLayerPackaging
->["layerPackaging"];
+>["layerPackaging"] & {
+  /** 外部计划已逐组指定缓存时按组供料。未指定时保留发布工艺的交替供料。 */
+  bufferOrder?: "alternating" | "by_group";
+};

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究点一 · 工艺 DSL 实验结果</title>
+<style>
+:root{--ink:#132c3a;--bg:#f4f6f8;--line:#dce3e9;--mute:#566b78;--teal:#006c67;--blue:#2c5588;--brick:#a73b28;--gold:#895619}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112e40;color:#f3f8fb;border-bottom:4px solid #2a948c}
+main,.wrap{max-width:1510px;margin:auto;padding:0 clamp(16px,3.6vw,64px)}
+header .wrap{padding-top:23px;padding-bottom:25px}
+.mark{display:inline-flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.08em;font-size:12px;color:#b4d5df}
+header h1{font-size:clamp(24px,2.45vw,37px);font-weight:650;margin:12px 0 5px;letter-spacing:.02em}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header p{color:#c1d6df;margin:0}header .link{color:white;border-color:#547384;background:#1b3a50}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.link,.click,select,input,button{padding:8px 13px;font:inherit;color:inherit;background:white;border:1px solid #c7d3db;border-radius:6px}
+button,select,.click{cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ec984e;outline-offset:1px}
+button:hover,.click:hover{background:#e7eef2}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:8}
+nav .wrap{display:flex;gap:clamp(14px,2.7vw,48px);overflow:auto;scrollbar-width:thin}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;font-weight:600;color:var(--mute);padding:15px 0 12px}
+nav button.active{color:var(--teal);border-color:var(--teal)}
+main{padding-top:24px;padding-bottom:45px}
+h2,h3,h4,p{margin:0 0 10px}h2{font-size:21px;font-weight:660}h3{font-size:17px}h4{font-size:15px}
+small,.muted,.note{color:var(--mute)}small{font-size:12px}
+.note{font-size:13px;line-height:1.8}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+section,.card{background:white;border-radius:10px;border:1px solid var(--line);padding:21px 23px;margin-bottom:18px;min-width:0}
+.card{padding:18px 20px 16px}
+.metric{font-size:clamp(25px,2.3vw,38px);font-weight:650;line-height:1.22;margin:7px 0 6px;letter-spacing:-.04em}
+.metric small{font-size:17px;font-weight:500;letter-spacing:.01em}
+.em{color:var(--teal)}.bad{color:var(--brick)}
+.twocol{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:18px}
+.hint{border-left:3px solid #268579;background:#eef7f6;padding:13px 16px;margin:16px 0 2px}
+.hint.warm{border-color:#ba8538;background:#fff5e6}
+.tablebox{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:7px;margin:12px 0;scrollbar-width:thin}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;text-align:left;white-space:nowrap}
+th,td{padding:9px 11px;border-bottom:1px solid #e7ecf0;vertical-align:middle}
+th{background:#eaf0f4;position:sticky;top:0;z-index:3;font-weight:650;color:#375568}
+tr:last-child td{border-bottom:0}tr:hover td{background:#f5f9fb}
+tbody tr td:first-child,thead th:first-child{position:sticky;left:0;z-index:2;background:white;font-weight:600}
+thead th:first-child{z-index:4;background:#eaf0f4}
+button.cell{border:none;min-width:74px;width:100%;font-weight:590;font-size:12px;line-height:1.45;padding:6px 7px;border-radius:5px}
+button.cell:hover{box-shadow:inset 0 0 0 1.7px currentColor}
+.matrix td{padding:5px 6px;text-align:center}.matrix th{text-align:center}.matrix tr.divider td{border-top:2px solid #bccbd5}
+.pill{padding:4px 8px;border-radius:5px;display:inline-block;line-height:1.4;font-weight:550;font-size:12px;white-space:nowrap}
+.pass{color:#00665c;background:#ddf4ed}.block{color:#205391;background:#e2effe}
+.warn{color:#89521a;background:#fff0d7}.fail{color:#a33524;background:#ffe4df}
+.idle{background:#edf0f4;color:#566977}
+.note strong{color:#244451}b{font-weight:640}
+.barline{display:grid;grid-template-columns:64px minmax(80px,1fr) 65px;gap:14px;align-items:center;margin:10px 0}
+.track{border-radius:4px;overflow:hidden;height:18px;background:#f1f4f7;display:flex}
+.track i{display:block;height:100%;background:#b44b34}.track i+ i{background:#e0a049}
+.track.compact{min-width:75px;width:clamp(90px,13vw,235px);height:10px}.track.compact i{background:#397d88}
+.key{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:10px 0}
+.key i{display:inline-block;width:10px;height:10px;background:#b44b34;margin-right:6px;border-radius:2px}
+.stages{list-style:none;padding:0;margin:16px 0 0}
+.stages li{display:grid;grid-template-columns:79px auto;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.num{font:600 16px/1.6 ui-monospace,Consolas,monospace;letter-spacing:-.04em}
+.tabletools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 0}
+.tabletools label{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.linkbtn{border:0;background:none;padding:1px 4px;margin:0;color:var(--teal);font-weight:620}
+select{font-size:13px}input{min-width:0}input[type=checkbox]{accent-color:var(--teal)}
+#caseText{max-width:230px}
+dialog{position:fixed;inset:0 0 0 auto;height:100%;max-height:100%;margin:0;width:min(646px,100vw);max-width:100%;border:0;color:var(--ink);padding:0;background:var(--bg)}
+dialog::backdrop{background:#122d426b}
+.dhead{position:sticky;top:0;z-index:6;padding:18px 22px;background:#123245;color:white}
+.dhead button{color:white;background:transparent;border-color:#74909f}
+.dbody{padding:20px}.dbody section{padding:17px 18px}
+.details{display:grid;grid-template-columns:minmax(83px,1fr) minmax(0,2fr);margin:0;font-size:13px}.details dt,.details dd{padding:7px 0;border-bottom:1px solid #e4e9eb;margin:0;overflow-wrap:anywhere}
+.details dt{color:var(--mute)}
+code,pre{font:12px/1.65 Consolas,monospace;background:#edf2f6;color:#2d4d64;border-radius:4px;overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:10px;max-height:310px;overflow:auto}
+details{border-top:1px solid var(--line);margin-top:12px;padding:12px 0 0}
+summary{cursor:pointer;font-weight:600}details p{margin:10px 0}
+.notice{font-size:12px;color:var(--mute);margin:22px 0}
+.wraptext{white-space:normal;min-width:220px;line-height:1.5}
+hr{border:0;border-top:1px solid #dce6eb;margin:19px 0}
+@media(max-width:1000px){.twocol{grid-template-columns:1fr;gap:0}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.card{margin:0}}
+@media(max-width:550px){main{padding-top:14px}section{padding:13px}.card{padding:12px}.metric small{font-size:14px}h2{font-size:18px}header p{font-size:12px}.link,.click{padding:6px 9px}.tabletools input{width:100%}.tablebox{max-height:65vh}.metric{font-size:26px}.note{font-size:12px}}
+@media print{header,section,.card{color:black;background:white;border:0}header p{color:#334}nav,button,.tabletools,.notice,header a{display:none}.tablebox{overflow:visible;max-height:none}section{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="flex"><span class="mark"><svg viewBox="0 0 30 28" width="31" height="29" aria-hidden="true"><g fill="none" stroke="#92dcce" stroke-width="2"><path d="M4 7L15 2l11 5v13l-11 6-11-6Z M4 7l11 6 11-6M15 13v13"/><path d="M10 4l11 6v6"/></g></svg>AGENTIC COMPONENTS　 /　研究点一</span><span class="mark">AC-DECLARATIVE 0.4　 ·　 60 Hz　 ·　 JOLT</span></div>
+<div class="flex"><div><h1>设备行为契约与工艺 DSL</h1><p>原任务回放、控制方法对照及消融实验　·　2026-12-14</p></div>
+<div class="tabletools"><a class="link" href="实验结果册.pdf">六页结果册 ↗</a><a class="link" href="README.md">阅读实验报告 ↗</a></div></div>
+</div></header>
+<nav><div id="nav" class="wrap"></div></nav>
+<main id="main"></main>
+<dialog id="drawer" aria-label="用例证据"><div class="dhead flex"><b id="caseName"></b><button id="close">关闭　×</button></div><div class="dbody" id="detail"></div></dialog>
+<script type="application/json" id="dataset">__AC_DATA__</script>
+<script>__AC_REPORT_JS__</script>
+</body></html>

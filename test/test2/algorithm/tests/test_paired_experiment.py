@@ -7,23 +7,32 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from paired_experiment import ALGORITHM, DATASET, SCENES, compact_request, model_call
+from paired_experiment import DATASET, SCENES, compact_request, model_call
 from artifact_io import fingerprint
-from dataset_versions import historical_dataset
 from stage1.legacy import make_request, read_json
 
 
 class PairedExperimentTests(unittest.TestCase):
     def test_every_pair_preserves_original_request_and_keeps_answers_out_of_goal_only_order(self):
-        """逐场比对原请求指纹和两组图片，检查模糊订单及观测中允许出现的字段。"""
+        """按当前订单和观测验证默认请求、显式原始组和模糊组，不读取实验输出。"""
         for sid in SCENES:
             with self.subTest(scene=sid):
-                ds = historical_dataset(sid)
-                old = read_json(ALGORITHM/"results"/sid/"stage1/run.json")
-                _, original = make_request(ds, old["task_id"], old["model"])
-                self.assertEqual(fingerprint(original["messages"]), old["messages_sha256"])
+                ds = DATASET.parent / sid
+                task, = read_json(ds/"tasks.json")
+                raw = read_json(ds/"scene.json")
+                _, original = make_request(ds, task["task_id"], "offline")
+                _, explicit = make_request(ds, task["task_id"], "offline", variant="deterministic")
+                compact = compact_request(explicit, ds, ds, image_scheme="snapshot")
+                self.assertEqual(fingerprint(original["messages"]), compact["messages_sha256"])
+                content = compact["messages"][1]["content"]
+                original_input = json.loads(content[0]["text"])
+                self.assertEqual(original_input["task"], task)
+                for key in ("scene_id", "slots", "environment", "connections", "drive_groups", "views"):
+                    self.assertEqual(original_input["scene"][key], raw[key])
+                self.assertEqual([p["sha256"] for p in content if p["type"]=="image_file"],
+                                 [v["sha256"] for v in raw["views"]])
                 order, = read_json(ds/"tasks.vague.json")
-                scene, vague = make_request(ds, order["task_id"], old["model"], variant="vague")
+                scene, vague = make_request(ds, order["task_id"], "offline", variant="vague")
                 observed = json.loads(vague["messages"][1]["content"][0]["text"])
                 self.assertEqual(observed["task"], order)
                 self.assertEqual(original["messages"][0], vague["messages"][0])

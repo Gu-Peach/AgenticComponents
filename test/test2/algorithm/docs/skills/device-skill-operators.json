@@ -1,0 +1,310 @@
+{
+  "schema_version": "stage1-device-skills/1",
+  "description": "面向阶段一场景可供性图（SAG）构建与符号仿真的设备能力算子表。对齐 apps/src/devices/catalog.json 全部 11 类设备模板、固定工作台（workbench）与载具装载能力。",
+  "fact_vocabulary": {
+    "at(m, loc)": "物料或载具 m 位于具名位置 loc",
+    "on_carrier(m, carrier, slot)": "物料 m 装载于载具 carrier 的槽位 slot",
+    "in_rack(m, rack)": "物料或料箱 m 存放在货架 rack 中",
+    "held(actor, obj)": "执行者 actor 当前持有物料或随工工具 obj",
+    "station_at(device, station)": "变位/移动设备（转台、滑轨、升降台、AGV）当前处于工位 station",
+    "processed(m, kind)": "物料或总成 m 已完成 kind 类工艺加工（machine/weld/fasten/press/cut/wrap）",
+    "assembled(parts, loc)": "有序零件集合 parts 已在工位 loc 装配成型",
+    "split_from(child, parent)": "子件 child 由母材 parent 切割分离得到",
+    "delivered(m, loc)": "物料、总成或满盘 m 已在终端位置 loc 完成交付",
+    "exited(carrier, loc)": "空载具 carrier 已从出口 loc 退出",
+    "carrier_empty(carrier)": "载具 carrier 上所有初始绑定物料已被取空"
+  },
+  "operators": {
+    "material_source_station": [
+      {
+        "op": "source",
+        "behavior_id": "present_material",
+        "alt_behaviors": ["produce_material"],
+        "display_name": "供料呈现",
+        "geometry_rule": "source_to_outlet",
+        "preconditions": [],
+        "effects": ["at(m, F.out_or_stock)"],
+        "resume_format": "{actor} 供料 {subject} 至 {to_loc}"
+      }
+    ],
+    "conveyor": [
+      {
+        "op": "convey",
+        "behavior_id": "transport_to_position",
+        "alt_behaviors": ["transport_to_exit", "move_by_distance"],
+        "display_name": "带内输送",
+        "geometry_rule": "conveyor_internal_flow",
+        "preconditions": ["at(m, C.from)"],
+        "effects": ["at(m, C.to)"],
+        "resume_format": "{actor} 输送 {subject}：{from_loc} → {to_loc}"
+      },
+      {
+        "op": "seam_transfer",
+        "behavior_id": "release_material",
+        "paired_downstream_behavior": "accept_material",
+        "display_name": "接缝过带",
+        "geometry_rule": "declared_or_geometric_seam",
+        "preconditions": ["at(m, C_up.exit)"],
+        "effects": ["at(m, C_down.entry)"],
+        "resume_format": "接缝交接 {subject}：{from_loc} → {to_loc}（{evidence}）"
+      },
+      {
+        "op": "deliver_exit",
+        "behavior_id": "release_material",
+        "display_name": "出口交付或退出",
+        "geometry_rule": "terminal_exit_location",
+        "preconditions": ["at(m, C.exit)"],
+        "effects": ["delivered(m, C.exit) | exited(m, C.exit)"],
+        "resume_format": "{actor} 在 {from_loc} 完成 {subject} 交付/退出"
+      }
+    ],
+    "robot_arm": [
+      {
+        "op": "transfer",
+        "behavior_id": "pick_and_place",
+        "display_name": "机械臂抓放",
+        "geometry_rule": "sampled_arm_reach_pair",
+        "preconditions": ["at(m, L_src)", "not held(R, *)"],
+        "effects": ["at(m, L_dst)"],
+        "resume_format": "{actor} 抓放 {subject}：{from_loc} → {to_loc} [可达排名 {reach_rank}]"
+      },
+      {
+        "op": "load_slot",
+        "behavior_id": "pick_and_place",
+        "display_name": "机械臂装盘",
+        "geometry_rule": "sampled_arm_reach_carrier",
+        "preconditions": ["at(m, L_src)", "at(carrier, L_dock)", "not held(R, *)"],
+        "effects": ["on_carrier(m, carrier, slot)"],
+        "resume_format": "{actor} 将 {subject} 从 {from_loc} 装入 {to_loc} [可达排名 {reach_rank}]"
+      },
+      {
+        "op": "unload_slot",
+        "behavior_id": "pick_and_place",
+        "display_name": "机械臂卸盘",
+        "geometry_rule": "sampled_arm_reach_carrier",
+        "preconditions": ["on_carrier(m, carrier, slot)", "at(carrier, L_dock)", "not held(R, *)"],
+        "effects": ["at(m, L_dst)"],
+        "resume_format": "{actor} 从 {from_loc} 取 {subject} 放至 {to_loc} [可达排名 {reach_rank}]"
+      },
+      {
+        "op": "handoff",
+        "behavior_id": "pick_and_handoff",
+        "paired_downstream_behavior": "place_held_material",
+        "display_name": "双臂悬空交接",
+        "requires_contract_behavior": true,
+        "geometry_rule": "dual_arm_overlap_workspace",
+        "preconditions": ["at(m, L_src)", "not held(R1, *)", "not held(R2, *)"],
+        "effects": ["held(R2, m)"],
+        "resume_format": "{actor} 取 {subject} 并空中交接给 {partner}（起点 {from_loc}）"
+      },
+      {
+        "op": "place_held",
+        "behavior_id": "place_held_material",
+        "display_name": "放置已持有物料",
+        "requires_contract_behavior": true,
+        "geometry_rule": "sampled_arm_reach_single",
+        "preconditions": ["held(R, m)"],
+        "effects": ["at(m, L_dst)", "not held(R, m)"],
+        "resume_format": "{actor} 将持有件 {subject} 放至 {to_loc}"
+      },
+      {
+        "op": "tool_take",
+        "behavior_id": "grip",
+        "display_name": "取随工工具",
+        "geometry_rule": "sampled_arm_reach_tool_rack",
+        "preconditions": ["at(tool, J_rack)", "not held(R, *)"],
+        "effects": ["held(R, tool)"],
+        "resume_format": "{actor} 从 {from_loc} 取用工具 {subject}"
+      },
+      {
+        "op": "tool_return",
+        "behavior_id": "release",
+        "display_name": "归还随工工具",
+        "geometry_rule": "sampled_arm_reach_tool_rack",
+        "preconditions": ["held(R, tool)"],
+        "effects": ["at(tool, J_rack)", "not held(R, tool)"],
+        "resume_format": "{actor} 将工具 {subject} 归还至 {to_loc}"
+      },
+      {
+        "op": "process_tool",
+        "behavior_id": "process_material",
+        "display_name": "末端工艺加工（焊接/紧固/压装）",
+        "requires_interface_match": {
+          "actor_roles": ["weld_tool", "fastening_tool", "press_tool", "spot_weld_tool"],
+          "target_roles": ["process_target"]
+        },
+        "geometry_rule": "sampled_arm_reach_station",
+        "preconditions": ["at(m, L_station)", "held_if_detachable_tool(R, tool)"],
+        "effects": ["processed(m, process_kind)"],
+        "resume_format": "{actor} 在 {from_loc} 对 {subject} 执行 {process_kind}"
+      }
+    ],
+    "human_operator": [
+      {
+        "op": "human_transfer",
+        "behavior_id": "carry_material",
+        "display_name": "人工搬运/上料/装配",
+        "geometry_rule": "human_reach_or_walk_zone",
+        "preconditions": ["at(m, L_src)"],
+        "effects": ["at(m, L_dst)"],
+        "resume_format": "{actor} 人工搬运 {subject}：{from_loc} → {to_loc}"
+      }
+    ],
+    "machine_tool": [
+      {
+        "op": "process_machine",
+        "behavior_id": "machine_material",
+        "display_name": "机床加工或板材切割",
+        "geometry_rule": "machine_work_station",
+        "preconditions": ["at(m, M.work)"],
+        "effects": ["processed(m, machine_or_cut)", "optional split_from(children, m)"],
+        "resume_format": "{actor} 在 {from_loc} 加工 {subject}"
+      }
+    ],
+    "rotary_table": [
+      {
+        "op": "index",
+        "behavior_id": "rotate_to_station",
+        "display_name": "转台分度/带载转位",
+        "geometry_rule": "rotary_station_cycle",
+        "preconditions": ["at(m, T.st_a)"],
+        "effects": ["at(m, T.st_b)", "station_at(T, st_b)"],
+        "resume_format": "{actor} 分度转位 {subject}：{from_loc} → {to_loc}"
+      }
+    ],
+    "linear_rail": [
+      {
+        "op": "carry_rail",
+        "behavior_id": "move_to_location",
+        "alt_behaviors": ["move_to_position"],
+        "display_name": "滑轨随动转运",
+        "geometry_rule": "rail_mounted_carriage_or_deck",
+        "preconditions": ["at(m, mounted_or_G.pos_a)"],
+        "effects": ["at(m, mounted_or_G.pos_b)", "station_at(G, pos_b)"],
+        "resume_format": "{actor} 沿轨转运 {subject}：{from_loc} → {to_loc}"
+      }
+    ],
+    "lift_table": [
+      {
+        "op": "lift",
+        "behavior_id": "lift_to_level",
+        "alt_behaviors": ["lift_to_location", "transfer_material"],
+        "display_name": "升降对位与台面交接",
+        "geometry_rule": "lift_adjacent_levels",
+        "preconditions": ["at(m, L.level_a)"],
+        "effects": ["at(m, L.level_b)", "station_at(L, level_b)"],
+        "resume_format": "{actor} 升降移载 {subject}：{from_loc} → {to_loc}"
+      },
+      {
+        "op": "lift_accept_release",
+        "behavior_id": "accept_material",
+        "paired_downstream_behavior": "release_material",
+        "display_name": "升降台收放料",
+        "geometry_rule": "lift_adjacent_interface",
+        "preconditions": ["at(m, L_adj)"],
+        "effects": ["at(m, L.deck)"],
+        "resume_format": "{actor} 收放 {subject}：{from_loc} → {to_loc}"
+      }
+    ],
+    "storage_rack": [
+      {
+        "op": "store",
+        "behavior_id": "store_to_cell",
+        "display_name": "入库/入箱",
+        "geometry_rule": "rack_cell_interface",
+        "preconditions": ["at(m, L_entry)"],
+        "effects": ["in_rack(m, K)"],
+        "resume_format": "{subject} 存入 {actor}（经 {from_loc}）"
+      },
+      {
+        "op": "retrieve",
+        "behavior_id": "release_from_cell",
+        "display_name": "出库/取箱",
+        "geometry_rule": "rack_cell_interface",
+        "preconditions": ["in_rack(m, K)"],
+        "effects": ["at(m, L_exit)"],
+        "resume_format": "{subject} 从 {actor} 取出至 {to_loc}"
+      }
+    ],
+    "agv": [
+      {
+        "op": "agv_group",
+        "behavior_id": "transport_group",
+        "display_name": "AGV 成组转运",
+        "geometry_rule": "agv_pickup_to_unload",
+        "preconditions": ["at_or_in(group, L_src)"],
+        "effects": ["at(group, L_dst)"],
+        "resume_format": "{actor} 成组转运 {subject}：{from_loc} → {to_loc}"
+      }
+    ],
+    "workbench": [
+      {
+        "op": "fixture_support",
+        "behavior_id": null,
+        "display_name": "固定工装/工具支架支承",
+        "geometry_rule": "static_fixture_locations",
+        "preconditions": [],
+        "effects": [],
+        "resume_format": "固定支承位 {from_loc}（不主动执行动作，由搬运者取放）"
+      }
+    ],
+    "workpiece": [
+      {
+        "op": "payload_only",
+        "behavior_id": null,
+        "display_name": "被操作载荷或载具",
+        "geometry_rule": "never_actor",
+        "preconditions": [],
+        "effects": [],
+        "resume_format": "仅作为 subject 载荷或槽位宿主，严禁成为执行者"
+      }
+    ]
+  },
+  "excluded_control_behaviors": {
+    "reason": "纯调度控制、急停/暂停恢复、信号同步、空载退位与状态上报行为不改变工艺物流拓扑，留给研究点三（DSL 生成）阶段按契约补齐。",
+    "behaviors": [
+      "pause_production",
+      "resume_production",
+      "schedule_production_cycle",
+      "publish_source_state",
+      "start_conveying",
+      "stop_conveying",
+      "set_speed",
+      "reverse_conveying",
+      "advance_to_next_stop_point",
+      "zone_accumulation",
+      "meter_release",
+      "publish_drive_feedback",
+      "execute_job",
+      "move_to_pose",
+      "wait_time",
+      "wait_signal",
+      "set_output",
+      "pause_pick_intake",
+      "resume_pick_intake",
+      "hold_motion",
+      "resume_motion",
+      "publish_robot_state",
+      "hold_lift",
+      "resume_lift",
+      "raise_transfer_chains",
+      "lower_transfer_chains",
+      "stop_motion",
+      "hold_rotation",
+      "resume_rotation",
+      "convey_on_deck",
+      "publish_turntable_state",
+      "reserve_cell",
+      "cancel_cell_reservation",
+      "query_cell_state",
+      "publish_storage_state",
+      "be_picked",
+      "be_conveyed",
+      "be_carried",
+      "be_placed",
+      "be_released",
+      "respond_to_physics",
+      "publish_material_state"
+    ]
+  }
+}

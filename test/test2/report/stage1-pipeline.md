@@ -1,10 +1,31 @@
-# Stage 1 · 从订单到设备路线
+# Stage 1 · 从订单到工步
+
+默认入口接入目标解析和工步编排两份技能。图册显示实际进入校验的载荷、执行者、工步前序、启动条件、完成效果与逐批物料记录。[18 场结果](../algorithm/results/stage1-process-steps-v10/index.html) · [实验复盘](../algorithm/results/stage1-process-steps-v10/实验复盘.md)
+
+```mermaid
+flowchart LR
+    A["订单、物料与载具初态"] --> G["千问解析目标"]
+    D["现场契约、几何、初态"] --> S["场景可供性图"]
+    G --> K["从目标反查候选转移"]
+    S --> K
+    K -->|多工步或多种分配| C["千问结合双图编排工步"]
+    K -->|单步且唯一| V["程序推导依赖并校验"]
+    C --> V
+    V -->|条件未满足且有修复预算| C
+    V --> R["steps.json 及逐步校验记录"]
+    V -->|通过| E["按周期执行各批次并核对实物身份"]
+    E --> P["导出设备路线及 execution.json"]
+```
+
+运行时由 `main.py stage1` 冻结输入、源码、两份技能与场景图。编排器从兼容路径中选择，程序按依赖展开、核对工步和逐批库存。参考工艺 IR 在实验产出工步之后参与评测。[算法主入口](../algorithm/main.py) · [实验归档](../algorithm/src/stage1/process_experiment.py) · [场景构图](../algorithm/src/stage1/sag/build.py) · [目标解析](../algorithm/src/stage1/agents/order_intent.py) · [反向搜索](../algorithm/src/stage1/routing.py) · [联合编排](../algorithm/src/stage1/joint_plan.py) · [符号校验](../algorithm/src/stage1/symbolic.py) · [逐批核对](../algorithm/src/stage1/batch_execution.py) · [参考评测](../algorithm/src/stage1/reference_steps.py)
+
+## 历史双输入实验
 
 ![双输入实验的阶段一处理流程](stage1-pipeline.png)
 
 [打开 PNG 原图](stage1-pipeline.png) · [SVG 矢量图](stage1-pipeline.svg)
 
-## 代码调用链
+### 代码调用链
 
 [算法主入口 main.py](../algorithm/main.py) 选择场景、输入类型和运行阶段，调用 [Stage 1 的 plan_case](../algorithm/src/stage1/planner.py#L166)。
 
@@ -17,17 +38,6 @@
 | 校验与交付 | 解析 JSON，检查路线 ID、设备合法性、前序段存在性和依赖无环。配对入口还要求有路线、设备列表不含工件。通过后写入 `Sxx-route.json`，供第二阶段读取。失败则归档错误并阻塞下游。物理可达性和实际交付另需验证。 | [planner.py · validate_device_route](../algorithm/src/stage1/planner.py#L155) · [paired_experiment.py · 状态与路线落盘](../algorithm/src/paired_experiment.py#L140) |
 | 绘制设备路线图 | 从已保存的 `routes[]` 绘制每段的设备顺序和前序编号。 | [paired_views.py · render_case](../algorithm/src/paired_views.py#L76) · [route_view.py · write_route](../algorithm/src/stage1/route_view.py#L7) |
 
-## S12 实际文件
+## S12 当前实验文件
 
-原始配置见[工作台场景清单](../../../apps/public/scene/S12/scene.json)与[验收任务书](../../../apps/public/scene/S12/task-spec.json)。两组共用[场景观测](../dataset/S12/scene.json)、[俯视图](../dataset/S12/top.png)和[斜视图](../dataset/S12/oblique.png)。
-
-| 文件 | 确定性输入 | 模糊输入 |
-| --- | --- | --- |
-| 订单 | [tasks.json](../dataset/S12/tasks.json) | [tasks.vague.json](../dataset/S12/tasks.vague.json) |
-| 实际请求 | [request.json](../algorithm/results-input-comparison/S12/deterministic/stage1/request.json) | [request.json](../algorithm/results-input-comparison/S12/vague/stage1/request.json) |
-| 模型原文 | [response.txt](../algorithm/results-input-comparison/S12/deterministic/stage1/attempt-1/response.txt) | [response.txt，内容为 `[]`](../algorithm/results-input-comparison/S12/vague/stage1/attempt-1/response.txt) |
-| 服务回执 | [receipt.json](../algorithm/results-input-comparison/S12/deterministic/stage1/attempt-1/receipt.json) | [receipt.json](../algorithm/results-input-comparison/S12/vague/stage1/attempt-1/receipt.json) |
-| 阶段一结果 | [10 段设备路线](../algorithm/results-input-comparison/S12/deterministic/stage1/S12-route.json) · [设备路线图](S12/deterministic/stage1/device-route.png) | [校验失败记录](../algorithm/results-input-comparison/S12/vague/stage1/status.json) |
-| 第二阶段接续 | [读取路线后生成的点表](../algorithm/results-input-comparison/S12/deterministic/stage2/result.json) | [上游阻塞记录](../algorithm/results-input-comparison/S12/vague/stage2/status.json) |
-
-确定性组的 `S12-r07` 为 `C3 → R1 → T1`，前序段为 `S12-r03` 和 `S12-r06`。原订单已指定轮毂的取件者和取放工位，解读这条结果时应将该分工计为已知约束。
+[订单](../algorithm/results/stage1-process-steps-v10/S12/deterministic/input.json) → [工步 DAG](../algorithm/results/stage1-process-steps-v10/S12/deterministic/stage1/steps.json) → [逐批记录](../algorithm/results/stage1-process-steps-v10/S12/deterministic/stage1/execution.json) → [工艺落点与执行核验](../algorithm/results/stage2-geometry-v3/S12/index.html)

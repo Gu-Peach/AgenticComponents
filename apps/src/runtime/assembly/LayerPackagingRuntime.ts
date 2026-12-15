@@ -114,6 +114,23 @@ export async function assembleLayerPackaging(
   cfg.sides.forEach((s, i) => loads.set(s.robot, frame(arms[i].tcp.position)));
   const sources = cfg.sides.map((s, lane) => ({
     s,
+    // 按组装载的外部计划可能连续使用同一缓存。只有显式选择该模式才更改入料次序。
+    schedule:
+      cfg.bufferOrder === "by_group"
+        ? plans
+            .filter((p) => p.lane === lane)
+            .flatMap((p) =>
+              p.groups
+                .filter((g) => g.kind === "box")
+                .flatMap((g) => {
+                  const idx = s.buffers.findIndex(
+                    (name) => name + ".pick" === g.source,
+                  );
+                  if (idx < 0) throw new Error("装载计划引用了本侧以外的缓存");
+                  return g.ids.map(() => idx);
+                }),
+            )
+        : undefined,
     branches: s.buffers.map((buffer) => ({
       groups: plans
         .filter((p) => p.lane === lane)
@@ -133,6 +150,11 @@ export async function assembleLayerPackaging(
       .map((x) => x / points.length) as Vec3;
   function feed(dt: number) {
     for (const source of sources) {
+      if (source.schedule) {
+        const next = source.schedule[source.admissions.length];
+        // 最后一件离开供料器后仍须推进已在输送途中的箱子。
+        if (next !== undefined) source.nextBranch = next;
+      }
       const { s, reserved, travellers } = source,
         branch = source.branches[source.nextBranch],
         g = branch.groups[branch.group];

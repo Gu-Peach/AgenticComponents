@@ -7,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 ALGORITHM=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ALGORITHM))
@@ -172,7 +173,11 @@ class TransportTests(unittest.TestCase):
         with TemporaryDirectory() as tmp, patch.dict(os.environ,VLM_MODEL="offline",VLM_ENDPOINT="https://offline.invalid"), \
                 patch("paired_experiment.send_request",side_effect=sampled) as client:
             root=Path(tmp)/"run";stage=root/"S02/deterministic/stage1"
-            main(["stage1","--scenes","S02","--out",str(root)])
+            main(["stage1","--method","transport-chains","--scenes","S02","--out",str(root)])
+            method = read_json(root/"protocol.json")["methods"][CHAIN_METHOD]
+            self.assertEqual(method["skill_file"], "docs/skills/plan-transport-chains/SKILL-guided.md")
+            with ZipFile(root/"planner-source.zip") as archive:
+                self.assertEqual(archive.read(method["skill_file"]), (ALGORITHM/method["skill_file"]).read_bytes())
             self.assertTrue(read_json(stage/"result.json")["passed"])
             self.assertFalse((root/"layout-evidence.json").exists())
             body=stage/"attempt-1/response.txt"
@@ -216,4 +221,35 @@ class TransportTests(unittest.TestCase):
             self.assertEqual([p["text"] for p in parts[1:5] if p["type"]=="text"],["top","oblique"])
             systems.add(request["messages"][0]["content"])
         self.assertEqual(systems,{system_text(CHAIN_METHOD)})
+        guided = (ALGORITHM/"docs/skills/plan-transport-chains/SKILL-guided.md").read_text(encoding="utf-8-sig")
+        self.assertEqual(next(iter(systems)), guided.split("\n---\n", 1)[1].strip())
         self.assertNotRegex(next(iter(systems)),r"work_areas|S0[12]|\b(?:C[1-5]|R[12])\b")
+
+    def test_original_skill_changes_only_the_system_message_and_freezes_its_source(self):
+        """同场原版与分步版共享用户消息，选错已有档案时在模型调用前停止。"""
+        ds = DATASET.parent/"S02"
+        instruction = read_json(ds/"tasks.json")[0]["instruction"]
+        _, guided = make_request(ds,instruction,"offline")
+        skill_file = "docs/skills/plan-transport-chains/SKILL.md"
+        original = (ALGORITHM/skill_file).read_text(encoding="utf-8-sig").split("\n---\n",1)[1].strip()
+
+        def sampled(endpoint,payload,timeout,*,capture):
+            self.assertEqual(payload["messages"][0], {"role":"system","content":original})
+            self.assertEqual(payload["messages"][1:], guided["messages"][1:])
+            data = dataset_labels(ds).record_refs(s02_plan())
+            capture.update(content=json.dumps(data,ensure_ascii=False),request_id="offline-original")
+            return data
+
+        with TemporaryDirectory() as tmp, patch.dict(os.environ,VLM_MODEL="offline",VLM_ENDPOINT="https://offline.invalid"), \
+                patch("paired_experiment.send_request",side_effect=sampled) as client:
+            root = Path(tmp)
+            args = ["stage1","--scenes","S02","--out",str(root)]
+            main([*args,"--skill","original"])
+            method = read_json(root/"protocol.json")["methods"][CHAIN_METHOD]
+            self.assertEqual((method["skill_file"], method["system"]), (skill_file, original))
+            with ZipFile(root/"planner-source.zip") as archive:
+                self.assertEqual(archive.read(skill_file), (ALGORITHM/skill_file).read_bytes())
+            main(["verify","--out",str(root)])
+            with self.assertRaises(SystemExit), patch("sys.stderr"):
+                main([*args,"--skill","guided"])
+            self.assertEqual(client.call_count,1)

@@ -1,0 +1,236 @@
+{
+  "schema_version": "stage2-validation-plan/1",
+  "status": "implemented",
+  "navigation_profiles": {
+    "circumscribed_disc": {
+      "source": "apps/src/runtime/assembly/LayerPackagingRuntime.ts",
+      "empty_radius_m": 1.04,
+      "loaded_radius_m": 1.22,
+      "scope": "runtime_proxy"
+    }
+  },
+  "stage1": {
+    "run": "stage1-process-steps-v10",
+    "protocol_sha256": "76adccb0cd9b8a6d988601b7dfa90e7e225baa612d39885f629aeb633a6b44d8",
+    "variant": "deterministic",
+    "scenes": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18"
+    ],
+    "freeze": [
+      "assignment",
+      "precedence",
+      "material_identity",
+      "quantity",
+      "specified_endpoints",
+      "specified_slots"
+    ]
+  },
+  "solvers": [
+    "arm",
+    "carrier_storage",
+    "linear_axes",
+    "agv"
+  ],
+  "methods": [
+    {
+      "id": "B0",
+      "strategy": "geometric_default",
+      "selection": "single_proposal",
+      "randomized": false
+    },
+    {
+      "id": "B1",
+      "strategy": "local_greedy",
+      "selection": "first_local_feasible",
+      "randomized": false
+    },
+    {
+      "id": "B2",
+      "strategy": "uniform_joint",
+      "selection": "max_normalized_min_margin",
+      "randomized": true
+    },
+    {
+      "id": "Ours",
+      "strategy": "capability_guided_joint",
+      "selection": "max_normalized_min_margin",
+      "randomized": false
+    }
+  ],
+  "selection_ablation": {
+    "candidate_stream": "Ours",
+    "selectors": [
+      "first_joint_feasible",
+      "max_normalized_min_margin"
+    ],
+    "reuse_ordered_candidates": true
+  },
+  "development_limits": {
+    "wall_seconds": 120,
+    "full_candidates": 256,
+    "ik_targets": 40000,
+    "sweep_queries": 100000,
+    "astar_expansions": 500000,
+    "checkpoint_seconds": [
+      5,
+      30,
+      120
+    ],
+    "primary_replays_per_submission": 1,
+    "feedback_rounds": 0,
+    "workers_per_run": 1
+  },
+  "random_seeds": [
+    17,
+    29,
+    43,
+    61,
+    79,
+    97,
+    113,
+    139,
+    157,
+    181
+  ],
+  "layout_variants": [
+    {
+      "scene": "S01",
+      "target": "R2",
+      "parameter": "base_world_x_delta_m",
+      "values": [
+        -0.6,
+        -1.2,
+        -1.8,
+        -2.4,
+        -3
+      ],
+      "scope": "layout",
+      "prior_use": "position_ik_pilot"
+    },
+    {
+      "scene": "S03",
+      "target": "R2.handoff",
+      "parameter": "handoff_world_y_yaw_center_delta_deg",
+      "values": [
+        -30,
+        -15,
+        15,
+        30,
+        45
+      ],
+      "half_width_deg": 5,
+      "scope": "allowed_handoff_region"
+    },
+    {
+      "scene": "S06",
+      "target": "W1",
+      "parameter": "body_height_m",
+      "values": [
+        0.3,
+        0.34,
+        0.38,
+        0.42,
+        0.46
+      ],
+      "anchor": "bottom_center",
+      "scope": "layout"
+    },
+    {
+      "scene": "S13",
+      "target": "G1",
+      "parameter": "stroke_upper_limit_m",
+      "values": [
+        1.5,
+        1.45,
+        1.4,
+        1.35,
+        1.3
+      ],
+      "scope": "axis_limits"
+    },
+    {
+      "scene": "S16",
+      "target": "A1",
+      "parameter": "passage_width_m",
+      "values": [
+        1.99,
+        2.17,
+        2.26,
+        2.35,
+        2.53
+      ],
+      "gate": {
+        "span_axis": "z",
+        "center_m": 7.575,
+        "bounds_m": [
+          -15,
+          17
+        ],
+        "slab_x_m": [
+          15,
+          15.1
+        ]
+      },
+      "scope": "navigation"
+    },
+    {
+      "scene": "S17",
+      "target": "A1",
+      "parameter": "passage_width_m",
+      "values": [
+        1.9,
+        1.8,
+        1.7,
+        1.6,
+        1.5
+      ],
+      "gate": {
+        "span_axis": "x",
+        "center_m": -1.618364524726183,
+        "bounds_m": [
+          -2.61,
+          -0.64
+        ],
+        "slab_z_m": [
+          -5.5,
+          -5.3
+        ]
+      },
+      "scope": "navigation"
+    }
+  ],
+  "fixed_solution_probes": {
+    "scene": "S01",
+    "variable": "shared_stop_s",
+    "offsets_m": [
+      -0.025,
+      0,
+      0.025
+    ],
+    "replan": false
+  },
+  "expected_counts": {
+    "original": 18,
+    "variants": 30,
+    "configurations": 48,
+    "main_method_cells": 192,
+    "main_runs_with_seeds": 624
+  }
+}

@@ -63,7 +63,7 @@ J 类的观测类型为 `workbench`，可以作为取放或装配的固定位置
 | `scene_id: string`、`model_sha256: string`、`description: string` | 场景身份、源 GLB 文件的 SHA-256 和中性的布局说明。场景及订单的 `scene_id` 相同 |
 | `instances: object` | 键为类型字母加编号。值含 `instance_id, device_type, asset_kind, locations`。有契约的观测实体提供 `skill_ref`，物料、载具和工作台另有 `display_name`。例如 S01 的 `C1` 是输送带，其具名点包含 `C1.entry` 与 `C1.exit`。源节点和绑定名见同场景的 `id-map.json` |
 | `id_namespace: object` | `scheme` 为 `type-index/1`，`map_sha256` 绑定本场使用的映射表内容 |
-| `skills: object` | 以 `skill_ref` 为键，每项有 `device_type` 和 `behaviors`。行为按 ID 索引，含可读 `name`、`requires: string[]` 和 `completion: string[]`。向第一阶段模型请求时仅投影可读能力摘要 |
+| `skills: object` | 以 `skill_ref` 为键，每项有 `device_type` 和 `behaviors`。行为按 ID 索引，含可读 `name`、`requires: string[]` 和 `completion: string[]`。旧路线实验投影此摘要。工步方法从对应实例的结构化契约、已发布行为及几何生成候选转移 |
 | `slots: array` | 槽位标明 `slot_id, category, carrier, material_template`。有 GLB 绑定的槽位可在映射表的 `slot_nodes` 中反查。空托盘可通过 `source_device` 或 `source_devices` 声明来料。S01 的十二个槽位属于同一托盘模板 |
 | `initial: object`、`environment: array` | 初态含 `existing_carrier, carrier_template, placement`。供料记录以 `source_device/target` 表达，散件收料用 `sources`，空盘回收用 `source`，各记录以 `kind` 区分 |
 | `connections: array` | 元素有 `id, a, b`。每端包含 `instanceId, interfaceId, role, locations`。两端描述物理接合，输送方向由具名入口、出口和设备声明确定 |
@@ -105,9 +105,11 @@ S01 中，从 C4 出口到 C1 入口的物理接缝对应同一条连接。
 
 S01 保留原分拣订单，由规划器选臂。S02–S18 的 `requirements.expected` 与 `requirements.all` 取自工作台独立任务书。S12 原始订单的文字描述四路并发进料、五个工区和五套完整轮毂，具体取件者与工位记录在结构化的 `requirements.all[].installation` 中。当前第一阶段只取 `instruction` 原文。[S12 订单](S12/tasks.json)
 
+S18 的初版订单只写了每盘六件，整单总盘数无法由单盘容量推出。2026-12-12 在原始订单文字中补充同一场景目标订单已给出的二十四个纸箱和四只托盘。历史原文及实验输入保存在 `stage1-process-steps-v7-original/inputs.zip`。补充项只含数量，规划时仍逐份独立读取订单。[当前原始订单](S18/tasks.json) · [数量来源](S18/tasks.vague.json)
+
 ## 两阶段如何使用这些输入
 
-1. **路线规划**使用订单原文、两张实际 PNG、实体及已发布能力、载具容量与初始占用、声明的连接。运输链方法返回 `selected_devices, transport_chains, links, routes, unresolved`。阶段一依据设备逻辑链及父线挂点与预期进行对照，工艺段另行导出供下游求点。[运输链输出约定](../algorithm/docs/skills/plan-transport-chains/SKILL.md)
+1. **工步规划**先从订单、物料与初态清单解析目标，再用设备契约和世界系几何检索候选转移。编排请求附双图并只接受候选编号，程序验证每批的工步依赖、数量和目标，输出 `steps.json` 及阶段二路线。历史运输链作为 `--method transport-chains` 对照。[工步技能](../algorithm/docs/skills/compose-process-steps/SKILL.md) · [实验与输入边界](../README.md#第一阶段工步实验)
 2. **点位求解**结合路线和对应工作台场景的具名点、发布契约、GLB 与编译几何。S01 默认隐藏参考分拣坐标并求解共享停位，点表使用世界系。S02–S18 按千问选定的用途解析具名点、接口或点组，将有确定姿态的派生点换算到世界系，随工件或托盘运动的局部点标明自身参考系。位置单位均为米，`intent.json` 可用于离线复算。[S01 搜索需求](../algorithm/results/S01/stage2/intent.json) · [S03 双臂交接点表](../algorithm/results/S03/stage2/result.json)
 
 在 `test/test2/algorithm` 下运行 `python -B -X utf8 main.py prepare --all` 可重建 18 场的编号、双视图与订单。用 `--scene S02` 可单独重建一场。历史实验图与模型原文使用当时的编号，可通过本场映射对读。[批量规划与验证](../README.md#启动算法)

@@ -1,6 +1,6 @@
 # P1：性质规范与完整查询身份
 
-本目录工作对应[五阶段方案](../docs/方法一整线参考模型与真值构造实施方案.md)的 P1。已经提供 V01–V10b 的局部/轨迹判定、语义澄清与完整查询库存；P1 本身不包含整线状态枚举，也不为实际案例补造真值。后续独立模型见 [P2 实现](README-reference-p2.md)。
+P1 提供 V01–V10b 的局部及轨迹判定、语义澄清与完整查询库存。P1 未枚举整线状态，也没有为实际案例补造真值。后续独立模型见 [P2 实现](README-reference-p2.md)。
 
 见 [P1 验收报告](artifacts/reference-p1/P1验收报告.md)和[语义澄清](reference/specs/semantics-clarifications.md)。
 

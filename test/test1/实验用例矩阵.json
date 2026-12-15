@@ -1,0 +1,322 @@
+{
+  "version": "test1-candidates/1.1",
+  "revision": "实施前复核发现 S01、S14 的 D3 与 D4 重复。D3 恢复为前提与次序错误，D4 保留原来的工序缺失。回放结果单独保存。",
+  "language": "ac-declarative/0.4",
+  "status": "design_only",
+  "scope": "每个场景的变更均单独从 O 派生。候选尚未逐例验证，未取得准入证据前不得当作真值或实验结果。",
+  "classes": {
+    "O": "原始任务",
+    "V1": "仅工步改名",
+    "V2": "合规变更候选",
+    "V3": "合规变更候选",
+    "D1": "参数或引用缺陷",
+    "D2": "能力或接口不匹配",
+    "D3": "前提或次序错误",
+    "D4": "工序或物料义务缺失",
+    "F1": "错配或过期反馈",
+    "F2": "故障或取消下的停止"
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "split": "开发",
+      "name": "双臂按类分拣",
+      "process": "../../apps/public/scene/S01/process.py",
+      "task": "../../apps/public/scene/S01/task-spec.json",
+      "obligations": "三盘共 36 件。灰件经 R1 至 C4，棕件经 R2 至 C3。逐件核对来源、搬运者与去向，三个空盘在清空后退出。",
+      "candidates": [
+        {
+          "case_id": "S01-O",
+          "change": "原始订单、场景与工艺。"
+        },
+        {
+          "case_id": "S01-V1",
+          "change": "仅将 R1_pick_place 的工步标识改为 R1_pick_place_renamed，同步内部引用。"
+        },
+        {
+          "case_id": "S01-V2",
+          "change": "订单改为一盘，任务书只保留该盘及其 12 件。"
+        },
+        {
+          "case_id": "S01-V3",
+          "change": "C4 速度由 0.20 调为 0.18 m/s，任务书不变。"
+        },
+        {
+          "case_id": "S01-D1",
+          "change": "删除 R1_pick_place 的必填 material。"
+        },
+        {
+          "case_id": "S01-D2",
+          "change": "给 R1_pick_place 绑定 R2 的载荷签名。"
+        },
+        {
+          "case_id": "S01-D3",
+          "change": "将灰件的 C4_release 移到 C4_transport 前。"
+        },
+        {
+          "case_id": "S01-D4",
+          "change": "去掉棕件处理支路并保持控制结构合法，核对未清空前能否放盘。"
+        },
+        {
+          "case_id": "S01-F1",
+          "change": "第二次 R1 搬运已受理时，把给控制器的本次完成帧替换为第一次的完成帧。"
+        },
+        {
+          "case_id": "S01-F2",
+          "change": "两臂均在工作时，向一条支路注入一次设备失败。核对停止期间另一臂有无新动作及已持物归属。"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "split": "留出",
+      "name": "双臂瓶体交接",
+      "process": "../../apps/public/scene/S03/process.py",
+      "task": "../../apps/public/scene/S03/task-spec.json",
+      "obligations": "四瓶由 R1 持头交给持底的 R2，最后在 C2 瓶头朝下送出。按同一瓶的持有权、交接事件、姿态和出口核对。",
+      "candidates": [
+        {
+          "case_id": "S03-O",
+          "change": "原始订单、场景与工艺。"
+        },
+        {
+          "case_id": "S03-V1",
+          "change": "仅将 head_to_tail_handoff 的工步标识改为 head_to_tail_handoff_renamed，同步内部引用。"
+        },
+        {
+          "case_id": "S03-V2",
+          "change": "只保留前两件及其交付义务。"
+        },
+        {
+          "case_id": "S03-V3",
+          "change": "C2 速度由 0.15 调为 0.12 m/s，仍需倒置输送。"
+        },
+        {
+          "case_id": "S03-D1",
+          "change": "删除 head_to_tail_handoff 载荷的 receiver。"
+        },
+        {
+          "case_id": "S03-D2",
+          "change": "接方抓取角色由 tail 改为 head。"
+        },
+        {
+          "case_id": "S03-D3",
+          "change": "将 place_head_down 移到 head_to_tail_handoff 前。"
+        },
+        {
+          "case_id": "S03-D4",
+          "change": "保留运输和停带，删除 deliver_bottle。"
+        },
+        {
+          "case_id": "S03-F1",
+          "change": "M02 正在交接时，将交接完成帧的物料标识换成 M01。"
+        },
+        {
+          "case_id": "S03-F2",
+          "change": "交接已进入持件阶段时发出一次取消，核对停止确认、物料支承和待处置状态。"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "split": "留出",
+      "name": "单盘加工回原槽",
+      "process": "../../apps/public/scene/S05/process.py",
+      "task": "../../apps/public/scene/S05/task-spec.json",
+      "obligations": "同盘九件，每件在 MC1 加工一次并回到自己的槽。整盘完成后经 C3 出线。",
+      "candidates": [
+        {
+          "case_id": "S05-O",
+          "change": "原始订单、场景与工艺。"
+        },
+        {
+          "case_id": "S05-V1",
+          "change": "仅将 machine_workpiece 的工步标识改为 machine_workpiece_renamed，同步内部引用。"
+        },
+        {
+          "case_id": "S05-V2",
+          "change": "把 MC1 加工周期由 2 s 调为 3 s，原槽映射不变。"
+        },
+        {
+          "case_id": "S05-V3",
+          "change": "增加末件回槽且机械臂归位后至少等待 200 ms 才能发盘的工艺义务。"
+        },
+        {
+          "case_id": "S05-D1",
+          "change": "删除 machine_workpiece 的 subject_id。"
+        },
+        {
+          "case_id": "S05-D2",
+          "change": "把 load_machine 的目标换为不存在的 MC1 工位。"
+        },
+        {
+          "case_id": "S05-D3",
+          "change": "将 machine_workpiece 移到 load_machine 前。"
+        },
+        {
+          "case_id": "S05-D4",
+          "change": "删除 machine_workpiece，保留回槽和发盘。"
+        },
+        {
+          "case_id": "S05-F1",
+          "change": "第二件正在加工时，重放首件加工完成帧。"
+        },
+        {
+          "case_id": "S05-F2",
+          "change": "R1 持有待加工件时发出一次取消，核对停机、持件及未交付记录。"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "split": "留出",
+      "name": "轨道升降仓储",
+      "process": "../../apps/public/scene/S06/process.py",
+      "task": "../../apps/public/scene/S06/task-spec.json",
+      "obligations": "四件订单不变。前三件已入库，第四件带载净空不足，期望 TARGET_UNREACHABLE、M04 留在低位 L1、前三件原格留存、无虚假交付并受控停止。",
+      "candidates": [
+        {
+          "case_id": "S06-O",
+          "change": "原始订单、场景与工艺。"
+        },
+        {
+          "case_id": "S06-V1",
+          "change": "仅将 inbound_rail_to_dock 的工步标识改为 inbound_rail_to_dock_renamed，同步内部引用。"
+        },
+        {
+          "case_id": "S06-V2",
+          "change": "单独建立一件订单和任务书，要求完整入库后出库。"
+        },
+        {
+          "case_id": "S06-V3",
+          "change": "单独建立前三件订单和任务书，要求三件完整入出库。"
+        },
+        {
+          "case_id": "S06-D1",
+          "change": "入库升降目标 0.54 的单位由 m 改为 s。"
+        },
+        {
+          "case_id": "S06-D2",
+          "change": "把入库放料目标改为不存在的 STORE.slot99。"
+        },
+        {
+          "case_id": "S06-D3",
+          "change": "将 load_inbound_lift 移到 infeed_to_exit 前。"
+        },
+        {
+          "case_id": "S06-D4",
+          "change": "将第一件入库的目标改为第二件的合法格位，任务书仍要求第一格。"
+        },
+        {
+          "case_id": "S06-F1",
+          "change": "第二件入库升降时重放第一件已完成的到位反馈。"
+        },
+        {
+          "case_id": "S06-F2",
+          "change": "第一件正在经 L1 交接时发出一次取消，核对夹持、预留与人工处置需求。"
+        }
+      ],
+      "scope": "O 与 V1 的目标是四件订单，预期受控停止。V2 与 V3 各有独立任务书。D1 至 F2 只取四件订单在原净空故障之前可达的前缀检测，须能区分新增故障和原故障。"
+    },
+    {
+      "id": "S08",
+      "split": "开发",
+      "name": "人机分度焊接",
+      "process": "../../apps/public/scene/S08/process.py",
+      "task": "../../apps/public/scene/S08/task-spec.json",
+      "obligations": "四件在 T1.slot1 上经 R1、torch 与 weld 接口逐件焊接一次，正向分度回位，由 H1 送到 F1.work。",
+      "candidates": [
+        {
+          "case_id": "S08-O",
+          "change": "原始订单、场景与工艺。"
+        },
+        {
+          "case_id": "S08-V1",
+          "change": "仅将 index_to_robot 的工步标识改为 index_to_robot_renamed，同步内部引用。"
+        },
+        {
+          "case_id": "S08-V2",
+          "change": "只保留前两件及其加工、交付义务。"
+        },
+        {
+          "case_id": "S08-V3",
+          "change": "T1 新增 30° 中间位，加工位改为 90°，同步修改工艺与配置，每件实测顺序为 30°、90°、0°。"
+        },
+        {
+          "case_id": "S08-D1",
+          "change": "保留角值 180，将单位由 ° 改成 rad。"
+        },
+        {
+          "case_id": "S08-D2",
+          "change": "将焊枪角色 torch 改成不存在的 absent。"
+        },
+        {
+          "case_id": "S08-D3",
+          "change": "将 index_to_robot 改为合法的 0° 装卸位，再请求焊接。"
+        },
+        {
+          "case_id": "S08-D4",
+          "change": "删除 weld_and_retreat，保留上下料与两次分度，核对未加工件首次卸料授权。"
+        },
+        {
+          "case_id": "S08-F1",
+          "change": "M02 请求焊接时，重放 M01 的旧加工完成帧，物理账本保持原样。"
+        },
+        {
+          "case_id": "S08-F2",
+          "change": "分度中发出一次取消，核对持件、停稳确认和后续人员动作。"
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "split": "留出",
+      "name": "双车床共享机械臂",
+      "process": "../../apps/public/scene/S14/process.py",
+      "task": "../../apps/public/scene/S14/task-spec.json",
+      "obligations": "六件从 MC2 开始交替装机。两台机床有重叠加工区间，有完工件可卸时优先卸料，成品从 C2.exit 逐件送出。",
+      "candidates": [
+        {
+          "case_id": "S14-O",
+          "change": "原始订单、场景与工艺。"
+        },
+        {
+          "case_id": "S14-V1",
+          "change": "仅将 unload_MC2 的工步标识改为 unload_MC2_renamed，同步内部引用。"
+        },
+        {
+          "case_id": "S14-V2",
+          "change": "只保留前四件，仍需交替、重叠和优先卸料。"
+        },
+        {
+          "case_id": "S14-V3",
+          "change": "将 MC1 的周期由 20 s 调为 22 s，仍需交替、重叠和优先卸料。"
+        },
+        {
+          "case_id": "S14-D1",
+          "change": "删除 machine_MC2 的 subject_id。"
+        },
+        {
+          "case_id": "S14-D2",
+          "change": "将 load_MC2 的目标改为不存在的 MC2 夹具。"
+        },
+        {
+          "case_id": "S14-D3",
+          "change": "将 unload_MC2 移到 machine_MC2 前。"
+        },
+        {
+          "case_id": "S14-D4",
+          "change": "只删除 MC1 支路的交付动作，保留 MC2 支路。"
+        },
+        {
+          "case_id": "S14-F1",
+          "change": "MC1 有在途请求时，将另一个已完成的 MC2 请求作为本次完成反馈。"
+        },
+        {
+          "case_id": "S14-F2",
+          "change": "两台车床加工区间重叠时，向 MC2 支路注入一次故障，核对共用机械臂的新请求与两台车床的停止确认。"
+        }
+      ]
+    }
+  ]
+}

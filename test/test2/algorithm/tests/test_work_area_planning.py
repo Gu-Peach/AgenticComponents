@@ -97,12 +97,12 @@ class WorkAreaTests(unittest.TestCase):
 
     def test_old_and_split_handoff_and_mutants(self):
         """共享停位接受两种合法分段、保留交付点来源；换名保持有效，错接和漏段被拒。"""
-        folder=ALGORITHM/"results/S01"
+        fixture=read_json(Path(__file__).parent/"fixtures/sorting_handoff.json")
         ds=source_dataset("S01")
         scene=read_json(ds/"scene.json")
         task,=read_json(ds/"tasks.json")
-        intent=read_json(folder/"stage2/intent.json")["intent"]
-        check_intent(intent,scene,task,read_json(folder/"stage1/S01-route.json"))
+        intent=fixture["intent"]
+        check_intent(intent,scene,task,fixture["route"])
         route=route_projection(example("S01"))
         intent["inbound"]["route"]="in"
         intent["empty"]["route"]="empty"

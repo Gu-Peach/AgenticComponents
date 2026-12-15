@@ -9,7 +9,6 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from stage1.prepare_scene import SOURCE, read_json
-from project_paths import S01_ROUTE
 from dataset_versions import historical_dataset
 from stage2.rules.motion.arm_workspace import SampledArm
 from stage2.rules.motion.shared_pallet_stop import SortingCell
@@ -19,18 +18,13 @@ from stage2.intent import check_intent
 class SortingPointTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.route = read_json(S01_ROUTE)
+        # 分拣路线与交接点使用独立构造的源编号样例，设备几何仍读取发布场景。
+        fixture = read_json(Path(__file__).parent / "fixtures/sorting_handoff.json")
+        cls.route = fixture["route"]
+        cls.intent = fixture["intent"]
         original = historical_dataset("S01")
         cls.task = read_json(original/"tasks.json")[0]
         cls.scene = read_json(original/"scene.json")
-        loaded, gray, brown, empty = cls.route["routes"]
-        cls.intent = {
-            "inbound": {"route":loaded["id"], "origin":"F1.work", "entry":"C1.entry",
-                        "pass":["C1.exit","C2.entry"], "stop_on":"C2", "mode":"search"},
-            "branches":[{"route":r["id"],"category":c,"robot":r["devices"][0],
-                         "place":r["devices"][1]+".entry","deliver":r["destination"]}
-                        for c,r in (("A",gray),("B",brown))],
-            "empty":{"route":empty["id"],"deliver":"C2.exit"}}
         cls.cell = SortingCell(SOURCE, cls.intent, cls.task)
 
     def test_intent_cannot_override_hidden_reference_or_granted_route(self):

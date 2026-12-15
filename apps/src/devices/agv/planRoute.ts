@@ -122,7 +122,13 @@ export class FloorNavigation {
       this.walls.every(([c, d]) => segmentDistance(a, b, c, d) >= radius - 1e-9)
     );
   }
-  plan(from: FloorPoint, to: FloorPoint, radius: number): FloorPoint[] {
+  plan(
+    from: FloorPoint,
+    to: FloorPoint,
+    radius: number,
+    // 仅统计实际展开的网格节点，允许实验调用方限制预算。常规运行不传回调。
+    onExpand?: () => void,
+  ): FloorPoint[] {
     if (!this.clear(from, from, radius) || !this.clear(to, to, radius))
       throw new Error("AGV_ENDPOINT_BLOCKED");
     if (this.clear(from, to, radius))
@@ -185,6 +191,7 @@ export class FloorNavigation {
     while (queue.length) {
       const best = pop();
       if (best.g !== cost.get(best.id)) continue;
+      onExpand?.();
       const p = point(best.id);
       if (distance(p, to) <= 2 * grid && this.clear(p, to, radius)) {
         const raw: FloorPoint[] = [[...to]];

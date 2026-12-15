@@ -16,7 +16,7 @@ from dataset_versions import INPUT_FILES, frozen_dataset
 from entity_labels import MAP_FILE, MATERIAL_TERMS, dataset_labels
 from paired_experiment import MODEL_OPTIONS, SCENES, compact_request, model_call, sha
 from project_paths import ALGORITHM, DATASET, RESULTS, SOURCE
-from .planner import CHAIN_METHOD, OPTIONS, OUTPUT_CUE, SKILL, WORK_AREA_SKILL, TASK_FILES, make_request, read_json, system_text
+from .planner import CHAIN_METHOD, CHAIN_SKILLS, OPTIONS, OUTPUT_CUE, WORK_AREA_SKILL, TASK_FILES, make_request, read_json, system_text
 from .plan_view import write_view
 from .route_view import write_route
 from .validation import inspect_plan, route_projection
@@ -24,7 +24,9 @@ from .validation import inspect_plan, route_projection
 
 PREVIOUS_ROOT = RESULTS / "stage1-transport-chains-v1"
 PREVIOUS_TYPED_ROOT = RESULTS / "stage1-transport-chains-type-ids-v1"
-ROOT = RESULTS / "stage1-transport-chains-type-ids-v2"
+PREVIOUS_NAMED_ROOT = RESULTS / "stage1-transport-chains-type-ids-v2"
+ROOT = RESULTS / "stage1-transport-chains-guided-v1"
+ORIGINAL_ROOT = RESULTS / "stage1-transport-chains-original-new-data-v1"
 WORK_AREA_ROOT = RESULTS / "stage1-work-areas-v3"
 REGISTRY = ALGORITHM / "experiments/stage1-orders.json"
 EXAMPLES = ALGORITHM / "experiments/transport-examples.json"
@@ -63,11 +65,12 @@ def registry_order(entry, labels):
     return order
 
 
-def snapshot(root, model, jobs):
+def snapshot(root, model, jobs, *, skill="guided"):
     """冻结源码、实际提示词、订单、双图与仅用于事后链路对照的预期。"""
     chain_run = all(m == CHAIN_METHOD for _,_,m in jobs)
     methods = (CHAIN_METHOD,) if chain_run else WORK_AREA_METHODS
-    source = [ALGORITHM/"main.py", SKILL if chain_run else WORK_AREA_SKILL, REGISTRY]
+    skill_file = CHAIN_SKILLS[skill] if chain_run else WORK_AREA_SKILL
+    source = [ALGORITHM/"main.py", skill_file, REGISTRY]
     if chain_run:
         source.append(EXAMPLES)
     src = ALGORITHM/"src"
@@ -84,13 +87,18 @@ def snapshot(root, model, jobs):
         inputs.extend(dataset / name for name in names)
     archives = {"planner-source.zip": (ALGORITHM, source), "inputs.zip": (DATASET.parent, inputs)}
     files = {name:{p.relative_to(base).as_posix():sha(p) for p in paths} for name,(base,paths) in archives.items()}
+    prompts = {}
+    for method in methods:
+        body = system_text(method, skill=skill)
+        prompts[method] = {"system":body, "sha256":fingerprint(body)}
     protocol = {"schema_version":"transport-chain-experiment/2" if chain_run else "work-area-experiment/3", "model":model, "options":OPTIONS,
                 "output_cue":OUTPUT_CUE, "stage2_options":MODEL_OPTIONS,
                 "semantic_attempts":1, "transport_attempts_per_invocation":2,
-                "methods":{m:{"system":system_text(m),"sha256":fingerprint(system_text(m))} for m in methods},
+                "methods":prompts,
                 "pilot_scenes":PILOT, "pilot_variants":PILOT_VARIANTS, "files":files}
     manifest = root/"protocol.json"
     if chain_run:
+        protocol["methods"][CHAIN_METHOD]["skill_file"] = skill_file.relative_to(ALGORITHM).as_posix()
         requested={(s,v) for s,v,_ in jobs}
         previous=read_json(manifest) if manifest.exists() else {}
         cases=previous.get("cases",sorted(requested))
@@ -125,6 +133,7 @@ def snapshot(root, model, jobs):
             temp.unlink(missing_ok=True)
     if not manifest.exists():
         save(manifest,protocol)
+    return protocol
 
 
 @contextmanager
@@ -162,7 +171,7 @@ def reuse_control(source, stage, ds, request):
                                       "messages_sha256":compact["messages_sha256"]})
 
 
-def infer_case(root, sid, variant, method, model, endpoint, registry, retry_transport, control_from=None):
+def infer_case(root, sid, variant, method, model, endpoint, registry, retry_transport, control_from=None, *, system_prompt=None):
     """每个组合只接纳首份正文。进程中断后根据回执恢复，结构或语义失败直接保留。"""
     folder = case_path(root,sid,variant,method)
     stage = folder/"stage1"
@@ -173,7 +182,7 @@ def infer_case(root, sid, variant, method, model, endpoint, registry, retry_tran
     ds = frozen_dataset(root,sid)
     order = load_order(ds,variant,registry)
     save(folder/"input.json",order)
-    scene, request = make_request(ds,order["instruction"],model,method=method)
+    scene, request = make_request(ds,order["instruction"],model,method=method,system_prompt=system_prompt)
     if control_from and method=="route-only" and not any(stage.glob("attempt-*")):
         reuse_control(case_path(control_from,sid,variant,method)/"stage1",stage,ds,request)
     attempts = sorted(stage.glob("attempt-*"),key=lambda p:int(p.name.split("-")[-1]))
@@ -236,9 +245,12 @@ def infer_case(root, sid, variant, method, model, endpoint, registry, retry_tran
 
 def run_stage2(root, sid, variant, method, model, endpoint, registry):
     """仅在显式请求阶段二时，使用阶段一同源原文与经过校验的投影。"""
-    from stage2.planner import plan_case
     folder=case_path(root,sid,variant,method)
     stage=folder/"stage2"
+    if method=="process-steps":
+        from stage2.planner import plan_steps
+        return plan_steps(root,sid,variant,stage)
+    from stage2.planner import plan_case
     stage1=read_json(folder/"stage1/status.json")
     if (stage/"status.json").is_file():
         prior=read_json(stage/"status.json")
@@ -289,6 +301,17 @@ def run(args, parser):
             parser.error("选择新实验目录，或继续已有的冻结协议")
         stages=("stage1","stage2") if args.stage=="both" else (args.stage,)
         protocol=read_json(manifest) if manifest.exists() else {}
+        skill = args.skill or "guided"
+        stored_method = protocol.get("methods", {}).get(CHAIN_METHOD)
+        if args.method == CHAIN_METHOD and stored_method:
+            original_file = CHAIN_SKILLS["original"].relative_to(ALGORITHM).as_posix()
+            stored_file = stored_method.get("skill_file", original_file)
+            if args.skill:
+                if (stored_file != CHAIN_SKILLS[skill].relative_to(ALGORITHM).as_posix()
+                        or stored_method["system"] != system_text(CHAIN_METHOD, skill=skill)):
+                    parser.error("所选提示词与本目录冻结的版本不同，请使用对应的实验目录")
+            elif stored_file == original_file:
+                skill = "original"
         cases=protocol.get("cases",[])
         archived=(args.method==CHAIN_METHOD and protocol.get("schema_version","").startswith("transport-chain-experiment/") and
                   {(s,v) for s,v,_ in jobs}<=set(map(tuple,cases)) and
@@ -305,13 +328,15 @@ def run(args, parser):
         model=os.environ["VLM_MODEL"]
         endpoint=os.getenv("VLM_ENDPOINT") or os.environ["VLM_BASE_URL"].rstrip("/")+"/chat/completions"
         if not archived:
-            snapshot(root,model,jobs)
+            protocol = snapshot(root,model,jobs,skill=skill)
         for stage in stages:
-            fn=infer_case if stage=="stage1" else run_stage2
             with ThreadPoolExecutor(max_workers=args.workers) as pool:
-                results=[pool.submit(fn,root,s,v,m,model,endpoint,registry,
-                                     *((args.retry_transport,args.control_from) if stage=="stage1" else ()))
-                         for s,v,m in jobs]
+                if stage == "stage1":
+                    results = [pool.submit(infer_case,root,s,v,m,model,endpoint,registry,
+                                           args.retry_transport,args.control_from,
+                                           system_prompt=protocol["methods"][m]["system"]) for s,v,m in jobs]
+                else:
+                    results = [pool.submit(run_stage2,root,s,v,m,model,endpoint,registry) for s,v,m in jobs]
                 records=[f.result() for f in as_completed(results)]
             print(stage,{s:sum(r["status"]==s for r in records) for s in sorted({r["status"] for r in records})})
             if stage=="stage1" and args.method==CHAIN_METHOD:

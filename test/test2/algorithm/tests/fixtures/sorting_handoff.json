@@ -1,0 +1,18 @@
+{
+  "route": {
+    "routes": [
+      {"id": "feed", "subject": "整盘来料", "devices": ["F1", "C1", "C2"], "after": []},
+      {"id": "gray", "subject": "灰件", "devices": ["R1", "C4"], "after": ["feed"], "destination": "C4.exit"},
+      {"id": "brown", "subject": "棕件", "devices": ["R2", "C3"], "after": ["feed"], "destination": "C3.exit"},
+      {"id": "return", "subject": "空盘", "devices": ["C2"], "after": ["gray", "brown"], "destination": "C2.exit"}
+    ]
+  },
+  "intent": {
+    "inbound": {"route": "feed", "origin": "F1.work", "entry": "C1.entry", "pass": ["C1.exit", "C2.entry"], "stop_on": "C2", "mode": "search"},
+    "branches": [
+      {"route": "gray", "category": "A", "robot": "R1", "place": "C4.entry", "deliver": "C4.exit"},
+      {"route": "brown", "category": "B", "robot": "R2", "place": "C3.entry", "deliver": "C3.exit"}
+    ],
+    "empty": {"route": "return", "deliver": "C2.exit"}
+  }
+}

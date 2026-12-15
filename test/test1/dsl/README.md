@@ -1,8 +1,8 @@
 # 契约驱动的工业工艺 DSL 设计规范
 
-版本：0.1 设计基线；配套语言为 ac-process/0.1，IR 为 0.1。
+本文保留 `ac-process/0.1` 和 IR 0.1 的历史设计。现行工作台使用 [ac-declarative/0.4](../../../apps/public/specs/dsl.md)，实验范围见[研究点一实验设计](../研究点一实验设计.md)。
 
-本文规定 test1 后续工艺领域语言的目标、分层、语义约束、执行协议和验收要求。本文中的“必须”“不得”是本项目拟实施的规则；不表示解析器、编译器、信号管理或运行器已经实现。已有设备建模与受限运行实验的可用范围，以各设备契约及实际执行器声明为准。
+下文中的语义约束、执行协议和验收要求适用于该历史版本。各项功能的实际支持范围见[原型实现说明](implementation.md)。
 
 DSL 面向工业仿真中的设备能力调用和多设备工艺编排。核心产物是可检查、可执行、可追踪的工艺程序；Lisp 风格文本、图形编辑器和可选 PLC 后端围绕同一工艺中间表示工作。本文不宣称 IEC 完整实现、标准符合性或安全认证。
 
@@ -72,7 +72,7 @@ DSL 不承担独立求解全部运动学、物理仿真及最优调度的职责�
 | [接口与行为契约](../docs/schema.md) | 八类设备的行为、信号方向、前置/持续条件及完成依据 |
 | [参数契约](../docs/参数契约.md) | params_schema、类型专属结构及参数引用 |
 | 本文 | 工艺组合、条件绑定、请求生命周期、资源规则与验证基线 |
-| [动画接入指南](../../apps/docs/动画接入指南.md) | 已有预览适配器入口；完整工艺运行器须显式适配，不能假定已经接通 |
+| [动画接入指南](../../../apps/docs/动画接入指南.md) | 已有预览适配器入口，完整工艺运行器仍需显式适配 |
 
 DeviceSpec 内行为契约是设备能力的权威来源，工艺只引用能力及场景实例，不再手工复制另一套行为定义。若本文涉及旧 physical_interfaces/process_ports 的历史资料，以现行设备契约的字段职责为准：interfaces 仅空间连接/吸附，signal_ports 独立描述设备信号，工艺观测区与 TCP 属于类型专属模型。
 
@@ -90,7 +90,7 @@ DeviceSpec 内行为契约是设备能力的权威来源，工艺只引用能力
 
 ### 2.3 本目录 test.st 的定位
 
-[test.st](test.st) 是 Open-Industry 码垛演示的参考材料：PalletTruck 和 MutingSeq 使用 ST，Palletizer 使用项目自定义的 LADDER 文本。后者可表达梯形图触点、线圈及功能块，但 LADDER/END_LADDER 和字符接线形式不是通用 ST 语法。源项目解释见 [ladder.md](../../../Open-Industry/docs/ladder.md)。
+[test.st](test.st) 保留 Open-Industry 码垛演示及源码注释。PalletTruck 和 MutingSeq 使用 ST，Palletizer 使用源项目自定义的 LADDER 文本。其中 `LADDER/END_LADDER` 和字符接线属于该项目专用扩展，详见外部项目的 `Open-Industry/docs/ladder.md`。当前工作台的只读显示机制见[实时工步梯形图](../../../apps/docs/scene-live-ladder.md)。
 
 该文件来自原项目 src/editor/demo/demoScenes.ts 的 DEMO_PROGRAM 模板，仍含 `${COURSES}`、`${AGV_PICK_BASE}` 等未展开占位符；2026-10-30 使用原项目 check-st 检查时，在第 287 行报 unexpected character '$'。不能将当前文本当作已展开、可移植或已通过验证的 PLC 基线程序。
 

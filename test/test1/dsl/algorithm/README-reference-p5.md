@@ -2,9 +2,8 @@
 
 本轮最终交付已完成，入口见 [README-final-p5.md](README-final-p5.md) 和 [最终报告](artifacts/method1-p5-final/P5最终实验报告.md)。本文保留 P5.1 对旧 v0.2 的审查记录，旧 gate 不改写为新版本的通过。
 
-P5.1 的范围/差异审核已完成；P5.2 已新增独立 v0.3 执行包、查询适配和有限范围验收，见 [P5.2 实现说明](README-reference-p52.md)。下文保留 P5.1 的复现入口与旧版本门禁。P5 整体尚未全部完成。
+P5.1 已完成范围与差异审核。P5.2 新增独立 v0.3 执行包、查询适配和有限范围验收，见 [P5.2 实现说明](README-reference-p52.md)。下文保留 P5.1 的复现入口与旧版本门禁。
 
-- [分步执行与修复方案](../docs/P5逐步执行与语义对齐方案.md)
 - [P5.1 审核报告](artifacts/reference-p5/P5.1范围与语义审核报告.md)
 - `artifacts/reference-p5/alignment-v2/`：当前冻结范围、源文件摘要、诊断证据、检查结果与评分门禁；v1 保留为相对路径入口修复前的审核记录。
 
