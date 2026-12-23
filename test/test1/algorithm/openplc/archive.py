@@ -5,7 +5,9 @@ import json,gzip,shutil,os,csv,tempfile,sys,subprocess,hashlib,re
 from stage import W,BASE,PUBLIC,EX,load,save,digest
 from collections import Counter
 
-LEDGERS=['assessments.json','pair_verdicts.csv','profiles.json','plc_runtime_metrics.csv','trace_events_N.jsonl','trace_events_P.jsonl']
+LEDGERS=['assessments.json','pair_verdicts.csv','profiles.json','plc_runtime_metrics.csv','trace_events_N.jsonl','trace_events_P.jsonl',
+         'summary.json','static-rejections.csv','table2-11.md','deployment.csv','migration_manifest.json',
+         'condition-ownership.csv']
 def build():
     dest=PUBLIC
     lock=load(W/'lock.json')
@@ -13,12 +15,8 @@ def build():
     assert len(load(source/'end.json')['records'])==102
     checks=dest/'checks'
     checks.mkdir(parents=True,exist_ok=True)
-    for src,name in [(W/'bench1/bench.json','benchmark.json'),(W/'calibration/ca2/summary.json','calibration.json'),
-           (W/'calibration/ca2/conditions.json','conditions.json'),(W/'calibration/ca2/protocol.json','protocol.json'),
-           (W/'calibration/ca2/proofs.json','proofs.json'),(W/'calibration/ca2/micro.json','micro.json'),
-           (W/'calibration/ca2/mutations.json','mutations.json'),(W/'regeneration.json','regeneration.json'),
-           (W/'lock.json','lock.json'),(source/'start.json','start.json'),(source/'end.json','end.json')]:
-        shutil.copyfile(src,checks/name)
+    # The original calibration files are available inside evidence.zip.
+    shutil.copyfile(W/'lock.json',checks/'lock.json')
     counts=Counter()
     for f in source.glob('*/P*/core.log'):
         for line in f.read_text('utf8',errors='replace').splitlines():
@@ -32,7 +30,7 @@ def build():
         files += sorted(f for f in d.rglob('*') if f.is_file() and 'generated' not in f.parts and 'ca1' not in f.parts)
     for p in [W/'bench1',W/'calibration']:
         files+=sorted(f for f in p.rglob('*') if f.is_file() and 'generated' not in f.parts and 'ca1' not in f.parts)
-    files+=sorted((W/'inputs').glob('*'))
+    files+=[W/path.removeprefix('.work/') for path in lock['files'] if path.startswith('.work/inputs/')]
     files+=sorted((W/'pilot').glob('*/raw.json.gz'))
     files+=sorted((W/'bench').glob('*/program.st'))
     files+=sorted((W/'bench').glob('*/build.json'))
@@ -67,6 +65,7 @@ def verify():
                 if tmp.resolve() not in path.parents:raise ValueError('invalid path')
                 z.extract(info,tmp)
         lock=load(tmp/'lock.json')
+        assert digest(tmp/'lock.json')==digest(PUBLIC/'checks/lock.json'), 'locked experiment changed'
         for file,expected in lock['files'].items():
             if file=='.work/runner.mjs':continue  # derived JS; each trial records its actual digest
             path=tmp/file.removeprefix('.work/') if file.startswith('.work/') else tmp/'sources'/file
@@ -79,25 +78,24 @@ def verify():
             meta=load(tmp/'stage.json')['packages'][key]
             assert digest(bundle)==meta['bundle']
             for rel,sha in meta['source'].items():assert digest(pkg/'data'/rel)==sha,(key,rel)
-            from generate import generate
-            generate(pkg,lock['criteria']['period_ms'],True)
             assert digest(pkg/'program.st')==compiled['source_sha256']==digest(PUBLIC/'programs'/key/'program.st')
         # Only execute local source. Nothing inside the archive is run.
-        subprocess.run([sys.executable,'-B','-X','utf8',str(BASE/'audit.py'),'--verify'],
+        subprocess.run([sys.executable,'-B','-X','utf8',str(BASE/'publication.py'),'--verify'],
                   env={**os.environ,'AC_V4_EVIDENCE':str(tmp)},cwd=BASE,check=True)
         for name in LEDGERS+(['overruns.csv'] if (PUBLIC/'overruns.csv').exists() else []):
             assert digest(tmp/'recheck'/name)==digest(PUBLIC/name),name
-        print('PASS 102 raw runs rescored. Equal verdicts, traces and timing distributions.')
+        for file in (tmp/'recheck'/'programs').glob('*/*'):
+            assert digest(file)==digest(PUBLIC/file.relative_to(tmp/'recheck')),file
+        print('PASS 102 raw runs rescored. Equal programs, reports, traces and timing distributions.')
         timing=PUBLIC/'timing-replication.zip'
-        if timing.exists():
-            again=tmp/'passive'
-            with ZipFile(timing) as z:
-                for info in z.infolist():
-                    if again.resolve() not in (again/info.filename).resolve().parents:raise ValueError('invalid path')
-                    z.extract(info,again)
-            subprocess.run([sys.executable,'-B','-X','utf8',str(BASE/'replication.py'),'--verify'],
-              env={**os.environ,'AC_V4_EVIDENCE':str(tmp)},cwd=BASE,check=True)
-            print('PASS all 51 timing replicas and register images checked')
+        again=tmp/'passive'
+        with ZipFile(timing) as z:
+            for info in z.infolist():
+                if again.resolve() not in (again/info.filename).resolve().parents:raise ValueError('invalid path')
+                z.extract(info,again)
+        subprocess.run([sys.executable,'-B','-X','utf8',str(BASE/'replication.py'),'--verify'],
+          env={**os.environ,'AC_V4_EVIDENCE':str(tmp)},cwd=BASE,check=True)
+        print('PASS all 51 timing replicas and register images checked')
 
 if __name__=='__main__':
     if '--verify' in sys.argv:verify()

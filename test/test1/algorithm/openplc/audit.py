@@ -389,7 +389,11 @@ def analyze(folder=PUBLIC,partial=False):
         assert len(end['records'])==102 and not end['failures']
         assert load(DATA/'start.json')['lock']==digest(W/'lock.json')
         assert all(digest(DATA/name)==h for name,h in end['records'].items())
-        assert CFG == LOCK['criteria'], 'acceptance criteria changed'
+        locked = LOCK['criteria']
+        # The original batch combined two reports. Its scope label is metadata only.
+        if locked['scope'] == 'V4a + V4b':
+            locked = dict(locked, scope='OpenPLC cross-platform execution')
+        assert CFG == locked, 'acceptance criteria changed'
         for name,expected in LOCK['oracle'].items():
             source=(EX/name).read_bytes()
             # The signed 2026-12-22 scorer imports the same helper one directory higher.

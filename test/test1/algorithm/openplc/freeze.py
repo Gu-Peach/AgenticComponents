@@ -3,7 +3,7 @@ from stage import BASE,W,EX,INPUTS,load,save,digest,cases
 from generate import generate
 import sys,csv,subprocess as sp,gzip,json,datetime
 
-FILES=['criteria.json','preflight.py','obligations.py','cases.csv','changes-ppr.csv','inventory.json',
+FILES=['criteria.json','preflight.py','obligations.py','cases.csv','inventory.json',
        'controllers.ts','native.ts','observations.ts','bridge.ts','assemble.mjs','generate.py','sorting.py',
        'stage.py','prepare.py','benchmark.py','freeze.py','pilot.py','plc/compile.mjs','plc/control.st.in',
        'plc/loopback.c','plc/socket.mjs','plc/core.py','plc/link.py','plc/runtime.py','plc/trial.py',
@@ -13,7 +13,7 @@ def run():
     sp.run([sys.executable,'-B','-X','utf8','preflight.py','--check'],cwd=BASE,check=True)
     cfg=load(INPUTS/'criteria.json')
     stage=load(W/'stage.json')
-    for name in ('cases.csv','criteria.json','changes-ppr.csv','inventory.json'):
+    for name in ('cases.csv','criteria.json','inventory.json'):
         assert digest(W/'inputs'/name)==digest(INPUTS/name),name
     relative=[('.work/inputs/'+k if (INPUTS/k).is_file() else k) for k in FILES]+['.work/runner.mjs','.work/stage.json','.work/regeneration.json',
                    '.work/bench1/bench.json','.work/calibration/native.json','.work/calibration/probes.json']

@@ -2,17 +2,14 @@
 
 from __future__ import annotations
 import csv
-import difflib
 import gzip
-import hashlib
 import json
-import subprocess
 import zipfile
 from collections import Counter
 from pathlib import Path
 
-from collect import RUNS, read_batches
-from common import HERE, WORK, ROOT, SNAP, APPS, IDS, FOCUS, canonical, load, sha, digest, write
+from collect import BATCHES, RUNS, read_batches
+from common import HERE, WORK, SNAP, APPS, IDS, FOCUS, canonical, load, sha, digest
 from evaluate import reference
 
 
@@ -29,8 +26,7 @@ def put(z, key, data):
 
 def workbench_snapshot(z, freeze):
     # Keep only the exact source deltas from the published workbench.
-    normalized = freeze.copy()
-    put(z, "freeze.json", normalized)
+    put(z, "freeze.json", WORK / "freeze.json")
     names = {p for p in freeze["inputs"] if not (APPS / p).is_file() or digest(APPS / p) != freeze["inputs"][p]}
     names.update(n.removeprefix("apps/") for n in freeze["source_delta"] if n.startswith("apps/") and n.removeprefix("apps/") in freeze["inputs"])
     for name in sorted(names):
@@ -40,7 +36,6 @@ def workbench_snapshot(z, freeze):
 
 
 def archive(folder):
-    present = ["confirmed", "all18", "completeM", "extra", "transfer"]
     raw_ids = set()
     rows = []
     with zipfile.ZipFile(
@@ -51,26 +46,12 @@ def archive(folder):
             for variant in ["O", "V1", "V2", "V3"] if sid in FOCUS else ["O"]:
                 goal, order = reference(sid, variant)
                 put(z, f"reference/{sid}/{variant}.json", {"goal": goal, "order": order})
-        goal, order = reference("S08", "O", "single")
-        put(z, "reference/single/O.json", {"goal": goal, "order": order})
-        for sid in ("S03", "S05", "S06", "S14"):
-            base = WORK / "transfer"
-            put(
-                z,
-                f"reference/{sid}/X.json",
-                {
-                    "goal": load(base / "src" / sid / "task-spec.json"),
-                    "order": load(base / "41" / sid / ".generated/scene.bundle.json")["process"]["task"],
-                },
-            )
         for sid in IDS:
             put(z, f"inputs/original/{sid}/process.py", SNAP / "public/scene" / sid / "process.py")
-        for batch in present:
+        for batch in BATCHES:
             put(z, "locks/" + batch + ".json", RUNS / batch / "lock.json")
-        for key, rep, path, rc in read_batches(present):
+        for key, rep, path, rc in read_batches(BATCHES):
             b, scene, variant, method = key
-            if b == "extra" and method not in ("B3-core", "ST"):
-                continue
             if digest(path) != rc["sha256"]:
                 raise ValueError("Unexpected report digest " + path.name)
             token = rc["sha256"]
@@ -106,26 +87,8 @@ def archive(folder):
             "cases/build-73.json",
             "inventory.json",
             "external/build.json",
-            "micro/source.json",
-            "micro/results.json",
-            "micro/open-loop.json",
-            "single/S08/process.py",
-            "single/S08/task-spec.json",
         ]:
             put(z, "inputs/" + rel, WORK / rel)
-        if (WORK / "micro/handwritten.json").exists():
-            put(z, "inputs/micro/handwritten.json", WORK / "micro/handwritten.json")
-        for f in sorted((WORK / "transfer").glob("*.json")):
-            put(z, "inputs/transfer/" + f.name, f)
-        for sid, change in load(WORK / "transfer/lock.json")["inputs"].items():
-            base = WORK / "transfer/src" / sid
-            for filename in (
-                "process.py",
-                "task-spec.json",
-                "device/" + change.get("device", "unknown") + ".json",
-            ):
-                if (base / filename).is_file():
-                    put(z, "inputs/transfer/" + sid + "/" + filename, base / filename)
         for f in sorted((WORK / "external").glob("S*.json")):
             put(z, "inputs/external/" + f.name, f)
         for f in sorted((WORK / "cases").glob("S??-*/src/S??/process.py")):
@@ -133,27 +96,19 @@ def archive(folder):
             for name in load(WORK / "cases/cards.json")[case]["patches"]:
                 put(z, "inputs/edits/" + case + "/" + name, f.parent / name)
         put(z, "harness/protocol.json", HERE.parents[1] / "dataset/workbench/protocol.json")
-        for p in sorted(HERE.glob("*")):
-            if p.is_file() and p.suffix in (".ts", ".py", ".json", ".mjs", ".html", ".md", ".js"):
-                put(z, "harness/" + p.name, p)
-        for p in sorted((HERE / "extensions").glob("*")):
-            if p.is_file() and p.suffix in (".ts", ".py", ".st", ".mjs", ".md"):
-                put(z, "harness/extensions/" + p.name, p)
-        put(
-            z,
-            "README.txt",
-            (
-                """每行 runs.jsonl 记录一次实际尝试，按 path 找到 gzip 压缩的原始 JSON。
-同一字节串只保存一份，三轮重放各有独立记录。静态拒绝只记一次。
-本归档包含第 2.3 节的五个批次。完整原订单所用的六场配对记录直接引自 confirmed。
-wall time 包含进程启动、加载及并发等待，不能用来排名。
-reference 中的冻结任务书和订单均可用于复算。inputs 中的修改文件覆盖冻结父例即可得到独立候选，未变动的 GLB、契约与依赖不重复分发。
-raw 中 events 按 [tick,kind,value] 排序。physical 是提供给注入器前的真实回执，injected 仅是该帧实际交给控制器的替代输入。
-leases 是资源变化。世界与逐件记录见 world 和 auxiliary。控制组的门禁、关联与故障触发见 control。
-单个请求误差的核对需要同时查看原始回执、代理所见回执和物理事实，不能只读 terminal。
-"""
-            ).encode(),
-        )
+        sources = {"evaluate.py", "analysis_tables.py"}
+        for batch in BATCHES:
+            sources.update(load(RUNS / batch / "lock.json")["sources"])
+        for name in sorted(sources - {"protocol.json"}):
+            put(z, "harness/" + name, HERE / name)
+        put(z, "README.txt", """每行 runs.jsonl 对应一个用例、方法和轮次，path 指向 gzip 压缩的原始回执。
+confirmed 覆盖六个场景。all18 和 completeM 补齐其他十二个场景的 M0 和 M 原任务。
+静态拒绝只记一次，其余每项各记三次。相同的原始回执按 SHA-256 去重。
+各批次的控制器版本见 locks/ 和 harness/。
+reference/ 保存独立任务书与订单。inputs/edits/ 覆盖原场景的对应文件。
+events 按 [tick,kind,value] 排列。physical 记录真实回执，injected 记录注入后交给控制器的反馈。
+复核交付和放行时同时检查 world、auxiliary 与 control。主机运行耗时不参与方法比较。
+""".encode())
     with (folder / "runs.csv").open("w", encoding="utf-8-sig", newline="") as output:
         w = csv.DictWriter(output, fieldnames=list(rows[0]))
         w.writeheader()
@@ -181,13 +136,20 @@ def verify(folder):
             index[key] = item
             if sha(z.read(item["path"])) != item["sha256"]:
                 raise ValueError("Corrupt trace")
-        for row in totals["primary"] + totals["extra"]:
+        for row in totals["primary"]:
             key = (row["batch"], row["label"] + "-" + row["case"], row["method"], 1)
             if index[key]["sha256"] != row["sha256"]:
                 raise ValueError("Mislabeled summary " + str(key))
-        for trial in ("confirmed", "all18", "completeM", "extra", "transfer"):
+        assert {n for n in z.namelist() if n.startswith("locks/")} == {
+            f"locks/{name}.json" for name in BATCHES
+        }
+        for trial in BATCHES:
             lock = json.loads(z.read("locks/" + trial + ".json"))
-            for path, h in lock.get("sources", {}).items():
+            for name, member in (("matrix", "cases/reviewed.json"), ("cards", "cases/cards.json"),
+                                 ("bindings", "cases/build-41.json"), ("external", "external/build.json")):
+                if sha(z.read("inputs/" + member)) != lock[name]:
+                    raise ValueError("Trial input drift " + trial + " " + member)
+            for path, h in lock["sources"].items():
                 if sha(z.read("harness/" + path)) != h:
                     # The original all18 run has its own three locked versions.
                     if trial != "all18" or sha(z.read("harness/all18/" + path)) != h:
@@ -207,15 +169,13 @@ def verify(folder):
         trial = index[r["batch"],r["case"],r["method"],int(r["repeat"])]
         assert r["sha256"] == trial["sha256"] and r["path"] == trial["path"]
     assert len(totals["primary"]) == 456 and len(totals["scenes"]) == 36
-    assert Counter(x["method"] for x in totals["extra"]) == {"B3-core":20,"ST":6}
     assert totals["compiled"] == 18
     assert set(i["path"] for i in index.values()) == raw_manifest
-    assert len(totals["transfer"]) == 16 and all(x["consistent"] for x in totals["transfer"])
-    assert all(x["pass"] for x in totals["micro"])
-    assert all(x["passed"] for x in totals["challenges"])
-    assert all(x["ok"] for x in totals["open_loop"])
+    assert {t["batch"] for t in index.values()} == set(BATCHES)
+    assert {(x["batch"], x["label"] + "-" + x["case"], x["method"])
+            for item in totals["evidence"].values() for x in [item["summary"]]} == {key[:3] for key in index}
     print(
-        "Verified", len(index), "attempt records,", len(totals["primary"]), "main and reinforced pairs."
+        "Verified", len(index), "attempt records,", len(totals["primary"]), "method-input combinations."
     )
 
 

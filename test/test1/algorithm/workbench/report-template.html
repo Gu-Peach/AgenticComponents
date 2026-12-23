@@ -45,6 +45,15 @@ th{background:#eaf0f4;position:sticky;top:0;z-index:3;font-weight:650;color:#375
 tr:last-child td{border-bottom:0}tr:hover td{background:#f5f9fb}
 tbody tr td:first-child,thead th:first-child{position:sticky;left:0;z-index:2;background:white;font-weight:600}
 thead th:first-child{z-index:4;background:#eaf0f4}
+.orders{color:#000;border:0;border-radius:0}
+.orders .order-table{overflow-x:auto;margin:20px 0 12px}
+.order-table table{color:#000;text-align:center;font-size:14px;border-block:2px solid #000}
+.order-table caption{font-size:16px;font-weight:600;margin-bottom:10px}
+.order-table tr :is(th,td):first-child,.order-table tr :is(th,td){position:static;background:transparent;color:#000;padding:6px 12px}
+.order-table tr td:first-child,.order-table td{border:0;font-weight:400}
+.order-table th{border-bottom:1px solid #000}
+.orders .order-note{font-size:13px}
+.orders details{border:0}
 button.cell{border:none;min-width:74px;width:100%;font-weight:590;font-size:12px;line-height:1.45;padding:6px 7px;border-radius:5px}
 button.cell:hover{box-shadow:inset 0 0 0 1.7px currentColor}
 .matrix td{padding:5px 6px;text-align:center}.matrix th{text-align:center}.matrix tr.divider td{border-top:2px solid #bccbd5}
@@ -56,7 +65,6 @@ button.cell:hover{box-shadow:inset 0 0 0 1.7px currentColor}
 .barline{display:grid;grid-template-columns:64px minmax(80px,1fr) 65px;gap:14px;align-items:center;margin:10px 0}
 .track{border-radius:4px;overflow:hidden;height:18px;background:#f1f4f7;display:flex}
 .track i{display:block;height:100%;background:#b44b34}.track i+ i{background:#e0a049}
-.track.compact{min-width:75px;width:clamp(90px,13vw,235px);height:10px}.track.compact i{background:#397d88}
 .key{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:10px 0}
 .key i{display:inline-block;width:10px;height:10px;background:#b44b34;margin-right:6px;border-radius:2px}
 .stages{list-style:none;padding:0;margin:16px 0 0}
@@ -83,14 +91,14 @@ summary{cursor:pointer;font-weight:600}details p{margin:10px 0}
 hr{border:0;border-top:1px solid #dce6eb;margin:19px 0}
 @media(max-width:1000px){.twocol{grid-template-columns:1fr;gap:0}.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}.card{margin:0}}
 @media(max-width:550px){main{padding-top:14px}section{padding:13px}.card{padding:12px}.metric small{font-size:14px}h2{font-size:18px}header p{font-size:12px}.link,.click{padding:6px 9px}.tabletools input{width:100%}.tablebox{max-height:65vh}.metric{font-size:26px}.note{font-size:12px}}
-@media print{header,section,.card{color:black;background:white;border:0}header p{color:#334}nav,button,.tabletools,.notice,header a{display:none}.tablebox{overflow:visible;max-height:none}section{page-break-inside:avoid}}
+@media print{header,section,.card{color:black;background:white;border:0}header p{color:#334}nav,.tabletools,.notice,header a{display:none}.tablebox,.orders .order-table{overflow:visible;max-height:none}section{page-break-inside:avoid}.orders{padding:0}.order-table tr :is(th,td):first-child,.order-table tr :is(th,td){padding:4px 6px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="flex"><span class="mark"><svg viewBox="0 0 30 28" width="31" height="29" aria-hidden="true"><g fill="none" stroke="#92dcce" stroke-width="2"><path d="M4 7L15 2l11 5v13l-11 6-11-6Z M4 7l11 6 11-6M15 13v13"/><path d="M10 4l11 6v6"/></g></svg>AGENTIC COMPONENTS　 /　研究点一</span><span class="mark">AC-DECLARATIVE 0.4　 ·　 60 Hz　 ·　 JOLT</span></div>
-<div class="flex"><div><h1>设备行为契约与工艺 DSL</h1><p>原任务回放、控制方法对照及消融实验　·　2026-12-14</p></div>
-<div class="tabletools"><a class="link" href="实验结果册.pdf">六页结果册 ↗</a><a class="link" href="README.md">阅读实验报告 ↗</a></div></div>
+<div class="flex"><div><h1>设备行为契约与工艺 DSL</h1><p>编译与整单仿真、六方法比较、三项消融　·　2026-12-14</p></div>
+<div class="tabletools"><a class="link" href="实验结果册.pdf">工作台结果册 ↗</a><a class="link" href="README.md">数据与复核 ↗</a></div></div>
 </div></header>
 <nav><div id="nav" class="wrap"></div></nav>
 <main id="main"></main>

@@ -7,17 +7,15 @@ another batch or an earlier revision.
 from __future__ import annotations
 
 import csv
-import gzip
-import json
-from collections import Counter, defaultdict
-from functools import lru_cache
-from pathlib import Path
+from collections import defaultdict
 
-from analysis_tables import GROUPS, PRIMARY, LABELS, UNITS, compare, impact, inventory_summary, summarize
-from audit_challenges import run as audit_mutants
-from common import SCENES, HERE, FOCUS, IDS, WORK, canonical, digest, load, sha, write
-from evaluate import control_projection, evaluate, read_trial, reference
-from run import SCOPE, FULL, VALID
+from analysis_tables import GROUPS, LABELS, UNITS, compare, inventory_summary, summarize
+from common import FOCUS, IDS, WORK, canonical, digest, load, write
+from evaluate import control_projection, evaluate, read_trial
+from run import SCOPE, FULL
+
+BATCHES = ("confirmed", "all18", "completeM")
+METHODS = ("B1", "B2", "B1+", "B2+", "M0", "M")
 
 RUNS = WORK / "runs"
 
@@ -66,7 +64,7 @@ def summarize_group(key, records, strict=True):
     if (
         data["variant"] != variant
         or data["method"] != method
-        or data["scene"] != ("S08" if scene == "single" else scene)
+        or data["scene"] != scene
     ):
         raise ValueError("Report identity differs " + str(key))
     if strict:
@@ -78,8 +76,7 @@ def summarize_group(key, records, strict=True):
         if digest(file) != item["sha256"]:
             raise ValueError("Raw report changed " + str(file))
     identical = len({m["sha256"] for f, m in records.values()}) == 1
-    scope = "single" if scene == "single" else "st-sort" if scene == "S01" and method == "ST" else "main"
-    assessed = evaluate(data, scope=scope)
+    assessed = evaluate(data, scope="main")
     first = assessed["summary"]
     attempts = len(records) if not static else 0
     first.update(
@@ -115,7 +112,7 @@ def summarize_group(key, records, strict=True):
                         at=index,
                         first=a[max(0, index - 1) : index + 2],
                         other=b[max(0, index - 1) : index + 2],
-                        verdict=evaluate(other, scope=scope)["summary"],
+                        verdict=evaluate(other, scope="main")["summary"],
                     )
                 )
     checked = assessed["assessment"]
@@ -159,18 +156,11 @@ def summarize_group(key, records, strict=True):
         first["projection"] = control_projection(data)
     else:
         first["projection"] = None
-    if data.get("control", {}).get("scans") is not None:
-        assessed["extension"] = {
-            k: v
-            for k, v in data["control"].items()
-            if k in ("scans", "framework", "halted", "checks", "steps")
-        }
     return assessed
 
 
 def aggregate(strict=True):
-    batches = ["confirmed", "all18", "completeM", "extra"]
-    groups = trial_groups(batches)
+    groups = trial_groups(BATCHES)
     ledger = {}
     witnesses = {}
 
@@ -196,7 +186,7 @@ def aggregate(strict=True):
                 if result:
                     cases.append(result)
     if strict:
-        if len(cases) != 456 or sum(q["method"] in PRIMARY for q in cases) != 336:
+        if len(cases) != 456 or sum(q["method"] in METHODS for q in cases) != 360:
             raise ValueError("Matrix incomplete")
         if len([k for k in groups if k[0] == "confirmed"]) != 456:
             raise ValueError("Incorrect matrix scope")
@@ -208,7 +198,6 @@ def aggregate(strict=True):
     inv = load(WORK / "inventory.json")
     inventory = inventory_summary(inv)
     full = []
-    challenge_inputs = {}
     for sid in IDS:
         i = inv["scenes"][sid]
         for method in ("M0", "M"):
@@ -245,89 +234,27 @@ def aggregate(strict=True):
                     others=i["passive"],
                 )
             )
-            if method == "M0":
-                evidence = sample if sid != "S06" else group_map.get((sid, "M0", "V3"))
-                if evidence and evidence["complete"]:
-                    challenge_inputs[sid] = (
-                        read_trial(witnesses[evidence["trace_id"]]),
-                        reference(sid, evidence["case"])[0],
-                    )
-    if strict and (len(challenge_inputs) != 18 or len(full) != 36):
-        raise ValueError("Whole-scene reference incomplete")
-    changes = impact(cases)
-    aliases = []
-    for sid in FOCUS:
-        for method in GROUPS:
-            a, b = (group_map.get((sid, method, v)) for v in ("O", "V1"))
-            if a and b:
-                aliases.append(
-                    dict(
-                        scene=sid,
-                        method=method,
-                        identical=a["projection"] == b["projection"],
-                        O=a["projection"],
-                        V1=b["projection"],
-                    )
-                )
-    extra = []
-    for key in sorted(groups):
-        if key[0] == "extra" and key[3] in ("ST", "B3-core"):
-            extra.append(take(key))
-    if strict and Counter(x["method"] for x in extra) != {"B3-core":20,"ST":6}:
-        raise ValueError("Extension results incomplete")
-    challenge = audit_mutants(challenge_inputs)
-    if strict and not all(x["passed"] for x in challenge):
-        raise ValueError("A ledger negative control survived")
+    if strict and (len(full) != 36 or len(ledger) != len(groups)):
+        raise ValueError("Whole-scene reference incomplete or unexpected trial")
     frozen = load(WORK / "freeze.json")
     scenarios = load(WORK / "cases/cards.json")
-    controls = load(WORK / "micro/results.json")
-    opens = load(WORK / "micro/open-loop.json")
     compile_ok = sum(v["41"] == v["73"] == v["published"] for v in frozen["builds"].values())
-    result = dict(
+    return dict(
         scenes=full,
         totals=summarized,
         inventory=inventory,
         design=scenarios,
         compiled=compile_ok,
-        forms=changes,
-        renames=aliases,
         primary=cases,
-        extra=extra,
         relations=comparable,
-        micro=controls,
-        open_loop=opens,
-        challenges=challenge,
         groups=list(GROUPS),
         evidence=ledger,
     )
-    if (RUNS / "transfer/lock.json").exists() and len(
-        list((RUNS / "transfer").glob("*.receipt.json"))
-    ) == 48:
-        import transfer
-
-        result["transfer"] = transfer.verify()
-    else:
-        result["transfer"] = []
-    if strict and len(result["transfer"]) != 16:
-        raise ValueError("Post-freeze transfer incomplete")
-    return result
 
 
 def export_tables(folder, study):
     folder.mkdir(exist_ok=True, parents=True)
     write(folder / "summary.json", study, pretty=False)
-    for filename, rows in (
-        ("scenes", study["scenes"]),
-        ("matrix", study["primary"]),
-        ("extensions", study["extra"]),
-        ("pairwise", study["relations"]),
-        ("changes", study["forms"]),
-        ("ledger-controls", study["challenges"]),
-        ("micro", study["micro"]),
-        ("transfer", study["transfer"]),
-    ):
-        if rows:
-            csv_table(folder / (filename + ".csv"), rows)
+    csv_table(folder / "scenes.csv", study["scenes"])
+    csv_table(folder / "matrix.csv", study["primary"])
     write(folder / "e1-inventory.json", load(WORK / "inventory.json"))
-    csv_table(folder / "open-loop.csv", study["open_loop"])
-    csv_table(folder / "renames.csv", study["renames"])

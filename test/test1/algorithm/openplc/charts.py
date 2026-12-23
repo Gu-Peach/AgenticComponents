@@ -1,4 +1,4 @@
-"""Three publication figures. SVG text is editable. PDF embeds TrueType subsets."""
+"""Build vector illustrations for the OpenPLC evidence book under .work/."""
 from pathlib import Path
 import os,sys,csv,json,math,re,gzip,struct
 BASE=Path(__file__).resolve().parent
@@ -56,12 +56,11 @@ class Sheet:
             if width and bbox.width>width:
                 print('Width',stem,txt.get_text(),round(bbox.width,1),'>',width)
             if bbox.x0<0 or bbox.x1>self.w or bbox.y0<0 or bbox.y1>self.h:raise ValueError(txt.get_text())
-        for ext in ('svg','pdf'):
+        for ext in (('svg','pdf') if '--svg' in sys.argv else ('pdf',)):
             metadata={'Title':caption,'Creator':'Agentic Components / test1'}
             if ext=='pdf':metadata.update(CreationDate=None,ModDate=None)
             else:metadata.update(Date=None)
             self.fig.savefig(dest/(stem+'.'+ext),format=ext,metadata=metadata)
-        self.fig.savefig(W/(stem+'.png'),format='png',dpi=80)
         print(stem,self.w,self.h)
 
 def architecture(dest):
@@ -137,7 +136,7 @@ def architecture(dest):
     A(1485,657,1485,601,SOFT,False,1.7,linestyle='--')
     R(419,628,675,57,WHITE,zorder=4)
     L(758,655,'独立裁判读取原任务书与补充验收条件，直接核验两端的原始证据',22,INK,True)
-    s.save(dest,'fig2-23-architecture','工艺树双后端编译、闭环执行与独立验收')
+    s.save(dest,'architecture','工艺树双后端编译、闭环执行与独立验收')
 
 def read(folder):
     data={}
@@ -232,7 +231,7 @@ def timeline(folder,dest):
     L((start+edge)/2,705,'整单时间轴  /  逻辑 tick',18,SOFT)
     R(27,738,1565,51,'#F3F7FA',radius=7)
     L(810,763,'两图各取第 1 轮。上图放大首件卸料前的过程，下图显示整单。离线裁判依据物理交付与焊接回执核验每件工件。',19,INK)
-    s.save(dest,'fig2-24-weld-release','S08 漏焊时开启与关闭放行的双后端时间轴')
+    s.save(dest,'weld-release','S08 漏焊时开启与关闭放行的双后端时间轴')
 
 
 def gantt(folder,dest):
@@ -334,15 +333,14 @@ def gantt(folder,dest):
             s.line(xp-6,sy(peak),xp+6,sy(peak),c,1.9)
             s.dot(xp,sy(mean),5.1,c,c,.8)
         package=re.sub('-F[12]$','-O',k.replace('-off',''))
-        path=W/'packs'/package/'program.st'
-        if not path.exists():path=folder/'programs'/package/'program.st'
+        path=folder/'programs'/package/'program.st'
         code=path.read_text(encoding='utf-8')
         n=len(re.findall(r'^(?:PROGRAM|FUNCTION|FUNCTION_BLOCK)\s+',code,re.M))
         L(x,983,f'{len(code.splitlines())}/{n}',18,NAVY,True,mono=True)
     lost=sum(int(record['overruns']) for record in records)
     L(854,1082,f'主批次记录到 {lost} 个未调度周期。耗时统计仅含实际执行的扫描。D4 开、关复用同一程序，F1、F2 复用原任务程序。',18,SOFT)
-    s.save(dest,'fig2-25-sort-cost','双臂并行分拣、汇合发盘与 OpenPLC 扫描和通信开销')
+    s.save(dest,'sort-cost','双臂并行分拣、汇合发盘与 OpenPLC 扫描和通信开销')
 if __name__=='__main__':
     folder=W/'readout' if '--partial' in sys.argv else BASE.parents[1]/'results/openplc'
-    dest=W/'preview' if '--partial' in sys.argv else folder/'figures'
+    dest=W/'preview' if '--partial' in sys.argv else W/'book-figures'
     architecture(dest);timeline(folder,dest);gantt(folder,dest)

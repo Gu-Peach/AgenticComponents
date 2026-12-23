@@ -1,24 +1,25 @@
-# 工作台、对照控制器与消融
+# 工作台整单仿真、六方法比较与三项消融
 
-[阶段说明](../../README.md) · [配对输入](../../dataset/workbench/实验用例矩阵.json) · [实测结果](../../results/workbench/README.md) · [图 2-20 补充对照](extensions/README.md)
+[实验设置](../../README.md) · [配对输入](../../dataset/workbench/README.md) · [工作台结果](../../results/workbench/README.md) · [自动生成 ST 与 OpenPLC 执行](../openplc/复现.md)
 
-## 只读复算
+## 离线复核
 
-在仓库根目录执行。以下检查不需要 Node、框架安装或历史临时目录。
+在仓库根目录执行。需要 Python 3.10 或更高版本和项目现有的 18 个场景模型。下列命令只读已发布数据，不会启动仿真或安装依赖。
 
 ```powershell
 python -B -X utf8 test/test1/algorithm/workbench/audit_release.py
-python -B -X utf8 test/test1/algorithm/workbench/test_oracle.py -v
 python -B -X utf8 test/test1/algorithm/workbench/paper.py
 ```
 
-审计从 [evidence.zip](../../results/workbench/evidence.zip) 读取已封存记录。`paper.py` 另核对 18 个共享模型、输入文件与 60 个候选的改动，重算签名复用和负对照。`paper.py --export` 会重写五份汇总表。
+- [audit_release.py](audit_release.py) 核对文件清单和 ZIP 成员，校验三个批次的源码锁、1,288 条运行记录与 480 份去重轨迹。按独立任务书重新评分，逐场比较 M0 与 M 的原始回执。
+- [paper.py](paper.py) 核对表 2-10 的编译产物与 18 场原任务明细、配对输入差异和 456 个方法与输入组合，再从逐例判定重算表 2-12 和表 2-13。`--export` 只重写后两张表的 CSV。
+- [claims.py](claims.py) 从轨迹提取放行、交付和故障时刻，核验 S05、S08 删除加工后的物理结果。图 2-18 的时序可追溯到 [case-evidence.json](../../results/workbench/case-evidence.json)。
 
-## 新建实验工作目录
+## 重新运行仿真
 
-环境包括 Windows、Python 3.10、Node.js 22、项目的 `apps/node_modules`。原程序按 60 Hz 的固定步长驱动 Jolt。完整重跑还需 [依赖清单](../../dataset/workbench/dependencies.json) 中的 SMACH、py_trees、SkiROS2 与 Open-Industry。前两种外部控制器共用手写配方。SkiROS2 只加载离线核心。手写 ST 使用 Open-Industry 的软件解释器，默认寻找同级仓库，可用 `AC1_ST_HOME` 指定位置。
+在 Windows 上使用 Python 3.10 及以上版本、Node.js 22 和项目的 `apps/node_modules`。外部方法需要 [SMACH 与 py_trees](../../dataset/workbench/dependencies.json)。生成结果册需要 ReportLab 和微软雅黑字体。可将 `AC1_REPORT_PYTHON` 设为装有 ReportLab 的 Python 解释器路径。
 
-以下命令共享同一个新工作目录，使用同一 PowerShell 窗口。首次安装依赖需要网络。如果本地已有匹配的依赖，可在工作目录中放入已固定的 `deps` 和 `skiros`，再运行不带 `--install` 的 `dependencies.py`。
+从仓库根目录开始，在同一 PowerShell 窗口执行。首次安装需要网络。若已有匹配的本地依赖，可将 `deps` 放入新工作目录并去掉 `--install`。
 
 ```powershell
 Set-Location test/test1/algorithm/workbench
@@ -29,29 +30,17 @@ python -B -X utf8 freeze.py
 python -B -X utf8 candidates.py
 python -B -X utf8 baseline.py
 node build.mjs replay
-python -B -X utf8 micro.py
-python -B -X utf8 open_loop.py
-python -B -X utf8 test_oracle.py -v
-```
 
-## 五个批次
-
-```powershell
 $focus = @('S01','S03','S05','S06','S08','S14')
 $others = @('S02','S04','S07','S09','S10','S11','S12','S13','S15','S16','S17','S18')
-$groups = @('B1','B2','M0','M','M-A1','M-A2','M-A3','B1+','B2+')
-python -B -X utf8 run.py --batch confirmed --scenes $focus --methods $groups --workers 3
+$groups = @('B1','B2','B1+','B2+','M0','M','M-A1','M-A2','M-A3')
+$cases = @('O','V1','V2','V3','D1','D2','D3','D4','F1','F2')
+python -B -X utf8 run.py --batch confirmed --scenes $focus --methods $groups --cases $cases --workers 3
 python -B -X utf8 run.py --batch all18 --scenes $others --methods M0 --cases O --workers 3
 python -B -X utf8 run.py --batch completeM --scenes $others --methods M --cases O --workers 3
-python -B -X utf8 audit_challenges.py
-python -B -X utf8 transfer.py seal
-python -B -X utf8 transfer.py run --workers 3
-python -B -X utf8 transfer.py verify
-node extensions/build.mjs
-python -B -X utf8 extensions/run_extras.py --batch extra --workers 3
 python -B -X utf8 publish.py
 ```
 
-[发布脚本](publish.py) 默认写入 `AC1_WORK/published`，保留原始发布目录。生成图表需要 Matplotlib，制作 PDF 另用 ReportLab 和微软雅黑字体，可通过 `AC1_REPORT_PYTHON` 指定 PDF 解释器。重新运行使用当前工作台源码。原始批次程序代码的差异见归档中的 `snapshot/`、`harness/` 与各批次的摘要。
+[run.py](run.py) 默认只执行 O，六场配对须显式传入十个用例键。程序按 `SCOPE` 缩小三个消融的受测输入。[publish.py](publish.py) 将新结果写入 `AC1_WORK/published`。归档保留原批次使用的工作台快照差异与各自的控制器版本。新仿真使用当前工作台源码，批次变化需分别报告。
 
-整理后重新执行过 S08 的 O、D4 与五种方法的 10 份记录，均与归档一致。图 2-20 的 70 条运行或拒绝记录也已核对。新版采集器对其中 27 份记录增加了 `firstFault` 字段。SkiROS2 的 S03-F2 原档将第 817 步的取消记为最早事件，新诊断字段在第 2,617 步记录停稳观察超时，间隔 1,800 步。原始反馈、资源、物理结果及独立验收均不变。论文表格保留原始记录。
+可选回归测试包括 [手写验收单测](test_oracle.py)、[语义短例](micro.py)、[固定反馈测试](open_loop.py)和[验收反例生成器](audit_challenges.py)。除手写单测可单独运行外，其余使用上述工作目录中的源码或运行记录。它们不参与三批正式统计。

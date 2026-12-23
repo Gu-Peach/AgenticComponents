@@ -4,7 +4,7 @@
 
 | 研究点 | 当前进展 | 阅读入口 |
 | --- | --- | --- |
-| **一 · 异构设备建模与行为 DSL** | 论文第二章按 V1–V4 验证表达、确定性、约束和跨平台执行。18 场原任务、六场 60 个配对输入，以及 S01、S08 的 OpenPLC 双端验证均已封存。 | [阶段说明](test1/README.md) · [数据集](test1/dataset/README.md) · [算法](test1/algorithm/README.md) · [结果](test1/results/README.md) · [文献](test1/papers/README.md) |
+| **一 · 异构设备建模与行为 DSL** | 第二章从编译与整单执行、OpenPLC 跨平台验证、六种方法对比和三项消融评价工艺语言。18 场原任务、六场 60 个配对输入，以及 S01、S08 的 OpenPLC 双端验证均已封存。 | [阶段说明](test1/README.md) · [数据集](test1/dataset/README.md) · [算法](test1/algorithm/README.md) · [结果](test1/results/README.md) · [文献](test1/papers/README.md) |
 | **二 · 面向三维场景的工艺路径规划** | v10 的 18 份原始订单均通过工步核验。第二阶段 v3 有 17 场通过整单验证，S06 第四件升降受阻。 | [两阶段结果](test2/report/index.html) · [工艺落点](test2/algorithm/results/stage2-geometry-v3/figures/index.html) · [算法与复现](test2/README.md) |
 | **三 · Agent 生成工艺 DSL 与程序鲁棒性验证** | 18 个已有可行配置上，第二轮首稿交付从 19/54 提至 54/54，无模型对照 18/18。18 份原自然失败稿中 10 份局部修好，加入重排和大改后 18 份通过。第一轮 240 条跨工况记录保留。 | [实验总览](test3/README.md) · [第二轮交互结果](test3/results/2026-12-16/index.html) · [源码与复核](test3/algorithm/OPTIMIZATION.md) · [原始工况](test3/results/2026-12-15/index.html) |
 

@@ -1,16 +1,18 @@
 
 """Self-contained evidence navigator. No network, no app state and no writes from the browser."""
 from pathlib import Path
-import json,csv,re
+import json,csv
+from readout import result_rows
 BASE=Path(__file__).resolve().parent
 R=BASE.parents[1]/'results/openplc'
 def read(p):return json.loads((R/p).read_text('utf8'))
 def records(p):
     with (R/p).open(encoding='utf-8-sig') as f:return list(csv.DictReader(f))
 def summary():
-    out=dict(summary=read('summary.json'),cases=records('case-summary.csv'),packages={},profiles={},
-             timings=records('plc_runtime_metrics.csv'),pairs=records('pair_verdicts.csv'))
     mig=read('migration_manifest.json')
+    profiles=read('profiles.json')
+    out=dict(summary=read('summary.json'),cases=result_rows(profiles,mig['shared_frontend_rejections']),
+             packages={},profiles={},timings=records('plc_runtime_metrics.csv'))
     for k in mig['packages']:
         name=k['case_id'];folder=Path('programs')/name
         p=read(folder/'ports.json');m=read(folder/'node-map.json')
@@ -29,8 +31,7 @@ def summary():
         st=(R/folder/'program.st').read_text(encoding='utf8')
         out['packages'][name]=dict(tree=tree,st=st,gate=read(folder/'obligations.json'),pou=k['pou_count'],
              lines=k['lines'],roots=sum(k['roots'].values()),source=k['bundle'],image=k['linked_sha256'],
-             expanded=k['expanded_nodes'],origins={n['state']:n['source']for n in m['states']})
-    profiles=read('profiles.json')
+             expanded=k['expanded_nodes'])
     for name,cfg in profiles.items():
         rec=cfg['results'][0]
         out['profiles'][name]=dict(metrics={bk:[rec[bk][k]for k in ['out','required','submitted','release_checks','ticks','bad_units']]

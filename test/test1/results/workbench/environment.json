@@ -22,8 +22,6 @@
       "tag": "3.0.3",
       "commit": "f14c51a949519a6532125cc1fa5d026e07e210a0"
     },
-    "skiros": "c4438e71a25978b14c30191539e4de68943fe863",
-    "open_industry": "a882102c2b1e89ee04fb219b7dd0e1bddb3da632",
     "pip": [
       "py_trees==2.3.0",
       "pydot==3.0.4",
@@ -32,8 +30,7 @@
     ],
     "python_package_sources_sha256_lf": {
       "deps/python/py_trees": "1a457582cd88e1bbad2626cb3a78c3d0c265269722210d7c31f763c3c40776a2",
-      "deps/executive_smach/smach/smach": "0321dd57433bc2b28f694b77c2c33388cd043794dd8d1ef904d1ee54ae99f793",
-      "skiros": "14d04a040b1305a821b3d597c93287a179e5a9c79d18a5101b20ed017ad9fbae"
+      "deps/executive_smach/smach/smach": "0321dd57433bc2b28f694b77c2c33388cd043794dd8d1ef904d1ee54ae99f793"
     }
   },
   "step": "1/60",
@@ -227,75 +224,6 @@
       ]
     }
   },
-  "verification_examples": [
-    "test_angle_boundary",
-    "test_bad_timing",
-    "test_duplicate_operation",
-    "test_foreign_activation",
-    "test_legitimate_exemption",
-    "test_missing_operation",
-    "test_positive",
-    "test_renamed_steps",
-    "test_same_tick_frame_order",
-    "test_wrong_delivery",
-    "test_wrong_fixture",
-    "test_wrong_material",
-    "test_wrong_tool"
-  ],
-  "transfer_lock": {
-    "inputs": {
-      "S03": {
-        "quantity": 3,
-        "description": "三瓶交接，检查倒置和接方持件。"
-      },
-      "S05": {
-        "device": "MC1",
-        "cycle_time_s": 2.5,
-        "description": "加工周期 2.5 s，九件回原槽。"
-      },
-      "S06": {
-        "quantity": 2,
-        "description": "两件分别入第一格和第二格，全部入库后再出库。"
-      },
-      "S14": {
-        "device": "MC2",
-        "cycle_time_s": 24,
-        "description": "第二台车床改为 24 s，仍从 MC2 开始交替。"
-      }
-    },
-    "methods": [
-      "M",
-      "M0",
-      "B1",
-      "B2"
-    ],
-    "versions": {
-      "S03": {
-        "order": "7f74e59a873d76507b0b9951eacda2575aaf82dc6b63dfb645f9813c59ce1ec4",
-        "bundle": "2a46ca4c5b360f24f0533785fd7d48036ca401361b2572415e0ba2dd9f94d639",
-        "policy": "289ff4bb982e1946a889ab6bd08014036b3dd9b682df140d1fb71929831c2773"
-      },
-      "S05": {
-        "order": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674",
-        "bundle": "3a51d746da4aa9a1a3cc21b883e4a335666c37ce83e39cba0a191ee2c571d9f0",
-        "policy": "d14c5f0b1d10fbbe879d27715fbc3624320ec46ff46e77575198cd98e24ea8cc"
-      },
-      "S06": {
-        "order": "f7f30b30301992051fa8739d442d87469c73f7cd3477256c8db52ac490d82cc8",
-        "bundle": "7e71636bc4508777bc3c86178565f25a05a50c2d298dd320136a22ffbfca03be",
-        "policy": "d9f02f238b13a113297f4adb9298897fb9080b035d23bcd05a501e6b9559914b"
-      },
-      "S14": {
-        "order": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc",
-        "bundle": "52d417b92e8a01dd796e54fd66107d477f508fe82dd8d9d6ec2dac3d981a02fc",
-        "policy": "38331e2649772c1fa597857461141301fe6556a51c6649d7a18d94c54dc9810c"
-      }
-    },
-    "runner": "a1c76696ea8ff191dd01ca96dc923d89469583ef564b661fb586a20669ad88b7",
-    "actor": "ef2caea7ba83ef26e2312fcf1a1d949e4924f044163d2fd90d6e5bdce0469b41",
-    "controls": "25f53c5f979d3c276dbf50ac1b9dcd09666966f01023760eedcea443055fd1fc",
-    "test": "c7c4537a9823d806657a817eecbaed0af28297f09a7f5a66ce1ea8676eae0d76"
-  },
   "candidate_executions": 456,
   "expected_families": [
     "M0",
@@ -309,25 +237,22 @@
     "B2+"
   ],
   "main_design": [
-    "M0",
-    "M",
     "B1",
     "B2",
-    "M-A1",
-    "M-A2",
-    "M-A3"
+    "B1+",
+    "B2+",
+    "M0",
+    "M"
   ],
   "archive": {
     "attempts_by_batch": {
       "confirmed": 1216,
       "all18": 36,
-      "completeM": 36,
-      "extra": 70,
-      "transfer": 48
+      "completeM": 36
     },
-    "unique_gzip": 522,
-    "files": 1406,
-    "archive_sha256": "02f3a01fc75fdcafef6d961d259d8f2d8cbda91da1d8d37587745528f8e95358"
+    "unique_gzip": 480,
+    "files": 1288,
+    "archive_sha256": "c9b382cd0c6de588acbf0db5f3f0e96842e63096f9eb8cb5e37b142f7fdb7ede"
   },
   "compiler_status": {
     "none": 219,
@@ -395,5 +320,6 @@
     "weighting": "Paired per case, equal weight per scene. Repetitions only test repeatability. Unsupported and untriggered outcomes remain in the ledger."
   },
   "source_archive_sha256": "82891a2efa28d090ffcb42d315590c4da47d8747dc8673f456925b07e69c31ed",
-  "scope": "§2.3.1–2.3.4, §2.3.5 V4a"
+  "scope": "§2.3.1, §2.3.2, §2.3.4, §2.3.5",
+  "previous_archive_sha256": "02f3a01fc75fdcafef6d961d259d8f2d8cbda91da1d8d37587745528f8e95358"
 }

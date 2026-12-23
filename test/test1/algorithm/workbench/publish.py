@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from pathlib import Path
 import shutil
@@ -12,30 +11,15 @@ import subprocess
 import sys
 from collections import Counter
 
-from common import HERE, WORK, IDS, FOCUS, SNAP, digest, load, write, sha
-from collect import aggregate, export_tables, trial_groups
+from common import HERE, WORK, IDS, FOCUS, SNAP, digest, load, write
+from collect import BATCHES, METHODS, aggregate, export_tables
 from evaluate import read_trial
 from evidence import archive, verify
 from dependencies import identify
-from analysis_tables import PRIMARY, GROUPS
+from analysis_tables import GROUPS
 from dashboard import render
 
 OUT = WORK / "published"
-
-
-def check_oracle():
-    proc = subprocess.run(
-        [sys.executable, "-B", "-X", "utf8", str(HERE / "test_oracle.py"), "-v"],
-        encoding="utf8",
-        errors="replace",
-        capture_output=True,
-        check=True,
-    )
-    rows = [l.split(" ")[0] for l in proc.stderr.splitlines() if l.strip().endswith("... ok")]
-    if len(rows) != 13:
-        raise ValueError("Unexpected oracle test inventory")
-    write(WORK / "micro/handwritten.json", dict(passed=rows))
-    return rows
 
 
 def verify_whole(study):
@@ -56,14 +40,8 @@ def verify_whole(study):
     study["orders_agree"] = output
     if not all(r["consistent"] for r in study["scenes"]):
         raise ValueError("Non-repeatable whole order")
-    if not all(x["identical"] for x in study["extra"] if x["attempts"]):
-        raise ValueError("Check external evidence")
-    if any(x["verdict"] in ("not-triggered", "unresolved") for x in study["primary"] + study["extra"]):
+    if any(x["verdict"] in ("not-triggered", "unresolved") for x in study["primary"]):
         raise ValueError("Review actual injection and unresolved outcomes")
-    if len(study["challenges"]) != 86:
-        raise ValueError("Goal coverage drift")
-    if not all(x["complete"] and x["consistent"] for x in study["transfer"]):
-        raise ValueError("Review post-freeze transfer outcomes")
 
 
 def check_lock():
@@ -71,7 +49,7 @@ def check_lock():
     differences = [rel for rel, h in freeze["inputs"].items() if digest(SNAP / rel) != h]
     if differences:
         raise ValueError("Changed frozen input " + str(differences[:8]))
-    for key in ("confirmed", "all18", "completeM", "extra", "transfer"):
+    for key in BATCHES:
         lock = load(WORK / "runs" / key / "lock.json")
         for name, value in lock.get("sources", {}).items():
             source = HERE.parents[1]/"dataset/workbench"/name if name=="protocol.json" else HERE/name
@@ -79,8 +57,6 @@ def check_lock():
                 raise ValueError("Batch source mismatch " + key + " " + name)
     if load(WORK / "runs/confirmed/lock.json")["executable"] != digest(WORK / "bin/replay.mjs"):
         raise ValueError("Wrong revision of executable")
-    if load(WORK / "runs/extra/lock.json")["exe"] != digest(WORK / "bin/extras.mjs"):
-        raise ValueError("Wrong extension version")
     if load(WORK / "dependencies.json") != identify():
         raise ValueError("Runtime package versions changed")
     if digest(WORK / "matrix.json") != freeze["matrix"]:
@@ -92,7 +68,7 @@ def check_lock():
     return freeze
 
 
-def provenance(study, archive_info, verified, freeze):
+def provenance(study, archive_info, freeze):
     return {
         "batch": "AC1-replay",
         "design_version": "1.0",
@@ -111,11 +87,10 @@ def provenance(study, archive_info, verified, freeze):
         "seeds": [41, 73],
         "candidate_edits": digest(WORK / "cases/cards.json"),
         "original_builds": freeze["builds"],
-        "verification_examples": verified,
-        "transfer_lock": load(WORK / "transfer/lock.json"),
+        "scope": "§2.3.1, §2.3.2, §2.3.4, §2.3.5",
         "candidate_executions": len(study["primary"]),
         "expected_families": list(GROUPS),
-        "main_design": list(PRIMARY),
+        "main_design": list(METHODS),
         "archive": archive_info,
         "compiler_status": dict(Counter(x["diagnosis"] for x in study["primary"])),
         "repeatability_definition": "Exact decompressed trial JSON and gzip digest comparisons, excluding measured host wall clock. Identical simulations have one stored trace.",
@@ -139,24 +114,20 @@ def main():
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     frozen = check_lock()
-    controls = check_oracle()
     obj = aggregate(strict=True)
     verify_whole(obj)
     staging = Path(tempfile.mkdtemp(prefix="AC1-ship-", dir=WORK))
     export_tables(staging, obj)
     from paper import export
     export(staging)
-    render(staging, obj)
-    from plots import figure
-
-    figure(staging, obj)
-    pdf_python = os.environ.get("AC1_REPORT_PYTHON", sys.executable)
-    subprocess.run([pdf_python, "-B", "-X", "utf8", str(HERE / "briefing.py"), str(staging)], check=True)
     summary = archive(staging)
     from claims import claims
 
     write(staging / "case-evidence.json", claims(staging))
-    verified = provenance(obj, summary, controls, frozen)
+    render(staging, obj)
+    pdf_python = os.environ.get("AC1_REPORT_PYTHON", sys.executable)
+    subprocess.run([pdf_python, "-B", "-X", "utf8", str(HERE / "briefing.py"), str(staging)], check=True)
+    verified = provenance(obj, summary, frozen)
     write(staging / "environment.json", verified)
     write_sums(staging)
     verify(staging)

@@ -101,17 +101,15 @@ const main = $("main"),
   detail = $("detail"),
   drawer = $("drawer");
 const sections = {
-  overview: "结果概览",
-  orders: "18 场原任务",
-  matrix: "60 例矩阵",
-  diagnosis: "发现与预防",
-  cost: "变更与复用",
-  supplement: "补充对照",
-  audit: "复核证据",
+  overview: "实验设置",
+  orders: "编译与整单仿真",
+  diagnosis: "六方法比较",
+  ablations: "三项消融",
+  matrix: "逐例查询",
 };
-const cache = new Map(
-  D.primary.map((x) => [x.scene + "-" + x.case + "-" + x.method, x]),
-);
+const primary = Object.values(D.evidence).map((e) => e.summary)
+  .filter((r) => r.batch === "confirmed");
+const cache = new Map(primary.map((r) => [r.scene + "-" + r.case + "-" + r.method, r]));
 const find = (s, c, m) => cache.get(s + "-" + c + "-" + m);
 const label = (m) => D.methods[m] || m;
 const ratio = (n, d) => (d ? String(n) + " / " + String(d) : "—");
@@ -162,15 +160,38 @@ const dl = (pairs) =>
   "</dl>";
 const note = (v) => '<p class="note">' + v + "</p>";
 const count = (rows, key) => rows.filter((x) => x[key]).length;
-const original = (m) => D.scenes.filter((x) => x.method === m);
-const summary = (m) => D.totals[m] || {};
+const original = (m) => D.orders.filter((x) => x.method === m);
 const mainOrder = ["S01", "S03", "S05", "S06", "S08", "S14"];
-const parameters = { q: "", family: "", scene: "", extra: true };
+const parameters = { q: "", family: "", scene: "", ablated: true };
 function overview() {
-  const o = original("M0"),
-    m = summary("M"),
-    ori = summary("M0");
-  const bad = ["M0", "M", "B1", "B1+", "B2", "B2+", "M-A3"]
+  const orders = original("M");
+  const inv = D.inventory;
+  return grid([
+    card("代码编译通过率", D.compiled + " <small>/ 18 场</small>", "两个种子的编译结果与发布包一致"),
+    card("任务完成率", count(orders, "complete") + " <small>/ 18 场</small>", "S06 第四件带载受阻，订单未完成"),
+    card("配对输入", Object.keys(D.design).length + " <small>个</small>", "六个场景各有十个输入"),
+    card("方法与输入组合", fmt(primary.length), "六方法 360 组，三项消融 96 组"),
+  ]) +
+    box("2.3.1　实验场景与实验设置",
+      "<p>18 个场景各自绑定设备契约、参考工艺与独立任务书。按任务书核对实际交付、加工回执和停止状态，按 1/60 秒固定步长推进物理世界。</p>" +
+      note("这些工艺共有 " + inv.calls + " 个静态调用点，使用 " + inv.typed +
+        " 个设备行为声明，涉及 " + inv.signatures + " 种调用签名，其中 " + inv.reused + " 种跨场景复用。") +
+      table(["配对场景", "原任务", "核验要求", "原任务回执"], mainOrder.map((s) =>
+        tr([s, names[s], '<div class="wraptext">' + text(D.goals[s]) + '</div>', cell(find(s,"O","M"))]))) +
+      note("每场含原任务 O、三项合法变更 Δ1 至 Δ3、四个程序缺陷 D1 至 D4、两个运行故障 F1 和 F2。归档键 V1、V2、V3 对应 Δ1、Δ2、Δ3。") +
+      hint("76 组在静态检查时被拒绝，2 组在运行准备时被拒绝。其余 378 组进入仿真，三次回放结果逐组一致。每组只计一次。")) +
+    box("对照方法与复核入口",
+      "<p>B1 使用 SMACH 状态机，B2 使用 py_trees 行为树。B1+ 和 B2+ 分别手写了同等要求的放行检查。M0 为原工作台，M 加强请求身份核对与跨工步放行检查。</p>" +
+      '<div class="tabletools"><button data-page="orders">查看 18 场原任务</button><a class="link" href="../openplc/index.html">2.3.3　自动生成 ST 与 OpenPLC 双端验证 ↗</a><button data-page="matrix">查询配对记录</button></div>' +
+      note("记录路径与摘要见每个用例的复核入口。按批次、用例、方法和轮次查找运行索引，可核对原始 gzip 回执。") +
+      '<div class="tabletools">' +
+      [["scenes.csv", "逐场明细"], ["matrix.csv", "配对矩阵"], ["runs.csv", "运行索引"],
+       ["evidence.zip", "原始证据"], ["checksums.sha256", "校验值"]]
+       .map(([file, name]) => '<a class="link" href="' + file + '">' + name + '</a>').join("") + "</div>");
+}
+
+function diagnoses() {
+  const bad = D.findings.map((r) => r.method)
     .map((method) => {
       const x = find("S05", "D4", method),
         y = find("S08", "D4", method);
@@ -194,31 +215,14 @@ function overview() {
     '<li><div class="num">' + fmt(value) + "</div><div>" + desc + "</div></li>";
   const before = find("S08", "D4", "M0"),
     after = find("S08", "D4", "M");
-  const summaryCards = grid([
-    card(
-      "原订单完整交付",
-      count(o, "complete") + " <small>/ 18 场</small>",
-      "另有 S06 在第四件受控停止",
-    ),
-    card(
-      "三轮轨迹一致",
-      count(o, "consistent") + " <small>/ 18 场</small>",
-      "原任务在独立物理世界重放",
-    ),
-    card(
-      "跨场复用签名",
-      D.inventory.reused + " <small>/ " + D.inventory.signatures + "</small>",
-      "至少出现在两个场景",
-    ),
-    card(
-      "漏加工件出线",
-      ori.bad_units +
-        ' <small>→</small> <span class="em">' +
-        m.bad_units +
-        "</span> <small>件</small>",
-      "M0 与 M 的缺陷输入比较",
-    ),
-  ]);
+  const comparison = box(
+    "2.3.4　六种方法的缺陷检出与错误交付",
+    note("表 2-12　每种方法均运行 60 个输入。24 个合法输入中，22 个完成交付，S06 原任务及其改名版本均按预期停止。") +
+    table(["方法", "直接检出的缺陷", "直接检出率", "错交件数"], D.findings.map((r) =>
+      tr([r.method, ratio(r.direct, r.defects), r.direct_percent + "%",
+          r.incorrect ? pill(r.incorrect + " 件", "fail") : pill("0 件")]))) +
+    note("静态检查、运行准备或放行检查明确指出缺陷时，计为直接检出。等待或终验超时不计入。") +
+    '<a href="defect-detection.csv">下载表 2-12 数据 ↗</a>');
   const chart = box(
     "漏加工件实际出线数",
     note(
@@ -227,7 +231,7 @@ function overview() {
       '<div class="key"><span><i></i>S05 单盘机加工</span><span><i style="background:#e0a049"></i>S08 分度焊接</span></div>' +
       bad +
       hint(
-        "M、B1+、B2+ 都能在放行前检查加工凭证。M−A3 保留局部检查和终验，移除了这项跨工步约束。",
+        "M、B1+、B2+ 都在放行前核对加工凭证。三种方法均拦住了 S05 的 9 件毛坯与 S08 的 4 件未焊工件。",
       ),
   );
   const timeline = box(
@@ -240,10 +244,10 @@ function overview() {
       ) +
       event(
         before?.first_bad,
-        '<b class="bad">M0 已错误交付首件</b><br><span class="muted">首件已到目标，实际焊接数为 0。</span>',
+        '<b class="bad">M0 错交首件</b><br><span class="muted">首件已到目标，实际焊接数为 0。</span>',
       ) +
       event(
-        before?.ticks,
+        before?.first_tick,
         '<b>M0 终验超时</b><br><span class="muted">4 件已经到达终点，4 件均无加工证据。</span>',
       ) +
       "</ol>" +
@@ -254,42 +258,31 @@ function overview() {
       "</div>" +
       note(
         "M0 从首件错误交付到终验失败相隔 " +
-          fmt((before?.ticks ?? 0) - (before?.first_bad ?? 0)) +
+          fmt((before?.first_tick ?? 0) - (before?.first_bad ?? 0)) +
           " tick。",
       ),
   );
   return (
-    summaryCards +
-    '<div class="twocol">' +
-    chart +
-    timeline +
-    "</div>" +
-    box(
-      "实验回答了什么",
-      "<p><b>M0</b> 为原工作台，<b>M</b> 加入请求身份复核与跨工步放行检查。<b>B1</b> 使用 SMACH 状态机，<b>B2</b> 使用 py_trees 行为树，加号表示增加等强手写放行检查。</p><p>相同输入能否重放、任务是否完成、能否及时阻止违规是三个独立问题。原任务可重复，仍可能在删除工序后稳定地产生错误交付。</p>" +
-        note(
-          "先冻结场景、标定和订单，再以只读物理账本验收。增强状态机和增强行为树给出了等强的手写检查。六个父场景的 60 个输入存在相关性，不能按独立样本推断总体优势。",
-        ) +
-        '<div class="tabletools"><button data-page="matrix">打开逐例矩阵 →</button><button data-page="diagnosis">核对消融证据 →</button></div>',
-    )
+    comparison +
+    '<div class="twocol">' + chart + timeline + "</div>" +
+    box("从原始回执复核放行时刻",
+      note("S05 按整盘出线记录交付时刻，S08 逐件记录卸料和交付。表中按工件数统计错交。") +
+      table(["输入", "M0 原始回执", "M 放行判定"], ["S05","S08"].map((s) =>
+        tr([s + "-D4", cell(find(s, "D4", "M0")), cell(find(s, "D4", "M"))]))) +
+      '<a href="case-evidence.json">查看图 2-18 的交付时序 ↗</a>')
   );
 }
 function orders() {
+  const result = D.orderTable;
   const rows = original("M0");
-  const largest = Math.max(...rows.map((s) => s.ticks));
   const pairs = rows.map((x) => {
     const y = original("M").find((j) => j.scene === x.scene);
     const open = (row) => (row ? cell(D.evidence[row.trace_id].summary) : "—");
     return tr([
       x.scene,
-      names[x.scene],
       x.calls,
       x.requests,
       fmt(x.ticks),
-      '<div class="track compact"><i style="width:' +
-        (100 * x.ticks) / largest +
-        '%"></i></div>',
-      x.delivered + " / " + x.required + " " + x.unit,
       open(x),
       open(y),
       y?.guard_calls ?? "—",
@@ -297,49 +290,19 @@ function orders() {
     ]);
   });
   return (
-    grid([
-      card("独立构建一致", D.compiled + " / 18", "两轮产物与发布包逐字节核对"),
-      card("静态调用点", fmt(D.inventory.calls), "按源码中的 invoke 计数"),
-      card(
-        "每轮设备请求",
-        fmt(rows.reduce((a, x) => a + x.requests, 0)),
-        "M0 在 18 个订单中的实际下发",
-      ),
-      card(
-        "预期停止",
-        count(rows, "stop") + " <small>场</small>",
-        "按支承与存料状态独立验收",
-      ),
-    ]) +
-    box(
-      "逐场回放结果",
-      note(
-        "M0 为工作台原程序，M 为增强方法。点击判定查看证据。检查次数只统计逐件放行规则的实际求值。",
-      ) +
-        table(
-          [
-            "场景",
-            "工艺",
-            "调用点",
-            "请求",
-            "M0 tick",
-            "相对时长",
-            "交付量",
-            "M0",
-            "M",
-            "M 放行检查",
-            "三轮",
-          ],
-          pairs,
-        ) +
-        hint(
-          "S06 前三件已入库，第四件带载净空不足。四件都没有出库。停止处置符合预期，订单交付仍为 0/4。",
-          true,
-        ) +
-        note(
-          "仿真时长与软件运行耗时分开。未命中跨步放行规则的场景，只能支持当前任务的兼容性结论。",
-        ),
-    )
+    '<section class="orders"><h2>2.3.2　工艺领域语言的编译与仿真执行验证</h2>' +
+    "<p>" + text(result.summary) + "</p>" +
+    "<p>" + text(result.method) + "</p>" +
+    '<div class="order-table"><table><caption>' + text(result.caption) + "</caption><thead><tr>" +
+    result.columns.map((title) => '<th scope="col">' + text(title) + "</th>").join("") +
+    "</tr></thead><tbody>" + result.rows.map((row) => tr(row.map(text))).join("") +
+    '</tbody></table></div><p class="order-note">' + text(result.note) + "</p>" +
+    '<details><summary>逐场回放记录与物理回执</summary>' +
+    note("原工作台 M0 与完整方法 M 在同一场景的请求数、仿真步数和物理结果一致。每种方法每轮共提交 " +
+      fmt(rows.reduce((a, x) => a + x.requests, 0)) + " 个设备请求。点击判定查看原始证据。") +
+    table(["场景", "调用点", "请求", "M0 仿真步数", "M0", "M", "M 放行检查", "三轮"], pairs) +
+    note("检查次数只统计逐件放行规则的实际求值。未命中跨步放行规则的场景，只能支持当前任务的兼容性结论。") +
+    "</details></section>"
   );
 }
 function matrix() {
@@ -357,7 +320,7 @@ function matrix() {
         .join("") +
       "</select>" +
       '<select id="kindFilter" aria-label="筛选类型"><option value="">全部类型</option><option value="O">原任务</option><option value="V">合法变更</option><option value="D">程序缺陷</option><option value="F">运行注入</option></select>' +
-      '<input id="caseText" type="search" placeholder="搜索编号、工步、物料…" aria-label="搜索用例"><label><input type="checkbox" id="plus" checked>等强手写检查</label><button id="reset">重置</button><b id="rowNum"></b></div>' +
+      '<input id="caseText" type="search" placeholder="搜索编号、工步、物料…" aria-label="搜索用例"><label><input type="checkbox" id="ablate" checked>显示三项消融</label><button id="reset">重置</button><b id="rowNum"></b></div>' +
       '<div class="key">' +
       pill("交付或符合") +
       pill("阻止或预期停止", "block") +
@@ -370,7 +333,7 @@ function matrix() {
   );
 }
 function populate() {
-  const methods = D.groups.filter((m) => parameters.extra || !m.endsWith("+"));
+  const methods = D.groups.filter((m) => parameters.ablated || !m.startsWith("M-A"));
   const rows = [];
   for (const s of mainOrder) {
     let first = true;
@@ -383,7 +346,7 @@ function populate() {
       )
         continue;
       if (
-        !(id + " " + names[s] + " " + name + " " + rule.change)
+        !(id + " " + names[s] + " " + name + " " + rule)
           .toLowerCase()
           .includes(parameters.q.toLowerCase().trim())
       )
@@ -411,10 +374,10 @@ function initMatrix() {
     ["caseText", "q"],
     ["sceneFilter", "scene"],
     ["kindFilter", "family"],
-    ["plus", "extra"],
+    ["ablate", "ablated"],
   ]) {
     const el = $(name),
-      field = name === "plus" ? "checked" : "value";
+      field = name === "ablate" ? "checked" : "value";
     el[field] = parameters[key];
     el.addEventListener("input", () => {
       parameters[key] = el[field];
@@ -422,307 +385,40 @@ function initMatrix() {
     });
   }
   $("reset").onclick = () => {
-    Object.assign(parameters, { q: "", family: "", scene: "", extra: true });
+    Object.assign(parameters, { q: "", family: "", scene: "", ablated: true });
     render("matrix");
   };
   populate();
 }
-function diagnoses() {
-  const stats = D.groups.map((m) => {
-    const x = summary(m);
-    return tr([
-      label(m),
-      x.cases,
-      ratio(x.delivered, x.positive),
-      ratio(x.static, x.input_errors),
-      ratio(x.early, x.input_errors),
-      ratio(x.direct, x.input_errors),
-      x.guarded,
-      x.bad_units
-        ? pill(x.bad_units + " 件", "fail")
-        : x.input_errors
-          ? "0"
-          : "—",
-      ratio(x.repeatable, x.triples),
-    ]);
+function ablations() {
+  const info = {
+    "M-A1": ["A1　领域绑定", "D1 与 D2", "直接检出"],
+    "M-A2": ["A2　请求身份核对", "F1", "错误关联"],
+    "M-A3": ["A3　跨工步放行", "D4", "错交件数"],
+  };
+  const rows = D.ablations.map((r) => {
+    const value = (n) => r.metric === "bad_units" ? n + " 件" : ratio(n, r.cases);
+    return tr([...info[r.method], value(r.M), value(r.ablated)]);
   });
-  const f = D.groups
-    .filter((m) => summary(m).f1 || summary(m).f2)
-    .map((m) => {
-      const x = summary(m);
-      return tr([
-        label(m),
-        ratio(x.f1Triggered, x.f1),
-        ratio(x.f1Good, x.f1Triggered),
-        x.false_match ? pill(x.false_match, "fail") : 0,
-        x.early_advance,
-        ratio(x.f2Triggered, x.f2),
-        x.f2 ? x.stopped : "—",
-        x.f2 ? x.supervised : "—",
-      ]);
-    });
-  const e = D.groups
-    .filter((m) => m !== "M")
-    .map((m) => {
-      const paired = D.relations.filter(
-        (r) => r.reference === m && r.variant.startsWith("D"),
-      );
-      if (!paired.length) return "";
-      const tally = (k) => paired.filter((r) => r.comparison === k).length;
-      return tr([
-        label(m),
-        paired.length,
-        ...["均符合", "仅 M 符合", "仅对照符合", "均未符合", "不可比"].map(
-          tally,
-        ),
-      ]);
-    });
-  return (
-    box(
-      "程序错误与诊断层次",
-      note(
-        "合法交付分母仅包括应完成的原任务及变更。静态包括字段和领域绑定；执行前另含运行准备。直接识别再加上明确拒绝放行的规则。",
-      ) +
-        table(
-          [
-            "方法",
-            "组合",
-            "合法交付",
-            "静态拒绝",
-            "执行前拒绝",
-            "直接识别",
-            "主动拦截",
-            "错交件数",
-            "三轮一致",
-          ],
-          stats,
-        ) +
-        hint(
-          "超时只能说明流程没有按期完成。没有具体缺陷证据的等待超时、支承异常和终验超时均不计作直接识别。M−A1 的 S01-D2 即使交付成功，仍有实例签名错误。",
-        ),
-    ) +
-    box(
-      "运行反馈与处置",
-      table(
-        [
-          "方法",
-          "F1 触发",
-          "身份处置符合",
-          "错误关联",
-          "提前下发",
-          "F2 触发",
-          "确认停止",
-          "保留待处置",
-        ],
-        f,
-      ) +
-        note(
-          "错误关联与物理上提前执行分开计数。S03、S05、S06 的取消试验要求保留持件或交接状态，并在缺少完整停止确认时转交人工。",
-        ),
-    ) +
-    box(
-      "M 与对照的逐对结果",
-      table(
-        [
-          "对照",
-          "缺陷配对",
-          "双方直接识别",
-          "仅 M",
-          "仅对照",
-          "双方未直接识别",
-          "未决",
-        ],
-        e,
-      ) + note("只在同一父场景、同一输入上配对。分母不同的消融不跨列排名。"),
-    )
-  );
+  const paired = (m, variants) => table(["共同输入", "M", label(m)],
+    mainOrder.flatMap((s) => variants.map((v) =>
+      tr([s + "-" + v, cell(find(s, v, "M")), cell(find(s, v, m))]))));
+  return box("2.3.5　三项机制消融",
+      note("表 2-13　每次只改动一项机制。各消融都保留 24 个合法输入，表内只对相同场景、相同缺陷或故障做比较。") +
+      table(["机制", "受测输入", "判据", "M", "移除机制后"], rows) +
+      '<a href="ablations.csv">下载表 2-13 数据 ↗</a>') +
+    box("A1　参数或接口错配",
+      note("弱化领域绑定后，基础字段检查仍拒绝了 4 个输入。S01-D2 虽然完成交付，实际载荷引用了错误的实例签名。") +
+      paired("M-A1", ["D1","D2"])) +
+    '<div class="twocol">' +
+    box("A2　反馈身份不符",
+      note("仅按活动设备匹配时，有 5 个输入发生错误关联。没有观察到后继动作提前提交。") +
+      paired("M-A2", ["F1"])) +
+    box("A3　漏加工与错库位",
+      note("提交前拦截由 3/6 降为 0/6。S05 和 S08 出现错交，S06 的错库位仍被设备交接层阻止。") +
+      paired("M-A3", ["D4"])) + "</div>";
 }
-function costs() {
-  const a = D.inventory;
-  const items = D.forms.map((x) =>
-    tr([
-      x.id,
-      x.kind,
-      '<div class="wraptext">' + text(x.description) + "</div>",
-      x.control,
-      x.parameters,
-      x.configuration,
-      x.order_rows,
-      x.removed_goal_items,
-      x.static_before + " → " + x.static_after,
-      x.baseline_before + " → " + x.baseline_after,
-      ratio(x.ok, x.checked),
-    ]),
-  );
-  return (
-    grid([
-      card(
-        "跨场复用",
-        a.reused + " / " + a.signatures,
-        "相同类型、动作和调用签名",
-      ),
-      card(
-        "主动设备",
-        a.active.length + " <small>类</small>",
-        "不含仅提供物料、支承和库存的设备",
-      ),
-      card(
-        "结构化条件",
-        a.conditions.structured + " <small>/ " + a.units + "</small>",
-        "按场景、实例和行为去重",
-      ),
-      card(
-        "原生提供者",
-        a.conditions.opaque + " <small>组</small>",
-        "需单独审计实际实现",
-      ),
-    ]) +
-    box(
-      "18 项变更的维护范围",
-      note(
-        "静态控制声明和手写对照展开后的动作数各按自己的单位展示。一次字段变化按一项计，生成的重复节点不计为人工修改。",
-      ) +
-        table(
-          [
-            "用例",
-            "类别",
-            "需求",
-            "控制项",
-            "动作参数",
-            "配置项",
-            "订单行",
-            "减少物料",
-            "DSL 调用点",
-            "对照展开动作",
-            "四组通过",
-          ],
-          items,
-        ) +
-        hint(
-          "没有参与者计时，也没有做跨型号的实机换型。数据可以说明现有库能否复用，不能换算为节省的编程人时。",
-        ),
-    ) +
-    ((D.transfer || []).length
-      ? box(
-          "控制器冻结后的补充输入",
-          note(
-            "每项为一份额外订单或周期设置。单列这四个输入，避免与预先公开的 60 例重复计数。",
-          ) +
-            table(
-              ["场景", "变更", "方法", "交付", "tick", "三轮"],
-              D.transfer.map((x) =>
-                tr([
-                  x.scene,
-                  text(x.edit),
-                  label(x.method),
-                  pill(
-                    x.observed + " / " + x.required,
-                    x.complete ? "pass" : "fail",
-                  ),
-                  fmt(x.ticks),
-                  x.consistent ? "一致" : "复核",
-                ]),
-              ),
-            ),
-        )
-      : "")
-  );
-}
-function extras() {
-  const groups = D.extra.map((x) =>
-    tr([
-      x.label === "single" ? "S08 单件" : x.scene,
-      label(x.method),
-      x.case,
-      cell(x),
-      fmt(x.ticks),
-      x.stage === "finished" ? x.out + " / " + x.required : "—",
-      text(D.stages[x.diagnosis]),
-      x.identical ? "3/3" : x.attempts ? "复核" : "静态",
-    ]),
-  );
-  return box(
-    "限定范围的外部对照",
-    note(
-      "SkiROS2 使用原始技能核心、属性条件和顺序处理器，通过离线适配层连接工作台。ST 使用 Open-Industry 软件解释器与独立手写功能块。",
-    ) +
-      table(
-        [
-          "任务",
-          "方法",
-          "输入",
-          "判定",
-          "仿真 tick",
-          "交付",
-          "首次诊断",
-          "重复",
-        ],
-        groups,
-      ) +
-      hint(
-        "S01 的 ST 用例只使用一盘。S08 单件与原四件分组。没有启动 ROS 的远端世界模型、规划服务或硬件 PLC，不能据此评价这些系统的整个平台。",
-        true,
-      ),
-  );
-}
-function audits() {
-  return (
-    grid([
-      card(
-        "微型语义例",
-        count(D.micro, "pass") + " / " + D.micro.length,
-        "源编译和调度边界",
-      ),
-      card(
-        "验收负对照",
-        count(D.challenges, "passed") + " / " + D.challenges.length,
-        "只改物理账本副本",
-      ),
-      card(
-        "两框架开环",
-        count(D.open_loop, "ok") + " / " + D.open_loop.length,
-        "确定性反馈序列",
-      ),
-      card(
-        "工步改名",
-        count(D.renames, "identical") + " / " + D.renames.length,
-        "核对时序、资源和工件状态",
-      ),
-    ]) +
-    box(
-      "追踪到原始记录",
-      "<p>在用例抽屉中查找对应记录的 SHA-256，再按 runs.csv 的 path 字段打开压缩包里的原始 JSON。相同内容只存一份，重复运行的登记逐次保留。</p>" +
-        '<div class="tabletools">' +
-        [
-          ["diagnostics.svg", "诊断对比图"],
-          ["runs.csv", "运行索引"],
-          ["matrix.csv", "逐例数据"],
-          ["pairwise.csv", "配对结果"],
-          ["e1-inventory.json", "签名清单"],
-          ["evidence.zip", "原始证据包"],
-          ["checksums.sha256", "校验值"],
-        ]
-          .map(([f, n]) => '<a class="link" href="' + f + '">' + n + "</a>")
-          .join("") +
-        "</div>",
-    ) +
-    box(
-      "语义小例",
-      table(
-        ["编号", "范围", "判据", "观测", "结果"],
-        D.micro.map((x) =>
-          tr([
-            x.id,
-            x.group,
-            text(JSON.stringify(x.expected)),
-            text(JSON.stringify(x.observed)),
-            pill(x.pass ? "符合" : "差异", x.pass ? "pass" : "fail"),
-          ]),
-        ),
-      ),
-    )
-  );
-}
+
 function show(id) {
   const ev = D.evidence[id];
   if (!ev) return;
@@ -730,7 +426,7 @@ function show(id) {
     a = ev.assessment,
     rule = D.design[x.scene + "-" + x.case];
   $("caseName").textContent =
-    (x.label === "single" ? "S08 单件" : x.scene) +
+    x.scene +
     " · " +
     x.case +
     " · " +
@@ -738,13 +434,7 @@ function show(id) {
   const report = (raw) =>
     "<pre>" + text(JSON.stringify(raw, null, 2)) + "</pre>";
   const details = Object.entries(a.units || {});
-  let description = rule?.change;
-  if (x.scope === "single")
-    description =
-      "仅用一件物料。" + (x.case === "O" ? "正常顺序加工。" : description);
-  if (x.scope === "st-sort")
-    description =
-      "仅用第一盘 12 件物料。" + (x.case === "V2" ? "正常分拣。" : description);
+  const description = rule || "按原始任务书核对整单执行结果。";
   detail.innerHTML =
     box(
       names[x.scene],
@@ -753,11 +443,7 @@ function show(id) {
         "</p><p>" +
         text(description) +
         "</p>" +
-        note(
-          x.label === "single"
-            ? "对应独立单件任务书。"
-            : text(rule?.obligation || D.goals[x.scene]),
-        ),
+        D.goals[x.scene] ? note("原任务要求　" + text(D.goals[x.scene])) : "",
     ) +
     box(
       "关键记录",
@@ -824,11 +510,6 @@ function show(id) {
           ? "<details open><summary>处置证据</summary>" +
             report(ev.stop || ev.correlation) +
             "</details>"
-          : "") +
-        (ev.extension
-          ? "<details><summary>外部框架记录</summary>" +
-            report(ev.extension) +
-            "</details>"
           : ""),
     ) +
     (details.length
@@ -869,7 +550,7 @@ function show(id) {
   drawer.scrollTop = 0;
 }
 function render(page) {
-  if (!sections[page]) page = "overview";
+  if (!Object.hasOwn(sections, page)) page = "overview";
   nav.innerHTML = Object.entries(sections)
     .map(
       ([k, name]) =>
@@ -888,11 +569,9 @@ function render(page) {
       orders,
       matrix,
       diagnosis: diagnoses,
-      cost: costs,
-      supplement: extras,
-      audit: audits,
+      ablations,
     }[page]() +
-    '<p class="notice">结果适用于这批冻结的订单和仿真配置。每个方法与用例的三次重放只检验重复性。</p>';
+    '<p class="notice">结果适用于这批冻结的订单和仿真配置。同一组合的重复运行只用于核验一致性。</p>';
   if (page === "matrix") initMatrix();
   window.scrollTo(0, 0);
 }
@@ -901,8 +580,8 @@ document.addEventListener("click", (e) => {
   if (!target) return;
   if (target.dataset.e) show(target.dataset.e);
   if (target.dataset.page) {
-    location.hash = target.dataset.page;
-    render(target.dataset.page);
+    if (location.hash === "#" + target.dataset.page) render(target.dataset.page);
+    else location.hash = target.dataset.page;
   }
 });
 $("close").onclick = () => drawer.close();

@@ -86,7 +86,7 @@ if __name__=='__main__':
     if '--partial' in sys.argv:summarize(root,W/'readout',True)
     elif '--verify' in sys.argv:
         summarize(root,W/'v4-repeat-verification')
-        for f in ['replication.csv','replication.json']:
+        for f in ['replication.csv','replication.json','replication-gaps.csv']:
             assert digest(W/'v4-repeat-verification'/f)==digest(PUBLIC/'checks'/f)
     else:
         summarize(root,PUBLIC/'checks')

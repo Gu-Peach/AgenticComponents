@@ -24,7 +24,7 @@ def inputs():
     with (INPUTS/'cases.csv').open(encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):
             sid,v=r['case_id'].split('-')
-            paper=sid+'-'+v.replace('V','C')
+            paper=r['paper_case_id']
             yield dict(key=paper+('-off' if r['profile']=='M-A3' else ''),scene=sid,
                 variant=v,method=r['profile'],stage=r['stage'],cohort=r['cohort'],
                 digest=r['bundle_sha256'],task=r['task_sha256'],budget=90000 if sid=='S01' else 72000,
@@ -33,7 +33,7 @@ def inputs():
 def stage():
     W.mkdir(exist_ok=True)
     # Copy the frozen input manifest into each new run's integrity boundary.
-    for name in ('cases.csv','criteria.json','changes-ppr.csv','inventory.json'):
+    for name in ('cases.csv','criteria.json','inventory.json'):
         (W/'inputs').mkdir(exist_ok=True)
         shutil.copyfile(INPUTS/name,W/'inputs'/name)
     compiler=cases.compiler()
