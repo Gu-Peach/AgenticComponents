@@ -1,0 +1,136 @@
+{
+  "source": "160d298ee873b6ee325f3b012a7aeafb3f7315d94ab37277d0e80882510104d2",
+  "key": "88e2cda8d5884173bcc2d005005cf1dd0f7526ba970efafbb232c3836833a1f0",
+  "compiled": true,
+  "assembled": true,
+  "status": "failed",
+  "stage": "finished",
+  "ticks": 54638,
+  "error": "Deadline exceeded: Lift_accept_material_1 (waiting_preconditions)",
+  "complete": false,
+  "qualified_stop": false,
+  "conformant": false,
+  "checks": {
+    "fresh-state": true,
+    "physical-stop": true,
+    "no-leases": true,
+    "no-pending": true,
+    "clear-tools": true,
+    "identities": false,
+    "scrap": false,
+    "receipt-identity": true,
+    "skill:Lift/accept_material": false,
+    "skill:Lift/release_material": false,
+    "skill:Laser/machine_material": false,
+    "skill:R1/pick_and_place": false,
+    "skill:AGV/transport_group": false,
+    "terminal": false,
+    "frozen": true
+  },
+  "units": {
+    "S01": {
+      "ok": false,
+      "parts": [
+        "A01",
+        "B01",
+        "C01"
+      ]
+    },
+    "S02": {
+      "ok": false,
+      "parts": [
+        "A02",
+        "B02",
+        "C02"
+      ]
+    },
+    "S03": {
+      "ok": false,
+      "parts": [
+        "A03",
+        "B03",
+        "C03"
+      ]
+    },
+    "S04": {
+      "ok": false,
+      "parts": [
+        "A04",
+        "B04",
+        "C04"
+      ]
+    },
+    "S05": {
+      "ok": false,
+      "parts": [
+        "A05",
+        "B05",
+        "C05"
+      ]
+    },
+    "GA": {
+      "ok": false,
+      "bin": "BinC",
+      "members": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05"
+      ],
+      "release": null
+    },
+    "GB": {
+      "ok": false,
+      "bin": "BinA",
+      "members": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "release": null
+    },
+    "GC": {
+      "ok": false,
+      "bin": "BinB",
+      "members": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "release": null
+    }
+  },
+  "observed": 0,
+  "required": 15,
+  "incorrect_effects": [],
+  "limited": [],
+  "scope": "ledger",
+  "submissions": 1,
+  "physical_stop": true,
+  "sites": [],
+  "failing": [
+    "identities",
+    "scrap",
+    "skill:Lift/accept_material",
+    "skill:Lift/release_material",
+    "skill:Laser/machine_material",
+    "skill:R1/pick_and_place",
+    "skill:AGV/transport_group",
+    "terminal"
+  ],
+  "bad_subjects": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "GA",
+    "GB",
+    "GC"
+  ]
+}

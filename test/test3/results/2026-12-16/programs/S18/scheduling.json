@@ -1,0 +1,175 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "take0"
+      ],
+      [
+        "pair0"
+      ],
+      [
+        "clear0"
+      ],
+      [
+        "park0"
+      ],
+      [
+        "take2"
+      ],
+      [
+        "pair2"
+      ],
+      [
+        "clear2"
+      ],
+      [
+        "park2"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "take0"
+    ],
+    [
+      "pair0"
+    ],
+    [
+      "clear0"
+    ],
+    [
+      "park0"
+    ],
+    [
+      "take2"
+    ],
+    [
+      "pair2"
+    ],
+    [
+      "clear2"
+    ],
+    [
+      "park2"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "take0",
+      "purpose": "成对分盘并复位横移台",
+      "scope": "once",
+      "after": [],
+      "join": null,
+      "owners": [
+        "Infeed",
+        "Lane1",
+        "Lane2",
+        "Transfer"
+      ]
+    },
+    {
+      "id": "pair0",
+      "purpose": "按指定通道交替抓取",
+      "scope": "once",
+      "after": [
+        "take0"
+      ],
+      "join": null,
+      "owners": [
+        "Belt",
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "clear0",
+      "purpose": "两臂离开后准许合流",
+      "scope": "once",
+      "after": [
+        "pair0"
+      ],
+      "join": null,
+      "owners": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "park0",
+      "purpose": "按各自停车位逐盘合流",
+      "scope": "once",
+      "after": [
+        "clear0"
+      ],
+      "join": null,
+      "owners": [
+        "End",
+        "Lane1",
+        "Lane2",
+        "Return"
+      ]
+    },
+    {
+      "id": "take2",
+      "purpose": "成对分盘并复位横移台",
+      "scope": "once",
+      "after": [
+        "park0"
+      ],
+      "join": null,
+      "owners": [
+        "Infeed",
+        "Lane1",
+        "Lane2",
+        "Transfer"
+      ]
+    },
+    {
+      "id": "pair2",
+      "purpose": "按指定通道交替抓取",
+      "scope": "once",
+      "after": [
+        "take2"
+      ],
+      "join": null,
+      "owners": [
+        "Belt",
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "clear2",
+      "purpose": "两臂离开后准许合流",
+      "scope": "once",
+      "after": [
+        "pair2"
+      ],
+      "join": null,
+      "owners": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "park2",
+      "purpose": "按各自停车位逐盘合流",
+      "scope": "once",
+      "after": [
+        "clear2"
+      ],
+      "join": null,
+      "owners": [
+        "End",
+        "Lane1",
+        "Lane2",
+        "Return"
+      ]
+    }
+  ],
+  "outer": [],
+  "decisions": {},
+  "source": "3131aebf18880678e15991638df75379f1ed3e2b006500d9f29aa6391f46a9ff"
+}

@@ -1,0 +1,170 @@
+{
+  "kind": "repeat",
+  "over": "task.pallets",
+  "bind": "pallet",
+  "limit": "task.pallet_count",
+  "children": [
+    {
+      "kind": "seq",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "C3",
+          "behavior": "transport_to_position",
+          "args": {
+            "subject_id": "subject_id(pallet.id)",
+            "target": "C3.station"
+          },
+          "fields": {},
+          "sources": [
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7",
+            "t8"
+          ],
+          "reason": "source",
+          "id": "C3_transport_to_position_1"
+        },
+        {
+          "kind": "repeat",
+          "over": "pallet.items",
+          "bind": "item",
+          "limit": "task.max_items_per_pallet",
+          "children": [
+            {
+              "kind": "seq",
+              "children": [
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "pick_and_place",
+                  "args": {},
+                  "fields": {
+                    "material": "item.material",
+                    "source": "item.source",
+                    "target": "MC1.work"
+                  },
+                  "sources": [
+                    "t9"
+                  ],
+                  "reason": "unload_slot",
+                  "id": "R1_pick_and_place_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "move_to_pose",
+                  "args": {},
+                  "fields": {
+                    "target": "R1.home"
+                  },
+                  "sources": [
+                    "t9"
+                  ],
+                  "reason": "arm_clear",
+                  "id": "R1_move_to_pose_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "MC1",
+                  "behavior": "machine_material",
+                  "args": {
+                    "subject_id": "subject_id(item.material)"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "t10"
+                  ],
+                  "reason": "process_machine",
+                  "id": "MC1_machine_material_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "pick_and_place",
+                  "args": {},
+                  "fields": {
+                    "material": "item.material",
+                    "source": "MC1.work",
+                    "target": "item.source"
+                  },
+                  "sources": [
+                    "t11"
+                  ],
+                  "reason": "load_slot",
+                  "id": "R1_pick_and_place_2"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "move_to_pose",
+                  "args": {},
+                  "fields": {
+                    "target": "R1.home"
+                  },
+                  "sources": [
+                    "t11"
+                  ],
+                  "reason": "arm_clear",
+                  "id": "R1_move_to_pose_2"
+                }
+              ],
+              "id": "seq_2"
+            }
+          ],
+          "id": "repeat_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "C3",
+          "behavior": "transport_to_position",
+          "args": {
+            "subject_id": "subject_id(pallet.id)",
+            "target": "C3.exit"
+          },
+          "fields": {},
+          "sources": [
+            "t12",
+            "t13",
+            "t14",
+            "t15"
+          ],
+          "reason": "convey",
+          "id": "C3_transport_to_position_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "C3",
+          "behavior": "release_material",
+          "args": {
+            "subject_id": "subject_id(pallet.id)"
+          },
+          "fields": {},
+          "sources": [
+            "t15"
+          ],
+          "reason": "deliver_exit",
+          "id": "C3_release_material_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "args": {},
+          "fields": {},
+          "sources": [
+            "t15"
+          ],
+          "reason": "drive_stationary",
+          "id": "C3_stop_conveying_1"
+        }
+      ],
+      "id": "seq_1"
+    }
+  ],
+  "id": "repeat_1"
+}

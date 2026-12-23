@@ -1,0 +1,133 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R2",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "CP180L_#2_002n",
+    "model_sha256": "e49611ba3d8d82a3351358a918435c4d3ca7733a175c7dd1885de1a074c58a27"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "CP180L 实测枢轴和夹具中心。两处连杆反向补偿，保持夹具水平；关节范围待标定。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "J1_003n",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J2_007n",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "UpperBalance_008n",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J3_00An",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J3_1_00Bn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "J4_00Dn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_00En",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0.11
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    },
+    "kinematic_family": "four_axis_parallelogram"
+  },
+  "locations": {
+    "R2.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        -4.56543315,
+        1.93763111,
+        -0.28015726
+      ],
+      "reference": "robot_rest_pose",
+      "rotation_quaternion": [
+        -0.49999989,
+        -0.50000005,
+        0.50000007,
+        -0.49999998
+      ]
+    }
+  },
+  "parameters": {
+    "joint_speed_rad_s": 1.7,
+    "joint_accel_rad_s2": 4,
+    "ik_position_tolerance_m": 0.003,
+    "lift_height": 0.14
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "status": "input_preflight",
+  "source_batch": "AC1-20261214",
+  "scenes": {
+    "S01": {
+      "ir": "ac-coordination-ir/0.4",
+      "bundle_sha256": "66c7e37022b3ba730b86dde5216230fc65bbfdb80a1e99ca60a134a77964e91f",
+      "task_spec_sha256": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712",
+      "ir_node_kinds": {
+        "field": 20,
+        "invoke": 12,
+        "literal": 8,
+        "par": 1,
+        "payload": 4,
+        "ref": 32,
+        "repeat": 3,
+        "select": 2,
+        "seq": 4,
+        "subject_id": 6
+      },
+      "instance_actions": [
+        "C2.transport_to_position",
+        "C3.release_material",
+        "C3.stop_conveying",
+        "C3.transport_to_exit",
+        "C4.release_material",
+        "C4.stop_conveying",
+        "C4.transport_to_exit",
+        "R1.move_to_pose",
+        "R1.pick_and_place",
+        "R2.move_to_pose",
+        "R2.pick_and_place"
+      ],
+      "condition_roots": {
+        "structured": 40
+      },
+      "root_status": {
+        "C2/transport_to_position.ready": "structured",
+        "C2/transport_to_position.motion_authorized": "structured",
+        "C2/transport_to_position.sustaining": "structured",
+        "C2/transport_to_position.completion": "structured",
+        "C3/release_material.pre_1": "structured",
+        "C3/release_material.sustaining": "structured",
+        "C3/release_material.completion": "structured",
+        "C3/stop_conveying.pre_1": "structured",
+        "C3/stop_conveying.pre_2": "structured",
+        "C3/stop_conveying.pre_3": "structured",
+        "C3/stop_conveying.sustaining": "structured",
+        "C3/stop_conveying.completion": "structured",
+        "C3/transport_to_exit.pre_1": "structured",
+        "C3/transport_to_exit.pre_2": "structured",
+        "C3/transport_to_exit.sustaining": "structured",
+        "C3/transport_to_exit.completion": "structured",
+        "C4/release_material.pre_1": "structured",
+        "C4/release_material.sustaining": "structured",
+        "C4/release_material.completion": "structured",
+        "C4/stop_conveying.pre_1": "structured",
+        "C4/stop_conveying.pre_2": "structured",
+        "C4/stop_conveying.pre_3": "structured",
+        "C4/stop_conveying.sustaining": "structured",
+        "C4/stop_conveying.completion": "structured",
+        "C4/transport_to_exit.pre_1": "structured",
+        "C4/transport_to_exit.pre_2": "structured",
+        "C4/transport_to_exit.sustaining": "structured",
+        "C4/transport_to_exit.completion": "structured",
+        "R1/move_to_pose.pre_1": "structured",
+        "R1/move_to_pose.sustaining": "structured",
+        "R1/move_to_pose.completion": "structured",
+        "R1/pick_and_place.pre_1": "structured",
+        "R1/pick_and_place.sustaining": "structured",
+        "R1/pick_and_place.completion": "structured",
+        "R2/move_to_pose.pre_1": "structured",
+        "R2/move_to_pose.sustaining": "structured",
+        "R2/move_to_pose.completion": "structured",
+        "R2/pick_and_place.pre_1": "structured",
+        "R2/pick_and_place.sustaining": "structured",
+        "R2/pick_and_place.completion": "structured"
+      },
+      "expression_operators": {
+        "all": 32,
+        "any": 4,
+        "compare": 14,
+        "literal": 3,
+        "not": 22,
+        "ref": 120
+      },
+      "unique_instance_bindings": {
+        "authorization": 1,
+        "observation": 63,
+        "parameter": 9,
+        "profile": 5,
+        "request": 22,
+        "signal": 16
+      },
+      "provider_ids": [
+        "scene.conveyor.already_stationary@1",
+        "scene.conveyor.controlled_stop_supported@1",
+        "scene.conveyor.elapsed_since_release_s@1",
+        "scene.conveyor.environment_ready@1",
+        "scene.conveyor.exit_path_valid@1",
+        "scene.conveyor.handoff_ownership_valid@1",
+        "scene.conveyor.load_tracking_available@1",
+        "scene.conveyor.max_drive_speed_mps@1",
+        "scene.conveyor.motion_interlocks_clear@1",
+        "scene.conveyor.path_unblocked@1",
+        "scene.conveyor.receiver_admissible@1",
+        "scene.conveyor.receiver_receipt@1",
+        "scene.conveyor.release_history_exists@1",
+        "scene.conveyor.stop_retains_loads@1",
+        "scene.conveyor.subject_admitted@1",
+        "scene.conveyor.subject_and_drives_stationary@1",
+        "scene.conveyor.subject_at_exit@1",
+        "scene.conveyor.subject_on_device@1",
+        "scene.conveyor.target_and_subject_valid@1",
+        "scene.conveyor.target_error_m@1",
+        "scene.conveyor.target_supported@1",
+        "scene.conveyor.transport_integrity@1",
+        "scene.robot_arm.max_joint_speed_rad_s@1",
+        "scene.robot_arm.motion_integrity@1",
+        "scene.robot_arm.phase_integrity@1",
+        "scene.robot_arm.placement_confirmed@1",
+        "scene.robot_arm.pose_plan_valid@1",
+        "scene.robot_arm.requested_orientation_satisfied@1",
+        "scene.robot_arm.source_pickable@1",
+        "scene.robot_arm.target_admissible@1",
+        "scene.robot_arm.tcp_position_error_m@1",
+        "scheduler.resources_granted@1"
+      ],
+      "historical_tick_budget": 90000
+    },
+    "S08": {
+      "ir": "ac-coordination-ir/0.4",
+      "bundle_sha256": "0a4966c0d700e6202d36072475587bbb96d6bb4ca85ca7c81662ead99c3c8ddf",
+      "task_spec_sha256": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0",
+      "ir_node_kinds": {
+        "field": 10,
+        "invoke": 5,
+        "literal": 11,
+        "payload": 3,
+        "quantity": 2,
+        "ref": 15,
+        "repeat": 1,
+        "seq": 1
+      },
+      "instance_actions": [
+        "H1.carry_material",
+        "R1.process_material",
+        "T1.rotate_to_station"
+      ],
+      "condition_roots": {
+        "opaque": 12
+      },
+      "root_status": {
+        "H1/carry_material.ready": "opaque",
+        "H1/carry_material.authorized": "opaque",
+        "H1/carry_material.sustaining": "opaque",
+        "H1/carry_material.completion": "opaque",
+        "R1/process_material.ready": "opaque",
+        "R1/process_material.authorized": "opaque",
+        "R1/process_material.sustaining": "opaque",
+        "R1/process_material.completion": "opaque",
+        "T1/rotate_to_station.ready": "opaque",
+        "T1/rotate_to_station.authorized": "opaque",
+        "T1/rotate_to_station.sustaining": "opaque",
+        "T1/rotate_to_station.completion": "opaque"
+      },
+      "expression_operators": {
+        "opaque": 12
+      },
+      "unique_instance_bindings": {},
+      "provider_ids": [],
+      "historical_tick_budget": 72000
+    }
+  },
+  "evidence_sha256": "02f3a01fc75fdcafef6d961d259d8f2d8cbda91da1d8d37587745528f8e95358",
+  "checked_reference_files": {
+    "apps/scripts/build-scene-catalog.py": "6477b72aeb1f286cf703af8d4f4d0bd5db124572c61bacb2f6dba0773724cd33",
+    "apps/src/runtime/engine/SceneRuntimeProgram.ts": "bee81fbac7c7d5ebff1555a51082a9a96765cf851c6a9249de6e90407a59fa5b",
+    "apps/src/runtime/scheduler/ProcessScheduler.ts": "ffda26fad8e29c76b857b07632cff49da87dfccc415062c42f84c9b42721bc7d",
+    "apps/src/runtime/scheduler/ResourceArbiter.ts": "d803d08073b920af6fedba0d436a5b11994f75d290ca17e1c0d82ec2a1c45422",
+    "apps/src/runtime/scheduler/RequestBook.ts": "1c4ea55f442952fbf106dbbc54f61f6f8b8c3a4d23e0037cd94f174fce2af14e",
+    "apps/src/runtime/assembly/SceneRuntimeAssembler.ts": "73e0181eb72f831135c455f2bfddea52ee5a06b3defbac045bc9d6de223bd498",
+    "apps/src/devices/conveyor/behavior.ts": "4df59ca7615614fa13de8b459ac4000e3ffb5c15dd168839a160c65083b446a6",
+    "apps/src/runtime/assembly/SceneConditionBindings.ts": "728cbbacd16df6a05aeecad147965350ccd875abf43073d82896960efdbebd91",
+    "apps/src/runtime/signals/ConditionEvaluator.ts": "a3c0f91cb0a8491e12a21488d38dbbe41bd2a1c089fba9fccc44c3c90a1a49bb",
+    "apps/src/runtime/assembly/IndexedProcessingRuntimeAssembler.ts": "a1e8687ffc8b92e0222a25cdacce7adfd343b445f0e11b407cc44c6c2a12b27c",
+    "test/test1/algorithm/workbench/controllers.ts": "cbd30f4490b3bf2f7f21fe510a6d55252f7261d7ee7436737258f0bad84d1c3c",
+    "test/test1/algorithm/workbench/guard.ts": "d4369999eb5b709da49690b8de91979415e513362b1e66c5d93de9b493b2e2d8",
+    "test/test1/algorithm/workbench/faults.ts": "3584ba8a6078c635f6f3e8f8698b369cdc1f67fb05b5ce15f3be7debb6a419e0",
+    "test/test1/algorithm/workbench/trace.ts": "e517c2a7856e85f37b48ecfb83a4119bd5f1e99c07ebde49f4e4eb0b4bcd7ffb",
+    "test/test1/algorithm/workbench/replay.ts": "487637f323a65f16b4d97f566f31476c042d45129f2289936d91e65764a4c8f1",
+    "test/test1/algorithm/workbench/oracle.py": "83bf3e61b32d762082287c715badfb90d6d26df8ef90edb75f916127cf3e1427",
+    "test/test1/algorithm/workbench/evaluate.py": "2fb46e0e2b6e07747f57f55d4ae16311b1183d6eea3e23277c9ea0245ddd19cb"
+  },
+  "change_inventory": {
+    "categories": {
+      "标识对照": 6,
+      "产品侧订单": 8,
+      "资源": 6,
+      "工艺": 1,
+      "工艺与资源": 1
+    },
+    "file_touches": 31,
+    "distinct_files": 17
+  },
+  "deadlines_ticks": {
+    "acceptance": 1800,
+    "collection": 1800,
+    "execution": 7200,
+    "finalization": 1800,
+    "preconditions": 1800,
+    "stop": 1800
+  },
+  "planned_case_counts": {
+    "paired": 16,
+    "frontend": 4,
+    "guard_off": 1
+  },
+  "V4b": {
+    "T1": {
+      "configurations": 4,
+      "main_inputs": 3,
+      "closed_loop_runs_both_backends": 24,
+      "cumulative_runs_both_backends": 24,
+      "estimated_ticks_one_backend": 189453
+    },
+    "T2": {
+      "configurations": 9,
+      "main_inputs": 9,
+      "closed_loop_runs_both_backends": 54,
+      "cumulative_runs_both_backends": 78,
+      "estimated_ticks_one_backend": 463893
+    },
+    "T3": {
+      "configurations": 4,
+      "main_inputs": 4,
+      "closed_loop_runs_both_backends": 24,
+      "cumulative_runs_both_backends": 102,
+      "estimated_ticks_one_backend": 63861
+    }
+  },
+  "planned_paired_runs": 51,
+  "historical_ticks_one_pass": 231148,
+  "distinct_paired_bundles": 12
+}

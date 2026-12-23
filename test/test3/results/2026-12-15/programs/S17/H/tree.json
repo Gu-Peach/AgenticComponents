@@ -1,0 +1,1041 @@
+{
+  "id": "par_1",
+  "kind": "par",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "children": [
+    {
+      "id": "repeat_1",
+      "kind": "repeat",
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 9
+      },
+      "over": {
+        "kind": "select",
+        "args": [
+          {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "task"
+            },
+            "field": "jobs"
+          }
+        ],
+        "kwargs": {
+          "kind": {
+            "kind": "literal",
+            "value": "sheet"
+          }
+        }
+      },
+      "bind": "job",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "job_count"
+      },
+      "body": {
+        "id": "seq_1",
+        "kind": "seq",
+        "source": {
+          "file": "process.py",
+          "line": 4,
+          "column": 13
+        },
+        "children": [
+          {
+            "id": "C1_transport_to_position_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 5,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C1"
+            },
+            "behavior": "transport_to_position",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              },
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C1"
+                },
+                "field": "pick"
+              }
+            }
+          },
+          {
+            "id": "Rail_move_to_location_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 6,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Rail"
+            },
+            "behavior": "move_to_location",
+            "arguments": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "Rail"
+                },
+                "field": "feed"
+              }
+            }
+          },
+          {
+            "id": "Lift_accept_material_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 7,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "Lift.accept_material"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "material"
+                },
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C1"
+                  },
+                  "field": "pick"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Lift"
+            },
+            "behavior": "accept_material",
+            "arguments": {}
+          },
+          {
+            "id": "Rail_move_to_location_2",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 8,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Rail"
+            },
+            "behavior": "move_to_location",
+            "arguments": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "Rail"
+                },
+                "field": "table"
+              }
+            }
+          },
+          {
+            "id": "Lift_release_material_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 9,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "Lift.release_material"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "material"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C3"
+                  },
+                  "field": "sort"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Lift"
+            },
+            "behavior": "release_material",
+            "arguments": {}
+          },
+          {
+            "id": "C3_transport_to_position_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 10,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C3"
+            },
+            "behavior": "transport_to_position",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              },
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C3"
+                },
+                "field": "cut"
+              }
+            }
+          },
+          {
+            "id": "Laser_machine_material_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 11,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Laser"
+            },
+            "behavior": "machine_material",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              }
+            }
+          },
+          {
+            "id": "C3_transport_to_position_2",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 12,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C3"
+            },
+            "behavior": "transport_to_position",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              },
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C3"
+                },
+                "field": "sort"
+              }
+            }
+          },
+          {
+            "id": "R1_pick_and_place_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 13,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R1.pick_and_place"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "a"
+                },
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C3"
+                  },
+                  "field": "sort"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "BinC"
+                  },
+                  "field": "load"
+                },
+                "grasp": {
+                  "kind": "literal",
+                  "value": "grip"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "behavior": "pick_and_place",
+            "arguments": {}
+          },
+          {
+            "id": "R1_pick_and_place_2",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 14,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R1.pick_and_place"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "b"
+                },
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C3"
+                  },
+                  "field": "sort"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "BinA"
+                  },
+                  "field": "load"
+                },
+                "grasp": {
+                  "kind": "literal",
+                  "value": "grip"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "behavior": "pick_and_place",
+            "arguments": {}
+          },
+          {
+            "id": "R1_pick_and_place_3",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 15,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R1.pick_and_place"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "c"
+                },
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C3"
+                  },
+                  "field": "sort"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "BinB"
+                  },
+                  "field": "load"
+                },
+                "grasp": {
+                  "kind": "literal",
+                  "value": "grip"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "behavior": "pick_and_place",
+            "arguments": {}
+          },
+          {
+            "id": "R1_move_to_pose_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 16,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R1.move_to_pose"
+                }
+              ],
+              "kwargs": {
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "R1"
+                  },
+                  "field": "home"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "behavior": "move_to_pose",
+            "arguments": {}
+          },
+          {
+            "id": "Lift_accept_material_2",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 17,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "Lift.accept_material"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "material"
+                },
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C3"
+                  },
+                  "field": "sort"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Lift"
+            },
+            "behavior": "accept_material",
+            "arguments": {}
+          },
+          {
+            "id": "Rail_move_to_location_3",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 18,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Rail"
+            },
+            "behavior": "move_to_location",
+            "arguments": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "Rail"
+                },
+                "field": "waste"
+              }
+            }
+          },
+          {
+            "id": "Lift_release_material_2",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 19,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "Lift.release_material"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "material"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C2"
+                  },
+                  "field": "drop"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "Lift"
+            },
+            "behavior": "release_material",
+            "arguments": {}
+          },
+          {
+            "id": "C2_transport_to_position_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 20,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "behavior": "transport_to_position",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              },
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C2"
+                },
+                "field": "exit"
+              }
+            }
+          },
+          {
+            "id": "C2_release_material_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 21,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "behavior": "release_material",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "par_2",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 22,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "seq_2",
+          "kind": "seq",
+          "source": {
+            "file": "process.py",
+            "line": 23,
+            "column": 13
+          },
+          "children": [
+            {
+              "id": "AGV_transport_group_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 24,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "AGV"
+              },
+              "behavior": "transport_group",
+              "arguments": {
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "BinC"
+                  },
+                  "field": "pickup"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "AGV"
+                  },
+                  "field": "unload"
+                },
+                "group": {
+                  "kind": "literal",
+                  "value": "GA"
+                }
+              }
+            },
+            {
+              "id": "C4_transport_to_position_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 25,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "C4"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "A01"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C4"
+                  },
+                  "field": "exit"
+                }
+              }
+            },
+            {
+              "id": "C4_release_material_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 26,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "C4"
+              },
+              "behavior": "release_material",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "A01"
+                    }
+                  ],
+                  "kwargs": {}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "seq_3",
+          "kind": "seq",
+          "source": {
+            "file": "process.py",
+            "line": 27,
+            "column": 13
+          },
+          "children": [
+            {
+              "id": "AGV_transport_group_2",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 28,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "AGV"
+              },
+              "behavior": "transport_group",
+              "arguments": {
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "BinA"
+                  },
+                  "field": "pickup"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "AGV"
+                  },
+                  "field": "unload"
+                },
+                "group": {
+                  "kind": "literal",
+                  "value": "GB"
+                }
+              }
+            },
+            {
+              "id": "C4_transport_to_position_2",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 29,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "C4"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "B01"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C4"
+                  },
+                  "field": "exit"
+                }
+              }
+            },
+            {
+              "id": "C4_release_material_2",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 30,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "C4"
+              },
+              "behavior": "release_material",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "B01"
+                    }
+                  ],
+                  "kwargs": {}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "seq_4",
+          "kind": "seq",
+          "source": {
+            "file": "process.py",
+            "line": 31,
+            "column": 13
+          },
+          "children": [
+            {
+              "id": "AGV_transport_group_3",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 32,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "AGV"
+              },
+              "behavior": "transport_group",
+              "arguments": {
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "BinB"
+                  },
+                  "field": "pickup"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "AGV"
+                  },
+                  "field": "unload"
+                },
+                "group": {
+                  "kind": "literal",
+                  "value": "GC"
+                }
+              }
+            },
+            {
+              "id": "C4_transport_to_position_3",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 33,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "C4"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "C01"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C4"
+                  },
+                  "field": "exit"
+                }
+              }
+            },
+            {
+              "id": "C4_release_material_3",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 34,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "C4"
+              },
+              "behavior": "release_material",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "C01"
+                    }
+                  ],
+                  "kwargs": {}
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "join": "all"
+    }
+  ],
+  "join": "all"
+}

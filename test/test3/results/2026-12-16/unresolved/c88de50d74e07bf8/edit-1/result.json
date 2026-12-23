@@ -1,0 +1,94 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "load_door",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "load_left",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "load_right",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "unload_r3",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "c1_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "c1_release"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "c2_entry"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "c2_exit",
+      "key": "target",
+      "before": null,
+      "after": "C2.exit"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    }
+  ],
+  "footprint": {
+    "before": 14,
+    "after": 11,
+    "kept_roles": 10,
+    "untouched_calls": 6,
+    "removed": [
+      "c1_exit",
+      "c1_release",
+      "c2_entry"
+    ],
+    "inserted": [],
+    "changed": [
+      "c2_exit",
+      "load_door",
+      "load_left",
+      "load_right",
+      "unload_r3"
+    ]
+  },
+  "passed": false,
+  "compiled": false,
+  "assembled": false,
+  "stage": "compile",
+  "status": "rejected",
+  "source": "825195d2ad545bcd8852d55c66946d5176ab622db62271e666a8aa18fe807cb7",
+  "key": "9c9f4ea4904f6a895d66be268481921bfbf6da7b2f4e8090957e4a92c5098488",
+  "ticks": null,
+  "error": "ValueError: Unsupported scene expression: list",
+  "observed": 0
+}

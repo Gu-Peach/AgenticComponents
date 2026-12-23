@@ -1,0 +1,152 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ],
+      [
+        "s3"
+      ],
+      [
+        "s4"
+      ],
+      [
+        "s5"
+      ],
+      [
+        "s6"
+      ],
+      [
+        "s7"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "s1"
+    ],
+    [
+      "s2"
+    ],
+    [
+      "s3"
+    ],
+    [
+      "s4"
+    ],
+    [
+      "s5"
+    ],
+    [
+      "s6"
+    ],
+    [
+      "s7"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "s1",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    },
+    {
+      "id": "s2",
+      "purpose": "卸件并分类交付 A",
+      "scope": "select(pallet.items, category='A')",
+      "after": [
+        "s1"
+      ],
+      "join": null,
+      "owners": [
+        "R1",
+        "S1B"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    },
+    {
+      "id": "s4",
+      "purpose": "卸件并分类交付 cover",
+      "scope": "select(pallet.items, category='cover')",
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "join": null,
+      "owners": [
+        "R2",
+        "S2B"
+      ]
+    },
+    {
+      "id": "s5",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    },
+    {
+      "id": "s6",
+      "purpose": "卸件并分类交付 B",
+      "scope": "select(pallet.items, category='B')",
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "join": null,
+      "owners": [
+        "R3",
+        "S3B"
+      ]
+    },
+    {
+      "id": "s7",
+      "purpose": "空载具退出",
+      "scope": "carrier",
+      "after": [
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    }
+  ],
+  "outer": [
+    "pallet",
+    "task.pallets"
+  ],
+  "decisions": {},
+  "source": "e0af9b3fe73cec7bb4b20f83829f0d646d8be5a984fd60d88a9d18b3aa029e8f"
+}

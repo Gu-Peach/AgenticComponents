@@ -1,0 +1,35 @@
+{
+  "schema_version": "ac-flow-task/0.2",
+  "id": "alternating_lathe_delivery",
+  "scene_id": "S14",
+  "description": "独立子订单 S14，取原订单前 4 件，执行原有工艺与交付约束。",
+  "expected": {
+    "material_ids": [
+      "M01",
+      "M02",
+      "M03",
+      "M04"
+    ],
+    "material_count": 4,
+    "pallet_ids": [],
+    "pallet_count": 0
+  },
+  "all": [
+    {
+      "kind": "alternating_machine_deliveries",
+      "robot": "R1",
+      "stations": [
+        "MC2",
+        "MC1"
+      ],
+      "receiver": "C2.exit",
+      "finished_template": "Finished"
+    },
+    {
+      "kind": "overlapping_machine_cycles"
+    },
+    {
+      "kind": "finished_unloads_first"
+    }
+  ]
+}

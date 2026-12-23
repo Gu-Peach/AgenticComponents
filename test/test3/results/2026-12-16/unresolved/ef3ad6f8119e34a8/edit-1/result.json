@@ -1,0 +1,254 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "init_pallets"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "init_boxes"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "l1_infeed",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "l1_lane_in"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "l1_load_pos",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "b1_feed"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "b1_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "b2_feed"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "b2_exit"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "belt_feed",
+      "key": "subject_id",
+      "before": "item.material",
+      "after": "subject_id(item.material)"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "r1_pick",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "ramp_in"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "bend_in"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "entry_end_in"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "rollers_in"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "end_park_1",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "l2_infeed",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "l2_lane_in"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "l2_load_pos",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "b3_feed"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "b3_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "b4_feed"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "b4_exit"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "belt_feed_2",
+      "key": "subject_id",
+      "before": "item.material",
+      "after": "subject_id(item.material)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "b5_feed"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "b5_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "b6_feed"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "r2_pick",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "ramp_in_2"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "bend_in_2"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "entry_end_in_2"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "rollers_in_2"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "end_park_2",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    }
+  ],
+  "footprint": {
+    "before": 52,
+    "after": 29,
+    "kept_roles": 29,
+    "untouched_calls": 19,
+    "removed": [
+      "b1_exit",
+      "b1_feed",
+      "b2_exit",
+      "b2_feed",
+      "b3_exit",
+      "b3_feed",
+      "b4_exit",
+      "b4_feed",
+      "b5_exit",
+      "b5_feed",
+      "b6_feed",
+      "bend_in",
+      "bend_in_2",
+      "entry_end_in",
+      "entry_end_in_2",
+      "init_boxes",
+      "init_pallets",
+      "l1_lane_in",
+      "l2_lane_in",
+      "ramp_in",
+      "ramp_in_2",
+      "rollers_in",
+      "rollers_in_2"
+    ],
+    "inserted": [],
+    "changed": [
+      "belt_feed",
+      "belt_feed_2",
+      "end_park_1",
+      "end_park_2",
+      "l1_infeed",
+      "l1_load_pos",
+      "l2_infeed",
+      "l2_load_pos",
+      "r1_pick",
+      "r2_pick"
+    ]
+  },
+  "passed": false,
+  "compiled": false,
+  "assembled": false,
+  "stage": "compile",
+  "status": "rejected",
+  "source": "6ad86b1cb67cf6979c31c403cf621e08cb32d7ce4a4d9d57d9358f8235e28030",
+  "key": "44e53e00765a0d3aa97e4b8e050e7e553cde049929b3b058fb562a6d7a01d036",
+  "ticks": null,
+  "error": "ValueError: Invalid numeric argument",
+  "observed": 0
+}

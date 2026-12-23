@@ -1,0 +1,809 @@
+{
+  "id": "seq_1",
+  "kind": "seq",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "children": [
+    {
+      "id": "par_1",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "seq_2",
+          "kind": "seq",
+          "source": {
+            "file": "process.py",
+            "line": 4,
+            "column": 13
+          },
+          "children": [
+            {
+              "id": "Deck_transport_to_position_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 5,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "Deck"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "P01"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "Deck"
+                  },
+                  "field": "dock"
+                }
+              }
+            },
+            {
+              "id": "L1_lift_to_level_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 6,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "L1"
+              },
+              "behavior": "lift_to_level",
+              "arguments": {
+                "move_to_level": {
+                  "kind": "quantity",
+                  "args": [
+                    {
+                      "kind": "literal",
+                      "value": 0.9185
+                    },
+                    {
+                      "kind": "literal",
+                      "value": "m"
+                    }
+                  ],
+                  "kwargs": {}
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "seq_3",
+          "kind": "seq",
+          "source": {
+            "file": "process.py",
+            "line": 7,
+            "column": 13
+          },
+          "children": [
+            {
+              "id": "Roller_transport_to_position_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 8,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "M01_01"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "Roller"
+                  },
+                  "field": "col1"
+                }
+              }
+            },
+            {
+              "id": "Roller_transport_to_position_2",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 9,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "M01_02"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "Roller"
+                  },
+                  "field": "col2"
+                }
+              }
+            },
+            {
+              "id": "Roller_transport_to_position_3",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 10,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "M01_03"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "Roller"
+                  },
+                  "field": "col3"
+                }
+              }
+            },
+            {
+              "id": "Roller_transport_to_position_4",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 11,
+                "column": 17
+              },
+              "device": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "behavior": "transport_to_position",
+              "arguments": {
+                "subject_id": {
+                  "kind": "subject_id",
+                  "args": [
+                    {
+                      "kind": "ref",
+                      "name": "M01_04"
+                    }
+                  ],
+                  "kwargs": {}
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "Roller"
+                  },
+                  "field": "col4"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "Push_move_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 12,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Push"
+      },
+      "behavior": "move_to_position",
+      "arguments": {
+        "position_m": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 1.4045367941994293
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "Push_move_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 13,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Push"
+      },
+      "behavior": "move_to_position",
+      "arguments": {
+        "position_m": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 0
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "seq_4",
+      "kind": "seq",
+      "source": {
+        "file": "process.py",
+        "line": 14,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "Roller_transport_to_position_5",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 15,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_05"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col1"
+            }
+          }
+        },
+        {
+          "id": "Roller_transport_to_position_6",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 16,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_06"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col2"
+            }
+          }
+        },
+        {
+          "id": "Roller_transport_to_position_7",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 17,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_07"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col3"
+            }
+          }
+        },
+        {
+          "id": "Roller_transport_to_position_8",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 18,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_08"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Push_move_to_position_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 19,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Push"
+      },
+      "behavior": "move_to_position",
+      "arguments": {
+        "position_m": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 1.1045367941994304
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "Push_move_to_position_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 20,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Push"
+      },
+      "behavior": "move_to_position",
+      "arguments": {
+        "position_m": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 0
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "seq_5",
+      "kind": "seq",
+      "source": {
+        "file": "process.py",
+        "line": 21,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "Roller_transport_to_position_9",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 22,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_09"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col1"
+            }
+          }
+        },
+        {
+          "id": "Roller_transport_to_position_10",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 23,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_10"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col2"
+            }
+          }
+        },
+        {
+          "id": "Roller_transport_to_position_11",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 24,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_11"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col3"
+            }
+          }
+        },
+        {
+          "id": "Roller_transport_to_position_12",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 25,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "Roller"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "M01_12"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "Roller"
+              },
+              "field": "col4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Push_move_to_position_5",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 26,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Push"
+      },
+      "behavior": "move_to_position",
+      "arguments": {
+        "position_m": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 0.8045367941994315
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "Push_move_to_position_6",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 27,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Push"
+      },
+      "behavior": "move_to_position",
+      "arguments": {
+        "position_m": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 0
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "L1_lift_to_level_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 28,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "L1"
+      },
+      "behavior": "lift_to_level",
+      "arguments": {
+        "move_to_level": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 1.112
+            },
+            {
+              "kind": "literal",
+              "value": "m"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "Deck_transport_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 29,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Deck"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P01"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Deck"
+          },
+          "field": "exit"
+        }
+      }
+    },
+    {
+      "id": "Deck_release_material_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 30,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Deck"
+      },
+      "behavior": "release_material",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P01"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    }
+  ]
+}

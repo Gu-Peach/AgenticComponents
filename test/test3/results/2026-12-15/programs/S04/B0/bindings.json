@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "C5_transport_to_position_1",
+    "line": 4,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.station1",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/C5_transport_to_position_1/3",
+        "request": "1",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 7,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "item.source",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "S1A.place",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='A')"
+    ],
+    "requests": [
+      {
+        "tick": 807,
+        "activation": "fixed/R1_pick_and_place_1/6",
+        "request": "2",
+        "subject": "M01_01"
+      },
+      {
+        "tick": 2358,
+        "activation": "fixed/R1_pick_and_place_1/11",
+        "request": "6",
+        "subject": "M01_02"
+      },
+      {
+        "tick": 3940,
+        "activation": "fixed/R1_pick_and_place_1/16",
+        "request": "10",
+        "subject": "M01_03"
+      },
+      {
+        "tick": 5560,
+        "activation": "fixed/R1_pick_and_place_1/21",
+        "request": "14",
+        "subject": "M01_04"
+      },
+      {
+        "tick": 7220,
+        "activation": "fixed/R1_pick_and_place_1/26",
+        "request": "18",
+        "subject": "M01_05"
+      },
+      {
+        "tick": 8773,
+        "activation": "fixed/R1_pick_and_place_1/31",
+        "request": "22",
+        "subject": "M01_06"
+      },
+      {
+        "tick": 10356,
+        "activation": "fixed/R1_pick_and_place_1/36",
+        "request": "26",
+        "subject": "M01_07"
+      },
+      {
+        "tick": 11969,
+        "activation": "fixed/R1_pick_and_place_1/41",
+        "request": "30",
+        "subject": "M01_08"
+      },
+      {
+        "tick": 13617,
+        "activation": "fixed/R1_pick_and_place_1/46",
+        "request": "34",
+        "subject": "M01_09"
+      },
+      {
+        "tick": 15181,
+        "activation": "fixed/R1_pick_and_place_1/51",
+        "request": "38",
+        "subject": "M01_10"
+      },
+      {
+        "tick": 16769,
+        "activation": "fixed/R1_pick_and_place_1/56",
+        "request": "42",
+        "subject": "M01_11"
+      },
+      {
+        "tick": 18383,
+        "activation": "fixed/R1_pick_and_place_1/61",
+        "request": "46",
+        "subject": "M01_12"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 8,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='A')"
+    ],
+    "requests": [
+      {
+        "tick": 1730,
+        "activation": "fixed/R1_move_to_pose_1/7",
+        "request": "3",
+        "subject": null
+      },
+      {
+        "tick": 3312,
+        "activation": "fixed/R1_move_to_pose_1/12",
+        "request": "7",
+        "subject": null
+      },
+      {
+        "tick": 4932,
+        "activation": "fixed/R1_move_to_pose_1/17",
+        "request": "11",
+        "subject": null
+      },
+      {
+        "tick": 6592,
+        "activation": "fixed/R1_move_to_pose_1/22",
+        "request": "15",
+        "subject": null
+      },
+      {
+        "tick": 8145,
+        "activation": "fixed/R1_move_to_pose_1/27",
+        "request": "19",
+        "subject": null
+      },
+      {
+        "tick": 9728,
+        "activation": "fixed/R1_move_to_pose_1/32",
+        "request": "23",
+        "subject": null
+      },
+      {
+        "tick": 11341,
+        "activation": "fixed/R1_move_to_pose_1/37",
+        "request": "27",
+        "subject": null
+      },
+      {
+        "tick": 12989,
+        "activation": "fixed/R1_move_to_pose_1/42",
+        "request": "31",
+        "subject": null
+      },
+      {
+        "tick": 14553,
+        "activation": "fixed/R1_move_to_pose_1/47",
+        "request": "35",
+        "subject": null
+      },
+      {
+        "tick": 16141,
+        "activation": "fixed/R1_move_to_pose_1/52",
+        "request": "39",
+        "subject": null
+      },
+      {
+        "tick": 17755,
+        "activation": "fixed/R1_move_to_pose_1/57",
+        "request": "43",
+        "subject": null
+      },
+      {
+        "tick": 19398,
+        "activation": "fixed/R1_move_to_pose_1/62",
+        "request": "47",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "S1B_transport_to_exit_1",
+    "line": 9,
+    "owner": "S1B",
+    "skill": "transport_to_exit",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='A')"
+    ],
+    "requests": [
+      {
+        "tick": 1840,
+        "activation": "fixed/S1B_transport_to_exit_1/8",
+        "request": "4",
+        "subject": "1"
+      },
+      {
+        "tick": 3422,
+        "activation": "fixed/S1B_transport_to_exit_1/13",
+        "request": "8",
+        "subject": "2"
+      },
+      {
+        "tick": 5042,
+        "activation": "fixed/S1B_transport_to_exit_1/18",
+        "request": "12",
+        "subject": "3"
+      },
+      {
+        "tick": 6702,
+        "activation": "fixed/S1B_transport_to_exit_1/23",
+        "request": "16",
+        "subject": "4"
+      },
+      {
+        "tick": 8255,
+        "activation": "fixed/S1B_transport_to_exit_1/28",
+        "request": "20",
+        "subject": "5"
+      },
+      {
+        "tick": 9838,
+        "activation": "fixed/S1B_transport_to_exit_1/33",
+        "request": "24",
+        "subject": "6"
+      },
+      {
+        "tick": 11451,
+        "activation": "fixed/S1B_transport_to_exit_1/38",
+        "request": "28",
+        "subject": "7"
+      },
+      {
+        "tick": 13099,
+        "activation": "fixed/S1B_transport_to_exit_1/43",
+        "request": "32",
+        "subject": "8"
+      },
+      {
+        "tick": 14663,
+        "activation": "fixed/S1B_transport_to_exit_1/48",
+        "request": "36",
+        "subject": "9"
+      },
+      {
+        "tick": 16251,
+        "activation": "fixed/S1B_transport_to_exit_1/53",
+        "request": "40",
+        "subject": "10"
+      },
+      {
+        "tick": 17865,
+        "activation": "fixed/S1B_transport_to_exit_1/58",
+        "request": "44",
+        "subject": "11"
+      },
+      {
+        "tick": 19508,
+        "activation": "fixed/S1B_transport_to_exit_1/63",
+        "request": "48",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "S1B_release_material_1",
+    "line": 10,
+    "owner": "S1B",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='A')"
+    ],
+    "requests": [
+      {
+        "tick": 2352,
+        "activation": "fixed/S1B_release_material_1/9",
+        "request": "5",
+        "subject": "1"
+      },
+      {
+        "tick": 3934,
+        "activation": "fixed/S1B_release_material_1/14",
+        "request": "9",
+        "subject": "2"
+      },
+      {
+        "tick": 5554,
+        "activation": "fixed/S1B_release_material_1/19",
+        "request": "13",
+        "subject": "3"
+      },
+      {
+        "tick": 7214,
+        "activation": "fixed/S1B_release_material_1/24",
+        "request": "17",
+        "subject": "4"
+      },
+      {
+        "tick": 8767,
+        "activation": "fixed/S1B_release_material_1/29",
+        "request": "21",
+        "subject": "5"
+      },
+      {
+        "tick": 10350,
+        "activation": "fixed/S1B_release_material_1/34",
+        "request": "25",
+        "subject": "6"
+      },
+      {
+        "tick": 11963,
+        "activation": "fixed/S1B_release_material_1/39",
+        "request": "29",
+        "subject": "7"
+      },
+      {
+        "tick": 13611,
+        "activation": "fixed/S1B_release_material_1/44",
+        "request": "33",
+        "subject": "8"
+      },
+      {
+        "tick": 15175,
+        "activation": "fixed/S1B_release_material_1/49",
+        "request": "37",
+        "subject": "9"
+      },
+      {
+        "tick": 16763,
+        "activation": "fixed/S1B_release_material_1/54",
+        "request": "41",
+        "subject": "10"
+      },
+      {
+        "tick": 18377,
+        "activation": "fixed/S1B_release_material_1/59",
+        "request": "45",
+        "subject": "11"
+      },
+      {
+        "tick": 20020,
+        "activation": "fixed/S1B_release_material_1/64",
+        "request": "49",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_2",
+    "line": 11,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.station2",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 20025,
+        "activation": "fixed/C5_transport_to_position_2/65",
+        "request": "50",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "R2_pick_and_place_1",
+    "line": 14,
+    "owner": "R2",
+    "skill": "pick_and_place",
+    "binding": "R2.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "item.source",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "S2A.place",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 20510,
+        "activation": "fixed/R2_pick_and_place_1/68",
+        "request": "51",
+        "subject": "M01_13"
+      }
+    ]
+  },
+  {
+    "id": "R2_move_to_pose_1",
+    "line": 15,
+    "owner": "R2",
+    "skill": "move_to_pose",
+    "binding": "R2.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R2.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 21564,
+        "activation": "fixed/R2_move_to_pose_1/69",
+        "request": "52",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "S2B_transport_to_exit_1",
+    "line": 16,
+    "owner": "S2B",
+    "skill": "transport_to_exit",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 21675,
+        "activation": "fixed/S2B_transport_to_exit_1/70",
+        "request": "53",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "S2B_release_material_1",
+    "line": 17,
+    "owner": "S2B",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 22099,
+        "activation": "fixed/S2B_release_material_1/71",
+        "request": "54",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_3",
+    "line": 18,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.station3",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 22104,
+        "activation": "fixed/C5_transport_to_position_3/72",
+        "request": "55",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_1",
+    "line": 21,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "item.source",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "S3A.place",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='B')"
+    ],
+    "requests": [
+      {
+        "tick": 22595,
+        "activation": "fixed/R3_pick_and_place_1/75",
+        "request": "56",
+        "subject": "M01_14"
+      },
+      {
+        "tick": 24184,
+        "activation": "fixed/R3_pick_and_place_1/80",
+        "request": "60",
+        "subject": "M01_15"
+      },
+      {
+        "tick": 25809,
+        "activation": "fixed/R3_pick_and_place_1/85",
+        "request": "64",
+        "subject": "M01_16"
+      },
+      {
+        "tick": 27474,
+        "activation": "fixed/R3_pick_and_place_1/90",
+        "request": "68",
+        "subject": "M01_17"
+      },
+      {
+        "tick": 29180,
+        "activation": "fixed/R3_pick_and_place_1/95",
+        "request": "72",
+        "subject": "M01_18"
+      },
+      {
+        "tick": 30768,
+        "activation": "fixed/R3_pick_and_place_1/100",
+        "request": "76",
+        "subject": "M01_19"
+      },
+      {
+        "tick": 32385,
+        "activation": "fixed/R3_pick_and_place_1/105",
+        "request": "80",
+        "subject": "M01_20"
+      },
+      {
+        "tick": 34038,
+        "activation": "fixed/R3_pick_and_place_1/110",
+        "request": "84",
+        "subject": "M01_21"
+      },
+      {
+        "tick": 35725,
+        "activation": "fixed/R3_pick_and_place_1/115",
+        "request": "88",
+        "subject": "M01_22"
+      },
+      {
+        "tick": 37321,
+        "activation": "fixed/R3_pick_and_place_1/120",
+        "request": "92",
+        "subject": "M01_23"
+      },
+      {
+        "tick": 38942,
+        "activation": "fixed/R3_pick_and_place_1/125",
+        "request": "96",
+        "subject": "M01_24"
+      },
+      {
+        "tick": 40590,
+        "activation": "fixed/R3_pick_and_place_1/130",
+        "request": "100",
+        "subject": "M01_25"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_1",
+    "line": 22,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='B')"
+    ],
+    "requests": [
+      {
+        "tick": 23556,
+        "activation": "fixed/R3_move_to_pose_1/76",
+        "request": "57",
+        "subject": null
+      },
+      {
+        "tick": 25181,
+        "activation": "fixed/R3_move_to_pose_1/81",
+        "request": "61",
+        "subject": null
+      },
+      {
+        "tick": 26846,
+        "activation": "fixed/R3_move_to_pose_1/86",
+        "request": "65",
+        "subject": null
+      },
+      {
+        "tick": 28552,
+        "activation": "fixed/R3_move_to_pose_1/91",
+        "request": "69",
+        "subject": null
+      },
+      {
+        "tick": 30140,
+        "activation": "fixed/R3_move_to_pose_1/96",
+        "request": "73",
+        "subject": null
+      },
+      {
+        "tick": 31757,
+        "activation": "fixed/R3_move_to_pose_1/101",
+        "request": "77",
+        "subject": null
+      },
+      {
+        "tick": 33410,
+        "activation": "fixed/R3_move_to_pose_1/106",
+        "request": "81",
+        "subject": null
+      },
+      {
+        "tick": 35097,
+        "activation": "fixed/R3_move_to_pose_1/111",
+        "request": "85",
+        "subject": null
+      },
+      {
+        "tick": 36693,
+        "activation": "fixed/R3_move_to_pose_1/116",
+        "request": "89",
+        "subject": null
+      },
+      {
+        "tick": 38314,
+        "activation": "fixed/R3_move_to_pose_1/121",
+        "request": "93",
+        "subject": null
+      },
+      {
+        "tick": 39962,
+        "activation": "fixed/R3_move_to_pose_1/126",
+        "request": "97",
+        "subject": null
+      },
+      {
+        "tick": 41644,
+        "activation": "fixed/R3_move_to_pose_1/131",
+        "request": "101",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "S3B_transport_to_exit_1",
+    "line": 23,
+    "owner": "S3B",
+    "skill": "transport_to_exit",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='B')"
+    ],
+    "requests": [
+      {
+        "tick": 23666,
+        "activation": "fixed/S3B_transport_to_exit_1/77",
+        "request": "58",
+        "subject": "14"
+      },
+      {
+        "tick": 25291,
+        "activation": "fixed/S3B_transport_to_exit_1/82",
+        "request": "62",
+        "subject": "15"
+      },
+      {
+        "tick": 26956,
+        "activation": "fixed/S3B_transport_to_exit_1/87",
+        "request": "66",
+        "subject": "16"
+      },
+      {
+        "tick": 28662,
+        "activation": "fixed/S3B_transport_to_exit_1/92",
+        "request": "70",
+        "subject": "17"
+      },
+      {
+        "tick": 30250,
+        "activation": "fixed/S3B_transport_to_exit_1/97",
+        "request": "74",
+        "subject": "18"
+      },
+      {
+        "tick": 31867,
+        "activation": "fixed/S3B_transport_to_exit_1/102",
+        "request": "78",
+        "subject": "19"
+      },
+      {
+        "tick": 33520,
+        "activation": "fixed/S3B_transport_to_exit_1/107",
+        "request": "82",
+        "subject": "20"
+      },
+      {
+        "tick": 35207,
+        "activation": "fixed/S3B_transport_to_exit_1/112",
+        "request": "86",
+        "subject": "21"
+      },
+      {
+        "tick": 36803,
+        "activation": "fixed/S3B_transport_to_exit_1/117",
+        "request": "90",
+        "subject": "22"
+      },
+      {
+        "tick": 38424,
+        "activation": "fixed/S3B_transport_to_exit_1/122",
+        "request": "94",
+        "subject": "23"
+      },
+      {
+        "tick": 40072,
+        "activation": "fixed/S3B_transport_to_exit_1/127",
+        "request": "98",
+        "subject": "24"
+      },
+      {
+        "tick": 41754,
+        "activation": "fixed/S3B_transport_to_exit_1/132",
+        "request": "102",
+        "subject": "25"
+      }
+    ]
+  },
+  {
+    "id": "S3B_release_material_1",
+    "line": 24,
+    "owner": "S3B",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='B')"
+    ],
+    "requests": [
+      {
+        "tick": 24178,
+        "activation": "fixed/S3B_release_material_1/78",
+        "request": "59",
+        "subject": "14"
+      },
+      {
+        "tick": 25803,
+        "activation": "fixed/S3B_release_material_1/83",
+        "request": "63",
+        "subject": "15"
+      },
+      {
+        "tick": 27468,
+        "activation": "fixed/S3B_release_material_1/88",
+        "request": "67",
+        "subject": "16"
+      },
+      {
+        "tick": 29174,
+        "activation": "fixed/S3B_release_material_1/93",
+        "request": "71",
+        "subject": "17"
+      },
+      {
+        "tick": 30762,
+        "activation": "fixed/S3B_release_material_1/98",
+        "request": "75",
+        "subject": "18"
+      },
+      {
+        "tick": 32379,
+        "activation": "fixed/S3B_release_material_1/103",
+        "request": "79",
+        "subject": "19"
+      },
+      {
+        "tick": 34032,
+        "activation": "fixed/S3B_release_material_1/108",
+        "request": "83",
+        "subject": "20"
+      },
+      {
+        "tick": 35719,
+        "activation": "fixed/S3B_release_material_1/113",
+        "request": "87",
+        "subject": "21"
+      },
+      {
+        "tick": 37315,
+        "activation": "fixed/S3B_release_material_1/118",
+        "request": "91",
+        "subject": "22"
+      },
+      {
+        "tick": 38936,
+        "activation": "fixed/S3B_release_material_1/123",
+        "request": "95",
+        "subject": "23"
+      },
+      {
+        "tick": 40584,
+        "activation": "fixed/S3B_release_material_1/128",
+        "request": "99",
+        "subject": "24"
+      },
+      {
+        "tick": 42266,
+        "activation": "fixed/S3B_release_material_1/133",
+        "request": "103",
+        "subject": "25"
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_4",
+    "line": 25,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 42271,
+        "activation": "fixed/C5_transport_to_position_4/134",
+        "request": "104",
+        "subject": "26"
+      }
+    ]
+  }
+]

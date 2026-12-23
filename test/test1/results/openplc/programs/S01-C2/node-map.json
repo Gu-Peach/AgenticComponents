@@ -1,0 +1,1657 @@
+{
+  "pou": "ACMain",
+  "source": {
+    "batch": {
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 5
+      },
+      "kind": "seq"
+    },
+    "pallet_cycles": {
+      "source": {
+        "file": "process.py",
+        "line": 4,
+        "column": 9
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "pallets"
+      },
+      "bind": "pallet",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "pallet_count"
+      }
+    },
+    "pallet_cycle": {
+      "source": {
+        "file": "process.py",
+        "line": 5,
+        "column": 13
+      },
+      "kind": "seq"
+    },
+    "mainline_to_work": {
+      "source": {
+        "file": "process.py",
+        "line": 6,
+        "column": 17
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "id"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "literal",
+          "value": "scene.sorting"
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position"
+    },
+    "sort_pallet": {
+      "source": {
+        "file": "process.py",
+        "line": 7,
+        "column": 17
+      },
+      "kind": "par"
+    },
+    "gray_items": {
+      "source": {
+        "file": "process.py",
+        "line": 8,
+        "column": 21
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "select",
+        "args": [
+          {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "pallet"
+            },
+            "field": "items"
+          }
+        ],
+        "kwargs": {
+          "category": {
+            "kind": "literal",
+            "value": "A"
+          }
+        }
+      },
+      "bind": "gray",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "max_items_per_pallet"
+      }
+    },
+    "gray_item": {
+      "source": {
+        "file": "process.py",
+        "line": 9,
+        "column": 25
+      },
+      "kind": "seq"
+    },
+    "R1_pick_place": {
+      "source": {
+        "file": "process.py",
+        "line": 10,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "gray"
+            },
+            "field": "material"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "gray"
+            },
+            "field": "source"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C4"
+            },
+            "field": "entry"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "pick_and_place"
+    },
+    "R1_retreat": {
+      "source": {
+        "file": "process.py",
+        "line": 11,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose"
+    },
+    "C4_transport": {
+      "source": {
+        "file": "process.py",
+        "line": 12,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "gray"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C4"
+      },
+      "behavior": "transport_to_exit"
+    },
+    "C4_release": {
+      "source": {
+        "file": "process.py",
+        "line": 13,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "gray"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C4"
+      },
+      "behavior": "release_material"
+    },
+    "C4_stop": {
+      "source": {
+        "file": "process.py",
+        "line": 14,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "device": {
+        "kind": "ref",
+        "name": "C4"
+      },
+      "behavior": "stop_conveying"
+    },
+    "brown_items": {
+      "source": {
+        "file": "process.py",
+        "line": 15,
+        "column": 21
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "select",
+        "args": [
+          {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "pallet"
+            },
+            "field": "items"
+          }
+        ],
+        "kwargs": {
+          "category": {
+            "kind": "literal",
+            "value": "B"
+          }
+        }
+      },
+      "bind": "brown",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "max_items_per_pallet"
+      }
+    },
+    "brown_item": {
+      "source": {
+        "file": "process.py",
+        "line": 16,
+        "column": 25
+      },
+      "kind": "seq"
+    },
+    "R2_pick_place": {
+      "source": {
+        "file": "process.py",
+        "line": 17,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R2.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "brown"
+            },
+            "field": "material"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "brown"
+            },
+            "field": "source"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C3"
+            },
+            "field": "entry"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R2"
+      },
+      "behavior": "pick_and_place"
+    },
+    "R2_retreat": {
+      "source": {
+        "file": "process.py",
+        "line": 18,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R2.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R2"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R2"
+      },
+      "behavior": "move_to_pose"
+    },
+    "C3_transport": {
+      "source": {
+        "file": "process.py",
+        "line": 19,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "brown"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C3"
+      },
+      "behavior": "transport_to_exit"
+    },
+    "C3_release": {
+      "source": {
+        "file": "process.py",
+        "line": 20,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "brown"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C3"
+      },
+      "behavior": "release_material"
+    },
+    "C3_stop": {
+      "source": {
+        "file": "process.py",
+        "line": 21,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "device": {
+        "kind": "ref",
+        "name": "C3"
+      },
+      "behavior": "stop_conveying"
+    },
+    "mainline_to_exit": {
+      "source": {
+        "file": "process.py",
+        "line": 22,
+        "column": 17
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "id"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "literal",
+          "value": "C2.exit"
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position"
+    }
+  },
+  "states": [
+    {
+      "state": 1,
+      "source": "batch",
+      "parent": 0,
+      "lane": 1,
+      "ordinal": 0,
+      "children": [
+        2
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 2,
+      "source": "pallet_cycles",
+      "parent": 1,
+      "lane": 1,
+      "ordinal": 0,
+      "children": [
+        3
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 3,
+      "source": "pallet_cycle",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        4,
+        5,
+        80
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 4,
+      "source": "mainline_to_work",
+      "parent": 3,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 1,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M01_01",
+        "material/M01_02",
+        "material/M01_03",
+        "material/M01_04",
+        "material/M01_05",
+        "material/M01_06",
+        "material/M01_07",
+        "material/M01_08",
+        "material/M01_09",
+        "material/M01_10",
+        "material/M01_11",
+        "material/M01_12",
+        "material/P01"
+      ]
+    },
+    {
+      "state": 5,
+      "source": "sort_pallet",
+      "parent": 3,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        6,
+        43
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 6,
+      "source": "gray_items",
+      "parent": 5,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        7,
+        13,
+        19,
+        25,
+        31,
+        37
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 7,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 8,
+      "source": "R1_pick_place",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 2,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_01"
+      ]
+    },
+    {
+      "state": 9,
+      "source": "R1_retreat",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 10,
+      "source": "C4_transport",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 4,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_01"
+      ]
+    },
+    {
+      "state": 11,
+      "source": "C4_release",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 5,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_01"
+      ]
+    },
+    {
+      "state": 12,
+      "source": "C4_stop",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 13,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 14,
+      "source": "R1_pick_place",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 7,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_02"
+      ]
+    },
+    {
+      "state": 15,
+      "source": "R1_retreat",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 16,
+      "source": "C4_transport",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 8,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_02"
+      ]
+    },
+    {
+      "state": 17,
+      "source": "C4_release",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 9,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_02"
+      ]
+    },
+    {
+      "state": 18,
+      "source": "C4_stop",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 19,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 20,
+      "source": "R1_pick_place",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 10,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_04"
+      ]
+    },
+    {
+      "state": 21,
+      "source": "R1_retreat",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 22,
+      "source": "C4_transport",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 11,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_04"
+      ]
+    },
+    {
+      "state": 23,
+      "source": "C4_release",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 12,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_04"
+      ]
+    },
+    {
+      "state": 24,
+      "source": "C4_stop",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 25,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 26,
+      "source": "R1_pick_place",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 13,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_05"
+      ]
+    },
+    {
+      "state": 27,
+      "source": "R1_retreat",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 28,
+      "source": "C4_transport",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 14,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_05"
+      ]
+    },
+    {
+      "state": 29,
+      "source": "C4_release",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 15,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_05"
+      ]
+    },
+    {
+      "state": 30,
+      "source": "C4_stop",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 31,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 32,
+      "source": "R1_pick_place",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 16,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_06"
+      ]
+    },
+    {
+      "state": 33,
+      "source": "R1_retreat",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 34,
+      "source": "C4_transport",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 17,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_06"
+      ]
+    },
+    {
+      "state": 35,
+      "source": "C4_release",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 18,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_06"
+      ]
+    },
+    {
+      "state": 36,
+      "source": "C4_stop",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 37,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 38,
+      "source": "R1_pick_place",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 19,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_07"
+      ]
+    },
+    {
+      "state": 39,
+      "source": "R1_retreat",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 40,
+      "source": "C4_transport",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 20,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_07"
+      ]
+    },
+    {
+      "state": 41,
+      "source": "C4_release",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 21,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_07"
+      ]
+    },
+    {
+      "state": 42,
+      "source": "C4_stop",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 43,
+      "source": "brown_items",
+      "parent": 5,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [
+        44,
+        50,
+        56,
+        62,
+        68,
+        74
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 44,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 45,
+      "source": "R2_pick_place",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 22,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_03"
+      ]
+    },
+    {
+      "state": 46,
+      "source": "R2_retreat",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 47,
+      "source": "C3_transport",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 24,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_03"
+      ]
+    },
+    {
+      "state": 48,
+      "source": "C3_release",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 25,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_03"
+      ]
+    },
+    {
+      "state": 49,
+      "source": "C3_stop",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 50,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 51,
+      "source": "R2_pick_place",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 27,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_08"
+      ]
+    },
+    {
+      "state": 52,
+      "source": "R2_retreat",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 53,
+      "source": "C3_transport",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 28,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_08"
+      ]
+    },
+    {
+      "state": 54,
+      "source": "C3_release",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 29,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_08"
+      ]
+    },
+    {
+      "state": 55,
+      "source": "C3_stop",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 56,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 57,
+      "source": "R2_pick_place",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 30,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_09"
+      ]
+    },
+    {
+      "state": 58,
+      "source": "R2_retreat",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 59,
+      "source": "C3_transport",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 31,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_09"
+      ]
+    },
+    {
+      "state": 60,
+      "source": "C3_release",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 32,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_09"
+      ]
+    },
+    {
+      "state": 61,
+      "source": "C3_stop",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 62,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 63,
+      "source": "R2_pick_place",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 33,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_10"
+      ]
+    },
+    {
+      "state": 64,
+      "source": "R2_retreat",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 65,
+      "source": "C3_transport",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 34,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_10"
+      ]
+    },
+    {
+      "state": 66,
+      "source": "C3_release",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 35,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_10"
+      ]
+    },
+    {
+      "state": 67,
+      "source": "C3_stop",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 68,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 69,
+      "source": "R2_pick_place",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 36,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_11"
+      ]
+    },
+    {
+      "state": 70,
+      "source": "R2_retreat",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 71,
+      "source": "C3_transport",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 37,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_11"
+      ]
+    },
+    {
+      "state": 72,
+      "source": "C3_release",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 38,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_11"
+      ]
+    },
+    {
+      "state": 73,
+      "source": "C3_stop",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 74,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 75,
+      "source": "R2_pick_place",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 39,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_12"
+      ]
+    },
+    {
+      "state": 76,
+      "source": "R2_retreat",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 77,
+      "source": "C3_transport",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 40,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_12"
+      ]
+    },
+    {
+      "state": 78,
+      "source": "C3_release",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 41,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_12"
+      ]
+    },
+    {
+      "state": 79,
+      "source": "C3_stop",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 80,
+      "source": "mainline_to_exit",
+      "parent": 3,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 42,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M01_01",
+        "material/M01_02",
+        "material/M01_03",
+        "material/M01_04",
+        "material/M01_05",
+        "material/M01_06",
+        "material/M01_07",
+        "material/M01_08",
+        "material/M01_09",
+        "material/M01_10",
+        "material/M01_11",
+        "material/M01_12",
+        "material/P01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "unload_pick",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "convey_c1_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "release_c1"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "move_c2_belt"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    }
+  ],
+  "footprint": {
+    "before": 16,
+    "after": 13,
+    "kept_roles": 13,
+    "untouched_calls": 12,
+    "removed": [
+      "convey_c1_exit",
+      "move_c2_belt",
+      "release_c1"
+    ],
+    "inserted": [],
+    "changed": [
+      "unload_pick"
+    ]
+  },
+  "passed": false,
+  "compiled": false,
+  "assembled": false,
+  "stage": "compile",
+  "status": "rejected",
+  "source": "820a0cc4559ef83a33803cb268d3ece56682647e86ad76d3d160b0c257ef0abc",
+  "key": "2ed9a0a1f15f1437846598ba9fdfc0912a9836eb5e43782f28915149b279d236",
+  "ticks": null,
+  "error": "declarative_frontend.DeclarationError: process.py:5: 仅允许固定DSL构造",
+  "observed": 0
+}

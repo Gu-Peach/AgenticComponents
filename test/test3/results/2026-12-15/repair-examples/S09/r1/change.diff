@@ -1,0 +1,10 @@
+--- before/process.py
++++ after/process.py
+@@ -16,6 +16,6 @@
+         invoke('R1_process_material_1', R1, 'process_material', payload=payload('R1.process_material', material=Gear, station=Bench.gear, tool='fastener', process='grip'))
+         with seq('seq_6'):
++            invoke('R1_move_to_pose_3', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=Stand.coupling))
+             invoke('R1_release_1', R1, 'release')
+-            invoke('R1_move_to_pose_3', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=Stand.coupling))
+         with seq('seq_7'):
+             invoke('R1_pick_and_place_2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=Gear, source=Bench.gear, target=C2.entry, grasp='grip'))

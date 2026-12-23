@@ -1,0 +1,8 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -3,5 +3,4 @@
+         with repeat('loop_jobs', over=task.jobs, bind='job', limit=task.job_count):
+             with seq('process_job'):
+-                invoke('s1_feed', S, 'present_material')
+                 invoke('s1_convey_in', C1, 'transport_to_position', subject_id=subject_id(job.material), target='C1.exit')
+                 invoke('s2_stop_c1', C1, 'stop_conveying')

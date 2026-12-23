@@ -1,0 +1,100 @@
+{
+  "schema": "ac-release-ir/1",
+  "scene_id": "S01",
+  "phase": "before_submit",
+  "unknown": "block",
+  "duplicate_transport": "deduplicate_by_event_id",
+  "template": "exit_after_deliveries/1",
+  "trigger": {
+    "behavior": "transport_to_position",
+    "device": "C2",
+    "target": "C2.exit"
+  },
+  "scope": "each_member_of_requested_pallet",
+  "event": "material_delivered",
+  "count_filter": {
+    "run": "$run",
+    "subjectId": "$member.material"
+  },
+  "count_exact": 1,
+  "verify_after_count": {
+    "handler": "$member.handler",
+    "target": "$member.target"
+  },
+  "pallets": {
+    "P01": [
+      {
+        "category": "A",
+        "handler": "R1",
+        "material": "M01_01",
+        "target": "C4.exit"
+      },
+      {
+        "category": "A",
+        "handler": "R1",
+        "material": "M01_02",
+        "target": "C4.exit"
+      },
+      {
+        "category": "B",
+        "handler": "R2",
+        "material": "M01_03",
+        "target": "C3.exit"
+      },
+      {
+        "category": "A",
+        "handler": "R1",
+        "material": "M01_04",
+        "target": "C4.exit"
+      },
+      {
+        "category": "A",
+        "handler": "R1",
+        "material": "M01_05",
+        "target": "C4.exit"
+      },
+      {
+        "category": "A",
+        "handler": "R1",
+        "material": "M01_06",
+        "target": "C4.exit"
+      },
+      {
+        "category": "A",
+        "handler": "R1",
+        "material": "M01_07",
+        "target": "C4.exit"
+      },
+      {
+        "category": "B",
+        "handler": "R2",
+        "material": "M01_08",
+        "target": "C3.exit"
+      },
+      {
+        "category": "B",
+        "handler": "R2",
+        "material": "M01_09",
+        "target": "C3.exit"
+      },
+      {
+        "category": "B",
+        "handler": "R2",
+        "material": "M01_10",
+        "target": "C3.exit"
+      },
+      {
+        "category": "B",
+        "handler": "R2",
+        "material": "M01_11",
+        "target": "C3.exit"
+      },
+      {
+        "category": "B",
+        "handler": "R2",
+        "material": "M01_12",
+        "target": "C3.exit"
+      }
+    ]
+  }
+}

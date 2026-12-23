@@ -1,0 +1,2770 @@
+[
+  {
+    "id": "C1_transport_to_position_1",
+    "line": 4,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/C1_transport_to_position_1/3",
+        "request": "1",
+        "subject": "11"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_1",
+    "line": 5,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Disc01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/C2_transport_to_position_1/4",
+        "request": "2",
+        "subject": "1"
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_1",
+    "line": 6,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/C3_transport_to_position_1/5",
+        "request": "3",
+        "subject": "16"
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_1",
+    "line": 7,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Gear01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/C4_transport_to_position_1/6",
+        "request": "4",
+        "subject": "6"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_1",
+    "line": 9,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Spacer01",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 426,
+        "activation": "fixed/H1_carry_material_1/8",
+        "request": "5",
+        "subject": "Spacer01"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_2",
+    "line": 10,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Disc01",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 718,
+        "activation": "fixed/H1_carry_material_2/9",
+        "request": "6",
+        "subject": "Disc01"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_1",
+    "line": 12,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(72, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1031,
+        "activation": "fixed/T1_rotate_to_station_1/11",
+        "request": "7",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C1_transport_to_position_2",
+    "line": 13,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1189,
+        "activation": "fixed/C1_transport_to_position_2/12",
+        "request": "8",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_2",
+    "line": 14,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Disc02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1189,
+        "activation": "fixed/C2_transport_to_position_2/13",
+        "request": "9",
+        "subject": "2"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_3",
+    "line": 17,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Spacer02",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1614,
+        "activation": "fixed/H1_carry_material_3/17",
+        "request": "10",
+        "subject": "Spacer02"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_4",
+    "line": 18,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Disc02",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1906,
+        "activation": "fixed/H1_carry_material_4/19",
+        "request": "12",
+        "subject": "Disc02"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 20,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Wheel01",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.wheel",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1614,
+        "activation": "fixed/R1_pick_and_place_1/18",
+        "request": "11",
+        "subject": "Wheel01"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 21,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2377,
+        "activation": "fixed/R1_move_to_pose_1/20",
+        "request": "13",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_2",
+    "line": 23,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(144, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2499,
+        "activation": "fixed/T1_rotate_to_station_2/22",
+        "request": "14",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C1_transport_to_position_3",
+    "line": 24,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2499,
+        "activation": "fixed/C1_transport_to_position_3/23",
+        "request": "15",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_3",
+    "line": 25,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Disc03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2499,
+        "activation": "fixed/C2_transport_to_position_3/24",
+        "request": "16",
+        "subject": "3"
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_2",
+    "line": 26,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2499,
+        "activation": "fixed/C3_transport_to_position_2/25",
+        "request": "17",
+        "subject": "17"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_5",
+    "line": 29,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Spacer03",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2924,
+        "activation": "fixed/H1_carry_material_5/30",
+        "request": "19",
+        "subject": "Spacer03"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_6",
+    "line": 30,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Disc03",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3216,
+        "activation": "fixed/H1_carry_material_6/32",
+        "request": "21",
+        "subject": "Disc03"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_2",
+    "line": 32,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Wheel02",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.wheel",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2924,
+        "activation": "fixed/R1_pick_and_place_2/31",
+        "request": "20",
+        "subject": "Wheel02"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_2",
+    "line": 33,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3688,
+        "activation": "fixed/R1_move_to_pose_2/33",
+        "request": "22",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "H2_carry_material_1",
+    "line": 34,
+    "owner": "H2",
+    "skill": "carry_material",
+    "binding": "H2.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear01",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2923,
+        "activation": "fixed/H2_carry_material_1/29",
+        "request": "18",
+        "subject": "Gear01"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_3",
+    "line": 36,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(216, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3810,
+        "activation": "fixed/T1_rotate_to_station_3/35",
+        "request": "23",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C1_transport_to_position_4",
+    "line": 37,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3810,
+        "activation": "fixed/C1_transport_to_position_4/36",
+        "request": "24",
+        "subject": "14"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_4",
+    "line": 38,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Disc04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3810,
+        "activation": "fixed/C2_transport_to_position_4/37",
+        "request": "25",
+        "subject": "4"
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_3",
+    "line": 39,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3810,
+        "activation": "fixed/C3_transport_to_position_3/38",
+        "request": "26",
+        "subject": "18"
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_2",
+    "line": 40,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Gear02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3810,
+        "activation": "fixed/C4_transport_to_position_2/39",
+        "request": "27",
+        "subject": "7"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_7",
+    "line": 43,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Spacer04",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4235,
+        "activation": "fixed/H1_carry_material_7/45",
+        "request": "30",
+        "subject": "Spacer04"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_8",
+    "line": 44,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Disc04",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4527,
+        "activation": "fixed/H1_carry_material_8/47",
+        "request": "32",
+        "subject": "Disc04"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_3",
+    "line": 46,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Wheel03",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.wheel",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4235,
+        "activation": "fixed/R1_pick_and_place_3/46",
+        "request": "31",
+        "subject": "Wheel03"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_3",
+    "line": 47,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5000,
+        "activation": "fixed/R1_move_to_pose_3/48",
+        "request": "33",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "H2_carry_material_2",
+    "line": 48,
+    "owner": "H2",
+    "skill": "carry_material",
+    "binding": "H2.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear02",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4234,
+        "activation": "fixed/H2_carry_material_2/43",
+        "request": "28",
+        "subject": "Gear02"
+      }
+    ]
+  },
+  {
+    "id": "R2_process_material_1",
+    "line": 49,
+    "owner": "R2",
+    "skill": "process_material",
+    "binding": "R2.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear01",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "T1.fasten",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'fastener'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4234,
+        "activation": "fixed/R2_process_material_1/44",
+        "request": "29",
+        "subject": "Gear01"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_4",
+    "line": 51,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(288, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5122,
+        "activation": "fixed/T1_rotate_to_station_4/50",
+        "request": "34",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C1_transport_to_position_5",
+    "line": 52,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5122,
+        "activation": "fixed/C1_transport_to_position_5/51",
+        "request": "35",
+        "subject": "15"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_5",
+    "line": 53,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Disc05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5122,
+        "activation": "fixed/C2_transport_to_position_5/52",
+        "request": "36",
+        "subject": "5"
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_4",
+    "line": 54,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5122,
+        "activation": "fixed/C3_transport_to_position_4/53",
+        "request": "37",
+        "subject": "19"
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_3",
+    "line": 55,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Gear03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5122,
+        "activation": "fixed/C4_transport_to_position_3/54",
+        "request": "38",
+        "subject": "8"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_9",
+    "line": 58,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Spacer05",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5547,
+        "activation": "fixed/H1_carry_material_9/61",
+        "request": "41",
+        "subject": "Spacer05"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_10",
+    "line": 59,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Disc05",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C2.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5839,
+        "activation": "fixed/H1_carry_material_10/64",
+        "request": "44",
+        "subject": "Disc05"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_4",
+    "line": 61,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Wheel04",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.wheel",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5547,
+        "activation": "fixed/R1_pick_and_place_4/62",
+        "request": "42",
+        "subject": "Wheel04"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_4",
+    "line": 62,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6312,
+        "activation": "fixed/R1_move_to_pose_4/67",
+        "request": "47",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "H2_carry_material_3",
+    "line": 63,
+    "owner": "H2",
+    "skill": "carry_material",
+    "binding": "H2.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear03",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5546,
+        "activation": "fixed/H2_carry_material_3/58",
+        "request": "39",
+        "subject": "Gear03"
+      }
+    ]
+  },
+  {
+    "id": "R2_process_material_2",
+    "line": 64,
+    "owner": "R2",
+    "skill": "process_material",
+    "binding": "R2.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear02",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "T1.fasten",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'fastener'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5546,
+        "activation": "fixed/R2_process_material_2/59",
+        "request": "40",
+        "subject": "Gear02"
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_1",
+    "line": 66,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Gear01",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "T1.unload",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C5.place",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5547,
+        "activation": "fixed/R3_pick_and_place_1/63",
+        "request": "43",
+        "subject": "Gear01"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_1",
+    "line": 67,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6170,
+        "activation": "fixed/R3_move_to_pose_1/65",
+        "request": "45",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_1",
+    "line": 68,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6289,
+        "activation": "fixed/C5_transport_to_position_1/66",
+        "request": "46",
+        "subject": "11"
+      }
+    ]
+  },
+  {
+    "id": "C5_release_material_1",
+    "line": 69,
+    "owner": "C5",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6628,
+        "activation": "fixed/C5_release_material_1/68",
+        "request": "48",
+        "subject": "11"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_5",
+    "line": 71,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(0, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6633,
+        "activation": "fixed/T1_rotate_to_station_5/70",
+        "request": "49",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_5",
+    "line": 72,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6633,
+        "activation": "fixed/C3_transport_to_position_5/71",
+        "request": "50",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_4",
+    "line": 73,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Gear04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6633,
+        "activation": "fixed/C4_transport_to_position_4/72",
+        "request": "51",
+        "subject": "9"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_5",
+    "line": 76,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Wheel05",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.wheel",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7046,
+        "activation": "fixed/R1_pick_and_place_5/78",
+        "request": "54",
+        "subject": "Wheel05"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_5",
+    "line": 77,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7811,
+        "activation": "fixed/R1_move_to_pose_5/82",
+        "request": "58",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "H2_carry_material_4",
+    "line": 78,
+    "owner": "H2",
+    "skill": "carry_material",
+    "binding": "H2.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear04",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7045,
+        "activation": "fixed/H2_carry_material_4/75",
+        "request": "52",
+        "subject": "Gear04"
+      }
+    ]
+  },
+  {
+    "id": "R2_process_material_3",
+    "line": 79,
+    "owner": "R2",
+    "skill": "process_material",
+    "binding": "R2.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear03",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "T1.fasten",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'fastener'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7045,
+        "activation": "fixed/R2_process_material_3/76",
+        "request": "53",
+        "subject": "Gear03"
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_2",
+    "line": 81,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Gear02",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "T1.unload",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C5.place",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7046,
+        "activation": "fixed/R3_pick_and_place_2/79",
+        "request": "55",
+        "subject": "Gear02"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_2",
+    "line": 82,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7670,
+        "activation": "fixed/R3_move_to_pose_2/80",
+        "request": "56",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_2",
+    "line": 83,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7789,
+        "activation": "fixed/C5_transport_to_position_2/81",
+        "request": "57",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "C5_release_material_2",
+    "line": 84,
+    "owner": "C5",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8128,
+        "activation": "fixed/C5_release_material_2/83",
+        "request": "59",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_6",
+    "line": 86,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(72, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8133,
+        "activation": "fixed/T1_rotate_to_station_6/85",
+        "request": "60",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_5",
+    "line": 87,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Gear05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8133,
+        "activation": "fixed/C4_transport_to_position_5/86",
+        "request": "61",
+        "subject": "10"
+      }
+    ]
+  },
+  {
+    "id": "H2_carry_material_5",
+    "line": 89,
+    "owner": "H2",
+    "skill": "carry_material",
+    "binding": "H2.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear05",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C4.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8545,
+        "activation": "fixed/H2_carry_material_5/88",
+        "request": "62",
+        "subject": "Gear05"
+      }
+    ]
+  },
+  {
+    "id": "R2_process_material_4",
+    "line": 90,
+    "owner": "R2",
+    "skill": "process_material",
+    "binding": "R2.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear04",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "T1.fasten",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'fastener'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8545,
+        "activation": "fixed/R2_process_material_4/89",
+        "request": "63",
+        "subject": "Gear04"
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_3",
+    "line": 92,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Gear03",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "T1.unload",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C5.place",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8546,
+        "activation": "fixed/R3_pick_and_place_3/91",
+        "request": "64",
+        "subject": "Gear03"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_3",
+    "line": 93,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9192,
+        "activation": "fixed/R3_move_to_pose_3/92",
+        "request": "65",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_3",
+    "line": 94,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9311,
+        "activation": "fixed/C5_transport_to_position_3/93",
+        "request": "66",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "C5_release_material_3",
+    "line": 95,
+    "owner": "C5",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9650,
+        "activation": "fixed/C5_release_material_3/94",
+        "request": "67",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_7",
+    "line": 96,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(144, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9654,
+        "activation": "fixed/T1_rotate_to_station_7/95",
+        "request": "68",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R2_process_material_5",
+    "line": 98,
+    "owner": "R2",
+    "skill": "process_material",
+    "binding": "R2.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear05",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "T1.fasten",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'fastener'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9942,
+        "activation": "fixed/R2_process_material_5/97",
+        "request": "69",
+        "subject": "Gear05"
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_4",
+    "line": 100,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Gear04",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "T1.unload",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C5.place",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9943,
+        "activation": "fixed/R3_pick_and_place_4/99",
+        "request": "70",
+        "subject": "Gear04"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_4",
+    "line": 101,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 10565,
+        "activation": "fixed/R3_move_to_pose_4/100",
+        "request": "71",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_4",
+    "line": 102,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 10684,
+        "activation": "fixed/C5_transport_to_position_4/101",
+        "request": "72",
+        "subject": "14"
+      }
+    ]
+  },
+  {
+    "id": "C5_release_material_4",
+    "line": 103,
+    "owner": "C5",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 11026,
+        "activation": "fixed/C5_release_material_4/102",
+        "request": "73",
+        "subject": "14"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_8",
+    "line": 104,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(216, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 11030,
+        "activation": "fixed/T1_rotate_to_station_8/103",
+        "request": "74",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_5",
+    "line": 106,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Gear05",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "T1.unload",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C5.place",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 11318,
+        "activation": "fixed/R3_pick_and_place_5/105",
+        "request": "75",
+        "subject": "Gear05"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_5",
+    "line": 107,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 11962,
+        "activation": "fixed/R3_move_to_pose_5/106",
+        "request": "76",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_5",
+    "line": 108,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 12081,
+        "activation": "fixed/C5_transport_to_position_5/107",
+        "request": "77",
+        "subject": "15"
+      }
+    ]
+  },
+  {
+    "id": "C5_release_material_5",
+    "line": 109,
+    "owner": "C5",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Spacer05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 12420,
+        "activation": "fixed/C5_release_material_5/108",
+        "request": "78",
+        "subject": "15"
+      }
+    ]
+  }
+]

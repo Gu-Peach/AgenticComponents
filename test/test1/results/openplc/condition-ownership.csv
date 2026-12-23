@@ -1,0 +1,53 @@
+﻿package,condition,phase,origin,placement,reference_count,control,observations,signals,parameters,st
+S01-O,C2/transport_to_position.ready,preconditions,structured,ST,3,0,2,0,1,"TBoth(TBoth(TCompare(1,BOOL_TO_INT(rx[leafBase+2]>0),rx[leafBase+2],0,0,0,1,152,0,0,0),rx[leafBase+3]),rx[leafBase+4])"
+S01-O,C2/transport_to_position.motion_authorized,authorization,structured,ST,2,1,1,0,0,"TBoth(BOOL_TO_INT(isGranted),rx[leafBase+5])"
+S01-O,C2/transport_to_position.sustaining,sustaining,structured,ST,2,1,1,0,0,"TBoth(BOOL_TO_INT(accepted[pos]),TSelect(outcome[pos]=2,rx[leafBase+6],rx[leafBase+7]))"
+S01-O,C2/transport_to_position.completion,completion,structured,ST,5,1,3,0,1,"TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17])),rx[leafBase+18]),rx[leafBase+19])"
+S01-O,R1/pick_and_place.pre_1,preconditions,structured,ST,5,0,2,3,0,"TBoth(TBoth(TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),TNeg(rx[leafBase+4])),rx[leafBase+5]),rx[leafBase+6])"
+S01-O,R1/pick_and_place.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+7])"
+S01-O,R1/pick_and_place.completion,completion,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TNeg(rx[leafBase+8])),rx[leafBase+9])"
+S01-O,R1/move_to_pose.pre_1,preconditions,structured,ST,3,0,1,2,0,"TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),rx[leafBase+4])"
+S01-O,R1/move_to_pose.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+5])"
+S01-O,R1/move_to_pose.completion,completion,structured,ST,6,1,3,0,2,"TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15])),TCompare(4,rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20],rx[leafBase+21],rx[leafBase+22],rx[leafBase+23],rx[leafBase+24],rx[leafBase+25])),rx[leafBase+26])"
+S01-O,C4/transport_to_exit.pre_1,preconditions,structured,ST,2,0,2,0,0,"TBoth(rx[leafBase+2],rx[leafBase+3])"
+S01-O,C4/transport_to_exit.pre_2,preconditions,structured,ST,1,0,1,0,0,rx[leafBase+4]
+S01-O,C4/transport_to_exit.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+5])),TSelect(outcome[pos]=2,rx[leafBase+6],rx[leafBase+7]))"
+S01-O,C4/transport_to_exit.completion,completion,structured,ST,5,1,3,0,1,"TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17])),rx[leafBase+18]),rx[leafBase+19])"
+S01-O,C4/release_material.pre_1,preconditions,structured,ST,5,0,4,0,1,"TBoth(TBoth(rx[leafBase+2],rx[leafBase+3]),TEither(TNeg(rx[leafBase+4]),TCompare(6,rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14])))"
+S01-O,C4/release_material.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+15]),TBoth(BOOL_TO_INT(isGranted AND accepted[pos]),rx[leafBase+16]))"
+S01-O,C4/release_material.completion,completion,structured,ST,3,1,2,0,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),rx[leafBase+17]),TNeg(rx[leafBase+18]))"
+S01-O,C4/stop_conveying.pre_1,preconditions,structured,ST,2,0,2,0,0,"TEither(rx[leafBase+2],rx[leafBase+3])"
+S01-O,C4/stop_conveying.pre_2,preconditions,structured,ST,1,0,0,0,1,"TCompare(6,rx[leafBase+4],rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],1,0,-32768,-32768,-32768)"
+S01-O,C4/stop_conveying.pre_3,preconditions,structured,ST,1,0,1,0,0,rx[leafBase+9]
+S01-O,C4/stop_conveying.sustaining,sustaining,structured,ST,2,1,1,0,0,"TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+10])"
+S01-O,C4/stop_conveying.completion,completion,structured,ST,3,1,1,0,1,"TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20]))"
+S01-O,R2/pick_and_place.pre_1,preconditions,structured,ST,5,0,2,3,0,"TBoth(TBoth(TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),TNeg(rx[leafBase+4])),rx[leafBase+5]),rx[leafBase+6])"
+S01-O,R2/pick_and_place.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+7])"
+S01-O,R2/pick_and_place.completion,completion,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TNeg(rx[leafBase+8])),rx[leafBase+9])"
+S01-O,R2/move_to_pose.pre_1,preconditions,structured,ST,3,0,1,2,0,"TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),rx[leafBase+4])"
+S01-O,R2/move_to_pose.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+5])"
+S01-O,R2/move_to_pose.completion,completion,structured,ST,6,1,3,0,2,"TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15])),TCompare(4,rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20],rx[leafBase+21],rx[leafBase+22],rx[leafBase+23],rx[leafBase+24],rx[leafBase+25])),rx[leafBase+26])"
+S01-O,C3/transport_to_exit.pre_1,preconditions,structured,ST,2,0,2,0,0,"TBoth(rx[leafBase+2],rx[leafBase+3])"
+S01-O,C3/transport_to_exit.pre_2,preconditions,structured,ST,1,0,1,0,0,rx[leafBase+4]
+S01-O,C3/transport_to_exit.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+5])),TSelect(outcome[pos]=2,rx[leafBase+6],rx[leafBase+7]))"
+S01-O,C3/transport_to_exit.completion,completion,structured,ST,5,1,3,0,1,"TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17])),rx[leafBase+18]),rx[leafBase+19])"
+S01-O,C3/release_material.pre_1,preconditions,structured,ST,5,0,4,0,1,"TBoth(TBoth(rx[leafBase+2],rx[leafBase+3]),TEither(TNeg(rx[leafBase+4]),TCompare(6,rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14])))"
+S01-O,C3/release_material.sustaining,sustaining,structured,ST,3,1,1,1,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+15]),TBoth(BOOL_TO_INT(isGranted AND accepted[pos]),rx[leafBase+16]))"
+S01-O,C3/release_material.completion,completion,structured,ST,3,1,2,0,0,"TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),rx[leafBase+17]),TNeg(rx[leafBase+18]))"
+S01-O,C3/stop_conveying.pre_1,preconditions,structured,ST,2,0,2,0,0,"TEither(rx[leafBase+2],rx[leafBase+3])"
+S01-O,C3/stop_conveying.pre_2,preconditions,structured,ST,1,0,0,0,1,"TCompare(6,rx[leafBase+4],rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],1,0,-32768,-32768,-32768)"
+S01-O,C3/stop_conveying.pre_3,preconditions,structured,ST,1,0,1,0,0,rx[leafBase+9]
+S01-O,C3/stop_conveying.sustaining,sustaining,structured,ST,2,1,1,0,0,"TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+10])"
+S01-O,C3/stop_conveying.completion,completion,structured,ST,3,1,1,0,1,"TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20]))"
+S08-O,H1/carry_material.ready,precondition,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,H1/carry_material.authorized,authorization,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,H1/carry_material.sustaining,sustaining,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,H1/carry_material.completion,completion,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,T1/rotate_to_station.ready,precondition,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,T1/rotate_to_station.authorized,authorization,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,T1/rotate_to_station.sustaining,sustaining,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,T1/rotate_to_station.completion,completion,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,R1/process_material.ready,precondition,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,R1/process_material.authorized,authorization,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,R1/process_material.sustaining,sustaining,opaque,ST + physical data,0,0,0,0,0,indexed/1
+S08-O,R1/process_material.completion,completion,opaque,ST + physical data,0,0,0,0,0,indexed/1

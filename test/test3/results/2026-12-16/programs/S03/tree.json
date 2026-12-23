@@ -1,0 +1,153 @@
+{
+  "kind": "repeat",
+  "over": "task.jobs",
+  "bind": "job",
+  "limit": "task.job_count",
+  "children": [
+    {
+      "kind": "seq",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "args": {
+            "subject_id": "subject_id(job.material)",
+            "target": "C1.exit"
+          },
+          "fields": {},
+          "sources": [
+            "t2"
+          ],
+          "reason": "source_feed",
+          "id": "C1_transport_to_position_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "C1",
+          "behavior": "stop_conveying",
+          "args": {},
+          "fields": {},
+          "sources": [
+            "t2"
+          ],
+          "reason": "drive_stationary",
+          "id": "C1_stop_conveying_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "pick_and_handoff",
+          "args": {},
+          "fields": {
+            "material": "job.material",
+            "source": "C1.exit",
+            "target": "R1.handoff",
+            "receiver": "R2",
+            "giver_grasp": "'head'",
+            "receiver_grasp": "'tail'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "handoff",
+          "id": "R1_pick_and_handoff_1"
+        },
+        {
+          "kind": "par",
+          "join": "all",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R2",
+              "behavior": "place_held_material",
+              "args": {},
+              "fields": {
+                "material": "job.material",
+                "target": "C2.entry",
+                "grasp": "'tail'"
+              },
+              "sources": [
+                "t6"
+              ],
+              "reason": "place_held",
+              "id": "R2_place_held_material_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R1.home"
+              },
+              "sources": [
+                "t5"
+              ],
+              "reason": "arm_clear",
+              "id": "R1_move_to_pose_1"
+            }
+          ],
+          "id": "par_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "args": {},
+          "fields": {
+            "target": "R2.home"
+          },
+          "sources": [
+            "t6"
+          ],
+          "reason": "arm_clear",
+          "id": "R2_move_to_pose_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "args": {
+            "subject_id": "subject_id(job.material)",
+            "target": "C2.exit"
+          },
+          "fields": {},
+          "sources": [
+            "t9"
+          ],
+          "reason": "deliver_exit",
+          "id": "C2_transport_to_position_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "C2",
+          "behavior": "release_material",
+          "args": {
+            "subject_id": "subject_id(job.material)"
+          },
+          "fields": {},
+          "sources": [
+            "t9"
+          ],
+          "reason": "deliver_exit",
+          "id": "C2_release_material_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "C2",
+          "behavior": "stop_conveying",
+          "args": {},
+          "fields": {},
+          "sources": [
+            "t9"
+          ],
+          "reason": "drive_stationary",
+          "id": "C2_stop_conveying_1"
+        }
+      ],
+      "id": "seq_1"
+    }
+  ],
+  "id": "repeat_1"
+}

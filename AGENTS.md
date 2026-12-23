@@ -12,9 +12,9 @@
 
 ## 初次阅读顺序
 
-1. **先读两份公开规范。** [设备契约规范](apps/public/specs/device-contract.md)规定设备如何声明参数、空间接口、信号、行为及前置、持续、完成条件，第 6 节列出十一个模板的准确路径。[工艺 DSL 规范](apps/public/specs/dsl.md)说明工艺如何选择设备、传入本次目标、组合顺序或并发工步，以及如何用独立任务书验收。维护工作台时以这两份规范及其链接的当前发布实例为起点。`test/test1/docs/` 与 `test/test1/dsl_new/` 用于追溯规范来源和早期语言版本。
+1. **先读两份公开规范。** [设备契约规范](apps/public/specs/device-contract.md)规定设备如何声明参数、空间接口、信号、行为及前置、持续、完成条件，第 6 节列出十一个模板的准确路径。[工艺 DSL 规范](apps/public/specs/dsl.md)说明工艺如何选择设备、传入本次目标、组合顺序或并发工步，以及如何用独立任务书验收。维护工作台时以这两份规范及其链接的当前发布实例为起点。`apps/public/docs/` 保存规范的建模资料，`test/test1/` 按论文第二章保存实验数据、算法与结果。
 2. **必读研究总览、相关 README 和对应源码。** 先读 [test/README.md](test/README.md) 确认研究点与进展，再按所涉方向阅读：
-   - 契约与 DSL：读[研究原型 README](test/test1/dsl_new/README.md)，对读[声明式前端](test/test1/dsl_new/tools/declarative_frontend.py)、[契约校验器](test/test1/dsl_new/asset_contracts/tools/validate_device_specs.py)和工作台现行规范。
+   - 契约与 DSL：读[研究点一 README](test/test1/README.md)，对读[声明式前端](apps/scripts/build-scene-catalog.py)、[设备契约实现](apps/scripts/lib/device_library.py)和工作台现行规范。
    - 三维工艺路径：读[研究点二 README](test/test2/README.md)和[数据集 README](test/test2/dataset/README.md)，沿[阶段一工步编排](test/test2/algorithm/src/stage1/process_steps.py)、[阶段二](test/test2/algorithm/src/stage2/planner.py)读到对应的[求点](test/test2/algorithm/src/stage2/rules/motion/shared_pallet_stop.py)或[回放实现](test/test2/algorithm/src/stage2/replay.py)。核对进展时同时查看相应测试与保存的结果。
    - Agent 生成 DSL 与鲁棒性验证：读[研究点三任务基线](test/test3/docs/研究.md)，对读上游点表、[任务书](apps/public/scene/S01/task-spec.json)与[工作台验收源码](apps/tests/assembly/s01-integration.test.ts)。当前 S01 回放使用参考程序，研究点三另需生成程序自己的验证证据。
 3. **再看设备模板与实现。** 从[设备类型目录](apps/src/devices/catalog.json)找到类型。以转台为例，依次看[契约模板](apps/src/devices/rotary_table/contract.json)中的 `rotate_to_station`、[行为脚本](apps/src/devices/rotary_table/behavior.ts)中的分度与到位判定、[工厂入口](apps/src/devices/rotary_table/index.ts)如何创建运动对象和驱动。[设备注册表](apps/src/devices/registry.ts)负责查找类型模块及匹配已发布的行为签名。托盘按拥有承载属性的物料建模。

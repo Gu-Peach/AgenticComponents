@@ -1,0 +1,24 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -2,11 +2,7 @@
+     with seq('main_process'):
+         with par('feed_all_lanes', join='all'):
+-            invoke('f1_present', F1, 'present_material')
+             invoke('c1_to_pick', C1, 'transport_to_position', subject_id=subject_id(job.material), target='C1.pick')
+-            invoke('f2_present', F2, 'present_material')
+             invoke('c2_to_pick', C2, 'transport_to_position', subject_id=subject_id(job.material), target='C2.pick')
+-            invoke('f3_present', F3, 'present_material')
+             invoke('c3_to_pick', C3, 'transport_to_position', subject_id=subject_id(job.material), target='C3.pick')
+-            invoke('f4_present', F4, 'present_material')
+             invoke('c4_to_pick', C4, 'transport_to_position', subject_id=subject_id(job.material), target='C4.pick')
+         invoke('h1_load_spacer', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material, source='C1.pick', target='T1.load', grasp='grip'))
+@@ -17,7 +13,7 @@
+         invoke('h2_place_gear', H2, 'carry_material', payload=payload('H2.carry_material', material=Gear01, source='C4.pick', target='T1.gear', grasp='grip'))
+         invoke('t1_index_3', T1, 'rotate_to_station', angleTag=216)
+-        invoke('r2_fasten', R2, 'process_material', payload=payload('R2.process_material', material=Gear01, station='T1.fasten', tool='fastener', process='tighten'))
++        invoke('r2_fasten', R2, 'process_material', payload=payload('R2.process_material', material=Gear01, station='T1.fasten', tool='fastener', process='grip'))
+         invoke('t1_index_4', T1, 'rotate_to_station', angleTag=288)
+         invoke('r3_unload', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Spacer01, source='T1.unload', target='C5.place'), grasp='grip')
+-        invoke('c5_exit', C5, 'transport_to_exit', subject_id=subject_id(Spacer01))
++        invoke('c5_exit', C5, 'transport_to_position', subject_id=subject_id(Spacer01), target=C5.exit)
+         invoke('c5_release', C5, 'release_material', subject_id=subject_id(Spacer01))

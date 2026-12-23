@@ -1,0 +1,127 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S18",
+  "name": "S18：双线交替码垛与满盘末端停靠",
+  "model": "Palletizing layout with truckload forming/Palletizing layout with truckload forming.glb",
+  "model_sha256": "e49611ba3d8d82a3351358a918435c4d3ca7733a175c7dd1885de1a074c58a27",
+  "devices": [
+    "device/Belt1.json",
+    "device/Belt2.json",
+    "device/Belt.json",
+    "device/Belt3.json",
+    "device/Belt4.json",
+    "device/FBox.json",
+    "device/FPallet.json",
+    "device/Box.json",
+    "device/Pallet.json",
+    "device/R1.json",
+    "device/R2.json",
+    "device/Infeed.json",
+    "device/Transfer.json",
+    "device/Return.json",
+    "device/Lane1In.json",
+    "device/Lane1.json",
+    "device/Lane1Out.json",
+    "device/Lane2In.json",
+    "device/Lane2.json",
+    "device/Lane2Out.json",
+    "device/Ramp.json",
+    "device/Bend.json",
+    "device/EntryEnd.json",
+    "device/Rollers.json",
+    "device/End.json"
+  ],
+  "runtime_profile": "parallel-pallet-loading@1",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "initial": {
+    "existing_carrier": "P01",
+    "placement": "from_glb",
+    "contents": []
+  },
+  "environment": [
+    {
+      "kind": "parallel_pallet_loading",
+      "box_line": "Belt",
+      "infeed": "Infeed",
+      "source": "FBox",
+      "pallet_source": "FPallet",
+      "input_shuttle": "Transfer",
+      "output_shuttle": "Return",
+      "lanes": [
+        {
+          "conveyor": "Lane1",
+          "robot": "R1",
+          "pickup": "Belt.near",
+          "load": "Lane1.load",
+          "in_rail": "Transfer.near",
+          "out_rail": "Return.near"
+        },
+        {
+          "conveyor": "Lane2",
+          "robot": "R2",
+          "pickup": "Belt.far",
+          "load": "Lane2.load",
+          "in_rail": "Transfer.far",
+          "out_rail": "Return.far"
+        }
+      ],
+      "exit_line": "End",
+      "ramp": [
+        "Ramp",
+        "Bend",
+        "EntryEnd",
+        "Rollers",
+        "End"
+      ],
+      "exit_geometry": {
+        "ramp_start": [
+          -1.683375358581543,
+          0.2,
+          -6.774
+        ],
+        "bend_start": [
+          -1.683375358581543,
+          1.2,
+          -9.773569107055664
+        ],
+        "bend_center": [
+          1.316624641418457,
+          1.2,
+          -9.773569107055664
+        ],
+        "bend_end": [
+          1.316624641418457,
+          1.2,
+          -12.773569107055664
+        ]
+      },
+      "feed_gap_m": 0.85,
+      "wait_s": 100,
+      "parking_points": [
+        "End.park01",
+        "End.park02",
+        "End.park03",
+        "End.park04"
+      ]
+    }
+  ],
+  "drive_groups": {
+    "box_line": {
+      "members": [
+        "Belt1",
+        "Belt2",
+        "Belt",
+        "Belt3",
+        "Belt4"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  }
+}

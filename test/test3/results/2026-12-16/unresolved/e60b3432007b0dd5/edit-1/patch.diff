@@ -1,0 +1,30 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -3,17 +3,13 @@
+         with par('feed_all', join='all'):
+             with seq('feed_s1'):
+-                invoke('f1_src', F1, 'present_material')
+                 invoke('c1_in', C1, 'transport_to_position', subject_id=subject_id(job.material), target='C1.entry')
+                 invoke('c1_pick', C1, 'transport_to_position', subject_id=subject_id(job.material), target='C1.pick')
+             with seq('feed_s2'):
+-                invoke('f2_src', F2, 'present_material')
+                 invoke('c2_in', C2, 'transport_to_position', subject_id=subject_id(job.material), target='C2.entry')
+                 invoke('c2_pick', C2, 'transport_to_position', subject_id=subject_id(job.material), target='C2.pick')
+             with seq('feed_s3'):
+-                invoke('f3_src', F3, 'present_material')
+                 invoke('c3_in', C3, 'transport_to_position', subject_id=subject_id(job.material), target='C3.entry')
+                 invoke('c3_pick', C3, 'transport_to_position', subject_id=subject_id(job.material), target='C3.pick')
+             with seq('feed_s4'):
+-                invoke('f4_src', F4, 'present_material')
+                 invoke('c4_in', C4, 'transport_to_position', subject_id=subject_id(job.material), target='C4.entry')
+                 invoke('c4_pick', C4, 'transport_to_position', subject_id=subject_id(job.material), target='C4.pick')
+@@ -26,7 +22,7 @@
+             invoke('s10_assemble_gear', H2, 'carry_material', payload=payload('H2.carry_material', material=job.material, source='C4.pick', target='T1.gear', grasp='grip'))
+             invoke('s11_index_3', T1, 'rotate_to_station', angleTag=216)
+-            invoke('s12_fasten', R2, 'process_material', payload=payload('R2.process_material', material=job.material, station='T1.fasten', tool='fastener', process='fastening_tool'))
++            invoke('s12_fasten', R2, 'process_material', payload=payload('R2.process_material', material=job.material, station='T1.fasten', tool='fastener', process='grip'))
+             invoke('s13_index_4', T1, 'rotate_to_station', angleTag=288)
+             invoke('s14_unload', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=job.material, source='T1.unload', target='C5.place'), grasp='grip')
+-            invoke('s14_convey_out', C5, 'transport_to_exit', subject_id=subject_id(job.material))
++            invoke('s14_convey_out', C5, 'transport_to_position', subject_id=subject_id(job.material), target=C5.exit)
+             invoke('s14_deliver', C5, 'release_material', subject_id=subject_id(job.material))

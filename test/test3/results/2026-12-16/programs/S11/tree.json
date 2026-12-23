@@ -1,0 +1,1826 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "invoke",
+      "device": "H1",
+      "behavior": "carry_material",
+      "args": {},
+      "fields": {
+        "material": "Door04",
+        "source": "DoorRack.Door04",
+        "target": "T1.load",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t1"
+      ],
+      "reason": "assemble",
+      "id": "H1_carry_material_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "H1",
+      "behavior": "carry_material",
+      "args": {},
+      "fields": {
+        "material": "Left04",
+        "source": "BraceRack.Left04",
+        "target": "T1.load",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t2"
+      ],
+      "reason": "assemble",
+      "id": "H1_carry_material_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "H1",
+      "behavior": "carry_material",
+      "args": {},
+      "fields": {
+        "material": "Right04",
+        "source": "BraceRack.Right04",
+        "target": "T1.load",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t3"
+      ],
+      "reason": "assemble",
+      "id": "H1_carry_material_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t4"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_1"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door10",
+                "source": "DoorRack.Door10",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left10",
+                "source": "BraceRack.Left10",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right10",
+                "source": "BraceRack.Right10",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_6"
+            }
+          ],
+          "id": "seq_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door04",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_1"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t6"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_2"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door07",
+                "source": "DoorRack.Door07",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left07",
+                "source": "BraceRack.Left07",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right07",
+                "source": "BraceRack.Right07",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_9"
+            }
+          ],
+          "id": "seq_3"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door10",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left04",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_1"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(270, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t8"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_3"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door01",
+                "source": "DoorRack.Door01",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left01",
+                "source": "BraceRack.Left01",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right01",
+                "source": "BraceRack.Right01",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_12"
+            }
+          ],
+          "id": "seq_4"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door07",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_3"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left10",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_2"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right04",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door04)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door04)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_1"
+            }
+          ],
+          "id": "seq_5"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t4"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_4"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door02",
+                "source": "DoorRack.Door02",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left02",
+                "source": "BraceRack.Left02",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_14"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right02",
+                "source": "BraceRack.Right02",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_15"
+            }
+          ],
+          "id": "seq_6"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door01",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_4"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left07",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_3"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right10",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door10)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door10)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_2"
+            }
+          ],
+          "id": "seq_7"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t6"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_5"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door08",
+                "source": "DoorRack.Door08",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left08",
+                "source": "BraceRack.Left08",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right08",
+                "source": "BraceRack.Right08",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_18"
+            }
+          ],
+          "id": "seq_8"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door02",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_5"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left01",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_4"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right07",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door07)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door07)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_3"
+            }
+          ],
+          "id": "seq_9"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t8"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_6"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door06",
+                "source": "DoorRack.Door06",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left06",
+                "source": "BraceRack.Left06",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right06",
+                "source": "BraceRack.Right06",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_21"
+            }
+          ],
+          "id": "seq_10"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door08",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_6"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left02",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_5"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right01",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door01)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door01)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_4"
+            }
+          ],
+          "id": "seq_11"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(270, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t4"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_7"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door03",
+                "source": "DoorRack.Door03",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left03",
+                "source": "BraceRack.Left03",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right03",
+                "source": "BraceRack.Right03",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_24"
+            }
+          ],
+          "id": "seq_12"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door06",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_7"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left08",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_6"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right02",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door02)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door02)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_5"
+            }
+          ],
+          "id": "seq_13"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t6"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_8"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door09",
+                "source": "DoorRack.Door09",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_25"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left09",
+                "source": "BraceRack.Left09",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_26"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right09",
+                "source": "BraceRack.Right09",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_27"
+            }
+          ],
+          "id": "seq_14"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door03",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_8"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left06",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_7"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right08",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door08)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door08)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_6"
+            }
+          ],
+          "id": "seq_15"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t8"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_9"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Door05",
+                "source": "DoorRack.Door05",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_28"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Left05",
+                "source": "BraceRack.Left05",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t2"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_29"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Right05",
+                "source": "BraceRack.Right05",
+                "target": "T1.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t3"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_30"
+            }
+          ],
+          "id": "seq_16"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door09",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_9"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left03",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_8"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right06",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door06)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door06)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_7"
+            }
+          ],
+          "id": "seq_17"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_9"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t4"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_10"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Door05",
+            "station": "T1.first",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t5"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_10"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left09",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_9"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right03",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door03)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door03)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_8"
+            }
+          ],
+          "id": "seq_18"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_10"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(270, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t6"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_11"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Left05",
+            "station": "T1.second",
+            "tool": "'torch'",
+            "process": "'work'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_10"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "Right09",
+                "source": "T1.unload",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "transfer",
+              "id": "R3_pick_and_place_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "R3",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R3.home"
+              },
+              "sources": [
+                "t9"
+              ],
+              "reason": "arm_clear",
+              "id": "R3_move_to_pose_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(Door09)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(Door09)"
+              },
+              "fields": {},
+              "sources": [
+                "t14"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_9"
+            }
+          ],
+          "id": "seq_19"
+        }
+      ],
+      "station_wave": true,
+      "id": "par_11"
+    },
+    {
+      "kind": "invoke",
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "t8"
+      ],
+      "reason": "index",
+      "id": "T1_rotate_to_station_12"
+    },
+    {
+      "kind": "seq",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "R3",
+          "behavior": "pick_and_place",
+          "args": {},
+          "fields": {
+            "material": "Right05",
+            "source": "T1.unload",
+            "target": "C1.place",
+            "grasp": "'grip'"
+          },
+          "sources": [
+            "t9"
+          ],
+          "reason": "transfer",
+          "id": "R3_pick_and_place_10"
+        },
+        {
+          "kind": "invoke",
+          "device": "R3",
+          "behavior": "move_to_pose",
+          "args": {},
+          "fields": {
+            "target": "R3.home"
+          },
+          "sources": [
+            "t9"
+          ],
+          "reason": "arm_clear",
+          "id": "R3_move_to_pose_10"
+        },
+        {
+          "kind": "invoke",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "args": {
+            "subject_id": "subject_id(Door05)",
+            "target": "C2.exit"
+          },
+          "fields": {},
+          "sources": [
+            "t14"
+          ],
+          "reason": "deliver_exit",
+          "id": "C2_transport_to_position_10"
+        },
+        {
+          "kind": "invoke",
+          "device": "C2",
+          "behavior": "release_material",
+          "args": {
+            "subject_id": "subject_id(Door05)"
+          },
+          "fields": {},
+          "sources": [
+            "t14"
+          ],
+          "reason": "deliver_exit",
+          "id": "C2_release_material_10"
+        }
+      ],
+      "id": "seq_20"
+    }
+  ],
+  "id": "seq_1"
+}

@@ -1,0 +1,127 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b1_s3_feed_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b1_s4_pads_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b1_s5_feed_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b1_s6_pads_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b1_s7_feed_present"
+    },
+    {
+      "op": "field",
+      "reason": "declared endpoint",
+      "node": "b1_s9_pickup_entry",
+      "key": "target",
+      "before": "'Pickup.entry'",
+      "after": "Pickup.fork"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b2_s3_feed_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b2_s4_pads_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b2_s5_feed_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b2_s6_pads_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "b2_s7_feed_present"
+    },
+    {
+      "op": "field",
+      "reason": "declared endpoint",
+      "node": "b2_s9_pickup_entry",
+      "key": "target",
+      "before": "'Pickup.entry'",
+      "after": "Pickup.fork"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "b1_s10_end_exit",
+      "key": "target",
+      "before": null,
+      "after": "End.exit"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "b2_s10_end_exit",
+      "key": "target",
+      "before": null,
+      "after": "End.exit"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    }
+  ],
+  "footprint": {
+    "before": 114,
+    "after": 104,
+    "kept_roles": 102,
+    "untouched_calls": 100,
+    "removed": [
+      "b1_s3_feed_present",
+      "b1_s4_pads_present",
+      "b1_s5_feed_present",
+      "b1_s6_pads_present",
+      "b1_s7_feed_present",
+      "b2_s3_feed_present",
+      "b2_s4_pads_present",
+      "b2_s5_feed_present",
+      "b2_s6_pads_present",
+      "b2_s7_feed_present"
+    ],
+    "inserted": [],
+    "changed": [
+      "b1_s10_end_exit",
+      "b1_s9_pickup_entry",
+      "b2_s10_end_exit",
+      "b2_s9_pickup_entry"
+    ]
+  },
+  "passed": false,
+  "compiled": false,
+  "assembled": false,
+  "stage": "compile",
+  "status": "rejected",
+  "source": "6bf236b12e771413f7a74994673ee0a2636eddb0c366ae91cf4b359488118a98",
+  "key": "e5a6ea3684353c86ed2f81e78331f397e6e58441bf4df652e8171ef0e0aa246c",
+  "ticks": null,
+  "error": "ValueError: Behavior arguments differ",
+  "observed": 0
+}

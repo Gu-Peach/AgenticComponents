@@ -1,0 +1,524 @@
+{
+  "phases": [
+    [
+      [
+        {
+          "name": "present_blank",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 1,
+            "target": "C1.pick"
+          },
+          "uid": "0.0.0",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "present_blank",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 2,
+            "target": "C1.pick"
+          },
+          "uid": "0.0.1",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "present_blank",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 3,
+            "target": "C1.pick"
+          },
+          "uid": "0.0.2",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "present_blank",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 4,
+            "target": "C1.pick"
+          },
+          "uid": "0.0.3",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "present_blank",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 5,
+            "target": "C1.pick"
+          },
+          "uid": "0.0.4",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "present_blank",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 6,
+            "target": "C1.pick"
+          },
+          "uid": "0.0.5",
+          "phase": 0,
+          "lane": 0
+        }
+      ],
+      [
+        {
+          "name": "load_MC2",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01",
+              "source": "C1.pick",
+              "target": "MC2.chuck",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.1.0",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "machine_MC2",
+          "device": "MC2",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 1
+          },
+          "uid": "0.1.1",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "unload_MC2",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01",
+              "source": "MC2.chuck",
+              "target": "C2.place",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.1.2",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "convey_MC2",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 1,
+            "target": "C2.exit"
+          },
+          "uid": "0.1.3",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "deliver_MC2",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 1
+          },
+          "uid": "0.1.4",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "load_MC2",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M03",
+              "source": "C1.pick",
+              "target": "MC2.chuck",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.1.5",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "machine_MC2",
+          "device": "MC2",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 3
+          },
+          "uid": "0.1.6",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "unload_MC2",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M03",
+              "source": "MC2.chuck",
+              "target": "C2.place",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.1.7",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "convey_MC2",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 3,
+            "target": "C2.exit"
+          },
+          "uid": "0.1.8",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "deliver_MC2",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 3
+          },
+          "uid": "0.1.9",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "load_MC2",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M05",
+              "source": "C1.pick",
+              "target": "MC2.chuck",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.1.10",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "machine_MC2",
+          "device": "MC2",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 5
+          },
+          "uid": "0.1.11",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "unload_MC2",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M05",
+              "source": "MC2.chuck",
+              "target": "C2.place",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.1.12",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "convey_MC2",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 5,
+            "target": "C2.exit"
+          },
+          "uid": "0.1.13",
+          "phase": 0,
+          "lane": 1
+        },
+        {
+          "name": "deliver_MC2",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 5
+          },
+          "uid": "0.1.14",
+          "phase": 0,
+          "lane": 1
+        }
+      ],
+      [
+        {
+          "name": "load_MC1",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M02",
+              "source": "C1.pick",
+              "target": "MC1.chuck",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.2.0",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "machine_MC1",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 2
+          },
+          "uid": "0.2.1",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "unload_MC1",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M02",
+              "source": "MC1.chuck",
+              "target": "C2.place",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.2.2",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "convey_MC1",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 2,
+            "target": "C2.exit"
+          },
+          "uid": "0.2.3",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "deliver_MC1",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 2
+          },
+          "uid": "0.2.4",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "load_MC1",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M04",
+              "source": "C1.pick",
+              "target": "MC1.chuck",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.2.5",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "machine_MC1",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 4
+          },
+          "uid": "0.2.6",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "unload_MC1",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M04",
+              "source": "MC1.chuck",
+              "target": "C2.place",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.2.7",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "convey_MC1",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 4,
+            "target": "C2.exit"
+          },
+          "uid": "0.2.8",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "deliver_MC1",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 4
+          },
+          "uid": "0.2.9",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "load_MC1",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M06",
+              "source": "C1.pick",
+              "target": "MC1.chuck",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.2.10",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "machine_MC1",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 6
+          },
+          "uid": "0.2.11",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "unload_MC1",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M06",
+              "source": "MC1.chuck",
+              "target": "C2.place",
+              "grasp": "grip"
+            }
+          },
+          "uid": "0.2.12",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "convey_MC1",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 6,
+            "target": "C2.exit"
+          },
+          "uid": "0.2.13",
+          "phase": 0,
+          "lane": 2
+        },
+        {
+          "name": "deliver_MC1",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 6
+          },
+          "uid": "0.2.14",
+          "phase": 0,
+          "lane": 2
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "name": "park_arm",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.0",
+          "phase": 1,
+          "lane": 0
+        }
+      ]
+    ]
+  ],
+  "task_sha": "1d620446b74e314d5fb41038360a8a825f64f4f5831e0d7cfc7b90b0c7c2c6f0"
+}

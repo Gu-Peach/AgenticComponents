@@ -1,0 +1,132 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R1",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "KR_120_R2500_pro_02dn",
+    "model_sha256": "6d688f99e620ce94f3634315b6f2a6106bb321289878171ffcb49849f758517e"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "本场六轴枢轴和工具网格实测，采用候选无界关节参数。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "A1_02en",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A2_02hn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A3_02in",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A4_03Qn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A5_03Rn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A6_03Sn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_03Tn",
+      "tcp_local_frame": {
+        "position": [
+          0.306000003,
+          -5.03e-07,
+          0.431166909
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        -3e-09,
+        7.7e-08,
+        1.0
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.003,
+    "joint_speed_rad_s": 1.7,
+    "joint_accel_rad_s2": 4.0,
+    "lift_height": 0.12
+  },
+  "locations": {
+    "R1.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        1.976785887,
+        3.35439128,
+        2.297809875
+      ],
+      "rotation_quaternion": [
+        0.500000033,
+        -0.499999965,
+        0.500000005,
+        0.499999996
+      ],
+      "reference": "robot_rest_pose"
+    }
+  }
+}

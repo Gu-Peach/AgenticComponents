@@ -1,0 +1,63 @@
+{
+  "scene_id": "S09",
+  "schema_version": "ac-flow-task/0.2",
+  "id": "wheel_assembly",
+  "description": "人工送料与轮毂入线同时进行；按隔套、制动盘、轮毂、齿轮装配一次，加固并归还工具后整件出线。",
+  "expected": {
+    "material_ids": [
+      "Spacer",
+      "Disc",
+      "Wheel",
+      "Gear"
+    ],
+    "pallet_ids": [],
+    "pallet_count": 0,
+    "material_count": 4
+  },
+  "all": [
+    {
+      "kind": "ordered_assembly",
+      "layers": [
+        {
+          "material": "Spacer",
+          "target": "Bench.spacer",
+          "handler": "H1"
+        },
+        {
+          "material": "Disc",
+          "target": "Bench.disc",
+          "handler": "H1"
+        },
+        {
+          "material": "Wheel",
+          "target": "Bench.wheel",
+          "handler": "R1"
+        },
+        {
+          "material": "Gear",
+          "target": "Bench.gear",
+          "handler": "H1"
+        }
+      ]
+    },
+    {
+      "kind": "tool_cycle",
+      "tool": "Fastener",
+      "rack": "Stand.rest",
+      "material": "Gear",
+      "interface": "grip",
+      "robot": "R1"
+    },
+    {
+      "kind": "assembly_delivered",
+      "material": "Wheel",
+      "target": "C2.exit",
+      "count": 1
+    },
+    {
+      "kind": "concurrent_infeed",
+      "human": "H1",
+      "conveyor": "C1"
+    }
+  ]
+}

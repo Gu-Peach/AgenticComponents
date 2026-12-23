@@ -1,0 +1,1348 @@
+[
+  {
+    "id": "C1_transport_to_position_1",
+    "line": 7,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 5,
+        "activation": "fixed/C1_transport_to_position_1/7",
+        "request": "1",
+        "subject": "16"
+      },
+      {
+        "tick": 7973,
+        "activation": "fixed/C1_transport_to_position_1/31",
+        "request": "18",
+        "subject": "17"
+      },
+      {
+        "tick": 15929,
+        "activation": "fixed/C1_transport_to_position_1/55",
+        "request": "35",
+        "subject": "18"
+      },
+      {
+        "tick": 23885,
+        "activation": "fixed/C1_transport_to_position_1/79",
+        "request": "52",
+        "subject": "19"
+      },
+      {
+        "tick": 31841,
+        "activation": "fixed/C1_transport_to_position_1/103",
+        "request": "69",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "Lift_accept_material_1",
+    "line": 8,
+    "owner": "Lift",
+    "skill": "accept_material",
+    "binding": "Lift.accept_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 763,
+        "activation": "fixed/Lift_accept_material_1/9",
+        "request": "3",
+        "subject": "S01"
+      },
+      {
+        "tick": 8722,
+        "activation": "fixed/Lift_accept_material_1/33",
+        "request": "20",
+        "subject": "S02"
+      },
+      {
+        "tick": 16678,
+        "activation": "fixed/Lift_accept_material_1/57",
+        "request": "37",
+        "subject": "S03"
+      },
+      {
+        "tick": 24634,
+        "activation": "fixed/Lift_accept_material_1/81",
+        "request": "54",
+        "subject": "S04"
+      },
+      {
+        "tick": 32590,
+        "activation": "fixed/Lift_accept_material_1/105",
+        "request": "71",
+        "subject": "S05"
+      }
+    ]
+  },
+  {
+    "id": "Rail_move_to_location_1",
+    "line": 9,
+    "owner": "Rail",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Rail.table",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 868,
+        "activation": "fixed/Rail_move_to_location_1/10",
+        "request": "4",
+        "subject": null
+      },
+      {
+        "tick": 8827,
+        "activation": "fixed/Rail_move_to_location_1/34",
+        "request": "21",
+        "subject": null
+      },
+      {
+        "tick": 16783,
+        "activation": "fixed/Rail_move_to_location_1/58",
+        "request": "38",
+        "subject": null
+      },
+      {
+        "tick": 24739,
+        "activation": "fixed/Rail_move_to_location_1/82",
+        "request": "55",
+        "subject": null
+      },
+      {
+        "tick": 32695,
+        "activation": "fixed/Rail_move_to_location_1/106",
+        "request": "72",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lift_release_material_1",
+    "line": 10,
+    "owner": "Lift",
+    "skill": "release_material",
+    "binding": "Lift.release_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "target": {
+        "expression": "C3.sort",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 1114,
+        "activation": "fixed/Lift_release_material_1/11",
+        "request": "5",
+        "subject": "S01"
+      },
+      {
+        "tick": 9073,
+        "activation": "fixed/Lift_release_material_1/35",
+        "request": "22",
+        "subject": "S02"
+      },
+      {
+        "tick": 17029,
+        "activation": "fixed/Lift_release_material_1/59",
+        "request": "39",
+        "subject": "S03"
+      },
+      {
+        "tick": 24985,
+        "activation": "fixed/Lift_release_material_1/83",
+        "request": "56",
+        "subject": "S04"
+      },
+      {
+        "tick": 32941,
+        "activation": "fixed/Lift_release_material_1/107",
+        "request": "73",
+        "subject": "S05"
+      }
+    ]
+  },
+  {
+    "id": "Rail_move_to_location_2",
+    "line": 12,
+    "owner": "Rail",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Rail.feed",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 638,
+        "activation": "fixed/Rail_move_to_location_2/8",
+        "request": "2",
+        "subject": null
+      },
+      {
+        "tick": 8606,
+        "activation": "fixed/Rail_move_to_location_2/32",
+        "request": "19",
+        "subject": null
+      },
+      {
+        "tick": 16562,
+        "activation": "fixed/Rail_move_to_location_2/56",
+        "request": "36",
+        "subject": null
+      },
+      {
+        "tick": 24518,
+        "activation": "fixed/Rail_move_to_location_2/80",
+        "request": "53",
+        "subject": null
+      },
+      {
+        "tick": 32474,
+        "activation": "fixed/Rail_move_to_location_2/104",
+        "request": "70",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_1",
+    "line": 14,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.cut",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 1230,
+        "activation": "fixed/C3_transport_to_position_1/13",
+        "request": "6",
+        "subject": "16"
+      },
+      {
+        "tick": 9189,
+        "activation": "fixed/C3_transport_to_position_1/37",
+        "request": "23",
+        "subject": "17"
+      },
+      {
+        "tick": 17145,
+        "activation": "fixed/C3_transport_to_position_1/61",
+        "request": "40",
+        "subject": "18"
+      },
+      {
+        "tick": 25101,
+        "activation": "fixed/C3_transport_to_position_1/85",
+        "request": "57",
+        "subject": "19"
+      },
+      {
+        "tick": 33057,
+        "activation": "fixed/C3_transport_to_position_1/109",
+        "request": "74",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "Laser_machine_material_1",
+    "line": 15,
+    "owner": "Laser",
+    "skill": "machine_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 2147483647,
+          "mutability": "stopped_only",
+          "description": "加工物料的运行身份登记号"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 1535,
+        "activation": "fixed/Laser_machine_material_1/14",
+        "request": "7",
+        "subject": "16"
+      },
+      {
+        "tick": 9494,
+        "activation": "fixed/Laser_machine_material_1/38",
+        "request": "24",
+        "subject": "17"
+      },
+      {
+        "tick": 17450,
+        "activation": "fixed/Laser_machine_material_1/62",
+        "request": "41",
+        "subject": "18"
+      },
+      {
+        "tick": 25406,
+        "activation": "fixed/Laser_machine_material_1/86",
+        "request": "58",
+        "subject": "19"
+      },
+      {
+        "tick": 33362,
+        "activation": "fixed/Laser_machine_material_1/110",
+        "request": "75",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "C3_transport_to_position_2",
+    "line": 16,
+    "owner": "C3",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C3.sort",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 2904,
+        "activation": "fixed/C3_transport_to_position_2/15",
+        "request": "8",
+        "subject": "16"
+      },
+      {
+        "tick": 10863,
+        "activation": "fixed/C3_transport_to_position_2/39",
+        "request": "25",
+        "subject": "17"
+      },
+      {
+        "tick": 18819,
+        "activation": "fixed/C3_transport_to_position_2/63",
+        "request": "42",
+        "subject": "18"
+      },
+      {
+        "tick": 26775,
+        "activation": "fixed/C3_transport_to_position_2/87",
+        "request": "59",
+        "subject": "19"
+      },
+      {
+        "tick": 34731,
+        "activation": "fixed/C3_transport_to_position_2/111",
+        "request": "76",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 18,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "job.a",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.sort",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "BinC.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 3210,
+        "activation": "fixed/R1_pick_and_place_1/17",
+        "request": "9",
+        "subject": "A01"
+      },
+      {
+        "tick": 11169,
+        "activation": "fixed/R1_pick_and_place_1/41",
+        "request": "26",
+        "subject": "A02"
+      },
+      {
+        "tick": 19125,
+        "activation": "fixed/R1_pick_and_place_1/65",
+        "request": "43",
+        "subject": "A03"
+      },
+      {
+        "tick": 27081,
+        "activation": "fixed/R1_pick_and_place_1/89",
+        "request": "60",
+        "subject": "A04"
+      },
+      {
+        "tick": 35037,
+        "activation": "fixed/R1_pick_and_place_1/113",
+        "request": "77",
+        "subject": "A05"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_2",
+    "line": 19,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "job.b",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.sort",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "BinA.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 4612,
+        "activation": "fixed/R1_pick_and_place_2/18",
+        "request": "10",
+        "subject": "B01"
+      },
+      {
+        "tick": 12568,
+        "activation": "fixed/R1_pick_and_place_2/42",
+        "request": "27",
+        "subject": "B02"
+      },
+      {
+        "tick": 20523,
+        "activation": "fixed/R1_pick_and_place_2/66",
+        "request": "44",
+        "subject": "B03"
+      },
+      {
+        "tick": 28479,
+        "activation": "fixed/R1_pick_and_place_2/90",
+        "request": "61",
+        "subject": "B04"
+      },
+      {
+        "tick": 36431,
+        "activation": "fixed/R1_pick_and_place_2/114",
+        "request": "78",
+        "subject": "B05"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_3",
+    "line": 20,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "job.c",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.sort",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "BinB.load",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 5793,
+        "activation": "fixed/R1_pick_and_place_3/19",
+        "request": "11",
+        "subject": "C01"
+      },
+      {
+        "tick": 13749,
+        "activation": "fixed/R1_pick_and_place_3/43",
+        "request": "28",
+        "subject": "C02"
+      },
+      {
+        "tick": 21705,
+        "activation": "fixed/R1_pick_and_place_3/67",
+        "request": "45",
+        "subject": "C03"
+      },
+      {
+        "tick": 29661,
+        "activation": "fixed/R1_pick_and_place_3/91",
+        "request": "62",
+        "subject": "C04"
+      },
+      {
+        "tick": 37613,
+        "activation": "fixed/R1_pick_and_place_3/115",
+        "request": "79",
+        "subject": "C05"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 21,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 6799,
+        "activation": "fixed/R1_move_to_pose_1/20",
+        "request": "12",
+        "subject": null
+      },
+      {
+        "tick": 14755,
+        "activation": "fixed/R1_move_to_pose_1/44",
+        "request": "29",
+        "subject": null
+      },
+      {
+        "tick": 22711,
+        "activation": "fixed/R1_move_to_pose_1/68",
+        "request": "46",
+        "subject": null
+      },
+      {
+        "tick": 30667,
+        "activation": "fixed/R1_move_to_pose_1/92",
+        "request": "63",
+        "subject": null
+      },
+      {
+        "tick": 38619,
+        "activation": "fixed/R1_move_to_pose_1/116",
+        "request": "80",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lift_accept_material_2",
+    "line": 23,
+    "owner": "Lift",
+    "skill": "accept_material",
+    "binding": "Lift.accept_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C3.sort",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 6909,
+        "activation": "fixed/Lift_accept_material_2/22",
+        "request": "13",
+        "subject": "S01"
+      },
+      {
+        "tick": 14865,
+        "activation": "fixed/Lift_accept_material_2/46",
+        "request": "30",
+        "subject": "S02"
+      },
+      {
+        "tick": 22821,
+        "activation": "fixed/Lift_accept_material_2/70",
+        "request": "47",
+        "subject": "S03"
+      },
+      {
+        "tick": 30777,
+        "activation": "fixed/Lift_accept_material_2/94",
+        "request": "64",
+        "subject": "S04"
+      },
+      {
+        "tick": 38729,
+        "activation": "fixed/Lift_accept_material_2/118",
+        "request": "81",
+        "subject": "S05"
+      }
+    ]
+  },
+  {
+    "id": "Rail_move_to_location_3",
+    "line": 24,
+    "owner": "Rail",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Rail.waste",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 7024,
+        "activation": "fixed/Rail_move_to_location_3/23",
+        "request": "14",
+        "subject": null
+      },
+      {
+        "tick": 14980,
+        "activation": "fixed/Rail_move_to_location_3/47",
+        "request": "31",
+        "subject": null
+      },
+      {
+        "tick": 22936,
+        "activation": "fixed/Rail_move_to_location_3/71",
+        "request": "48",
+        "subject": null
+      },
+      {
+        "tick": 30892,
+        "activation": "fixed/Rail_move_to_location_3/95",
+        "request": "65",
+        "subject": null
+      },
+      {
+        "tick": 38844,
+        "activation": "fixed/Rail_move_to_location_3/119",
+        "request": "82",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lift_release_material_2",
+    "line": 25,
+    "owner": "Lift",
+    "skill": "release_material",
+    "binding": "Lift.release_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "target": {
+        "expression": "C2.drop",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 7157,
+        "activation": "fixed/Lift_release_material_2/24",
+        "request": "15",
+        "subject": "S01"
+      },
+      {
+        "tick": 15113,
+        "activation": "fixed/Lift_release_material_2/48",
+        "request": "32",
+        "subject": "S02"
+      },
+      {
+        "tick": 23069,
+        "activation": "fixed/Lift_release_material_2/72",
+        "request": "49",
+        "subject": "S03"
+      },
+      {
+        "tick": 31025,
+        "activation": "fixed/Lift_release_material_2/96",
+        "request": "66",
+        "subject": "S04"
+      },
+      {
+        "tick": 38977,
+        "activation": "fixed/Lift_release_material_2/120",
+        "request": "83",
+        "subject": "S05"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_1",
+    "line": 26,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 7262,
+        "activation": "fixed/C2_transport_to_position_1/25",
+        "request": "16",
+        "subject": "16"
+      },
+      {
+        "tick": 15218,
+        "activation": "fixed/C2_transport_to_position_1/49",
+        "request": "33",
+        "subject": "17"
+      },
+      {
+        "tick": 23174,
+        "activation": "fixed/C2_transport_to_position_1/73",
+        "request": "50",
+        "subject": "18"
+      },
+      {
+        "tick": 31130,
+        "activation": "fixed/C2_transport_to_position_1/97",
+        "request": "67",
+        "subject": "19"
+      },
+      {
+        "tick": 39082,
+        "activation": "fixed/C2_transport_to_position_1/121",
+        "request": "84",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "C2_release_material_1",
+    "line": 27,
+    "owner": "C2",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "select(task.jobs, kind='sheet')"
+    ],
+    "requests": [
+      {
+        "tick": 7964,
+        "activation": "fixed/C2_release_material_1/26",
+        "request": "17",
+        "subject": "16"
+      },
+      {
+        "tick": 15920,
+        "activation": "fixed/C2_release_material_1/50",
+        "request": "34",
+        "subject": "17"
+      },
+      {
+        "tick": 23876,
+        "activation": "fixed/C2_release_material_1/74",
+        "request": "51",
+        "subject": "18"
+      },
+      {
+        "tick": 31832,
+        "activation": "fixed/C2_release_material_1/98",
+        "request": "68",
+        "subject": "19"
+      },
+      {
+        "tick": 39784,
+        "activation": "fixed/C2_release_material_1/122",
+        "request": "85",
+        "subject": "20"
+      }
+    ]
+  },
+  {
+    "id": "AGV_transport_group_1",
+    "line": 30,
+    "owner": "AGV",
+    "skill": "transport_group",
+    "binding": null,
+    "arguments": {
+      "source": {
+        "expression": "BinC.pickup",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "获取点",
+          "semantic_type": "location_ref"
+        }
+      },
+      "target": {
+        "expression": "AGV.unload",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "交付点",
+          "semantic_type": "location_ref"
+        }
+      },
+      "group": {
+        "expression": "'GA'",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "本次运输的物料组身份"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 39792,
+        "activation": "fixed/AGV_transport_group_1/127",
+        "request": "86",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_1",
+    "line": 31,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(A01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 41685,
+        "activation": "fixed/C4_transport_to_position_1/130",
+        "request": "89",
+        "subject": "1"
+      }
+    ]
+  },
+  {
+    "id": "C4_release_material_1",
+    "line": 32,
+    "owner": "C4",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(A01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 42308,
+        "activation": "fixed/C4_release_material_1/131",
+        "request": "90",
+        "subject": "1"
+      }
+    ]
+  },
+  {
+    "id": "AGV_transport_group_2",
+    "line": 34,
+    "owner": "AGV",
+    "skill": "transport_group",
+    "binding": null,
+    "arguments": {
+      "source": {
+        "expression": "BinA.pickup",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "获取点",
+          "semantic_type": "location_ref"
+        }
+      },
+      "target": {
+        "expression": "AGV.unload",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "交付点",
+          "semantic_type": "location_ref"
+        }
+      },
+      "group": {
+        "expression": "'GB'",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "本次运输的物料组身份"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 41684,
+        "activation": "fixed/AGV_transport_group_2/128",
+        "request": "87",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_2",
+    "line": 35,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(B01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 44095,
+        "activation": "fixed/C4_transport_to_position_2/132",
+        "request": "91",
+        "subject": "6"
+      }
+    ]
+  },
+  {
+    "id": "C4_release_material_2",
+    "line": 36,
+    "owner": "C4",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(B01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 44718,
+        "activation": "fixed/C4_release_material_2/133",
+        "request": "92",
+        "subject": "6"
+      }
+    ]
+  },
+  {
+    "id": "AGV_transport_group_3",
+    "line": 38,
+    "owner": "AGV",
+    "skill": "transport_group",
+    "binding": null,
+    "arguments": {
+      "source": {
+        "expression": "BinB.pickup",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "获取点",
+          "semantic_type": "location_ref"
+        }
+      },
+      "target": {
+        "expression": "AGV.unload",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "交付点",
+          "semantic_type": "location_ref"
+        }
+      },
+      "group": {
+        "expression": "'GC'",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "description": "本次运输的物料组身份"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 44094,
+        "activation": "fixed/AGV_transport_group_3/129",
+        "request": "88",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C4_transport_to_position_3",
+    "line": 39,
+    "owner": "C4",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(C01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C4.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 46602,
+        "activation": "fixed/C4_transport_to_position_3/134",
+        "request": "93",
+        "subject": "11"
+      }
+    ]
+  },
+  {
+    "id": "C4_release_material_3",
+    "line": 40,
+    "owner": "C4",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(C01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 47225,
+        "activation": "fixed/C4_release_material_3/135",
+        "request": "94",
+        "subject": "11"
+      }
+    ]
+  }
+]

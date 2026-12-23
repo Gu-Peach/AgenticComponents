@@ -1,0 +1,95 @@
+{
+  "kind": "repeat",
+  "over": "task.pallets",
+  "bind": "pallet",
+  "limit": "task.pallet_count",
+  "children": [
+    {
+      "kind": "repeat",
+      "over": "pallet.items",
+      "bind": "item",
+      "limit": "task.max_items_per_pallet",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "item.material",
+                "source": "item.source",
+                "target": "C1.place",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "unload_slot",
+              "id": "R1_pick_and_place_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R1.home"
+              },
+              "sources": [
+                "t1"
+              ],
+              "reason": "arm_clear",
+              "id": "R1_move_to_pose_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_exit",
+              "args": {
+                "subject_id": "subject_id(item.material)"
+              },
+              "fields": {},
+              "sources": [
+                "t6"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_exit_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(item.material)"
+              },
+              "fields": {},
+              "sources": [
+                "t6"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "stop_conveying",
+              "args": {},
+              "fields": {},
+              "sources": [
+                "t6"
+              ],
+              "reason": "drive_stationary",
+              "id": "C2_stop_conveying_1"
+            }
+          ],
+          "id": "seq_1"
+        }
+      ],
+      "id": "repeat_2"
+    }
+  ],
+  "id": "repeat_1"
+}

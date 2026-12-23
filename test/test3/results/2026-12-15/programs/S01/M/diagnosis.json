@@ -1,0 +1,43 @@
+{
+  "issues": [],
+  "edges": [
+    {
+      "producer": "C4_transport_to_exit_1",
+      "consumer": "C4_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "select(pallet.items, category='A')"
+      ]
+    },
+    {
+      "producer": "C3_transport_to_exit_1",
+      "consumer": "C3_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "select(pallet.items, category='B')"
+      ]
+    },
+    {
+      "producer": "R1_move_to_pose_1",
+      "consumer": "C2_transport_to_position_2",
+      "state": "Clear robot R1 before moving the carrier",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    },
+    {
+      "producer": "R2_move_to_pose_1",
+      "consumer": "C2_transport_to_position_2",
+      "state": "Clear robot R2 before moving the carrier",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    }
+  ]
+}

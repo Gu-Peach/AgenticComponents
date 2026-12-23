@@ -1,0 +1,8 @@
+--- before/process.py
++++ after/process.py
+@@ -7,4 +7,5 @@
+                     invoke('k91', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=MC1.work))
+                     invoke('k92', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))
++                    invoke('repair_MC1_machine_material_1', MC1, 'machine_material', subject_id=subject_id(item.material))
+                     invoke('k93', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.source))
+                     invoke('k94', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))

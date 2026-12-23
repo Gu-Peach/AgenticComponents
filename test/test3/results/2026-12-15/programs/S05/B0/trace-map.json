@@ -1,0 +1,423 @@
+{
+  "s1": [
+    {
+      "transition": "t1",
+      "actor": "F1",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t1.source.1"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t2",
+      "actor": "F1",
+      "action": "source_feed",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t2.source_feed.2"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t3",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t3.transport.3"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t4",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t4.transport.4"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t5",
+      "actor": "C1",
+      "action": "seam_transfer",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t5.seam.5"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t6",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t6.transport.6"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t7",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t7.transport.7"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t8",
+      "actor": "C2",
+      "action": "dock",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t8.stop.8"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    }
+  ],
+  "s2": [
+    {
+      "transition": "t9",
+      "actor": "R1",
+      "action": "unload_slot",
+      "skill": "pick_and_place",
+      "batches": [
+        1
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t9.slot_pick.1",
+        "t9.slot_pick.2",
+        "t9.slot_pick.3",
+        "t9.slot_pick.4",
+        "t9.slot_pick.5",
+        "t9.slot_pick.6",
+        "t9.slot_pick.7",
+        "t9.slot_pick.8",
+        "t9.slot_pick.9",
+        "t9.deposit.10",
+        "t9.deposit.11",
+        "t9.deposit.12",
+        "t9.deposit.13",
+        "t9.deposit.14",
+        "t9.deposit.15",
+        "t9.deposit.16",
+        "t9.deposit.17",
+        "t9.deposit.18",
+        "t9.approach.37",
+        "t9.pick.38",
+        "t9.raise.39",
+        "t9.above.40",
+        "t9.release.41",
+        "t9.retreat.42",
+        "t9.approach.43",
+        "t9.pick.44",
+        "t9.raise.45",
+        "t9.above.46",
+        "t9.release.47",
+        "t9.retreat.48",
+        "t9.approach.49",
+        "t9.pick.50",
+        "t9.raise.51",
+        "t9.above.52",
+        "t9.release.53",
+        "t9.retreat.54",
+        "t9.approach.55",
+        "t9.pick.56",
+        "t9.raise.57",
+        "t9.above.58",
+        "t9.release.59",
+        "t9.retreat.60",
+        "t9.approach.61",
+        "t9.pick.62",
+        "t9.raise.63",
+        "t9.above.64",
+        "t9.release.65",
+        "t9.retreat.66",
+        "t9.approach.67",
+        "t9.pick.68",
+        "t9.raise.69",
+        "t9.above.70",
+        "t9.release.71",
+        "t9.retreat.72",
+        "t9.approach.73",
+        "t9.pick.74",
+        "t9.raise.75",
+        "t9.above.76",
+        "t9.release.77",
+        "t9.retreat.78",
+        "t9.approach.79",
+        "t9.pick.80",
+        "t9.raise.81",
+        "t9.above.82",
+        "t9.release.83",
+        "t9.retreat.84",
+        "t9.approach.85",
+        "t9.pick.86",
+        "t9.raise.87",
+        "t9.above.88",
+        "t9.release.89",
+        "t9.retreat.90"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2"
+      ]
+    },
+    {
+      "transition": "t10",
+      "actor": "MC1",
+      "action": "process_machine",
+      "skill": "machine_material",
+      "batches": [
+        1
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t10.process_machine.9"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "MC1_machine_material_1"
+      ]
+    },
+    {
+      "transition": "t11",
+      "actor": "R1",
+      "action": "load_slot",
+      "skill": "pick_and_place",
+      "batches": [
+        1
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t11.slot_place.19",
+        "t11.slot_place.20",
+        "t11.slot_place.21",
+        "t11.slot_place.22",
+        "t11.slot_place.23",
+        "t11.slot_place.24",
+        "t11.slot_place.25",
+        "t11.slot_place.26",
+        "t11.slot_place.27",
+        "t11.supply.28",
+        "t11.supply.29",
+        "t11.supply.30",
+        "t11.supply.31",
+        "t11.supply.32",
+        "t11.supply.33",
+        "t11.supply.34",
+        "t11.supply.35",
+        "t11.supply.36",
+        "t11.approach.91",
+        "t11.pick.92",
+        "t11.raise.93",
+        "t11.above.94",
+        "t11.release.95",
+        "t11.retreat.96",
+        "t11.approach.97",
+        "t11.pick.98",
+        "t11.raise.99",
+        "t11.above.100",
+        "t11.release.101",
+        "t11.retreat.102",
+        "t11.approach.103",
+        "t11.pick.104",
+        "t11.raise.105",
+        "t11.above.106",
+        "t11.release.107",
+        "t11.retreat.108",
+        "t11.approach.109",
+        "t11.pick.110",
+        "t11.raise.111",
+        "t11.above.112",
+        "t11.release.113",
+        "t11.retreat.114",
+        "t11.approach.115",
+        "t11.pick.116",
+        "t11.raise.117",
+        "t11.above.118",
+        "t11.release.119",
+        "t11.retreat.120",
+        "t11.approach.121",
+        "t11.pick.122",
+        "t11.raise.123",
+        "t11.above.124",
+        "t11.release.125",
+        "t11.retreat.126",
+        "t11.approach.127",
+        "t11.pick.128",
+        "t11.raise.129",
+        "t11.above.130",
+        "t11.release.131",
+        "t11.retreat.132",
+        "t11.approach.133",
+        "t11.pick.134",
+        "t11.raise.135",
+        "t11.above.136",
+        "t11.release.137",
+        "t11.retreat.138",
+        "t11.approach.139",
+        "t11.pick.140",
+        "t11.raise.141",
+        "t11.above.142",
+        "t11.release.143",
+        "t11.retreat.144"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2"
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "transition": "t12",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t12.transport.10"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t13",
+      "actor": "C2",
+      "action": "seam_transfer",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t13.seam.11"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t14",
+      "actor": "C3",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t14.transport.12"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    },
+    {
+      "transition": "t15",
+      "actor": "C3",
+      "action": "deliver_exit",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Pallet",
+      "points": [
+        "t15.delivery.13"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C3_transport_to_position_1",
+        "C3_transport_to_position_2",
+        "C3_release_material_1"
+      ]
+    }
+  ]
+}

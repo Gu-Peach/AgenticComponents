@@ -1,0 +1,19 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -3,8 +3,4 @@
+         with repeat('repeat_1', over=task.pallets, bind='pallet', limit=task.pallet_count):
+             with seq('seq_2'):
+-                invoke('F1_present_material_1', F1, 'present_material')
+-                invoke('C1_transport_to_position_1', C1, 'transport_to_position', subject_id=subject_id(pallet.id), target=C1.belt)
+-                invoke('C1_release_material_1', C1, 'release_material', subject_id=subject_id(pallet.id))
+-                invoke('C2_transport_to_position_1', C2, 'transport_to_position', subject_id=subject_id(pallet.id), target=C3.station)
+                 with repeat('repeat_2', over=pallet.items, bind='item', limit=task.max_items_per_pallet):
+                     with seq('seq_3'):
+@@ -12,6 +8,4 @@
+                         invoke('MC1_machine_material_1', MC1, 'machine_material', subject_id=subject_id(item.material))
+                         invoke('R1_pick_and_place_2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.target))
+-                invoke('C2_transport_to_exit_1', C2, 'transport_to_exit', subject_id=subject_id(pallet.id))
+-                invoke('C2_release_material_1', C2, 'release_material', subject_id=subject_id(pallet.id))
+-                invoke('C3_transport_to_exit_1', C3, 'transport_to_exit', subject_id=subject_id(pallet.id))
++                invoke('C3_transport_to_exit_1', C3, 'transport_to_position', subject_id=subject_id(pallet.id), target=C3.exit)
+                 invoke('C3_release_material_1', C3, 'release_material', subject_id=subject_id(pallet.id))

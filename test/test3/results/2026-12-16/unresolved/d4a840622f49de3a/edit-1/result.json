@@ -1,0 +1,83 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "F1_present_material_1"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "C1_transport_to_position_1"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "C1_transport_to_exit_1"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "C1_release_material_1"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "C2_transport_to_position_1"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "C2_transport_to_position_2"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "C2_transport_to_exit_1"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "C2_release_material_1"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "C3_transport_to_exit_1",
+      "key": "target",
+      "before": null,
+      "after": "C3.exit"
+    }
+  ],
+  "footprint": {
+    "before": 13,
+    "after": 5,
+    "kept_roles": 4,
+    "untouched_calls": 4,
+    "removed": [
+      "C1_release_material_1",
+      "C1_transport_to_exit_1",
+      "C1_transport_to_position_1",
+      "C2_release_material_1",
+      "C2_transport_to_exit_1",
+      "C2_transport_to_position_1",
+      "C2_transport_to_position_2",
+      "F1_present_material_1"
+    ],
+    "inserted": [],
+    "changed": [
+      "C3_transport_to_exit_1"
+    ]
+  },
+  "passed": false,
+  "compiled": false,
+  "assembled": false,
+  "stage": "compile",
+  "status": "rejected",
+  "source": "fae7a8906543051556adc37cfa602433550eb045fb836ac97581611aa143f592",
+  "key": "976fe36968be5e062130b17c51efe920bd9d314fba0952ab51cbba0505392df0",
+  "ticks": null,
+  "error": "ValueError: Missing field: target",
+  "observed": 0
+}

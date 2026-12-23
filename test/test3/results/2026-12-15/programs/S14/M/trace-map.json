@@ -1,0 +1,356 @@
+{
+  "b1_s1": [
+    {
+      "transition": "b1_t1",
+      "actor": "F1",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t1.source.1"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "b1_t2",
+      "actor": "F1",
+      "action": "source_feed",
+      "skill": "present_material",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t2.source_feed.2"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "b1_t3",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t3.transport.3"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1",
+        "C1_transport_to_position_2"
+      ]
+    },
+    {
+      "transition": "b1_t4",
+      "actor": "R1",
+      "action": "transfer",
+      "skill": "pick_and_place",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t4.approach.1",
+        "b1_t4.pick.2",
+        "b1_t4.raise.3",
+        "b1_t4.above.4",
+        "b1_t4.release.5",
+        "b1_t4.retreat.6"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2",
+        "R1_pick_and_place_3",
+        "R1_pick_and_place_4"
+      ]
+    }
+  ],
+  "b1_s2": [
+    {
+      "transition": "b1_t5",
+      "actor": "MC2",
+      "action": "process_machine",
+      "skill": "machine_material",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t5.process_machine.4"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "MC2_machine_material_1"
+      ]
+    }
+  ],
+  "b1_s3": [
+    {
+      "transition": "b1_t6",
+      "actor": "R1",
+      "action": "transfer",
+      "skill": "pick_and_place",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t6.approach.7",
+        "b1_t6.pick.8",
+        "b1_t6.raise.9",
+        "b1_t6.above.10",
+        "b1_t6.release.11",
+        "b1_t6.retreat.12"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2",
+        "R1_pick_and_place_3",
+        "R1_pick_and_place_4"
+      ]
+    },
+    {
+      "transition": "b1_t7",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t7.transport.5"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_2"
+      ]
+    },
+    {
+      "transition": "b1_t8",
+      "actor": "C2",
+      "action": "deliver_exit",
+      "skill": "release_material",
+      "batches": [
+        1,
+        3,
+        5
+      ],
+      "subject": "Blank",
+      "points": [
+        "b1_t8.delivery.6"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_2"
+      ]
+    }
+  ],
+  "b2_s1": [
+    {
+      "transition": "b2_t1",
+      "actor": "F1",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t1.source.7"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "b2_t2",
+      "actor": "F1",
+      "action": "source_feed",
+      "skill": "present_material",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t2.source_feed.8"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "b2_t3",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t3.transport.9"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1",
+        "C1_transport_to_position_2"
+      ]
+    },
+    {
+      "transition": "b2_t4",
+      "actor": "R1",
+      "action": "transfer",
+      "skill": "pick_and_place",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t4.approach.13",
+        "b2_t4.pick.14",
+        "b2_t4.raise.15",
+        "b2_t4.above.16",
+        "b2_t4.release.17",
+        "b2_t4.retreat.18"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2",
+        "R1_pick_and_place_3",
+        "R1_pick_and_place_4"
+      ]
+    }
+  ],
+  "b2_s2": [
+    {
+      "transition": "b2_t5",
+      "actor": "MC1",
+      "action": "process_machine",
+      "skill": "machine_material",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t5.process_machine.10"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "MC1_machine_material_1"
+      ]
+    }
+  ],
+  "b2_s3": [
+    {
+      "transition": "b2_t6",
+      "actor": "R1",
+      "action": "transfer",
+      "skill": "pick_and_place",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t6.approach.19",
+        "b2_t6.pick.20",
+        "b2_t6.raise.21",
+        "b2_t6.above.22",
+        "b2_t6.release.23",
+        "b2_t6.retreat.24"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2",
+        "R1_pick_and_place_3",
+        "R1_pick_and_place_4"
+      ]
+    },
+    {
+      "transition": "b2_t7",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t7.transport.11"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_2"
+      ]
+    },
+    {
+      "transition": "b2_t8",
+      "actor": "C2",
+      "action": "deliver_exit",
+      "skill": "release_material",
+      "batches": [
+        2,
+        4,
+        6
+      ],
+      "subject": "Blank",
+      "points": [
+        "b2_t8.delivery.12"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_2"
+      ]
+    }
+  ]
+}

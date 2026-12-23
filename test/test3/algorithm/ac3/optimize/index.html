@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工艺编排与程序修复 · 第二轮实验</title>
+<style>
+*{box-sizing:border-box} :root{--fg:#162d39;--muted:#546e7b;--b:#d6e2e5;--a:#006c66;--c:#315caa;--warm:#a04b21}
+body{background:#f3f7f8;margin:0;color:var(--fg);font:15px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main,.width{width:min(1380px,93%);margin:auto}header{background:#102b38;color:#fff;border-top:5px solid #41c6a7;padding:28px 0 24px}
+header small{color:#95e1cd;font-weight:650;letter-spacing:1px}header h1{font-size:clamp(25px,2.5vw,36px);line-height:1.35;margin:8px 0}
+header p{margin:0 0 13px;color:#c7dce5}header a{color:#bbf8ed;margin-right:22px}a{color:#0c6284;text-underline-offset:3px}
+nav{background:white;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--b)}
+nav .width{display:flex;gap:22px;overflow:auto}button,input,select{font:inherit;color:inherit;padding:7px 10px;border:1px solid #bacbd2;border-radius:6px;background:white}
+button,select{cursor:pointer}button:hover{background:#e4f3f2}nav button{border:none;border-radius:0;border-bottom:3px solid transparent;font-weight:650;padding:13px 8px;white-space:nowrap}
+nav button[aria-current=true]{border-color:var(--a);color:var(--a)}
+.cards,.cols{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.cols{grid-template-columns:1fr 1fr}
+article{padding:20px 24px;background:white;border:1px solid var(--b);border-radius:12px;min-width:0}
+.cards b{font-size:clamp(24px,2.3vw,34px);line-height:1.5;display:block;letter-spacing:-0.5px}
+article h2{font-size:20px;margin:0 0 8px}.hint,.cards small,.cards div{font-size:14px;color:var(--muted)}
+.cards article{border-top:4px solid var(--a)}.cards article:nth-child(3){border-color:var(--b);border-top-color:var(--c)}
+.cards article:nth-child(4){border-top-color:var(--warm)}
+.row{display:grid;grid-template-columns:116px 1fr 76px;gap:9px;align-items:center;margin:13px 0;font-size:14px}
+.row strong{text-align:right} .track{height:17px;border-radius:4px;overflow:hidden;display:flex;background:#edf2f5}
+.bar{background:#0a8279;height:100%}.base{background:#889eaa}.pure{background:#3869bd}.large{background:#ce744a}.block{background:#f0f7f6;border-left:4px solid var(--a);padding:12px 14px;margin-top:18px}
+.legend{font-size:13px}.legend span{font-weight:600;margin-right:15px}.legend i{display:inline-block;width:10px;height:10px;margin-right:4px}
+.scroll{max-height:62vh;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--b)}
+th{background:#eaf2f5;position:sticky;top:0;z-index:1}tr:hover{background:#f5f9fa}td.note{white-space:normal;min-width:200px;max-width:360px;overflow-wrap:anywhere}
+.pass{color:var(--a);font-weight:650}.fail{color:#a63927;font-weight:650}
+#detail{margin-top:20px}#filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}#filters input{min-width:140px;flex:1}
+summary{cursor:pointer;font-weight:600}footer{font-size:14px;color:var(--muted);padding:18px 0 40px}
+@media(max-width:870px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.row{grid-template-columns:96px 1fr 65px}article{padding:13px}.cards,.cols{gap:9px}nav .width{gap:10px}}
+</style></head><body>
+<header><div class="width"><small>AGENTIC COMPONENTS　/　研究点三　/　2026.12.16</small>
+<h1>工艺编排与程序修复 · 第二轮实验</h1><p>18 个可行配置　·　同一工作台与独立任务书　·　仅验证名义工况</p>
+<a href="README.md">实验报告</a><a href="tables/generation.csv">生成明细</a><a href="tables/repairs.csv">修复明细</a><a href="evidence.zip">原始证据</a><a href="../2026-12-15/index.html">上一轮与 3.3</a></div></header>
+<nav><div id="tabs" class="width"></div></nav>
+<main><div id="home">
+<section class="cards" id="cards"></section>
+<div class="cols">
+<article><h2>3.1　任务首次交付</h2><div class="hint">同一份订单生成三次，规则组每单运行一次。</div>
+<div id="gen"></div>
+<div class="block" id="genNote"></div></article>
+<article><h2>3.2　同一批自然失败稿</h2><div class="hint">各次迭代的最终整单通过数，首轮补丁试验只计一次。</div>
+<div id="rep"></div>
+<div class="legend"><span><i class="bar"></i>局部修改</span><span><i class="pure"></i>结构重排</span><span><i class="large"></i>较大改动</span></div>
+<div class="block">修改前后调用总数取较大值作为分母。保留原节点、设备、技能和参数的调用不足 70% 时归为较大改动。<span id="sensitivity"></span> <a href="tables/sensitivity.csv">查看分档</a></div></article>
+</div>
+<article><h2>逐场查看编排与执行成本</h2><div class="hint">四列通过数以每场 3 次为分母。点击场景号查看第一份新程序。</div>
+<div id="scenes" class="scroll"></div></article>
+<div class="cols"><article><h2>批量复用与跨配置验证</h2><p id="transfer"></p><p class="hint">S06 原布局保留上游几何阻断，使用 0.30 m 低箱版本作为仓储正例。原 3.3 的工况结果仅属于原冻结程序。</p></article>
+<article><h2>扩展集　/　其他 145 份失败稿</h2><div class="hint">排除原 18 份开发样本及 78 份无源码输出。两组补充实验已查看扩展集错误。</div><div id="extra"></div><div class="block" id="extraNote"></div></article></div>
+</div>
+<article id="detail" hidden><h2 id="title"></h2><p class="hint" id="desc"></p><div id="filters"></div><div id="data" class="scroll"></div></article>
+<footer>统计以生成尝试或程序为单位。相同源码按执行指纹共享物理证据，重复采样不能当成独立场景。<a href="tables/repeat.csv">确定性复验</a>　<a href="tables/model-calls.csv">调用用量</a></footer>
+</main><script>
+'use strict';
+const D=__PAYLOAD__;
+const G=D.summary.generation,R=D.summary.repair,[a,b,c,e]=R;
+const $=id=>document.getElementById(id);
+function el(tag,value,css){let n=document.createElement(tag);if(css)n.className=css;if(value!=null)n.textContent=value;return n}
+const div=(x,y)=>x+' / '+y, ok=t=>t===null||t===undefined?'—':t?'通过':'失败';
+for(const [desc,num,note] of [['新方法首稿交付',div(G.passed,G.n),'原 '+div(G.old_first,G.n)+' · '+(G.passed/G.old_first).toFixed(2)+' 倍'],
+['单缺陷一轮修好',div(a.first,a.n),'原 '+div(a.old_first,a.n)+' · 最终原已全部通过'],['原自然失败稿修复',div(b.passed,b.n),'原 '+div(b.old_final,b.n)+' · 含大改与重排'],['仅计较小局部修改',div(b.local,b.n),'相对原完整修复数 '+(b.local/b.old_final).toFixed(2)+' 倍']]){
+ const n=el('article');n.append(el('div',desc),el('b',num),el('small',note));$('cards').append(n)}
+function bar(id,name,n,segments){let row=el('div',null,'row'),t=el('div',null,'track'),sum=0;for(let [amount,color]of segments){
+ let z=el('div',null,'bar '+color);z.style.width=(100*amount/n)+'%';z.title=name+' · '+amount;sum+=amount;t.append(z)}
+row.append(el('span',name),t,el('strong',div(sum,n)));$(id).append(row)}
+for(const [label,v,denom,cl]of [['原 M 首稿',G.old_first,54,'base'],['原 M 修复后',G.old_final,54,'base'],['工步分组',G.raw_pass,54,'pure'],['分组加依赖检查',G.passed,54,''],['新规则对照',G.rules,18,'base']])bar('gen',label,denom,[[v,cl]])
+$('genNote').textContent='检查调整了 '+G.projected+' 份分组，其中 '+G.projected_gain+' 份恢复交付。'+G.same_tree+' 份结果与无模型组控制树相同。'+D.summary.repeat.same+' / '+G.unique+' 份不同源码复验一致。';
+$('sensitivity').textContent='将下限提高到 90% 后，仍有 '+D.summary.sensitivity[2].passed+' 份局部修复通过。';
+for(const [label,v] of [['原 R3',b.old_final],['插入位置修正',b.local_prototype],['联合修复',b.joint_final]])bar('rep',label,b.n,[[v,'base']])
+bar('rep','加重复次数检查',b.n,[[b.local,''],[b.reflow,'pure'],[b.large,'large']]);
+for(const [label,v,cl] of [['原本地规则',e.old_final,'base'],['联合修复',e.joint_final,''],['加次数检查',e.passed,''],['补充参数修复',e.extra_pass,'pure']])bar('extra',label,e.n,[[v,cl]]);
+bar('extra','补充第二轮调整',e.n,[[e.aligned_local,''],[e.aligned_reflow,'pure'],[e.aligned_large,'large']]);
+$('extraNote').append('末版通过的 '+e.aligned_pass+' 份中，局部修改 '+e.aligned_local+' 份、重排 '+e.aligned_reflow+' 份、大改 '+e.aligned_large+' 份。',link('tables/extension-by-case.csv','逐场统计'));
+$('transfer').textContent='12 个新批量沿用父任务的三份方案，共 '+div(D.summary.transfer.passed,D.summary.transfer.n)+' 次完成整单，未额外请求模型。另有 '+D.summary.transfer.blocked+' 项缺技能输入被阻断。新增双缺陷修复 '+div(c.passed,c.n)+'。';
+$('transfer').append(el('br'),'对本轮未约束分组产生的失败稿，修复 '+div(D.summary.recovery.passed,D.summary.recovery.n)+' 份。',link('tables/raw-recovery.csv','跨阶段明细'));
+function link(path,caption){let x=el('a',caption);x.href=path;return x}
+function table(id,cols,rows){
+ const t=el('table'),head=el('thead'),h=el('tr'),body=el('tbody');for(let label of cols)h.append(el('th',label));head.append(h);t.append(head);
+ for(let row of rows){let tr=el('tr');for(let v of row){let td=el('td');if(v instanceof Node)td.append(v);else{td.textContent=v??'—';td.className=v==='通过'?'pass':v==='失败'?'fail':String(v).length>25?'note':''}tr.append(td)}body.append(tr)}t.append(body);$(id).replaceChildren(t);$(id).scrollTop=0}
+table('scenes',['配置','原首稿','原修复后','模型分组','加依赖检查','同规则树','规则 tick','平均 tick','步数节省'],D.summary.scenes.map(r=>[link('programs/'+r.case+'/process.py',r.case),r.old_first,r.old_final,r.raw,r.first,r.same,r.rule_ticks,r.mean_ticks,(r.saving||0).toFixed(2)+'%']));
+const kinds={controlled:'单缺陷',natural:'原自然失败',double:'双缺陷',extension:'扩展集'};
+const edits={local:'局部修改',large_change:'较大改动',reflow:'结构重排',unresolved:'未解决'};
+const views={
+ generation:['3.1 生成','同一回答分别按原分组、加依赖检查执行。同规则树列保留并行提交次序。',['配置','加检查后','原分组','采样','原首稿','同规则树','纠正数','动作数','仿真步','原分组错误'],D.generation.map(r=>[r.case,ok(r.passed),ok(r.raw_pass),r.trial,ok(r.old_first),r.same_tree?'是':'否',r.adjustments,r.actions,r.ticks,r.raw_error])],
+ repair:['3.2 修复','主实验含受控单缺陷和原自然失败。扩展集与双缺陷的旧基线仅用规则。两列补充实验仅作回顾分析，双缺陷只运行至联合修复。',['配置','组别','主实验最终','旧最终','联合修复','修改幅度','补充参数','补充第二轮','补充改动','程序编号','修改前后'],D.repairs.map(r=>[r.case,kinds[r.kind],ok(r.passed),ok(r.old_final),ok(r.joint_final),edits[r.repair_type],ok(r.extra_pass),ok(r.aligned_pass),edits[r.aligned_type]??'—',r.uid,r.kind==='natural'?link('repairs/'+r.case+'/verdict.json','查看修订'):'见证据包'])],
+ programs:['证据与程序','每个配置取第一个编号的提交。可直接打开模型回答、编排、控制树、源码及物理验收记录。',['配置','原分组','加检查后','模型回答','编排','控制树','源码','验收','逐请求时序'],D.generation.filter(x=>x.trial===1).map(r=>[r.case,ok(r.raw_pass),ok(r.passed),...['answer.json','scheduling.json','tree.json','process.py','assessment.json','temporal.json'].map(f=>link('programs/'+r.case+'/'+f,f))])]
+};
+function page(id){
+ const v=views[id];if(!v)id='overview';$('home').hidden=!!v;$('detail').hidden=!v;
+ for(let n of $('tabs').children)n.setAttribute('aria-current',n.dataset.key===id);if(!v)return;
+ const [title,note,cols,rows]=v;$('title').textContent=title;$('desc').textContent=note;
+ const tools=$('filters');tools.replaceChildren();const filters=cols.slice(0,3).map((k,i)=>{let n=el('select');n.setAttribute('aria-label',k);n.add(new Option('全部'+k,''));for(let value of [...new Set(rows.map(r=>r[i]))].sort())n.add(new Option(value,value));tools.append(n);return n});
+ const input=el('input');input.placeholder='查找场景、错误或编号';const counter=el('span');const clear=el('button','清空');tools.append(input,clear,counter);
+ function draw(){const data=rows.filter(r=>filters.every((s,i)=>!s.value||s.value===r[i])&&r.map(c=>c instanceof Node?c.textContent:c).join(' ').toLowerCase().includes(input.value.toLowerCase()));counter.textContent=div(data.length,rows.length)+' 条';table('data',cols,data)}
+ for(let n of filters)n.onchange=draw;input.oninput=draw;clear.onclick=()=>{for(let n of filters)n.value='';input.value='';draw()};draw()}
+for(let [id,label]of [['overview','实验总览'],...Object.entries(views).map(([k,v])=>[k,v[0]])]){const b=el('button',label);b.dataset.key=id;b.onclick=()=>{location.hash=id;window.scrollTo(0,0)};$('tabs').append(b)}
+window.addEventListener('hashchange',()=>page(location.hash.slice(1)));page(location.hash.slice(1));
+</script></body></html>

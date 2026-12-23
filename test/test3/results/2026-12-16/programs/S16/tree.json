@@ -1,0 +1,5104 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "invoke",
+      "device": "Supply",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Supply.pickup"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t3"
+      ],
+      "reason": "agv_group",
+      "id": "Supply_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'stack'",
+        "source": "Fork.stack",
+        "target": "Fork.main"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t3"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Gate",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Gate.stop"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t3"
+      ],
+      "reason": "agv_group",
+      "id": "Gate_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayS2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "BayS2.load"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t10"
+      ],
+      "reason": "dock",
+      "id": "BayS2_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayN1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "BayN1.load"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t10"
+      ],
+      "reason": "dock",
+      "id": "BayN1_transport_to_position_1"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_01)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_01",
+                "source": "BufferS2.pick",
+                "target": "P01.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_05)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_05",
+                "source": "BufferS2.pick",
+                "target": "P01.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_09)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_09",
+                "source": "BufferS2.pick",
+                "target": "P01.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_13)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_13",
+                "source": "BufferS2.pick",
+                "target": "P01.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_17",
+                "source": "PadsS.top",
+                "target": "P01.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_18)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_18",
+                "source": "BufferS2.pick",
+                "target": "P01.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_22)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_22",
+                "source": "BufferS2.pick",
+                "target": "P01.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_26)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_26",
+                "source": "BufferS2.pick",
+                "target": "P01.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_30)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_30",
+                "source": "BufferS2.pick",
+                "target": "P01.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_34",
+                "source": "PadsS.top",
+                "target": "P01.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_35)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_35",
+                "source": "BufferS2.pick",
+                "target": "P01.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_39)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_39",
+                "source": "BufferS2.pick",
+                "target": "P01.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_12"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_43)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_43",
+                "source": "BufferS2.pick",
+                "target": "P01.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_47)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_12"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M01_47",
+                "source": "BufferS2.pick",
+                "target": "P01.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_14"
+            }
+          ],
+          "id": "seq_2"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_01)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_01",
+                "source": "BufferN1.pick",
+                "target": "P02.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_05)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_05",
+                "source": "BufferN1.pick",
+                "target": "P02.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_09)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_09",
+                "source": "BufferN1.pick",
+                "target": "P02.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_13)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_13",
+                "source": "BufferN1.pick",
+                "target": "P02.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_17",
+                "source": "PadsN.top",
+                "target": "P02.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_18)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_18",
+                "source": "BufferN1.pick",
+                "target": "P02.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_22)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_22",
+                "source": "BufferN1.pick",
+                "target": "P02.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_26)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_26",
+                "source": "BufferN1.pick",
+                "target": "P02.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_30)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_30",
+                "source": "BufferN1.pick",
+                "target": "P02.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_34",
+                "source": "PadsN.top",
+                "target": "P02.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_35)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_35",
+                "source": "BufferN1.pick",
+                "target": "P02.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_39)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_39",
+                "source": "BufferN1.pick",
+                "target": "P02.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_12"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_43)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_43",
+                "source": "BufferN1.pick",
+                "target": "P02.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M02_47)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_12"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M02_47",
+                "source": "BufferN1.pick",
+                "target": "P02.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_14"
+            }
+          ],
+          "id": "seq_3"
+        }
+      ],
+      "id": "par_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P01'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P01)"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P02'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P02)"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayS1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "BayS1.load"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t10"
+      ],
+      "reason": "dock",
+      "id": "BayS1_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayN2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "BayN2.load"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t10"
+      ],
+      "reason": "dock",
+      "id": "BayN2_transport_to_position_1"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_01)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_01",
+                "source": "BufferS1.pick",
+                "target": "P03.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_15"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_05)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_05",
+                "source": "BufferS1.pick",
+                "target": "P03.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_09)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_09",
+                "source": "BufferS1.pick",
+                "target": "P03.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_13)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_13",
+                "source": "BufferS1.pick",
+                "target": "P03.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_18"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_17",
+                "source": "PadsS.top",
+                "target": "P03.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_18)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_18",
+                "source": "BufferS1.pick",
+                "target": "P03.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_22)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_22",
+                "source": "BufferS1.pick",
+                "target": "P03.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_21"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_26)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_26",
+                "source": "BufferS1.pick",
+                "target": "P03.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_30)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_30",
+                "source": "BufferS1.pick",
+                "target": "P03.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_34",
+                "source": "PadsS.top",
+                "target": "P03.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_24"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_35)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_35",
+                "source": "BufferS1.pick",
+                "target": "P03.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_25"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_39)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_39",
+                "source": "BufferS1.pick",
+                "target": "P03.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_26"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_43)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_43",
+                "source": "BufferS1.pick",
+                "target": "P03.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_27"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M03_47)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_12"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M03_47",
+                "source": "BufferS1.pick",
+                "target": "P03.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_28"
+            }
+          ],
+          "id": "seq_4"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_01)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_01",
+                "source": "BufferN2.pick",
+                "target": "P04.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_15"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_05)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_05",
+                "source": "BufferN2.pick",
+                "target": "P04.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_09)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_09",
+                "source": "BufferN2.pick",
+                "target": "P04.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_13)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_4"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_13",
+                "source": "BufferN2.pick",
+                "target": "P04.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_18"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_17",
+                "source": "PadsN.top",
+                "target": "P04.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_18)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_5"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_18",
+                "source": "BufferN2.pick",
+                "target": "P04.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_22)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_6"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_22",
+                "source": "BufferN2.pick",
+                "target": "P04.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_21"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_26)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_7"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_26",
+                "source": "BufferN2.pick",
+                "target": "P04.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_30)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_8"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_30",
+                "source": "BufferN2.pick",
+                "target": "P04.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_34",
+                "source": "PadsN.top",
+                "target": "P04.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_24"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_35)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_9"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_35",
+                "source": "BufferN2.pick",
+                "target": "P04.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_25"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_39)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_10"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_39",
+                "source": "BufferN2.pick",
+                "target": "P04.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_26"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_43)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_11"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_43",
+                "source": "BufferN2.pick",
+                "target": "P04.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_27"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M04_47)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_12"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M04_47",
+                "source": "BufferN2.pick",
+                "target": "P04.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_28"
+            }
+          ],
+          "id": "seq_5"
+        }
+      ],
+      "id": "par_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P03'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P03)"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P04'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P04)"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayS2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P05)",
+        "target": "BayS2.load"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t10"
+      ],
+      "reason": "dock",
+      "id": "BayS2_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayN1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P06)",
+        "target": "BayN1.load"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t10"
+      ],
+      "reason": "dock",
+      "id": "BayN1_transport_to_position_2"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_01)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_01",
+                "source": "BufferS2.pick",
+                "target": "P05.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_29"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_05)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_14"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_05",
+                "source": "BufferS2.pick",
+                "target": "P05.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_30"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_09)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_15"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_09",
+                "source": "BufferS2.pick",
+                "target": "P05.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_31"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_13)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_13",
+                "source": "BufferS2.pick",
+                "target": "P05.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_32"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_17",
+                "source": "PadsS.top",
+                "target": "P05.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_33"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_18)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_18",
+                "source": "BufferS2.pick",
+                "target": "P05.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_34"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_22)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_18"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_22",
+                "source": "BufferS2.pick",
+                "target": "P05.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_35"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_26)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_26",
+                "source": "BufferS2.pick",
+                "target": "P05.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_36"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_30)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_30",
+                "source": "BufferS2.pick",
+                "target": "P05.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_37"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_34",
+                "source": "PadsS.top",
+                "target": "P05.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_38"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_35)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_21"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_35",
+                "source": "BufferS2.pick",
+                "target": "P05.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_39"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_39)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_39",
+                "source": "BufferS2.pick",
+                "target": "P05.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_40"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_43)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_43",
+                "source": "BufferS2.pick",
+                "target": "P05.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_41"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M05_47)",
+                "target": "BufferS2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS2_transport_to_position_24"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M05_47",
+                "source": "BufferS2.pick",
+                "target": "P05.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b1_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_42"
+            }
+          ],
+          "id": "seq_6"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_01)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_01",
+                "source": "BufferN1.pick",
+                "target": "P06.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_29"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_05)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_14"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_05",
+                "source": "BufferN1.pick",
+                "target": "P06.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_30"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_09)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_15"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_09",
+                "source": "BufferN1.pick",
+                "target": "P06.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_31"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_13)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_13",
+                "source": "BufferN1.pick",
+                "target": "P06.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_32"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_17",
+                "source": "PadsN.top",
+                "target": "P06.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_33"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_18)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_18",
+                "source": "BufferN1.pick",
+                "target": "P06.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_34"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_22)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_18"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_22",
+                "source": "BufferN1.pick",
+                "target": "P06.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_35"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_26)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_26",
+                "source": "BufferN1.pick",
+                "target": "P06.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_36"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_30)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_30",
+                "source": "BufferN1.pick",
+                "target": "P06.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_37"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_34",
+                "source": "PadsN.top",
+                "target": "P06.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_38"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_35)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_21"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_35",
+                "source": "BufferN1.pick",
+                "target": "P06.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_39"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_39)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_39",
+                "source": "BufferN1.pick",
+                "target": "P06.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_40"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_43)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_43",
+                "source": "BufferN1.pick",
+                "target": "P06.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_41"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M06_47)",
+                "target": "BufferN1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN1_transport_to_position_24"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M06_47",
+                "source": "BufferN1.pick",
+                "target": "P06.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b2_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_42"
+            }
+          ],
+          "id": "seq_7"
+        }
+      ],
+      "id": "par_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P05)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_9"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_10"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P05)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_9"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P05)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_10"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_9"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P05)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_10"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P05'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P05)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P05)"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P06)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_11"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_12"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P06)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_11"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P06)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_12"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_11"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P06)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_12"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P06'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P06)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P06)"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayS1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P07)",
+        "target": "BayS1.load"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t10"
+      ],
+      "reason": "dock",
+      "id": "BayS1_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "BayN2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P08)",
+        "target": "BayN2.load"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t10"
+      ],
+      "reason": "dock",
+      "id": "BayN2_transport_to_position_2"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_01)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_01",
+                "source": "BufferS1.pick",
+                "target": "P07.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_43"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_05)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_14"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_05",
+                "source": "BufferS1.pick",
+                "target": "P07.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_44"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_09)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_15"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_09",
+                "source": "BufferS1.pick",
+                "target": "P07.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_45"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_13)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_13",
+                "source": "BufferS1.pick",
+                "target": "P07.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_46"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_17",
+                "source": "PadsS.top",
+                "target": "P07.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_47"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_18)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_18",
+                "source": "BufferS1.pick",
+                "target": "P07.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_48"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_22)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_18"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_22",
+                "source": "BufferS1.pick",
+                "target": "P07.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_49"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_26)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_26",
+                "source": "BufferS1.pick",
+                "target": "P07.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_50"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_30)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_30",
+                "source": "BufferS1.pick",
+                "target": "P07.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_51"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_34",
+                "source": "PadsS.top",
+                "target": "P07.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_52"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_35)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_21"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_35",
+                "source": "BufferS1.pick",
+                "target": "P07.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_53"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_39)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_39",
+                "source": "BufferS1.pick",
+                "target": "P07.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_54"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_43)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_43",
+                "source": "BufferS1.pick",
+                "target": "P07.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_55"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferS1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M07_47)",
+                "target": "BufferS1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferS1_transport_to_position_24"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmS",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M07_47",
+                "source": "BufferS1.pick",
+                "target": "P07.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b3_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmS_pick_and_place_56"
+            }
+          ],
+          "id": "seq_8"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_01)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_13"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_01",
+                "source": "BufferN2.pick",
+                "target": "P08.L1R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_43"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_05)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_14"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_05",
+                "source": "BufferN2.pick",
+                "target": "P08.L1R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_44"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_09)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_15"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_09",
+                "source": "BufferN2.pick",
+                "target": "P08.L1R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_45"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_13)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_16"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_13",
+                "source": "BufferN2.pick",
+                "target": "P08.L1R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t17"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_46"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_17",
+                "source": "PadsN.top",
+                "target": "P08.pad1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t19"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_47"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_18)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_17"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_18",
+                "source": "BufferN2.pick",
+                "target": "P08.L2R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_48"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_22)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_18"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_22",
+                "source": "BufferN2.pick",
+                "target": "P08.L2R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_49"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_26)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_19"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_26",
+                "source": "BufferN2.pick",
+                "target": "P08.L2R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_50"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_30)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_20"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_30",
+                "source": "BufferN2.pick",
+                "target": "P08.L2R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t26"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_51"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_34",
+                "source": "PadsN.top",
+                "target": "P08.pad2",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t28"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_52"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_35)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_21"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_35",
+                "source": "BufferN2.pick",
+                "target": "P08.L3R1C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_53"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_39)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_22"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_39",
+                "source": "BufferN2.pick",
+                "target": "P08.L3R1C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_54"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_43)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_23"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_43",
+                "source": "BufferN2.pick",
+                "target": "P08.L3R3C1",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_55"
+            },
+            {
+              "kind": "invoke",
+              "device": "BufferN2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M08_47)",
+                "target": "BufferN2.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "BufferN2_transport_to_position_24"
+            },
+            {
+              "kind": "invoke",
+              "device": "ArmN",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "M08_47",
+                "source": "BufferN2.pick",
+                "target": "P08.L3R3C3",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "b4_t35"
+              ],
+              "reason": "load_slot",
+              "id": "ArmN_pick_and_place_56"
+            }
+          ],
+          "id": "seq_9"
+        }
+      ],
+      "id": "par_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P07)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_13"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_14"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P07)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_13"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P07)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_14"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_13"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P07)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_14"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P07'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P07)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P07)"
+      },
+      "fields": {},
+      "sources": [
+        "b3_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "WrapDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P08)",
+        "target": "WrapDeck.wrap"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t37"
+      ],
+      "reason": "index",
+      "id": "WrapDeck_transport_to_position_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(180, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t37"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_15"
+    },
+    {
+      "kind": "invoke",
+      "device": "Wrap",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t38"
+      ],
+      "reason": "index",
+      "id": "Wrap_rotate_to_station_16"
+    },
+    {
+      "kind": "invoke",
+      "device": "TurnDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P08)",
+        "target": "TurnDeck.turn"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t40"
+      ],
+      "reason": "index",
+      "id": "TurnDeck_transport_to_position_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(90, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t40"
+      ],
+      "reason": "index",
+      "id": "Turn_rotate_to_station_15"
+    },
+    {
+      "kind": "invoke",
+      "device": "RailDeck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P08)",
+        "target": "RailDeck.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t46"
+      ],
+      "reason": "carry_rail",
+      "id": "RailDeck_transport_to_position_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Turn",
+      "behavior": "rotate_to_station",
+      "args": {
+        "angleTag": "quantity(0, '°')"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t40"
+      ],
+      "reason": "reset_index",
+      "id": "Turn_rotate_to_station_16"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.send"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t47"
+      ],
+      "reason": "carry_rail",
+      "id": "Rail_move_to_location_15"
+    },
+    {
+      "kind": "invoke",
+      "device": "Pickup",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P08)",
+        "target": "Pickup.fork"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Pickup_transport_to_position_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Rail",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Rail.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t48"
+      ],
+      "reason": "reset_axis",
+      "id": "Rail_move_to_location_16"
+    },
+    {
+      "kind": "invoke",
+      "device": "Fork",
+      "behavior": "transport_group",
+      "args": {
+        "group": "'P08'",
+        "source": "Fork.full",
+        "target": "Fork.end"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t50"
+      ],
+      "reason": "agv_group",
+      "id": "Fork_transport_group_9"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P08)",
+        "target": "End.exit"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_transport_to_position_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P08)"
+      },
+      "fields": {},
+      "sources": [
+        "b4_t52"
+      ],
+      "reason": "deliver_exit",
+      "id": "End_release_material_8"
+    }
+  ],
+  "id": "seq_1"
+}

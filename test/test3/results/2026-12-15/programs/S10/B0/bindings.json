@@ -1,0 +1,485 @@
+[
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 5,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "item.source",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C1.place",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 3,
+        "activation": "fixed/R1_pick_and_place_1/4",
+        "request": "1",
+        "subject": "M01_01"
+      },
+      {
+        "tick": 2040,
+        "activation": "fixed/R1_pick_and_place_1/10",
+        "request": "6",
+        "subject": "M01_02"
+      },
+      {
+        "tick": 4050,
+        "activation": "fixed/R1_pick_and_place_1/16",
+        "request": "11",
+        "subject": "M01_03"
+      },
+      {
+        "tick": 6045,
+        "activation": "fixed/R1_pick_and_place_1/22",
+        "request": "16",
+        "subject": "M01_04"
+      },
+      {
+        "tick": 8031,
+        "activation": "fixed/R1_pick_and_place_1/28",
+        "request": "21",
+        "subject": "M01_05"
+      },
+      {
+        "tick": 10009,
+        "activation": "fixed/R1_pick_and_place_1/34",
+        "request": "26",
+        "subject": "M01_06"
+      },
+      {
+        "tick": 11984,
+        "activation": "fixed/R1_pick_and_place_1/40",
+        "request": "31",
+        "subject": "M01_07"
+      },
+      {
+        "tick": 13962,
+        "activation": "fixed/R1_pick_and_place_1/46",
+        "request": "36",
+        "subject": "M01_08"
+      },
+      {
+        "tick": 15934,
+        "activation": "fixed/R1_pick_and_place_1/52",
+        "request": "41",
+        "subject": "M01_09"
+      },
+      {
+        "tick": 17914,
+        "activation": "fixed/R1_pick_and_place_1/58",
+        "request": "46",
+        "subject": "M01_10"
+      },
+      {
+        "tick": 19896,
+        "activation": "fixed/R1_pick_and_place_1/64",
+        "request": "51",
+        "subject": "M01_11"
+      },
+      {
+        "tick": 21884,
+        "activation": "fixed/R1_pick_and_place_1/70",
+        "request": "56",
+        "subject": "M01_12"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 6,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 1112,
+        "activation": "fixed/R1_move_to_pose_1/5",
+        "request": "2",
+        "subject": null
+      },
+      {
+        "tick": 3122,
+        "activation": "fixed/R1_move_to_pose_1/11",
+        "request": "7",
+        "subject": null
+      },
+      {
+        "tick": 5117,
+        "activation": "fixed/R1_move_to_pose_1/17",
+        "request": "12",
+        "subject": null
+      },
+      {
+        "tick": 7103,
+        "activation": "fixed/R1_move_to_pose_1/23",
+        "request": "17",
+        "subject": null
+      },
+      {
+        "tick": 9081,
+        "activation": "fixed/R1_move_to_pose_1/29",
+        "request": "22",
+        "subject": null
+      },
+      {
+        "tick": 11056,
+        "activation": "fixed/R1_move_to_pose_1/35",
+        "request": "27",
+        "subject": null
+      },
+      {
+        "tick": 13034,
+        "activation": "fixed/R1_move_to_pose_1/41",
+        "request": "32",
+        "subject": null
+      },
+      {
+        "tick": 15006,
+        "activation": "fixed/R1_move_to_pose_1/47",
+        "request": "37",
+        "subject": null
+      },
+      {
+        "tick": 16986,
+        "activation": "fixed/R1_move_to_pose_1/53",
+        "request": "42",
+        "subject": null
+      },
+      {
+        "tick": 18968,
+        "activation": "fixed/R1_move_to_pose_1/59",
+        "request": "47",
+        "subject": null
+      },
+      {
+        "tick": 20956,
+        "activation": "fixed/R1_move_to_pose_1/65",
+        "request": "52",
+        "subject": null
+      },
+      {
+        "tick": 22953,
+        "activation": "fixed/R1_move_to_pose_1/71",
+        "request": "57",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_exit_1",
+    "line": 7,
+    "owner": "C2",
+    "skill": "transport_to_exit",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 1338,
+        "activation": "fixed/C2_transport_to_exit_1/6",
+        "request": "3",
+        "subject": "1"
+      },
+      {
+        "tick": 3348,
+        "activation": "fixed/C2_transport_to_exit_1/12",
+        "request": "8",
+        "subject": "2"
+      },
+      {
+        "tick": 5343,
+        "activation": "fixed/C2_transport_to_exit_1/18",
+        "request": "13",
+        "subject": "3"
+      },
+      {
+        "tick": 7329,
+        "activation": "fixed/C2_transport_to_exit_1/24",
+        "request": "18",
+        "subject": "4"
+      },
+      {
+        "tick": 9307,
+        "activation": "fixed/C2_transport_to_exit_1/30",
+        "request": "23",
+        "subject": "5"
+      },
+      {
+        "tick": 11282,
+        "activation": "fixed/C2_transport_to_exit_1/36",
+        "request": "28",
+        "subject": "6"
+      },
+      {
+        "tick": 13260,
+        "activation": "fixed/C2_transport_to_exit_1/42",
+        "request": "33",
+        "subject": "7"
+      },
+      {
+        "tick": 15232,
+        "activation": "fixed/C2_transport_to_exit_1/48",
+        "request": "38",
+        "subject": "8"
+      },
+      {
+        "tick": 17212,
+        "activation": "fixed/C2_transport_to_exit_1/54",
+        "request": "43",
+        "subject": "9"
+      },
+      {
+        "tick": 19194,
+        "activation": "fixed/C2_transport_to_exit_1/60",
+        "request": "48",
+        "subject": "10"
+      },
+      {
+        "tick": 21182,
+        "activation": "fixed/C2_transport_to_exit_1/66",
+        "request": "53",
+        "subject": "11"
+      },
+      {
+        "tick": 23179,
+        "activation": "fixed/C2_transport_to_exit_1/72",
+        "request": "58",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "C2_release_material_1",
+    "line": 8,
+    "owner": "C2",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 2030,
+        "activation": "fixed/C2_release_material_1/7",
+        "request": "4",
+        "subject": "1"
+      },
+      {
+        "tick": 4040,
+        "activation": "fixed/C2_release_material_1/13",
+        "request": "9",
+        "subject": "2"
+      },
+      {
+        "tick": 6035,
+        "activation": "fixed/C2_release_material_1/19",
+        "request": "14",
+        "subject": "3"
+      },
+      {
+        "tick": 8021,
+        "activation": "fixed/C2_release_material_1/25",
+        "request": "19",
+        "subject": "4"
+      },
+      {
+        "tick": 9999,
+        "activation": "fixed/C2_release_material_1/31",
+        "request": "24",
+        "subject": "5"
+      },
+      {
+        "tick": 11974,
+        "activation": "fixed/C2_release_material_1/37",
+        "request": "29",
+        "subject": "6"
+      },
+      {
+        "tick": 13952,
+        "activation": "fixed/C2_release_material_1/43",
+        "request": "34",
+        "subject": "7"
+      },
+      {
+        "tick": 15924,
+        "activation": "fixed/C2_release_material_1/49",
+        "request": "39",
+        "subject": "8"
+      },
+      {
+        "tick": 17904,
+        "activation": "fixed/C2_release_material_1/55",
+        "request": "44",
+        "subject": "9"
+      },
+      {
+        "tick": 19886,
+        "activation": "fixed/C2_release_material_1/61",
+        "request": "49",
+        "subject": "10"
+      },
+      {
+        "tick": 21874,
+        "activation": "fixed/C2_release_material_1/67",
+        "request": "54",
+        "subject": "11"
+      },
+      {
+        "tick": 23871,
+        "activation": "fixed/C2_release_material_1/73",
+        "request": "59",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "C2_stop_conveying_1",
+    "line": 9,
+    "owner": "C2",
+    "skill": "stop_conveying",
+    "binding": null,
+    "arguments": {},
+    "scope": [
+      "task.pallets",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 2034,
+        "activation": "fixed/C2_stop_conveying_1/8",
+        "request": "5",
+        "subject": null
+      },
+      {
+        "tick": 4044,
+        "activation": "fixed/C2_stop_conveying_1/14",
+        "request": "10",
+        "subject": null
+      },
+      {
+        "tick": 6039,
+        "activation": "fixed/C2_stop_conveying_1/20",
+        "request": "15",
+        "subject": null
+      },
+      {
+        "tick": 8025,
+        "activation": "fixed/C2_stop_conveying_1/26",
+        "request": "20",
+        "subject": null
+      },
+      {
+        "tick": 10003,
+        "activation": "fixed/C2_stop_conveying_1/32",
+        "request": "25",
+        "subject": null
+      },
+      {
+        "tick": 11978,
+        "activation": "fixed/C2_stop_conveying_1/38",
+        "request": "30",
+        "subject": null
+      },
+      {
+        "tick": 13956,
+        "activation": "fixed/C2_stop_conveying_1/44",
+        "request": "35",
+        "subject": null
+      },
+      {
+        "tick": 15928,
+        "activation": "fixed/C2_stop_conveying_1/50",
+        "request": "40",
+        "subject": null
+      },
+      {
+        "tick": 17908,
+        "activation": "fixed/C2_stop_conveying_1/56",
+        "request": "45",
+        "subject": null
+      },
+      {
+        "tick": 19890,
+        "activation": "fixed/C2_stop_conveying_1/62",
+        "request": "50",
+        "subject": null
+      },
+      {
+        "tick": 21878,
+        "activation": "fixed/C2_stop_conveying_1/68",
+        "request": "55",
+        "subject": null
+      },
+      {
+        "tick": 23875,
+        "activation": "fixed/C2_stop_conveying_1/74",
+        "request": "60",
+        "subject": null
+      }
+    ]
+  }
+]

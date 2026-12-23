@@ -1,0 +1,121 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "supply"
+      ],
+      [
+        "transfer"
+      ],
+      [
+        "place",
+        "withdraw"
+      ],
+      [
+        "clear"
+      ],
+      [
+        "out"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "supply"
+    ],
+    [
+      "transfer"
+    ],
+    [
+      "place",
+      "withdraw"
+    ],
+    [
+      "clear"
+    ],
+    [
+      "out"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "supply",
+      "purpose": "送至交接位置并停稳",
+      "scope": "once",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C1"
+      ]
+    },
+    {
+      "id": "transfer",
+      "purpose": "同件交接",
+      "scope": "once",
+      "after": [
+        "supply"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "withdraw",
+      "purpose": "交出方撤离",
+      "scope": "once",
+      "after": [
+        "transfer"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "place",
+      "purpose": "接收方放件",
+      "scope": "once",
+      "after": [
+        "transfer"
+      ],
+      "join": null,
+      "owners": [
+        "R2"
+      ]
+    },
+    {
+      "id": "clear",
+      "purpose": "接收方撤离",
+      "scope": "once",
+      "after": [
+        "place"
+      ],
+      "join": null,
+      "owners": [
+        "R2"
+      ]
+    },
+    {
+      "id": "out",
+      "purpose": "倒置出带并交付",
+      "scope": "once",
+      "after": [
+        "clear",
+        "withdraw"
+      ],
+      "join": null,
+      "owners": [
+        "C2"
+      ]
+    }
+  ],
+  "outer": [
+    "job",
+    "task.jobs"
+  ],
+  "decisions": {},
+  "source": "7ad205dec5b9fac06eb90376ae73125afb84cf4ad6ccf22934641af6588f4e07"
+}

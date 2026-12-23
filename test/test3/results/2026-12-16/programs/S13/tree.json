@@ -1,0 +1,361 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "Deck",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(P01)",
+                "target": "Deck.dock"
+              },
+              "fields": {},
+              "sources": [
+                "t8"
+              ],
+              "reason": "dock",
+              "id": "Deck_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "L1",
+              "behavior": "lift_to_level",
+              "args": {
+                "move_to_level": "quantity(0.9185, 'm')"
+              },
+              "fields": {},
+              "sources": [
+                "t9"
+              ],
+              "reason": "lift",
+              "id": "L1_lift_to_level_1"
+            }
+          ],
+          "id": "seq_2"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "Roller",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_01)",
+                "target": "Roller.col1"
+              },
+              "fields": {},
+              "sources": [
+                "t24"
+              ],
+              "reason": "load_slot",
+              "id": "Roller_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "Roller",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_02)",
+                "target": "Roller.col2"
+              },
+              "fields": {},
+              "sources": [
+                "t24"
+              ],
+              "reason": "load_slot",
+              "id": "Roller_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "Roller",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_03)",
+                "target": "Roller.col3"
+              },
+              "fields": {},
+              "sources": [
+                "t24"
+              ],
+              "reason": "load_slot",
+              "id": "Roller_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "Roller",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(M01_04)",
+                "target": "Roller.col4"
+              },
+              "fields": {},
+              "sources": [
+                "t24"
+              ],
+              "reason": "load_slot",
+              "id": "Roller_transport_to_position_4"
+            }
+          ],
+          "id": "seq_3"
+        }
+      ],
+      "id": "par_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "args": {
+        "position_m": "quantity(1.4045367941994293, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t24"
+      ],
+      "reason": "load_slot",
+      "id": "Push_move_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "args": {
+        "position_m": "quantity(0, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t24"
+      ],
+      "reason": "retract",
+      "id": "Push_move_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_05)",
+        "target": "Roller.col1"
+      },
+      "fields": {},
+      "sources": [
+        "t39"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_06)",
+        "target": "Roller.col2"
+      },
+      "fields": {},
+      "sources": [
+        "t39"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_07)",
+        "target": "Roller.col3"
+      },
+      "fields": {},
+      "sources": [
+        "t39"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_08)",
+        "target": "Roller.col4"
+      },
+      "fields": {},
+      "sources": [
+        "t39"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "args": {
+        "position_m": "quantity(1.1045367941994304, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t39"
+      ],
+      "reason": "load_slot",
+      "id": "Push_move_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "args": {
+        "position_m": "quantity(0, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t39"
+      ],
+      "reason": "retract",
+      "id": "Push_move_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_09)",
+        "target": "Roller.col1"
+      },
+      "fields": {},
+      "sources": [
+        "t54"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_9"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_10)",
+        "target": "Roller.col2"
+      },
+      "fields": {},
+      "sources": [
+        "t54"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_10"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_11)",
+        "target": "Roller.col3"
+      },
+      "fields": {},
+      "sources": [
+        "t54"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_11"
+    },
+    {
+      "kind": "invoke",
+      "device": "Roller",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(M01_12)",
+        "target": "Roller.col4"
+      },
+      "fields": {},
+      "sources": [
+        "t54"
+      ],
+      "reason": "load_slot",
+      "id": "Roller_transport_to_position_12"
+    },
+    {
+      "kind": "invoke",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "args": {
+        "position_m": "quantity(0.8045367941994315, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t54"
+      ],
+      "reason": "load_slot",
+      "id": "Push_move_to_position_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Push",
+      "behavior": "move_to_position",
+      "args": {
+        "position_m": "quantity(0, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t54"
+      ],
+      "reason": "retract",
+      "id": "Push_move_to_position_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "args": {
+        "move_to_level": "quantity(1.112, 'm')"
+      },
+      "fields": {},
+      "sources": [
+        "t55"
+      ],
+      "reason": "lift",
+      "id": "L1_lift_to_level_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Deck",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Deck.exit"
+      },
+      "fields": {},
+      "sources": [
+        "t68"
+      ],
+      "reason": "deliver_exit",
+      "id": "Deck_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Deck",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(P01)"
+      },
+      "fields": {},
+      "sources": [
+        "t68"
+      ],
+      "reason": "deliver_exit",
+      "id": "Deck_release_material_1"
+    }
+  ],
+  "id": "seq_1"
+}

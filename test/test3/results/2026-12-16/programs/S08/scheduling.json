@@ -1,0 +1,108 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ],
+      [
+        "s3"
+      ],
+      [
+        "s4"
+      ],
+      [
+        "s5"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "s1"
+    ],
+    [
+      "s2"
+    ],
+    [
+      "s3"
+    ],
+    [
+      "s4"
+    ],
+    [
+      "s5"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "s1",
+      "purpose": "人员取件装夹",
+      "scope": "job",
+      "after": [],
+      "join": null,
+      "owners": [
+        "H1"
+      ]
+    },
+    {
+      "id": "s2",
+      "purpose": "带载正向分度",
+      "scope": "job",
+      "after": [
+        "s1"
+      ],
+      "join": null,
+      "owners": [
+        "T1"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "焊接加工",
+      "scope": "job",
+      "after": [
+        "s2"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "s4",
+      "purpose": "带载正向分度",
+      "scope": "job",
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "join": null,
+      "owners": [
+        "T1"
+      ]
+    },
+    {
+      "id": "s5",
+      "purpose": "人员将焊后件送回原车",
+      "scope": "job",
+      "after": [
+        "s1",
+        "s4"
+      ],
+      "join": null,
+      "owners": [
+        "H1"
+      ]
+    }
+  ],
+  "outer": [
+    "job",
+    "task.jobs"
+  ],
+  "decisions": {},
+  "source": "aead8c0aeb2c3f13dd2a7e7441b1afbc9de8eb1af92d15ec17bc9dc9183ea318"
+}

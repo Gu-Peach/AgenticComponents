@@ -1,0 +1,136 @@
+{
+  "s1": [
+    {
+      "transition": "t1",
+      "actor": "F1",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t1.source.1"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t2",
+      "actor": "H1",
+      "action": "human_transfer",
+      "skill": "carry_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t2.human.2"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "H1_carry_material_1",
+        "H1_carry_material_2"
+      ]
+    }
+  ],
+  "s2": [
+    {
+      "transition": "t3",
+      "actor": "T1",
+      "action": "index",
+      "skill": "rotate_to_station",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t3.index.3"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "T1_rotate_to_station_1",
+        "T1_rotate_to_station_2"
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "transition": "t4",
+      "actor": "R1",
+      "action": "process_tool",
+      "skill": "process_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t4.approach.1",
+        "t4.process.2",
+        "t4.retreat.3"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_process_material_1"
+      ]
+    }
+  ],
+  "s4": [
+    {
+      "transition": "t5",
+      "actor": "T1",
+      "action": "index",
+      "skill": "rotate_to_station",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t5.index.4"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "T1_rotate_to_station_1",
+        "T1_rotate_to_station_2"
+      ]
+    }
+  ],
+  "s5": [
+    {
+      "transition": "t6",
+      "actor": "H1",
+      "action": "human_transfer",
+      "skill": "carry_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Workpiece",
+      "points": [
+        "t6.human.5"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "H1_carry_material_1",
+        "H1_carry_material_2"
+      ]
+    }
+  ]
+}

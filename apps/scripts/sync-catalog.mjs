@@ -2,7 +2,7 @@ import { copyFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 const root = fileURLToPath(new URL("../", import.meta.url));
-const source = path.resolve(root, "../test/test1/docs");
+const source = path.resolve(root, "public/docs");
 await mkdir(path.join(root, "public/catalog/examples"), { recursive: true });
 for (const name of [
   "conveyor_1",

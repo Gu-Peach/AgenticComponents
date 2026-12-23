@@ -1,0 +1,196 @@
+{
+  "s1": [
+    {
+      "transition": "t1",
+      "actor": "S",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t1.source.1"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t2",
+      "actor": "S",
+      "action": "source_feed",
+      "skill": "present_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t2.source_feed.2"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t3",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t3.transport.3"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1"
+      ]
+    },
+    {
+      "transition": "t4",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t4.transport.4"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1"
+      ]
+    }
+  ],
+  "s2": [
+    {
+      "transition": "t5",
+      "actor": "R1",
+      "action": "handoff",
+      "skill": "pick_and_handoff",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t5.handoff.1",
+        "t5.approach.2",
+        "t5.pick.3",
+        "t5.raise.4",
+        "t5.give.5",
+        "t5.retreat.6"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_handoff_1"
+      ]
+    },
+    {
+      "transition": "t6",
+      "actor": "R2",
+      "action": "place_held",
+      "skill": "place_held_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t6.approach.7",
+        "t6.receive.8",
+        "t6.above.9",
+        "t6.release.10",
+        "t6.retreat.11"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R2_place_held_material_1"
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "transition": "t7",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t7.transport.5"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t8",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t8.transport.6"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t9",
+      "actor": "C2",
+      "action": "deliver_exit",
+      "skill": "release_material",
+      "batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "subject": "Bottle",
+      "points": [
+        "t9.delivery.7"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_release_material_1"
+      ]
+    }
+  ]
+}

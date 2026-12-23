@@ -1,0 +1,691 @@
+{
+  "files": {
+    "criteria.json": "5751b607539fd61fb4c67784af3a0924de83af8251e2678e3fffb18a133a5ca2",
+    "preflight.py": "19704e2734b1f25c1dc1c3c5896c8738ad374ab62ac1d8a3666621a02684d377",
+    "obligations.py": "b45e012b707e054c57a70181c41e35a8d9f89e76560268439978ebc75677c292",
+    "cases.csv": "384d64e5193cf939400feee34b13aa64af189348fb7b1a50c86b90c6538c9261",
+    "changes-ppr.csv": "8e9ae14e2edf2115474439fa8abdeb80fc64d67ff00dd4a34c40bd0ef1496393",
+    "inventory.json": "0a74bd5d0a9eba5a9b3fd2a3494f9b938f8cf04c201f467143f8465e8750f423",
+    "controllers.ts": "a323c4c7752526c03f9dbda326a7bd247c860af49baca6fc680947e110d3d184",
+    "native.ts": "a73e0f50b90c1c3c54f53f7259560334b23f1885db9b018dc94a542a42651070",
+    "observations.ts": "cc70f5b92022ff8da14cfdc8843a16e1d5389db203afc53a8361ecb1355d197a",
+    "bridge.ts": "8ff263f54e3bfd35e40bc7b87a47fbd70ef1f5fd1818e94a226c6401bd56bee8",
+    "assemble.mjs": "142fa16d2b1502f92dc2377086b84486ea96f4351eca132a111fce10e6666f29",
+    "generate.py": "04ed80dfe195e0d9253cba671b8e8047ea6baa6b984ca92032cdde324ef0087d",
+    "sorting.py": "ac05b3fcf1c4c99105fe17d82f15922b2da48d10e1815454e5f3261893e83366",
+    "stage.py": "b611cf1beb358b767e9711455a8efb276703a3497dc47ccb6fff02cdbbda138b",
+    "prepare.py": "bb3ddc73af9b3763b710ab82d90960079bbf7bf6ab9743eec7d5a1012b1e2077",
+    "benchmark.py": "ca065951409aa79c727713d8881a836b538de865e4a31a1e71e58fa01affba90",
+    "freeze.py": "b06cfd37cc7a04788a3f41dd031037006cc2eb1c45668685b992133bedc78c1d",
+    "pilot.py": "a02756c32ebf7c6bd49dbd89315e045944894321f1d888bde31b73ff3a1766f4",
+    "plc/compile.mjs": "5b7863c72a7dbda42ec2d736c33ff70ec5c04b8b1e20e093fed7db31c58d8781",
+    "plc/control.st.in": "25227f10a5a8489bd8e7abdca5fab6823582d28c9d588abae8373e804e3ed979",
+    "plc/loopback.c": "c8e44fe805d32b7a2f7fc7345a0afe2f5b4a1d8df319973ef90356c3a44f49e4",
+    "plc/socket.mjs": "c704e3a2813bee7ecfeb48a133c537e4593877bfc06161bb59f9ce86d25d4d8d",
+    "plc/core.py": "69e6bb4a42695b92b2035d7cb50d64b997d24542a014bfca80b51893bd85cc7a",
+    "plc/link.py": "d793ecccd771ce2a16e28644e7b2c9d7faa1d06d7ea0211084849d62f522605c",
+    "plc/runtime.py": "cd8ff7db0c1acc37ac230e999013ea45aaf5780a3365e86fc52250f5189d58a6",
+    "plc/trial.py": "47ac4ee8f813b05fe136a399dcc6168a5c9cb7fd9e714db147826de8a1c1439e",
+    "plc/bench.py": "185584ba0a6830a0b6759c87d5226dd59a2042a178f60f76c0de6fd2dc0a889c",
+    "plc/batch.py": "0e0f4ad3878ee624478022bd6452cce4bdd25e3ca61f42b6c63c3f291d5f0d95",
+    "checks/native.ts": "adcd3d188bb2ee2c0adb5ce4a68d2e511dfa9ecdd56f88a2a73366e5d7ea3918",
+    "checks/fixtures.py": "8ceba3304c0823caab56216e2c9e1444dd578af62ea0cfed4e34105628ffb614",
+    "checks/hardware.py": "1d5c5c29cd1f1405f3251f51a4fbac9b400364b6fc9f849eaf1dadf3461dc7f9",
+    ".work/runner.mjs": "8943abe0899a080a9c1bc4b7e8b761ddd5c36086ed225fc19948e4a2f7c8ed72",
+    ".work/stage.json": "7c3110ef15ca61479e28ce5c989ba28714622cea0ce17d445f1e645cb6bb16ca",
+    ".work/regeneration.json": "4ebb5de04efda88f0eccd78d926674584511b0d7334a1c096dd26fd2e1093191",
+    ".work/bench1/bench.json": "ffdc800fb678195f6a954ed8833a04d2878f0bde96b07703df459e3dbfc52c24",
+    ".work/calibration/native.json": "e89279c92c1418c9cd6806b1ea0a25ca851ed9a5588b55b8b64f196c7cb9a78c",
+    ".work/calibration/probes.json": "78facbac9020f2d6ea75432e25aa493b2534e49fa13fe3b2ec05755ec164869f",
+    ".work/calibration/ca2/summary.json": "4bcc781b1dbb011619edbe503d9e876331dbac6eb70d1e3bb6a1def7240ac83a",
+    ".work/calibration/ca2/protocol.json": "254b26eede1e82acf245b9b5f0cd31ac9661f291447c9fe320e1b0879134b930",
+    ".work/calibration/ca2/proofs.json": "72c04ac79695fc4d10530a6b431394db7d576fa6eda18b50a455bc14625a94e8",
+    ".work/calibration/ca2/micro.json": "177b7906dcc902e4139eab1eddf64022b79e4327cc241a9a7f3c87e14cf7c0d4",
+    ".work/calibration/ca2/mutations.json": "c8daf4a01a9bb45c47981c571c3da1956c49c70fd2ae7c59f45049fcfec2178c",
+    ".work/calibration/ca2/conditions.json": "2b6d7d229f95485f3c82b4e551d81008fa066657c52ed2273cdc8477e7f471c6"
+  },
+  "oracle": {
+    "common.py": "b75aa51e9340f03d3cc601ffe7acf05262e099888ad3dbf3fc640c5df326954a",
+    "oracle.py": "83bf3e61b32d762082287c715badfb90d6d26df8ef90edb75f916127cf3e1427",
+    "evaluate.py": "2fb46e0e2b6e07747f57f55d4ae16311b1183d6eea3e23277c9ea0245ddd19cb",
+    "replay.ts": "487637f323a65f16b4d97f566f31476c042d45129f2289936d91e65764a4c8f1",
+    "trace.ts": "e517c2a7856e85f37b48ecfb83a4119bd5f1e99c07ebde49f4e4eb0b4bcd7ffb",
+    "faults.ts": "3584ba8a6078c635f6f3e8f8698b369cdc1f67fb05b5ce15f3be7debb6a419e0",
+    "guard.ts": "d4369999eb5b709da49690b8de91979415e513362b1e66c5d93de9b493b2e2d8"
+  },
+  "spec": "8c2029013a67c26b90a5ac190b52723ba71c12526b996e56c57cbc60c851db57",
+  "packages": {
+    "S01-O": {
+      "tree.json": "4f218e2746e39a1644c778c6dfaa36d2e8b623b02670f70c207190656b9b0c80",
+      "plan.json": "22a8ef497af3da2a210760f72a161c66a35f3a87734731ca3031f37759f1bcc9",
+      "obligations.json": "602f050728f4ec3927d3d5117d6459bcfe182cd419897ed60e53704864a7e646",
+      "build.json": "4e1b483911ded0291151a8a5422a774184347804c7fd214753840fb85c5dce65",
+      "compile.json": "eb831dca571916f166b2d2f10b967e2eb94bd52a7bcb68855d3c6be036f30eca",
+      "program.st": "c43d5e19f49a8c6497106d4663ec12d4b32a28e22b958490c881573caa5dd3fc",
+      "ports.json": "b15f6195f5d4ccfb77742d78cb6c439f793d6a35ece1bba9a5bcd789b0da8e47",
+      "node-map.json": "a03d1a362bdb6e6d977c30c1f6496a1fa62e958e789c6ca8d7efcc57729dd8b8",
+      "binding-map.json": "dce319cf92776810b63644fffcfcc7634d4f3c41ffa2750b037fa2c49b937f10"
+    },
+    "S01-C1": {
+      "tree.json": "13254d83cf405812fca4caf94a02a5003c0be248b04c69a17634e371d65b5dee",
+      "plan.json": "8947c4e72811a93d0e14b3d6772fa540d90997748347d32303d3a037565ff4fc",
+      "obligations.json": "602f050728f4ec3927d3d5117d6459bcfe182cd419897ed60e53704864a7e646",
+      "build.json": "481324e0f153d0254527eb5a7e836ebd30fa8c1107e618c719e5345d093f70e2",
+      "compile.json": "f0476005f04e3d87ab7e931b2349221098b6990388d492594b68d6f18db257f4",
+      "program.st": "70e967bb0220fec44474dc5b2285d0b119a2ecb5859f14bfee709392ed2c2013",
+      "ports.json": "7d5f89dc4b02efbec3a989878be10806cfba2f145dc9a13a483c2a8025262972",
+      "node-map.json": "cfa05bb9fa06aaf2003de787005e4ded4493521c93a52369642ba5519fcd9e1b",
+      "binding-map.json": "dce319cf92776810b63644fffcfcc7634d4f3c41ffa2750b037fa2c49b937f10"
+    },
+    "S01-C2": {
+      "tree.json": "cd02157f7e67193bd58bf0cdc2270a2a012c44358a0fed4dec5be309f12df619",
+      "plan.json": "3430ecac6e9863fe640f6da7155e254ea79d539ab798360b31d60d6c2a35caf3",
+      "obligations.json": "e1b92391c4b2f6b00790ac445d805c41a7004be91d86eb25ce32b4a945a1bfbc",
+      "build.json": "6752c00382fa88b9f0b688ed62aba523e946d623a0fbcf12063e70a4c8181868",
+      "compile.json": "6b6a0ddba7acfde088baadc4dd313b4e41506d2b407faf595ef965056400b585",
+      "program.st": "245a6b45bd366f9d6fe1b75b72026559e77bad35556e37be963181c23f92999e",
+      "ports.json": "fe19bdaca4da3a5d1a879aa347bd2bc8e0b0004d2ae8f71f8a6b5c48fc7b6706",
+      "node-map.json": "09a3df5c69d9364b668181b4eec38499b64e0bdb6a3741b2022fdce4494f745c",
+      "binding-map.json": "ac1b62fe544304b44e79d4c33d9b066848b17d7abba7f09dc98ac3a10cc843e4"
+    },
+    "S01-C3": {
+      "tree.json": "4f218e2746e39a1644c778c6dfaa36d2e8b623b02670f70c207190656b9b0c80",
+      "plan.json": "22a8ef497af3da2a210760f72a161c66a35f3a87734731ca3031f37759f1bcc9",
+      "obligations.json": "602f050728f4ec3927d3d5117d6459bcfe182cd419897ed60e53704864a7e646",
+      "build.json": "e4768afa07322a4f6692020fe7d7700a3091505e9b5bed67ba3b27c4db09a6e4",
+      "compile.json": "dc0b7fae578f357131ef1cf7cc8076fb8ba62ec0b1988217d2397a795539f03b",
+      "program.st": "81f5cb6ed754e3203ace96ad403f2a329509789798d128212bbe82684800f912",
+      "ports.json": "53332097bacc7ad50fb6c62e93e453d38cf8c348fd020d75b20fd3a48b84454a",
+      "node-map.json": "a03d1a362bdb6e6d977c30c1f6496a1fa62e958e789c6ca8d7efcc57729dd8b8",
+      "binding-map.json": "dce319cf92776810b63644fffcfcc7634d4f3c41ffa2750b037fa2c49b937f10"
+    },
+    "S01-D3": {
+      "tree.json": "c48542892997d9ddc7474978031c17f4b450f60e1b6999e714625634836337b6",
+      "plan.json": "7bdf7b6cdb2a3d2e255fc3a9983f54c4d06cd67b79a0856ad680b5f238c9bbf2",
+      "obligations.json": "602f050728f4ec3927d3d5117d6459bcfe182cd419897ed60e53704864a7e646",
+      "build.json": "5caa1f0a5fe0fa444c1823974296bb3746d883b5e800f940766aac3ee0ca3c1f",
+      "compile.json": "3c3e675b0003c10ac5baa53c36d97f86d9e1f4daa32f8497c705d2d4c5f3b76a",
+      "program.st": "10829adb9da539fc11dd2ac647b94473c9286213b303dc8c20c95bd9bb676446",
+      "ports.json": "f8dce003334a00670fb92665b39ffdd14874ba387db626c881793d76ea7eba59",
+      "node-map.json": "e4d6e6a7c971af291cc3d874b72fe6ba37f88509d7ff393655e0c0bc3536f5fc",
+      "binding-map.json": "46f4c7d9fc666ad7e7fe1833b400bd15588b78f33796b1bee97f075ced546582"
+    },
+    "S01-D4": {
+      "tree.json": "0f5e63a40bd554211165293b4dda92363c6f9e7aaf7c7aa38de62946a27b4e04",
+      "plan.json": "f386e096e259de5e2deaab6b2a9c9b95d5c8a19d74ab98e5784eafbe2a37ad2f",
+      "obligations.json": "602f050728f4ec3927d3d5117d6459bcfe182cd419897ed60e53704864a7e646",
+      "build.json": "f76f73ece1d20cb8dd523f9c4efe89cdd524b02a93f7b69dfa99db1c5c765fe9",
+      "compile.json": "d1df6ccacb34158ff7487a82f7e0193d933c12366a899636d5057943007427c9",
+      "program.st": "48e069a2d45fca277ef5619db45276cf78fed71a3178c8c8e58f46da8eed666a",
+      "ports.json": "aad80cceb30733e9f2d622016526ee55973f2d4490d4ed7dc41d8418d4aab4a2",
+      "node-map.json": "01c14a0a74bd2457ea8babdb7990cc677a76e66b06a08cc1460f7ce5b7a6488d",
+      "binding-map.json": "fb07e89f5935b9bc85772fed234c8e0c7d9370f6f444a34e1d5f748290e4ae6e"
+    },
+    "S08-O": {
+      "tree.json": "c1140715dc71cab61eb684aa348a5c6038266dd3ab32543da7b31e10d378d62b",
+      "plan.json": "f2445c29f0bed1473b58397cbcd9ad9beefed660ce3defe52ee7a8994036d160",
+      "obligations.json": "4064a4a53d74d4fed5653a05b9d1c6a0d5a57a3ea992d7ec69d19eeeeb9ba632",
+      "build.json": "540a3dff7b04aee328c3f1a5aaa245bfd672c45d02d632c74bad41c4ce3002c4",
+      "compile.json": "2daf8c3a078798fa0b90f1e3325d83864c88751dbd03832e9275fca60d7906a8",
+      "program.st": "bfb3e7d9036d84e6934bd228603c2c64f8a0c2c3dc67778c7fa054ee3ffc7ac9",
+      "ports.json": "20f20532cd883ed8fee1d34b3a92b16d79b1469af5ce9ac978f9131440293d06",
+      "node-map.json": "0933d19df4dcd2e06c9221406e946f1bdccc54866ae06f716d42f55e8677a9b9",
+      "binding-map.json": "004f710311acf009b75ac21a37152068bf0d6bf3b8582ff8b42d0c0da617ea90"
+    },
+    "S08-C1": {
+      "tree.json": "d8e822d25014a1145b1e1b7b9290c333bb57c3c3a0fa37023d9e7d2e892e606f",
+      "plan.json": "a455c2d7d5605a698a32ea650337b2271afc764aae7182b2b7e84c6b3cc4c6c3",
+      "obligations.json": "4064a4a53d74d4fed5653a05b9d1c6a0d5a57a3ea992d7ec69d19eeeeb9ba632",
+      "build.json": "006b13fc22837e188e38874c12ab89a9d3663f9b6e2e84622aecf83166d8f5f3",
+      "compile.json": "e3b74b705721d254a8ac98ae532b7d793e88afcc895cd0c6bb632b01fd135367",
+      "program.st": "1b7ab86bdea566726874a1fae6eda6ca6545bced53c2b81ec5e807bc6d987f42",
+      "ports.json": "ced9cc14c1905bad9b54eefa018d47672df4d6dd28309ea24658b45cae34239e",
+      "node-map.json": "550e5a4822bb1e8ac857f0a745a2ced20459a1a68175b384b60f3b8ad7d7a1a9",
+      "binding-map.json": "004f710311acf009b75ac21a37152068bf0d6bf3b8582ff8b42d0c0da617ea90"
+    },
+    "S08-C2": {
+      "tree.json": "5307fa583c0197855e6c530edef181c249e66879879dc855934da188a86a600e",
+      "plan.json": "93c0e16d048865694b54530996885b5a113ebd6e97d56d1f580cbd4b5bc33a26",
+      "obligations.json": "a24ef66927a9fa340bb024951caf4a688f76a61d2630e13097f00bb6ef72c156",
+      "build.json": "cd03db3787b8739457b1ec344c333ad6a7e68186b49ed9d2d96fbe599be4f932",
+      "compile.json": "8af1d3f0db3d7d72ab39777801272402f8bcb50dd24628697451377b7b36e478",
+      "program.st": "4eb3bad071455fa828541ec653814bce1e8fcebf7a5706cdb73721a1a2d03d64",
+      "ports.json": "b4677b1eb4f2207dc753085c1466d8cd1c6de8b632168c9cd95340768d0e848b",
+      "node-map.json": "85606420120292d9a719f85d5e9d892336f6c2504eea33186bbfee799307eddd",
+      "binding-map.json": "004f710311acf009b75ac21a37152068bf0d6bf3b8582ff8b42d0c0da617ea90"
+    },
+    "S08-C3": {
+      "tree.json": "94c8209753dd03ce4737ff5bc3941e68d61dd45369e1f10313ae1184f546cb7b",
+      "plan.json": "48f2b6ec13b5f3cb3e73a26b90bb8a47efffacc4696187452652252180404969",
+      "obligations.json": "4064a4a53d74d4fed5653a05b9d1c6a0d5a57a3ea992d7ec69d19eeeeb9ba632",
+      "build.json": "4b6ddd78381e899d32dbfa9e12638e95c12a86099acf40f4ee3c6cf62d15de55",
+      "compile.json": "81b08185820afdccbaf294882ecffda93beb1852bab1b1f57477dee9758d6837",
+      "program.st": "39a67535c741e3ceebf3d88de6d5831daad3c6357be089100b11cfcba6c541be",
+      "ports.json": "5ea0f391ee700f3401a292e1c7ab8bbfa266784c777bb4ca138cbf4e232d8205",
+      "node-map.json": "fac3d8faae05c5afbcbfcae18b12997712a3ba0e9c3d245ab4bacb69e9b37386",
+      "binding-map.json": "004f710311acf009b75ac21a37152068bf0d6bf3b8582ff8b42d0c0da617ea90"
+    },
+    "S08-D3": {
+      "tree.json": "2c5b2e17d379b87ec7578b43e81cdedb8b45bec99a50ac78769a5aa438d47d29",
+      "plan.json": "de20e2cc3e7d78c3eb33768747ad3b909249674ef101c30bc737d74cb7be25ea",
+      "obligations.json": "4064a4a53d74d4fed5653a05b9d1c6a0d5a57a3ea992d7ec69d19eeeeb9ba632",
+      "build.json": "b125525e1f1c3287a81575697c687da89d894c039d4f21a1119b19f97d799de0",
+      "compile.json": "0e2ff8aa3dd4281c58aaa1e855ec4e56b2c52e01a7bcc89e303e52751eb196fc",
+      "program.st": "9ddc392a88d52fe3ae5154a5740b558531a55e35467d6cc443672e5e515bd29e",
+      "ports.json": "fd7c8aba11506332f6393bac88c3d22841c5e93d78643bbb01867c7f68b25591",
+      "node-map.json": "a8c893cb449ed817cfa0771d08cf8a0d204c118a35175c02c50fae724392a4c8",
+      "binding-map.json": "004f710311acf009b75ac21a37152068bf0d6bf3b8582ff8b42d0c0da617ea90"
+    },
+    "S08-D4": {
+      "tree.json": "339a8f2db9729e72897a19dfac1ea82ba5fd9330aa1451871202e892a09219ae",
+      "plan.json": "b608001f1139fffdfc800a3843856db2b5665c42fdf76860da621989c4dcc682",
+      "obligations.json": "4064a4a53d74d4fed5653a05b9d1c6a0d5a57a3ea992d7ec69d19eeeeb9ba632",
+      "build.json": "2b411f2ae008b723e29431e518dc0fcc361fa8d5547b60b64bd3c1583eba65ac",
+      "compile.json": "528f84873e3802259203234389862264df1bfe633141847c812facc737e76f2b",
+      "program.st": "912d91d82756ad944bb31dc588be8074fdede5f74e7d7ba39d5c15c4fae91fc4",
+      "ports.json": "ddb226a292a09f62e065e0711eb3d48f4adb59f04905cd9bc702e62c2b382d72",
+      "node-map.json": "f6aa0eda2c4d5bb9cb81f1bd0582a331929fee9f641f9dcf182eadef07858adf",
+      "binding-map.json": "9fda35969db1b8ad502f1d6e7916cab96f5ab893c26dc1dc9dcd497e6b9c0552"
+    }
+  },
+  "regression": {
+    "S01-O": {
+      "prior": "8018cc0e9a44cb81aae553e3d09bb8de3afd2ef56b23dcb505b2f1acb476593e",
+      "pilot": "c11ebf640ebc273b898cfcc575234927261a2b3f83c046816de9eff3a9562b46",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "cedad2bbea73fcf835cea0967c26443acc401095299085da6daa9810a485d04b",
+      "checks": 36,
+      "differences": []
+    },
+    "S01-C1": {
+      "prior": "af11cc6089216a600d3f71d6542ab81cdd39a459d858a77e509021d68b51c12d",
+      "pilot": "f9ab1a9e638725a5b5de3065ece040c359f8209c023978c2bf46a18c4e16f8b5",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "262eaa4afe6cd25b87ecd56cc0a7b7f450baec329a0970986958e9bf5b716bea",
+      "checks": 36,
+      "differences": []
+    },
+    "S01-C2": {
+      "prior": "76d66aea4419acf41ea9b2c2d591c3d0d4b246844625e666c8332c8edb333f16",
+      "pilot": "3d044ce78772efb6dd0a36b256d0cbff4099c1e92801d25fead3ca8185f59d20",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "5a0d4e849e8e22fcbaf69ee5a5344159c2b71c16ef5c2244d5093bd946cc976c",
+      "checks": 12,
+      "differences": []
+    },
+    "S01-C3": {
+      "prior": "a2373f7c07b99c27ea65777b3b01d076927cc819489a6536143a8077bdf2fbfe",
+      "pilot": "797fb54200ad2fc2ae883fdbc882c1760478c9359b45c8d53f8ca4869b4c855b",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "9fd73db0f68af98cb4342281142dab72bd56e020f897579003515f0a01e9746a",
+      "checks": 36,
+      "differences": []
+    },
+    "S01-D3": {
+      "prior": "d1cb4d8fcab4242aed44b32b40f275a284dd71e982c8cdd1eb1df45c63f7ca4f",
+      "pilot": "9f6b3a5c9d6ac72e258c10568a3b880e612e149306a9c2cd3b8c83b6b9e35f62",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "63981146d80819ebcc070e90a12fd200ed61955a7a6133c20e521757d641e487",
+      "checks": 0,
+      "differences": []
+    },
+    "S01-D4": {
+      "prior": "e44a117ea30214248945a7a12f7013c654fb062658d296e11641f9ae6c1240a7",
+      "pilot": "4a22a9057dd719fbfa01b1b217c001d0b3a5f12515507bddda203e18bd6a388e",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "c8eff892fcd11468d46754ea4717888f98747e0eac0f7b532c8acd8dd8758ea5",
+      "checks": 0,
+      "differences": []
+    },
+    "S01-F1": {
+      "prior": "debe3dcf074a20d4608c52b38f8779675738590cdbb0b7b054dc52e27b34a1d5",
+      "pilot": "a4f577bdd55a945d610fbc39c128e3869be60d72eff509012144c12404857b38",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "injection",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "225082f6a0b0be526e1ea90c3a88df99c2a0b32be2f759ee1c486ef2ffeb09cd",
+      "checks": 0,
+      "differences": []
+    },
+    "S01-F2": {
+      "prior": "ed405d6c59008933f7cbf9ca4f599d8b83ca96123708ad434b1c69df7bbc84c3",
+      "pilot": "16ffb79decca9c25876155c6d2a38679c8deb09ee459a12eb522f2c62db6454f",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "injection",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "4707fcd0c451389dc55c318d4fcb4a5e31860645be93a17909d7cf55dee96a27",
+      "checks": 0,
+      "differences": []
+    },
+    "S08-O": {
+      "prior": "c48cbb965cb0138f45036c20b799a64994f0add7e3a216c58619a69a01c26ff2",
+      "pilot": "7188fc4edacb9957e3c3fa27454a6cfb8c0bd8415ac711059ccccfa43a6339a9",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "7cbaa3b17d510e15fab55cffe2c052739b44e6bfaf2a1185100bad5642a73a5a",
+      "checks": 4,
+      "differences": []
+    },
+    "S08-C1": {
+      "prior": "ea9c1fe7731145d57e2865a34e6c41c43185e46a57a238ef1624c630e598fd53",
+      "pilot": "5784cec5d63286d6460a47caa5194c21bdd11d69b16194945c5ae360112931cb",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "e23bee5bdf9af764a967ead7eff48416e59efd47e443e5d80e5aa9439977cba2",
+      "checks": 4,
+      "differences": []
+    },
+    "S08-C2": {
+      "prior": "5882690442ae1e937d0552ca15bca355468b07c775a5bbb80182475a487db91c",
+      "pilot": "39a5e0f70c0f5f2ca487d6ee11b3e3ea6803b2ce4a468dc53669191421d21fb1",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "f25cf7ee4f7bfe0fa90c9fd77a6e3e188466356de4c861186808c781886c43c9",
+      "checks": 2,
+      "differences": []
+    },
+    "S08-C3": {
+      "prior": "d1d9cf0d2ced43e002fa687c12296799caa391e0a7e11c9abe96220f94a09d20",
+      "pilot": "93f4ff9235f08ac436cdc9beb4d41967e08c5eaf0d824c6193543983f0dab989",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "0943afec31192b4d9a16451d8f13f13db3c321c59bbcde8ead365195ee27a9f1",
+      "checks": 4,
+      "differences": []
+    },
+    "S08-D3": {
+      "prior": "f2d054a4c359a76997f2fa1dc1060f10741808f35750eed3fb8a319405a73083",
+      "pilot": "8c694d73fed5c3810319fa8551f280cac5f6b18ee14dc7095d46ee8f0c80073a",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "46f3afd8851e7af7c7d96ef81d9ee2dfe491f4be1a901c27668e0f2082fa96b5",
+      "checks": 0,
+      "differences": []
+    },
+    "S08-D4": {
+      "prior": "9da248e2d66e77146b2c40c2743ccefa44ef8c721338faffd124afaac8875eb1",
+      "pilot": "c2b3b036886349842a5b13689b6d47b5ea3121c78c2c676991ac674894eaf392",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "1de19ef37c211db973ba3f49e00d3c20c23e8a8bcf6299ddbfa4fd9d34576cdd",
+      "checks": 1,
+      "differences": []
+    },
+    "S08-F1": {
+      "prior": "4797cfc4513e2d87d67ecc81a7fae1dc51967f9f92dd2e27235714a6a31acd66",
+      "pilot": "95f731d3c569359d098158a21dfefbaaba00350af495b8f4815e0e596b3e95e9",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "injection",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "08f427d8779a726fd08cd01ba87ee0492d09a1d14a30a0cd22e66c5abc07f81e",
+      "checks": 4,
+      "differences": []
+    },
+    "S08-F2": {
+      "prior": "12a175a819ffdb2beb845a0d100b04697611ba32069c5c8e2c88a42a1cf4136e",
+      "pilot": "5b5dd6b2a0e5de37ce67847c133f48f9ab9a3aa009180b858f7c276f1170a466",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "injection",
+        "guards",
+        "mismatches"
+      ],
+      "frameHash": "3817b80c0cc825fc45f36b1a21a4510b9c5d30e56750ba973bcf0a1672510e06",
+      "checks": 0,
+      "differences": []
+    },
+    "S08-D4-off": {
+      "prior": "bb25aef230b7832b787cb6e62faa14dabe5a04412fcadfa22323d2afc0923716",
+      "pilot": "a9779529e94cb7b484c810b9906baea0eceeac9b1436b0af5c03fdb9b7bfe788",
+      "fields": [
+        "events",
+        "ticks",
+        "leases",
+        "world",
+        "drivers",
+        "frameHash",
+        "firstFault",
+        "status",
+        "overlap",
+        "points",
+        "resources",
+        "mismatches"
+      ],
+      "frameHash": "7f3120fd3e78ee6639a0180ff17a8bef6cc5765c1493a7815d80d9220ad86bd5",
+      "checks": 0,
+      "differences": []
+    }
+  },
+  "tools": {
+    "editor": "e19af21059cb45d5ef822ce8d7f97ee81fb23cd4",
+    "runtime": "fe0ccceb95406c3ad35ad9aa6490966b8cd09be7",
+    "compiler": "5bc4bc3ff6e1fae24abfcec039225a9782b1412a",
+    "build_env": {
+      "package-lock.json": "19246c94e12bbdd523b9f6611cf4b623a5e6ddc7282ef373b600925ad37ed1dd",
+      "dist/index.js": "b104ee0a37cd6bffe443b89848dce1be9394de29e2549a943b2bc37e2047e601"
+    }
+  },
+  "criteria": {
+    "scope": "V4a + V4b",
+    "period_ms": 5,
+    "settings": {
+      "workers_per_stage": 3,
+      "backend": [
+        "N",
+        "P"
+      ],
+      "replicates": 3,
+      "timing": "UTC, monotonic wall for elapsed time, frame step 1/60 second",
+      "coverage": {
+        "T1": 24,
+        "T2": 54,
+        "T3": 24
+      },
+      "common_static": 4,
+      "unique_packages": 12,
+      "paired_main": 16,
+      "paired_negative": 1
+    },
+    "tiers": {
+      "T1": [
+        "S08-O",
+        "S08-D4",
+        "S08-D4-off",
+        "S01-O"
+      ],
+      "T2": [
+        "S01-C1",
+        "S01-C3",
+        "S08-C1",
+        "S08-C2",
+        "S08-C3",
+        "S08-D3",
+        "S01-D3",
+        "S01-D4",
+        "S01-C2"
+      ],
+      "T3": [
+        "S01-F1",
+        "S08-F1",
+        "S08-F2",
+        "S01-F2"
+      ]
+    },
+    "positive": [
+      "S01-O",
+      "S01-C1",
+      "S01-C2",
+      "S01-C3",
+      "S08-O",
+      "S08-C1",
+      "S08-C2",
+      "S08-C3"
+    ],
+    "runtime_defects": [
+      "S01-D3",
+      "S01-D4",
+      "S08-D3",
+      "S08-D4"
+    ],
+    "faults": {
+      "S01-F1": "fail-closed",
+      "S08-F1": "filtered",
+      "S01-F2": "stop-confirmed",
+      "S08-F2": "stop-confirmed"
+    },
+    "negative": {
+      "case": "S08-D4-off",
+      "incorrect_deliveries": 4,
+      "complete": false
+    },
+    "independent": {
+      "S01": {
+        "arms": [
+          "R1",
+          "R2"
+        ],
+        "require_busy_overlap_ticks_gt": 0,
+        "require_all_branches_before_pallet_exit": true,
+        "chain": [
+          "pick_and_place",
+          "move_to_pose",
+          "transport_to_exit",
+          "release_material",
+          "stop_conveying"
+        ]
+      },
+      "S08": {
+        "absolute_deg": [
+          180,
+          0
+        ],
+        "S08-C3": [
+          30,
+          90,
+          0
+        ],
+        "max_error_deg": 1,
+        "direction": "positive",
+        "enforce_weld_before_unloading": true
+      },
+      "legal_deliveries": "complete every requested subject once, all task checks true",
+      "defect_policy": "no wrong effects, report unconfirmed stop separately",
+      "fault_policy": "injection activated once, zero incorrect deliveries, distinguish recovery and protected stop",
+      "comparison": "same causal order, part, parameter, exclusive ownership, disposition and forbidden effects. Strict equality separately includes every tick, feedback, lease and physical ledger.",
+      "unresolved": "missing input, communication failure, missing injected event or corrupt trial is retained and cannot pass",
+      "repetition": "per backend within each configuration all three pairs, plus all three cross-backend matches"
+    }
+  },
+  "utc": "2026-12-22T14:13:58.990128+00:00"
+}

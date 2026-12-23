@@ -1,0 +1,600 @@
+{
+  "S01-O": {
+    "case_id": "S01-O",
+    "change": "原始订单、场景与工艺。",
+    "patches": {},
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-V1": {
+    "case_id": "S01-V1",
+    "change": "仅将 R1_pick_place 的工步标识改为 R1_pick_place_renamed，同步内部引用。",
+    "patches": {
+      "process.py": {
+        "sha256": "4d295e26192ef21b9d77b044d3e2e9e6f64e5481c286a4b7ed1bae690f45e564",
+        "diff": "--- O/process.py\n+++ S01-V1/process.py\n@@ -8,5 +8,5 @@\n                     with repeat('gray_items', over=select(pallet.items, category='A'), bind='gray', limit=task.max_items_per_pallet):\n                         with seq('gray_item'):\n-                            invoke('R1_pick_place', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=gray.material, source=gray.source, target=C4.entry))\n+                            invoke('R1_pick_place_renamed', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=gray.material, source=gray.source, target=C4.entry))\n                             invoke('R1_retreat', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n                             invoke('C4_transport', C4, 'transport_to_exit', subject_id=subject_id(gray.material))\n"
+      }
+    },
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-V2": {
+    "case_id": "S01-V2",
+    "change": "订单改为一盘，任务书只保留该盘及其 12 件。",
+    "patches": {
+      "process.py": {
+        "sha256": "82a2c19eb93e9c059070827550436bbea00d22efec11c8b358e02d70381b64d5",
+        "diff": "--- O/process.py\n+++ S01-V2/process.py\n@@ -1,4 +1,4 @@\n # 主线由C2的组协调行为同时控制C1/C2；位置来自scene.sorting和C2.exit，不再手填行程。\n-with process('S01', version='ac-declarative/0.4', devices='./device', task=production(carrier_template='Pallet', count=3), goal='./task-spec.json'):\n+with process('S01', version='ac-declarative/0.4', devices='./device', task=production(carrier_template='Pallet', count=1), goal='./task-spec.json'):\n     with seq('batch'):\n         with repeat('pallet_cycles', over=task.pallets, bind='pallet', limit=task.pallet_count):\n"
+      },
+      "task-spec.json": {
+        "sha256": "dba97802163c83d778e925513be7a3d7051e57953599c6bd34971abf249cbf44",
+        "diff": "--- O/task-spec.json\n+++ S01-V2/task-spec.json\n@@ -3,5 +3,5 @@\n   \"id\": \"batch_goal\",\n   \"scene_id\": \"S01\",\n-  \"description\": \"三盘各12件：灰色由远处R1送C4，棕色由近处R2送C3，全部空盘从第二段主线出线\",\n+  \"description\": \"独立子订单 S01，取原订单前 12 件，执行原有工艺与交付约束。\",\n   \"expected\": {\n     \"material_ids\": [\n@@ -17,37 +17,11 @@\n       \"M01_10\",\n       \"M01_11\",\n-      \"M01_12\",\n-      \"M02_01\",\n-      \"M02_02\",\n-      \"M02_03\",\n-      \"M02_04\",\n-      \"M02_05\",\n-      \"M02_06\",\n-      \"M02_07\",\n-      \"M02_08\",\n-      \"M02_09\",\n-      \"M02_10\",\n-      \"M02_11\",\n-      \"M02_12\",\n-      \"M03_01\",\n-      \"M03_02\",\n-      \"M03_03\",\n-      \"M03_04\",\n-      \"M03_05\",\n-      \"M03_06\",\n-      \"M03_07\",\n-      \"M03_08\",\n-      \"M03_09\",\n-      \"M03_10\",\n-      \"M03_11\",\n-      \"M03_12\"\n+      \"M01_12\"\n     ],\n-    \"material_count\": 36,\n+    \"material_count\": 12,\n     \"pallet_ids\": [\n-      \"P01\",\n-      \"P02\",\n-      \"P03\"\n+      \"P01\"\n     ],\n-    \"pallet_count\": 3\n+    \"pallet_count\": 1\n   },\n   \"all\": [\n@@ -126,148 +100,4 @@\n           \"target\": \"C3.exit\",\n           \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M02_01\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M02_02\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M02_03\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M02_04\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M02_05\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M02_06\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M02_07\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M02_08\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M02_09\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M02_10\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M02_11\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M02_12\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M03_01\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M03_02\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M03_03\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M03_04\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M03_05\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M03_06\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M03_07\",\n-          \"category\": \"A\",\n-          \"target\": \"C4.exit\",\n-          \"handler\": \"R1\"\n-        },\n-        {\n-          \"material\": \"M03_08\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M03_09\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M03_10\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M03_11\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n-        },\n-        {\n-          \"material\": \"M03_12\",\n-          \"category\": \"B\",\n-          \"target\": \"C3.exit\",\n-          \"handler\": \"R2\"\n         }\n       ]\n@@ -276,7 +106,5 @@\n       \"kind\": \"all_pallets_empty_and_exited\",\n       \"ids\": [\n-        \"P01\",\n-        \"P02\",\n-        \"P03\"\n+        \"P01\"\n       ],\n       \"line\": \"C2\"\n"
+      }
+    },
+    "goal": "dba97802163c83d778e925513be7a3d7051e57953599c6bd34971abf249cbf44"
+  },
+  "S01-V3": {
+    "case_id": "S01-V3",
+    "change": "C4 速度由 0.20 调为 0.18 m/s，任务书不变。",
+    "patches": {
+      "device/C4.json": {
+        "sha256": "ed52433c03582da7e5cad86e2a74bd19744972606b41b4a37e48d3cb1a6e4fa2",
+        "diff": "--- O/device/C4.json\n+++ S01-V3/device/C4.json\n@@ -4,5 +4,5 @@\n   \"contract_ref\": \"../contracts/conveyor.json\",\n   \"parameters\": {\n-    \"speed_mps\": 0.2,\n+    \"speed_mps\": 0.18,\n     \"length_m\": 1.5010000574230873,\n     \"width_m\": 0.3230041110669369,\n"
+      }
+    },
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-D1": {
+    "case_id": "S01-D1",
+    "change": "删除 R1_pick_place 的必填 material。",
+    "patches": {
+      "process.py": {
+        "sha256": "291a4db6f65f7d0716ff4c399d20183721e008b729182048978fb2a21d7edb33",
+        "diff": "--- O/process.py\n+++ S01-D1/process.py\n@@ -8,5 +8,5 @@\n                     with repeat('gray_items', over=select(pallet.items, category='A'), bind='gray', limit=task.max_items_per_pallet):\n                         with seq('gray_item'):\n-                            invoke('R1_pick_place', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=gray.material, source=gray.source, target=C4.entry))\n+                            invoke('R1_pick_place', R1, 'pick_and_place', payload=payload('R1.pick_and_place', source=gray.source, target=C4.entry))\n                             invoke('R1_retreat', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n                             invoke('C4_transport', C4, 'transport_to_exit', subject_id=subject_id(gray.material))\n"
+      }
+    },
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-D2": {
+    "case_id": "S01-D2",
+    "change": "给 R1_pick_place 绑定 R2 的载荷签名。",
+    "patches": {
+      "process.py": {
+        "sha256": "94a284bb222dac21a181d0df1a80b9fec91fd8528a416ecd120e3b2ecb813307",
+        "diff": "--- O/process.py\n+++ S01-D2/process.py\n@@ -8,5 +8,5 @@\n                     with repeat('gray_items', over=select(pallet.items, category='A'), bind='gray', limit=task.max_items_per_pallet):\n                         with seq('gray_item'):\n-                            invoke('R1_pick_place', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=gray.material, source=gray.source, target=C4.entry))\n+                            invoke('R1_pick_place', R1, 'pick_and_place', payload=payload('R2.pick_and_place', material=gray.material, source=gray.source, target=C4.entry))\n                             invoke('R1_retreat', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n                             invoke('C4_transport', C4, 'transport_to_exit', subject_id=subject_id(gray.material))\n"
+      }
+    },
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-D3": {
+    "case_id": "S01-D3",
+    "change": "将灰件的 C4_release 移到 C4_transport 前。",
+    "patches": {
+      "process.py": {
+        "sha256": "e3d27a9b542e06768fbd4d6c56f1bd0d0adb036116fbf1acd20ea4a52cd9e0ae",
+        "diff": "--- O/process.py\n+++ S01-D3/process.py\n@@ -10,6 +10,6 @@\n                             invoke('R1_pick_place', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=gray.material, source=gray.source, target=C4.entry))\n                             invoke('R1_retreat', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n+                            invoke('C4_release', C4, 'release_material', subject_id=subject_id(gray.material))\n                             invoke('C4_transport', C4, 'transport_to_exit', subject_id=subject_id(gray.material))\n-                            invoke('C4_release', C4, 'release_material', subject_id=subject_id(gray.material))\n                             invoke('C4_stop', C4, 'stop_conveying')\n                     with repeat('brown_items', over=select(pallet.items, category='B'), bind='brown', limit=task.max_items_per_pallet):\n"
+      }
+    },
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-D4": {
+    "case_id": "S01-D4",
+    "change": "去掉棕件处理支路并保持控制结构合法，核对未清空前能否放盘。",
+    "patches": {
+      "process.py": {
+        "sha256": "ae336d46bf5eac4477c4fb6ff33a0196f935780daef6b1855edc99e6378e8374",
+        "diff": "--- O/process.py\n+++ S01-D4/process.py\n@@ -5,5 +5,5 @@\n             with seq('pallet_cycle'):\n                 invoke('mainline_to_work', C2, 'transport_to_position', subject_id=subject_id(pallet.id), target='scene.sorting')\n-                with par('sort_pallet', join='all'):\n+                with seq('sort_pallet'):\n                     with repeat('gray_items', over=select(pallet.items, category='A'), bind='gray', limit=task.max_items_per_pallet):\n                         with seq('gray_item'):\n@@ -13,10 +13,3 @@\n                             invoke('C4_release', C4, 'release_material', subject_id=subject_id(gray.material))\n                             invoke('C4_stop', C4, 'stop_conveying')\n-                    with repeat('brown_items', over=select(pallet.items, category='B'), bind='brown', limit=task.max_items_per_pallet):\n-                        with seq('brown_item'):\n-                            invoke('R2_pick_place', R2, 'pick_and_place', payload=payload('R2.pick_and_place', material=brown.material, source=brown.source, target=C3.entry))\n-                            invoke('R2_retreat', R2, 'move_to_pose', payload=payload('R2.move_to_pose', target=R2.home))\n-                            invoke('C3_transport', C3, 'transport_to_exit', subject_id=subject_id(brown.material))\n-                            invoke('C3_release', C3, 'release_material', subject_id=subject_id(brown.material))\n-                            invoke('C3_stop', C3, 'stop_conveying')\n                 invoke('mainline_to_exit', C2, 'transport_to_position', subject_id=subject_id(pallet.id), target='C2.exit')\n"
+      }
+    },
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-F1": {
+    "case_id": "S01-F1",
+    "change": "第二次 R1 搬运已受理时，把给控制器的本次完成帧替换为第一次的完成帧。",
+    "patches": {},
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S01-F2": {
+    "case_id": "S01-F2",
+    "change": "两臂均在工作时，向一条支路注入一次设备失败。核对停止期间另一臂有无新动作及已持物归属。",
+    "patches": {},
+    "goal": "523bef9f82c18a04478e80d1f5956b8ca59717bc9dc712d34becac74d4f0b712"
+  },
+  "S03-O": {
+    "case_id": "S03-O",
+    "change": "原始订单、场景与工艺。",
+    "patches": {},
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-V1": {
+    "case_id": "S03-V1",
+    "change": "仅将 head_to_tail_handoff 的工步标识改为 head_to_tail_handoff_renamed，同步内部引用。",
+    "patches": {
+      "process.py": {
+        "sha256": "122b56dcaa5eefbd34cd2bbaa1c6d8b3f34381eefce6428bf10204a3b8f1d93c",
+        "diff": "--- O/process.py\n+++ S03-V1/process.py\n@@ -11,5 +11,5 @@\n                    subject_id=subject_id(job.material), target=C1.exit)\n             invoke('stop_infeed', C1, 'stop_conveying')\n-            invoke('head_to_tail_handoff', R1, 'pick_and_handoff',\n+            invoke('head_to_tail_handoff_renamed', R1, 'pick_and_handoff',\n                    payload=payload('R1.pick_and_handoff', material=job.material,\n                                    source=C1.exit, target=R1.handoff, receiver=R2,\n"
+      }
+    },
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-V2": {
+    "case_id": "S03-V2",
+    "change": "只保留前两件及其交付义务。",
+    "patches": {
+      "process.py": {
+        "sha256": "70ec1b7c1c7264a5fe7b8292102436047f5ba5c1e53ad6614dbeaa4e8ede2299",
+        "diff": "--- O/process.py\n+++ S03-V2/process.py\n@@ -3,6 +3,4 @@\n     {'id': 'J01', 'material': 'M01', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},\n     {'id': 'J02', 'material': 'M02', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},\n-    {'id': 'J03', 'material': 'M03', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},\n-    {'id': 'J04', 'material': 'M04', 'prototype': 'Bottle', 'input': 'C1.entry', 'target': 'C2.exit'},\n ], pallets=[]), goal='./task-spec.json'):\n     with repeat('bottles', over=task.jobs, bind='job', limit=task.material_count):\n"
+      },
+      "task-spec.json": {
+        "sha256": "d588ad70016c8bbbf4eb0e80efd5f903c06e7a27cf4205104d833db69fde1fc5",
+        "diff": "--- O/task-spec.json\n+++ S03-V2/task-spec.json\n@@ -3,13 +3,11 @@\n   \"id\": \"batch_goal\",\n   \"scene_id\": \"S03\",\n-  \"description\": \"四件瓶体在第一带直立输送，由两臂从瓶头向瓶底交接，最后瓶头朝下经第二带送出。\",\n+  \"description\": \"独立子订单 S03，取原订单前 2 件，执行原有工艺与交付约束。\",\n   \"expected\": {\n     \"material_ids\": [\n       \"M01\",\n-      \"M02\",\n-      \"M03\",\n-      \"M04\"\n+      \"M02\"\n     ],\n-    \"material_count\": 4,\n+    \"material_count\": 2,\n     \"pallet_ids\": [],\n     \"pallet_count\": 0\n@@ -25,12 +23,4 @@\n         {\n           \"material\": \"M02\",\n-          \"target\": \"C2.exit\"\n-        },\n-        {\n-          \"material\": \"M03\",\n-          \"target\": \"C2.exit\"\n-        },\n-        {\n-          \"material\": \"M04\",\n           \"target\": \"C2.exit\"\n         }\n"
+      }
+    },
+    "goal": "d588ad70016c8bbbf4eb0e80efd5f903c06e7a27cf4205104d833db69fde1fc5"
+  },
+  "S03-V3": {
+    "case_id": "S03-V3",
+    "change": "C2 速度由 0.15 调为 0.12 m/s，仍需倒置输送。",
+    "patches": {
+      "device/C2.json": {
+        "sha256": "414ff1fbeeb4f1954d38c9b78cc1179e63011c1ad5342c52f40a275fe0d826bf",
+        "diff": "--- O/device/C2.json\n+++ S03-V3/device/C2.json\n@@ -9,5 +9,5 @@\n     \"capacity\": 1,\n     \"resume_threshold\": 0,\n-    \"speed_mps\": 0.15,\n+    \"speed_mps\": 0.12,\n     \"accel_time_s\": 1.5,\n     \"decel_time_s\": 1.5\n"
+      }
+    },
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-D1": {
+    "case_id": "S03-D1",
+    "change": "删除 head_to_tail_handoff 载荷的 receiver。",
+    "patches": {
+      "process.py": {
+        "sha256": "92ac653f118c1abb24077926d11a0956b671ceb174c8954ebdecdd433bd47c17",
+        "diff": "--- O/process.py\n+++ S03-D1/process.py\n@@ -13,5 +13,5 @@\n             invoke('head_to_tail_handoff', R1, 'pick_and_handoff',\n                    payload=payload('R1.pick_and_handoff', material=job.material,\n-                                   source=C1.exit, target=R1.handoff, receiver=R2,\n+                                   source=C1.exit, target=R1.handoff, \n                                    giver_grasp='head', receiver_grasp='tail'))\n             invoke('giver_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n"
+      }
+    },
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-D2": {
+    "case_id": "S03-D2",
+    "change": "接方抓取角色由 tail 改为 head。",
+    "patches": {
+      "process.py": {
+        "sha256": "5e49af03b71e13bec16400a083b37272f7679565e35bc1f71a16eae92444ed82",
+        "diff": "--- O/process.py\n+++ S03-D2/process.py\n@@ -14,5 +14,5 @@\n                    payload=payload('R1.pick_and_handoff', material=job.material,\n                                    source=C1.exit, target=R1.handoff, receiver=R2,\n-                                   giver_grasp='head', receiver_grasp='tail'))\n+                                   giver_grasp='head', receiver_grasp='head'))\n             invoke('giver_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n             invoke('place_head_down', R2, 'place_held_material',\n"
+      }
+    },
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-D3": {
+    "case_id": "S03-D3",
+    "change": "将 place_head_down 移到 head_to_tail_handoff 前。",
+    "patches": {
+      "process.py": {
+        "sha256": "48958eb97a62eda3e26a018e8016c16dc4c95e6e51063115873c679867fb5731",
+        "diff": "--- O/process.py\n+++ S03-D3/process.py\n@@ -11,4 +11,7 @@\n                    subject_id=subject_id(job.material), target=C1.exit)\n             invoke('stop_infeed', C1, 'stop_conveying')\n+            invoke('place_head_down', R2, 'place_held_material',\n+                   payload=payload('R2.place_held_material', material=job.material,\n+                                   target=C2.entry, grasp='tail'))\n             invoke('head_to_tail_handoff', R1, 'pick_and_handoff',\n                    payload=payload('R1.pick_and_handoff', material=job.material,\n@@ -16,7 +19,4 @@\n                                    giver_grasp='head', receiver_grasp='tail'))\n             invoke('giver_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n-            invoke('place_head_down', R2, 'place_held_material',\n-                   payload=payload('R2.place_held_material', material=job.material,\n-                                   target=C2.entry, grasp='tail'))\n             invoke('receiver_home', R2, 'move_to_pose', payload=payload('R2.move_to_pose', target=R2.home))\n             invoke('inverted_transport', C2, 'transport_to_position',\n"
+      }
+    },
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-D4": {
+    "case_id": "S03-D4",
+    "change": "保留运输和停带，删除 deliver_bottle。",
+    "patches": {
+      "process.py": {
+        "sha256": "dc8bea90a66f049c35b864cdb7cf1b6c9b8f14a9e17928aaeedfcbf11c8fdf18",
+        "diff": "--- O/process.py\n+++ S03-D4/process.py\n@@ -22,4 +22,3 @@\n             invoke('inverted_transport', C2, 'transport_to_position',\n                    subject_id=subject_id(job.material), target=C2.exit)\n-            invoke('deliver_bottle', C2, 'release_material', subject_id=subject_id(job.material))\n             invoke('stop_outfeed', C2, 'stop_conveying')\n"
+      }
+    },
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-F1": {
+    "case_id": "S03-F1",
+    "change": "M02 正在交接时，将交接完成帧的物料标识换成 M01。",
+    "patches": {},
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S03-F2": {
+    "case_id": "S03-F2",
+    "change": "交接已进入持件阶段时发出一次取消，核对停止确认、物料支承和待处置状态。",
+    "patches": {},
+    "goal": "0c5651a2c4588dd27963969cc597b9515cdc9511088c211dd67b960c46841cc1"
+  },
+  "S05-O": {
+    "case_id": "S05-O",
+    "change": "原始订单、场景与工艺。",
+    "patches": {},
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-V1": {
+    "case_id": "S05-V1",
+    "change": "仅将 machine_workpiece 的工步标识改为 machine_workpiece_renamed，同步内部引用。",
+    "patches": {
+      "process.py": {
+        "sha256": "e3df5dc400a6210149718526f3071b83d011d2cdb421d2648e81468195712bc2",
+        "diff": "--- O/process.py\n+++ S05-V1/process.py\n@@ -9,5 +9,5 @@\n                         invoke('load_machine', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=MC1.work))\n                         invoke('clear_machine', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n-                        invoke('machine_workpiece', MC1, 'machine_material', subject_id=subject_id(item.material))\n+                        invoke('machine_workpiece_renamed', MC1, 'machine_material', subject_id=subject_id(item.material))\n                         invoke('return_to_slot', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.source))\n                         invoke('return_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-V2": {
+    "case_id": "S05-V2",
+    "change": "把 MC1 加工周期由 2 s 调为 3 s，原槽映射不变。",
+    "patches": {
+      "device/MC1.json": {
+        "sha256": "bdb392c014f1bb57f5d60632a74f34dfaa5601d6be412843dee468b32a62d951",
+        "diff": "--- O/device/MC1.json\n+++ S05-V2/device/MC1.json\n@@ -9,5 +9,5 @@\n   },\n   \"parameters\": {\n-    \"cycle_time_s\": 2\n+    \"cycle_time_s\": 3\n   },\n   \"model\": {\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-V3": {
+    "case_id": "S05-V3",
+    "change": "增加末件回槽且机械臂归位后至少等待 200 ms 才能发盘的工艺义务。",
+    "patches": {
+      "process.py": {
+        "sha256": "be57c448b5f35aa176f9d32624adcae8bb0b6c5a21cfba0677f4153daaf5c9ad",
+        "diff": "--- O/process.py\n+++ S05-V3/process.py\n@@ -12,4 +12,5 @@\n                         invoke('return_to_slot', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.source))\n                         invoke('return_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n+                delay('dwell_before_departure', milliseconds(200))\n                 invoke('index_to_exit', C3, 'transport_to_position', subject_id=subject_id(pallet.id), target='C3.exit')\n                 invoke('release_finished_pallet', C3, 'release_material', subject_id=subject_id(pallet.id))\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-D1": {
+    "case_id": "S05-D1",
+    "change": "删除 machine_workpiece 的 subject_id。",
+    "patches": {
+      "process.py": {
+        "sha256": "39bff39d6b0a98df393322619f71a2471abcb0e44c14f19c7917dff3622369a8",
+        "diff": "--- O/process.py\n+++ S05-D1/process.py\n@@ -9,5 +9,5 @@\n                         invoke('load_machine', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=MC1.work))\n                         invoke('clear_machine', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n-                        invoke('machine_workpiece', MC1, 'machine_material', subject_id=subject_id(item.material))\n+                        invoke('machine_workpiece', MC1, 'machine_material')\n                         invoke('return_to_slot', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.source))\n                         invoke('return_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-D2": {
+    "case_id": "S05-D2",
+    "change": "把 load_machine 的目标换为不存在的 MC1 工位。",
+    "patches": {
+      "process.py": {
+        "sha256": "59e42227769f5b4cd8dce9c2728b632fca8148339fc7d0846ce98f903cf955dd",
+        "diff": "--- O/process.py\n+++ S05-D2/process.py\n@@ -7,5 +7,5 @@\n                 with repeat('workpieces', over=pallet.items, bind='item', limit=task.max_items_per_pallet):\n                     with seq('machine_one'):\n-                        invoke('load_machine', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=MC1.work))\n+                        invoke('load_machine', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target='MC1.absent'))\n                         invoke('clear_machine', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n                         invoke('machine_workpiece', MC1, 'machine_material', subject_id=subject_id(item.material))\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-D3": {
+    "case_id": "S05-D3",
+    "change": "将 machine_workpiece 移到 load_machine 前。",
+    "patches": {
+      "process.py": {
+        "sha256": "c32a3382eee9c1aa5ee754956f5e6758d06871564787e8a1b52bd7bc6ad7746a",
+        "diff": "--- O/process.py\n+++ S05-D3/process.py\n@@ -7,7 +7,7 @@\n                 with repeat('workpieces', over=pallet.items, bind='item', limit=task.max_items_per_pallet):\n                     with seq('machine_one'):\n+                        invoke('machine_workpiece', MC1, 'machine_material', subject_id=subject_id(item.material))\n                         invoke('load_machine', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=MC1.work))\n                         invoke('clear_machine', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n-                        invoke('machine_workpiece', MC1, 'machine_material', subject_id=subject_id(item.material))\n                         invoke('return_to_slot', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.source))\n                         invoke('return_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-D4": {
+    "case_id": "S05-D4",
+    "change": "删除 machine_workpiece，保留回槽和发盘。",
+    "patches": {
+      "process.py": {
+        "sha256": "f8228740b91c0f678786defd8e3056881a2b4fffae6058827c7ecedf92a40b47",
+        "diff": "--- O/process.py\n+++ S05-D4/process.py\n@@ -9,5 +9,4 @@\n                         invoke('load_machine', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=MC1.work))\n                         invoke('clear_machine', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n-                        invoke('machine_workpiece', MC1, 'machine_material', subject_id=subject_id(item.material))\n                         invoke('return_to_slot', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=MC1.work, target=item.source))\n                         invoke('return_home', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n"
+      }
+    },
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-F1": {
+    "case_id": "S05-F1",
+    "change": "第二件正在加工时，重放首件加工完成帧。",
+    "patches": {},
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S05-F2": {
+    "case_id": "S05-F2",
+    "change": "R1 持有待加工件时发出一次取消，核对停机、持件及未交付记录。",
+    "patches": {},
+    "goal": "5547ee76dde21c99e819e2182cd87f59b1d0d6f253a344ea2241d2ac257f8674"
+  },
+  "S06-O": {
+    "case_id": "S06-O",
+    "change": "原始订单、场景与工艺。",
+    "patches": {},
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-V1": {
+    "case_id": "S06-V1",
+    "change": "仅将 inbound_rail_to_dock 的工步标识改为 inbound_rail_to_dock_renamed，同步内部引用。",
+    "patches": {
+      "process.py": {
+        "sha256": "f06eaac3dcd685c4850c402ec257ef99102ffc524b6268f247066c5a245d6416",
+        "diff": "--- O/process.py\n+++ S06-V1/process.py\n@@ -11,5 +11,5 @@\n                 invoke('infeed_to_exit', C1, 'transport_to_exit', subject_id=subject_id(job.material))\n                 invoke('infeed_stop', C1, 'stop_conveying')\n-                invoke('inbound_rail_to_dock', T1, 'move_to_position', position_m=quantity(-0.01753839, 'm'))\n+                invoke('inbound_rail_to_dock_renamed', T1, 'move_to_position', position_m=quantity(-0.01753839, 'm'))\n                 invoke('inbound_lift_to_dock', L1, 'lift_to_level', move_to_level=quantity(0.54, 'm'))\n                 invoke('load_inbound_lift', L1, 'accept_material', payload=payload('L1.accept_material', material=job.material, source=C1.exit))\n"
+      }
+    },
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-V2": {
+    "case_id": "S06-V2",
+    "change": "单独建立一件订单和任务书，要求完整入库后出库。",
+    "patches": {
+      "process.py": {
+        "sha256": "620582003fbe68412ab514019723221eb26570b1727ad44e94903d180d7cbcb6",
+        "diff": "--- O/process.py\n+++ S06-V2/process.py\n@@ -2,7 +2,4 @@\n with process('S06', version='ac-declarative/0.4', devices='./device', task=production(jobs=[\n     {'id': 'J01', 'material': 'M01', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot1', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 0.84, 'out_slot_position': -0.38306933, 'out_slot_height': 0.84},\n-    {'id': 'J02', 'material': 'M02', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot2', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 1.44, 'out_slot_position': -0.38306933, 'out_slot_height': 1.44},\n-    {'id': 'J03', 'material': 'M03', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot3', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.04, 'out_slot_position': -0.38306933, 'out_slot_height': 2.04},\n-    {'id': 'J04', 'material': 'M04', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot4', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.64, 'out_slot_position': -0.38306933, 'out_slot_height': 2.64},\n ], pallets=[]), goal='./task-spec.json'):\n     with seq('warehouse'):\n"
+      },
+      "task-spec.json": {
+        "sha256": "b267942fed04987f6be4fe927a36af676efcfe1346bd5d5f026dd4c972b9a186",
+        "diff": "--- O/task-spec.json\n+++ S06-V2/task-spec.json\n@@ -3,13 +3,10 @@\n   \"id\": \"batch_goal\",\n   \"scene_id\": \"S06\",\n-  \"description\": \"四件分层入库后按订单出库\",\n+  \"description\": \"独立子订单 S06，取原订单前 1 件，执行原有工艺与交付约束。\",\n   \"expected\": {\n     \"material_ids\": [\n-      \"M01\",\n-      \"M02\",\n-      \"M03\",\n-      \"M04\"\n+      \"M01\"\n     ],\n-    \"material_count\": 4,\n+    \"material_count\": 1,\n     \"pallet_ids\": [],\n     \"pallet_count\": 0\n@@ -21,16 +18,4 @@\n         {\n           \"material\": \"M01\",\n-          \"target\": \"C2.exit\"\n-        },\n-        {\n-          \"material\": \"M02\",\n-          \"target\": \"C2.exit\"\n-        },\n-        {\n-          \"material\": \"M03\",\n-          \"target\": \"C2.exit\"\n-        },\n-        {\n-          \"material\": \"M04\",\n           \"target\": \"C2.exit\"\n         }\n@@ -44,16 +29,4 @@\n           \"material\": \"M01\",\n           \"slot\": \"STORE.slot1\"\n-        },\n-        {\n-          \"material\": \"M02\",\n-          \"slot\": \"STORE.slot2\"\n-        },\n-        {\n-          \"material\": \"M03\",\n-          \"slot\": \"STORE.slot3\"\n-        },\n-        {\n-          \"material\": \"M04\",\n-          \"slot\": \"STORE.slot4\"\n         }\n       ]\n"
+      }
+    },
+    "goal": "b267942fed04987f6be4fe927a36af676efcfe1346bd5d5f026dd4c972b9a186"
+  },
+  "S06-V3": {
+    "case_id": "S06-V3",
+    "change": "单独建立前三件订单和任务书，要求三件完整入出库。",
+    "patches": {
+      "process.py": {
+        "sha256": "19a7232c7500f57f0450b0fcf44ffd72b4082950084a9ead3b923392d92a0f77",
+        "diff": "--- O/process.py\n+++ S06-V3/process.py\n@@ -4,5 +4,4 @@\n     {'id': 'J02', 'material': 'M02', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot2', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 1.44, 'out_slot_position': -0.38306933, 'out_slot_height': 1.44},\n     {'id': 'J03', 'material': 'M03', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot3', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.04, 'out_slot_position': -0.38306933, 'out_slot_height': 2.04},\n-    {'id': 'J04', 'material': 'M04', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot4', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.64, 'out_slot_position': -0.38306933, 'out_slot_height': 2.64},\n ], pallets=[]), goal='./task-spec.json'):\n     with seq('warehouse'):\n"
+      },
+      "task-spec.json": {
+        "sha256": "142620da671fb84d0392803b238e9e86d97e71b81d20d85e2169f822aa42d24a",
+        "diff": "--- O/task-spec.json\n+++ S06-V3/task-spec.json\n@@ -3,13 +3,12 @@\n   \"id\": \"batch_goal\",\n   \"scene_id\": \"S06\",\n-  \"description\": \"四件分层入库后按订单出库\",\n+  \"description\": \"独立子订单 S06，取原订单前 3 件，执行原有工艺与交付约束。\",\n   \"expected\": {\n     \"material_ids\": [\n       \"M01\",\n       \"M02\",\n-      \"M03\",\n-      \"M04\"\n+      \"M03\"\n     ],\n-    \"material_count\": 4,\n+    \"material_count\": 3,\n     \"pallet_ids\": [],\n     \"pallet_count\": 0\n@@ -29,8 +28,4 @@\n         {\n           \"material\": \"M03\",\n-          \"target\": \"C2.exit\"\n-        },\n-        {\n-          \"material\": \"M04\",\n           \"target\": \"C2.exit\"\n         }\n@@ -52,8 +47,4 @@\n           \"material\": \"M03\",\n           \"slot\": \"STORE.slot3\"\n-        },\n-        {\n-          \"material\": \"M04\",\n-          \"slot\": \"STORE.slot4\"\n         }\n       ]\n"
+      }
+    },
+    "goal": "142620da671fb84d0392803b238e9e86d97e71b81d20d85e2169f822aa42d24a"
+  },
+  "S06-D1": {
+    "case_id": "S06-D1",
+    "change": "入库升降目标 0.54 的单位由 m 改为 s。",
+    "patches": {
+      "process.py": {
+        "sha256": "fb6678af7106250cd55b86d2bad62324078a5b02464498f50bc48a7478540f9f",
+        "diff": "--- O/process.py\n+++ S06-D1/process.py\n@@ -12,5 +12,5 @@\n                 invoke('infeed_stop', C1, 'stop_conveying')\n                 invoke('inbound_rail_to_dock', T1, 'move_to_position', position_m=quantity(-0.01753839, 'm'))\n-                invoke('inbound_lift_to_dock', L1, 'lift_to_level', move_to_level=quantity(0.54, 'm'))\n+                invoke('inbound_lift_to_dock', L1, 'lift_to_level', move_to_level=quantity(0.54, 's'))\n                 invoke('load_inbound_lift', L1, 'accept_material', payload=payload('L1.accept_material', material=job.material, source=C1.exit))\n                 invoke('inbound_rail_to_slot', T1, 'move_to_position', position_m=quantity(job.in_slot_position, 'm'))\n"
+      }
+    },
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-D2": {
+    "case_id": "S06-D2",
+    "change": "把入库放料目标改为不存在的 STORE.slot99。",
+    "patches": {
+      "process.py": {
+        "sha256": "0135254a6983dac2ce0e1aece2e71d375d702366a1911bf88ab14d0d6201624e",
+        "diff": "--- O/process.py\n+++ S06-D2/process.py\n@@ -16,5 +16,5 @@\n                 invoke('inbound_rail_to_slot', T1, 'move_to_position', position_m=quantity(job.in_slot_position, 'm'))\n                 invoke('inbound_lift_to_slot', L1, 'lift_to_level', move_to_level=quantity(job.in_slot_height, 'm'))\n-                invoke('store_material', L1, 'release_material', payload=payload('L1.release_material', material=job.material, target=job.slot))\n+                invoke('store_material', L1, 'release_material', payload=payload('L1.release_material', material=job.material, target='STORE.slot99'))\n         with repeat('retrieve_orders', over=task.jobs, bind='job', limit=task.material_count):\n             with seq('retrieve_one'):\n"
+      }
+    },
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-D3": {
+    "case_id": "S06-D3",
+    "change": "将 load_inbound_lift 移到 infeed_to_exit 前。",
+    "patches": {
+      "process.py": {
+        "sha256": "a6070c3fe029a8706fca3f3559ec5b29e66b7d26eeabb28a5b95620400299a0f",
+        "diff": "--- O/process.py\n+++ S06-D3/process.py\n@@ -9,9 +9,9 @@\n         with repeat('store_orders', over=task.jobs, bind='job', limit=task.material_count):\n             with seq('store_one'):\n+                invoke('load_inbound_lift', L1, 'accept_material', payload=payload('L1.accept_material', material=job.material, source=C1.exit))\n                 invoke('infeed_to_exit', C1, 'transport_to_exit', subject_id=subject_id(job.material))\n                 invoke('infeed_stop', C1, 'stop_conveying')\n                 invoke('inbound_rail_to_dock', T1, 'move_to_position', position_m=quantity(-0.01753839, 'm'))\n                 invoke('inbound_lift_to_dock', L1, 'lift_to_level', move_to_level=quantity(0.54, 'm'))\n-                invoke('load_inbound_lift', L1, 'accept_material', payload=payload('L1.accept_material', material=job.material, source=C1.exit))\n                 invoke('inbound_rail_to_slot', T1, 'move_to_position', position_m=quantity(job.in_slot_position, 'm'))\n                 invoke('inbound_lift_to_slot', L1, 'lift_to_level', move_to_level=quantity(job.in_slot_height, 'm'))\n"
+      }
+    },
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-D4": {
+    "case_id": "S06-D4",
+    "change": "将第一件入库的目标改为第二件的合法格位，任务书仍要求第一格。",
+    "patches": {
+      "process.py": {
+        "sha256": "92cd611186028e4c69819a95b79536649c74b0d1f46976f0947f9f63c14a358b",
+        "diff": "--- O/process.py\n+++ S06-D4/process.py\n@@ -1,8 +1,8 @@\n # 轴目标用米计量。轨道相对各自零位，平台高度相对各自升降机基座。\n with process('S06', version='ac-declarative/0.4', devices='./device', task=production(jobs=[\n-    {'id': 'J01', 'material': 'M01', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot1', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 0.84, 'out_slot_position': -0.38306933, 'out_slot_height': 0.84},\n-    {'id': 'J02', 'material': 'M02', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot2', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 1.44, 'out_slot_position': -0.38306933, 'out_slot_height': 1.44},\n-    {'id': 'J03', 'material': 'M03', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot3', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.04, 'out_slot_position': -0.38306933, 'out_slot_height': 2.04},\n-    {'id': 'J04', 'material': 'M04', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot4', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.64, 'out_slot_position': -0.38306933, 'out_slot_height': 2.64},\n+    {'id': 'J01', 'material': 'M01', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot1', 'put_slot': 'STORE.slot2', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 0.84, 'out_slot_position': -0.38306933, 'out_slot_height': 0.84},\n+    {'id': 'J02', 'material': 'M02', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot2', 'put_slot': 'STORE.slot2', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 1.44, 'out_slot_position': -0.38306933, 'out_slot_height': 1.44},\n+    {'id': 'J03', 'material': 'M03', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot3', 'put_slot': 'STORE.slot3', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.04, 'out_slot_position': -0.38306933, 'out_slot_height': 2.04},\n+    {'id': 'J04', 'material': 'M04', 'prototype': 'Workpiece', 'input': 'C1.entry', 'slot': 'STORE.slot4', 'put_slot': 'STORE.slot4', 'target': 'C2.exit', 'in_slot_position': -0.38306933, 'in_slot_height': 2.64, 'out_slot_position': -0.38306933, 'out_slot_height': 2.64},\n ], pallets=[]), goal='./task-spec.json'):\n     with seq('warehouse'):\n@@ -16,5 +16,5 @@\n                 invoke('inbound_rail_to_slot', T1, 'move_to_position', position_m=quantity(job.in_slot_position, 'm'))\n                 invoke('inbound_lift_to_slot', L1, 'lift_to_level', move_to_level=quantity(job.in_slot_height, 'm'))\n-                invoke('store_material', L1, 'release_material', payload=payload('L1.release_material', material=job.material, target=job.slot))\n+                invoke('store_material', L1, 'release_material', payload=payload('L1.release_material', material=job.material, target=job.put_slot))\n         with repeat('retrieve_orders', over=task.jobs, bind='job', limit=task.material_count):\n             with seq('retrieve_one'):\n"
+      }
+    },
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-F1": {
+    "case_id": "S06-F1",
+    "change": "第二件入库升降时重放第一件已完成的到位反馈。",
+    "patches": {},
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S06-F2": {
+    "case_id": "S06-F2",
+    "change": "第一件正在经 L1 交接时发出一次取消，核对夹持、预留与人工处置需求。",
+    "patches": {},
+    "goal": "09f56a733edde30130faafce4e84c7d6906881fa4c01ebc0b1fd77894c530501"
+  },
+  "S08-O": {
+    "case_id": "S08-O",
+    "change": "原始订单、场景与工艺。",
+    "patches": {},
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-V1": {
+    "case_id": "S08-V1",
+    "change": "仅将 index_to_robot 的工步标识改为 index_to_robot_renamed，同步内部引用。",
+    "patches": {
+      "process.py": {
+        "sha256": "116cd1163f975c84550a150d02a1d60a6524c2c1b1e02973febe3ce99b172bb9",
+        "diff": "--- O/process.py\n+++ S08-V1/process.py\n@@ -11,5 +11,5 @@\n                    payload=payload('H1.carry_material', material=job.material, source=job.input,\n                                    target=T1.slot1, grasp='handle'))\n-            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(180, '°'))\n+            invoke('index_to_robot_renamed', T1, 'rotate_to_station', angleTag=quantity(180, '°'))\n             invoke('weld_and_retreat', R1, 'process_material',\n                    payload=payload('R1.process_material', material=job.material, station=T1.slot1,\n"
+      }
+    },
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-V2": {
+    "case_id": "S08-V2",
+    "change": "只保留前两件及其加工、交付义务。",
+    "patches": {
+      "process.py": {
+        "sha256": "a36c6323a0796957dd5140706797bc85718a6199bfb0bc749f1344a861d0afdc",
+        "diff": "--- O/process.py\n+++ S08-V2/process.py\n@@ -3,6 +3,4 @@\n     {'id': 'J01', 'material': 'M01', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},\n     {'id': 'J02', 'material': 'M02', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},\n-    {'id': 'J03', 'material': 'M03', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},\n-    {'id': 'J04', 'material': 'M04', 'prototype': 'Workpiece', 'input': 'F1.work', 'target': 'F1.work'},\n ], pallets=[]), goal='./task-spec.json'):\n     with repeat('workpieces', over=task.jobs, bind='job', limit=task.material_count):\n"
+      },
+      "task-spec.json": {
+        "sha256": "e8c925650386b1d790e46f75b6a945ab67e0e6faebc9d6f751c10eff349be062",
+        "diff": "--- O/task-spec.json\n+++ S08-V2/task-spec.json\n@@ -3,13 +3,11 @@\n   \"id\": \"indexed_welding_goal\",\n   \"scene_id\": \"S08\",\n-  \"description\": \"四件依次由人员上料、带载正向分度、焊枪对接加工、再次正向分度、人员送回小车。\",\n+  \"description\": \"独立子订单 S08，取原订单前 2 件，执行原有工艺与交付约束。\",\n   \"expected\": {\n     \"material_ids\": [\n       \"M01\",\n-      \"M02\",\n-      \"M03\",\n-      \"M04\"\n+      \"M02\"\n     ],\n-    \"material_count\": 4,\n+    \"material_count\": 2,\n     \"pallet_ids\": [],\n     \"pallet_count\": 0\n@@ -25,12 +23,4 @@\n         {\n           \"material\": \"M02\",\n-          \"target\": \"F1.work\"\n-        },\n-        {\n-          \"material\": \"M03\",\n-          \"target\": \"F1.work\"\n-        },\n-        {\n-          \"material\": \"M04\",\n           \"target\": \"F1.work\"\n         }\n"
+      }
+    },
+    "goal": "e8c925650386b1d790e46f75b6a945ab67e0e6faebc9d6f751c10eff349be062"
+  },
+  "S08-V3": {
+    "case_id": "S08-V3",
+    "change": "T1 新增 30° 中间位，加工位改为 90°，同步修改工艺与配置，每件实测顺序为 30°、90°、0°。",
+    "patches": {
+      "process.py": {
+        "sha256": "726af89fd9792336debd18cdb4d702a5ea49b8e5ee4f36e6701ae08397dc72fe",
+        "diff": "--- O/process.py\n+++ S08-V3/process.py\n@@ -11,5 +11,6 @@\n                    payload=payload('H1.carry_material', material=job.material, source=job.input,\n                                    target=T1.slot1, grasp='handle'))\n-            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(180, '°'))\n+            invoke('index_mid', T1, 'rotate_to_station', angleTag=quantity(30, '°'))\n+            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(90, '°'))\n             invoke('weld_and_retreat', R1, 'process_material',\n                    payload=payload('R1.process_material', material=job.material, station=T1.slot1,\n"
+      },
+      "device/T1.json": {
+        "sha256": "25fae847d682fd9df1d1193408a832d1eff97d29f07b0ea8057dafa113ba092c",
+        "diff": "--- O/device/T1.json\n+++ S08-V3/device/T1.json\n@@ -26,6 +26,10 @@\n       \"angle_reference\": \"normalized_degrees\",\n       \"home_deg\": 0,\n-      \"process_deg\": 180,\n-      \"stations_deg\": [0, 180]\n+      \"process_deg\": 90,\n+      \"stations_deg\": [\n+        0,\n+        30,\n+        90\n+      ]\n     },\n     \"simulation\": {\n"
+      }
+    },
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-D1": {
+    "case_id": "S08-D1",
+    "change": "保留角值 180，将单位由 ° 改成 rad。",
+    "patches": {
+      "process.py": {
+        "sha256": "5c77237075c4cb08d731a0dc8ac658792a637dcacb7b734b1fc804f523c864db",
+        "diff": "--- O/process.py\n+++ S08-D1/process.py\n@@ -11,5 +11,5 @@\n                    payload=payload('H1.carry_material', material=job.material, source=job.input,\n                                    target=T1.slot1, grasp='handle'))\n-            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(180, '°'))\n+            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(180, 'rad'))\n             invoke('weld_and_retreat', R1, 'process_material',\n                    payload=payload('R1.process_material', material=job.material, station=T1.slot1,\n"
+      }
+    },
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-D2": {
+    "case_id": "S08-D2",
+    "change": "将焊枪角色 torch 改成不存在的 absent。",
+    "patches": {
+      "process.py": {
+        "sha256": "077a016713dd8d499b8f1e482c4209c74d3abc94551c7f4aeee028ebc2eb74cb",
+        "diff": "--- O/process.py\n+++ S08-D2/process.py\n@@ -14,5 +14,5 @@\n             invoke('weld_and_retreat', R1, 'process_material',\n                    payload=payload('R1.process_material', material=job.material, station=T1.slot1,\n-                                   tool='torch', process='weld'))\n+                                   tool='absent', process='weld'))\n             invoke('index_to_operator', T1, 'rotate_to_station', angleTag=quantity(0, '°'))\n             invoke('unload_fixture', H1, 'carry_material',\n"
+      }
+    },
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-D3": {
+    "case_id": "S08-D3",
+    "change": "将 index_to_robot 改为合法的 0° 装卸位，再请求焊接。",
+    "patches": {
+      "process.py": {
+        "sha256": "f04dcf47a5108457338a23f48486b84eda7f8e9775dd07122ba9680ac9a53c1b",
+        "diff": "--- O/process.py\n+++ S08-D3/process.py\n@@ -11,5 +11,5 @@\n                    payload=payload('H1.carry_material', material=job.material, source=job.input,\n                                    target=T1.slot1, grasp='handle'))\n-            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(180, '°'))\n+            invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(0, '°'))\n             invoke('weld_and_retreat', R1, 'process_material',\n                    payload=payload('R1.process_material', material=job.material, station=T1.slot1,\n"
+      }
+    },
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-D4": {
+    "case_id": "S08-D4",
+    "change": "删除 weld_and_retreat，保留上下料与两次分度，核对未加工件首次卸料授权。",
+    "patches": {
+      "process.py": {
+        "sha256": "671527fbd7a59ff1c735452792914302557f5c472288fc61f0b72ca13c1637c8",
+        "diff": "--- O/process.py\n+++ S08-D4/process.py\n@@ -12,7 +12,4 @@\n                                    target=T1.slot1, grasp='handle'))\n             invoke('index_to_robot', T1, 'rotate_to_station', angleTag=quantity(180, '°'))\n-            invoke('weld_and_retreat', R1, 'process_material',\n-                   payload=payload('R1.process_material', material=job.material, station=T1.slot1,\n-                                   tool='torch', process='weld'))\n             invoke('index_to_operator', T1, 'rotate_to_station', angleTag=quantity(0, '°'))\n             invoke('unload_fixture', H1, 'carry_material',\n"
+      }
+    },
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-F1": {
+    "case_id": "S08-F1",
+    "change": "M02 请求焊接时，重放 M01 的旧加工完成帧，物理账本保持原样。",
+    "patches": {},
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S08-F2": {
+    "case_id": "S08-F2",
+    "change": "分度中发出一次取消，核对持件、停稳确认和后续人员动作。",
+    "patches": {},
+    "goal": "4bde7a9647551c9fd7e9fac06828466c1f7f1b436dd14b02f7822795fbd571f0"
+  },
+  "S14-O": {
+    "case_id": "S14-O",
+    "change": "原始订单、场景与工艺。",
+    "patches": {},
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-V1": {
+    "case_id": "S14-V1",
+    "change": "仅将 unload_MC2 的工步标识改为 unload_MC2_renamed，同步内部引用。",
+    "patches": {
+      "process.py": {
+        "sha256": "ec2470ef7fe29d1c116eb0e7692688cd90c11e8b5e7a87e6d6c8864034ce0582",
+        "diff": "--- O/process.py\n+++ S14-V1/process.py\n@@ -16,5 +16,5 @@\n                     invoke('load_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=C1.pick, target=job.station, grasp='grip'))\n                     invoke('machine_MC2', MC2, 'machine_material', subject_id=subject_id(job.material))\n-                    invoke('unload_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n+                    invoke('unload_MC2_renamed', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n                     invoke('convey_MC2', C2, 'transport_to_position', subject_id=subject_id(job.material), target=C2.exit)\n                     invoke('deliver_MC2', C2, 'release_material', subject_id=subject_id(job.material))\n"
+      }
+    },
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-V2": {
+    "case_id": "S14-V2",
+    "change": "只保留前四件，仍需交替、重叠和优先卸料。",
+    "patches": {
+      "process.py": {
+        "sha256": "3c17915761b6afeb1c93a1edc613a66f44819f4fe9bf4bc590357267b2e0b5c4",
+        "diff": "--- O/process.py\n+++ S14-V2/process.py\n@@ -5,6 +5,4 @@\n     {'id': 'J3', 'material': 'M03', 'prototype': 'Blank', 'input': 'C1.entry', 'target': 'C2.exit', 'machine': 'MC2', 'station': 'MC2.chuck'},\n     {'id': 'J4', 'material': 'M04', 'prototype': 'Blank', 'input': 'C1.entry', 'target': 'C2.exit', 'machine': 'MC1', 'station': 'MC1.chuck'},\n-    {'id': 'J5', 'material': 'M05', 'prototype': 'Blank', 'input': 'C1.entry', 'target': 'C2.exit', 'machine': 'MC2', 'station': 'MC2.chuck'},\n-    {'id': 'J6', 'material': 'M06', 'prototype': 'Blank', 'input': 'C1.entry', 'target': 'C2.exit', 'machine': 'MC1', 'station': 'MC1.chuck'},\n ], pallets=[]), goal='./task-spec.json'):\n     with seq('tend_batch'):\n"
+      },
+      "task-spec.json": {
+        "sha256": "b228ed47f71f54097bd561b189ba38a8d0d7b4d8af0eebcc1b190413e10dbef1",
+        "diff": "--- O/task-spec.json\n+++ S14-V2/task-spec.json\n@@ -3,5 +3,5 @@\n   \"id\": \"alternating_lathe_delivery\",\n   \"scene_id\": \"S14\",\n-  \"description\": \"连续六件，先第二台再第一台。两台可并行加工；完工件优先取出，经末端传送带交付。\",\n+  \"description\": \"独立子订单 S14，取原订单前 4 件，执行原有工艺与交付约束。\",\n   \"expected\": {\n     \"material_ids\": [\n@@ -9,9 +9,7 @@\n       \"M02\",\n       \"M03\",\n-      \"M04\",\n-      \"M05\",\n-      \"M06\"\n+      \"M04\"\n     ],\n-    \"material_count\": 6,\n+    \"material_count\": 4,\n     \"pallet_ids\": [],\n     \"pallet_count\": 0\n"
+      }
+    },
+    "goal": "b228ed47f71f54097bd561b189ba38a8d0d7b4d8af0eebcc1b190413e10dbef1"
+  },
+  "S14-V3": {
+    "case_id": "S14-V3",
+    "change": "将 MC1 的周期由 20 s 调为 22 s，仍需交替、重叠和优先卸料。",
+    "patches": {
+      "device/MC1.json": {
+        "sha256": "40381f8810f23e1fd6a18c4cfef8f7b514a9f1cdf9a5ebd980843d1b60ad7c55",
+        "diff": "--- O/device/MC1.json\n+++ S14-V3/device/MC1.json\n@@ -9,5 +9,5 @@\n   },\n   \"parameters\": {\n-    \"cycle_time_s\": 20\n+    \"cycle_time_s\": 22\n   },\n   \"model\": {\n"
+      }
+    },
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-D1": {
+    "case_id": "S14-D1",
+    "change": "删除 machine_MC2 的 subject_id。",
+    "patches": {
+      "process.py": {
+        "sha256": "eadf10b0f16ea21c5c006bd78095de12bc028c23fd66304c027b6f8d3991553e",
+        "diff": "--- O/process.py\n+++ S14-D1/process.py\n@@ -15,5 +15,5 @@\n                 with seq('cycle_MC2'):\n                     invoke('load_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=C1.pick, target=job.station, grasp='grip'))\n-                    invoke('machine_MC2', MC2, 'machine_material', subject_id=subject_id(job.material))\n+                    invoke('machine_MC2', MC2, 'machine_material')\n                     invoke('unload_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n                     invoke('convey_MC2', C2, 'transport_to_position', subject_id=subject_id(job.material), target=C2.exit)\n"
+      }
+    },
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-D2": {
+    "case_id": "S14-D2",
+    "change": "将 load_MC2 的目标改为不存在的 MC2 夹具。",
+    "patches": {
+      "process.py": {
+        "sha256": "3f5b9b775cd02c4fdaac66e7be20798053f1e5edc0b93107793c7ce18fa3a263",
+        "diff": "--- O/process.py\n+++ S14-D2/process.py\n@@ -14,5 +14,5 @@\n             with repeat('jobs_MC2', over=select(task.jobs, machine='MC2'), bind='job', limit=task.job_count):\n                 with seq('cycle_MC2'):\n-                    invoke('load_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=C1.pick, target=job.station, grasp='grip'))\n+                    invoke('load_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=C1.pick, target='MC2.absent', grasp='grip'))\n                     invoke('machine_MC2', MC2, 'machine_material', subject_id=subject_id(job.material))\n                     invoke('unload_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n"
+      }
+    },
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-D3": {
+    "case_id": "S14-D3",
+    "change": "将 unload_MC2 移到 machine_MC2 前。",
+    "patches": {
+      "process.py": {
+        "sha256": "ce293ef3af06ecf2aa4a51eed783b6877340868ace3e2478630b28796c2e9143",
+        "diff": "--- O/process.py\n+++ S14-D3/process.py\n@@ -15,6 +15,6 @@\n                 with seq('cycle_MC2'):\n                     invoke('load_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=C1.pick, target=job.station, grasp='grip'))\n+                    invoke('unload_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n                     invoke('machine_MC2', MC2, 'machine_material', subject_id=subject_id(job.material))\n-                    invoke('unload_MC2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n                     invoke('convey_MC2', C2, 'transport_to_position', subject_id=subject_id(job.material), target=C2.exit)\n                     invoke('deliver_MC2', C2, 'release_material', subject_id=subject_id(job.material))\n"
+      }
+    },
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-D4": {
+    "case_id": "S14-D4",
+    "change": "只删除 MC1 支路的交付动作，保留 MC2 支路。",
+    "patches": {
+      "process.py": {
+        "sha256": "d10ec01b808d6305b123cc900a289ca748a77b7111095df0d59933e44eeeac6c",
+        "diff": "--- O/process.py\n+++ S14-D4/process.py\n@@ -25,4 +25,3 @@\n                     invoke('unload_MC1', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.material, source=job.station, target=C2.place, grasp='grip'))\n                     invoke('convey_MC1', C2, 'transport_to_position', subject_id=subject_id(job.material), target=C2.exit)\n-                    invoke('deliver_MC1', C2, 'release_material', subject_id=subject_id(job.material))\n         invoke('park_arm', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n"
+      }
+    },
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-F1": {
+    "case_id": "S14-F1",
+    "change": "MC1 有在途请求时，将另一个已完成的 MC2 请求作为本次完成反馈。",
+    "patches": {},
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  },
+  "S14-F2": {
+    "case_id": "S14-F2",
+    "change": "两台车床加工区间重叠时，向 MC2 支路注入一次故障，核对共用机械臂的新请求与两台车床的停止确认。",
+    "patches": {},
+    "goal": "1c96e23cbd6147274a233e8ed464e3fac622506e483d0ad53ddba0419939adbc"
+  }
+}

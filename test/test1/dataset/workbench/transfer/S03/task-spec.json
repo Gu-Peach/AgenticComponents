@@ -1,0 +1,66 @@
+{
+  "schema_version": "ac-flow-task/0.2",
+  "id": "batch_goal",
+  "scene_id": "S03",
+  "description": "独立子订单 S03，取原订单前 3 件，执行原有工艺与交付约束。",
+  "expected": {
+    "material_ids": [
+      "M01",
+      "M02",
+      "M03"
+    ],
+    "material_count": 3,
+    "pallet_ids": [],
+    "pallet_count": 0
+  },
+  "all": [
+    {
+      "kind": "all_delivered_once",
+      "items": [
+        {
+          "material": "M01",
+          "target": "C2.exit"
+        },
+        {
+          "material": "M02",
+          "target": "C2.exit"
+        },
+        {
+          "material": "M03",
+          "target": "C2.exit"
+        }
+      ],
+      "evidence": "actual_target_handoff_before_external_departure",
+      "required_transport_pose": {
+        "device": "C2",
+        "material_axis_local": [
+          0,
+          1,
+          0
+        ],
+        "required_axis_world": [
+          0,
+          -1,
+          0
+        ],
+        "contact_frame": "head",
+        "evidence": "observed_support_and_orientation_during_transport"
+      }
+    },
+    {
+      "kind": "tools_empty"
+    },
+    {
+      "kind": "drives_stopped"
+    },
+    {
+      "kind": "no_active_requests"
+    },
+    {
+      "kind": "no_pending_jobs"
+    },
+    {
+      "kind": "operations_released"
+    }
+  ]
+}

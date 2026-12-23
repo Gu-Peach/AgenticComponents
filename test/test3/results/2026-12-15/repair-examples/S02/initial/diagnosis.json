@@ -1,0 +1,44 @@
+{
+  "issues": [
+    {
+      "layer": "L4",
+      "code": "EXECUTION",
+      "message": "Deadline exceeded: S1B_transport_to_position_1 (waiting_preconditions)",
+      "tick": 3681,
+      "last_requests": [
+        {
+          "tick": 3,
+          "id": "1",
+          "device": "C5",
+          "skill": "transport_to_position",
+          "subject": "151"
+        },
+        {
+          "tick": 370,
+          "id": "2",
+          "device": "S1B",
+          "skill": "transport_to_position",
+          "subject": "1"
+        },
+        {
+          "tick": 909,
+          "id": "3",
+          "device": "R1",
+          "skill": "pick_and_place",
+          "subject": "M01_01"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "producer": "C5_transport_to_position_4",
+      "consumer": "C5_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    }
+  ]
+}

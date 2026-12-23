@@ -1,0 +1,231 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Spacer",
+                "source": "Bin1.stock",
+                "target": "Bench.spacer",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t7"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "H1",
+              "behavior": "carry_material",
+              "args": {},
+              "fields": {
+                "material": "Disc",
+                "source": "Bin2.stock",
+                "target": "Bench.disc",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t11"
+              ],
+              "reason": "assemble",
+              "id": "H1_carry_material_2"
+            }
+          ],
+          "id": "seq_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "args": {
+            "subject_id": "subject_id(Wheel)",
+            "target": "C1.pick"
+          },
+          "fields": {},
+          "sources": [
+            "t2"
+          ],
+          "reason": "source_feed",
+          "id": "C1_transport_to_position_1"
+        }
+      ],
+      "id": "par_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "args": {},
+      "fields": {
+        "material": "Wheel",
+        "source": "C1.pick",
+        "target": "Bench.wheel",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t14"
+      ],
+      "reason": "assemble",
+      "id": "R1_pick_and_place_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "sources": [
+        "t14"
+      ],
+      "reason": "arm_clear",
+      "id": "R1_move_to_pose_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "H1",
+      "behavior": "carry_material",
+      "args": {},
+      "fields": {
+        "material": "Gear",
+        "source": "Bin3.stock",
+        "target": "Bench.gear",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t17"
+      ],
+      "reason": "assemble",
+      "id": "H1_carry_material_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "args": {},
+      "fields": {
+        "target": "Stand.coupling"
+      },
+      "sources": [
+        "t20"
+      ],
+      "reason": "tool_docking",
+      "id": "R1_move_to_pose_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "grip",
+      "args": {},
+      "fields": {},
+      "sources": [
+        "t20"
+      ],
+      "reason": "tool_take",
+      "id": "R1_grip_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "process_material",
+      "args": {},
+      "fields": {
+        "material": "Gear",
+        "station": "Bench.gear",
+        "tool": "'fastener'",
+        "process": "'grip'"
+      },
+      "sources": [
+        "t21"
+      ],
+      "reason": "process_tool",
+      "id": "R1_process_material_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "args": {},
+      "fields": {
+        "target": "Stand.coupling"
+      },
+      "sources": [
+        "t22"
+      ],
+      "reason": "tool_docking",
+      "id": "R1_move_to_pose_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "release",
+      "args": {},
+      "fields": {},
+      "sources": [
+        "t22"
+      ],
+      "reason": "tool_return",
+      "id": "R1_release_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "args": {},
+      "fields": {
+        "material": "Gear",
+        "source": "Bench.gear",
+        "target": "C2.entry",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t23"
+      ],
+      "reason": "transfer",
+      "id": "R1_pick_and_place_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "sources": [
+        "t23"
+      ],
+      "reason": "arm_clear",
+      "id": "R1_move_to_pose_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(Wheel)",
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "sources": [
+        "t26"
+      ],
+      "reason": "deliver_exit",
+      "id": "C2_transport_to_position_1"
+    }
+  ],
+  "id": "seq_1"
+}

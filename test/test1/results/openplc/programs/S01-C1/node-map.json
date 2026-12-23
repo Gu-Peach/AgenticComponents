@@ -1,0 +1,3889 @@
+{
+  "pou": "ACMain",
+  "source": {
+    "batch": {
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 5
+      },
+      "kind": "seq"
+    },
+    "pallet_cycles": {
+      "source": {
+        "file": "process.py",
+        "line": 4,
+        "column": 9
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "pallets"
+      },
+      "bind": "pallet",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "pallet_count"
+      }
+    },
+    "pallet_cycle": {
+      "source": {
+        "file": "process.py",
+        "line": 5,
+        "column": 13
+      },
+      "kind": "seq"
+    },
+    "mainline_to_work": {
+      "source": {
+        "file": "process.py",
+        "line": 6,
+        "column": 17
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "id"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "literal",
+          "value": "scene.sorting"
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position"
+    },
+    "sort_pallet": {
+      "source": {
+        "file": "process.py",
+        "line": 7,
+        "column": 17
+      },
+      "kind": "par"
+    },
+    "gray_items": {
+      "source": {
+        "file": "process.py",
+        "line": 8,
+        "column": 21
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "select",
+        "args": [
+          {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "pallet"
+            },
+            "field": "items"
+          }
+        ],
+        "kwargs": {
+          "category": {
+            "kind": "literal",
+            "value": "A"
+          }
+        }
+      },
+      "bind": "gray",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "max_items_per_pallet"
+      }
+    },
+    "gray_item": {
+      "source": {
+        "file": "process.py",
+        "line": 9,
+        "column": 25
+      },
+      "kind": "seq"
+    },
+    "R1_pick_place_renamed": {
+      "source": {
+        "file": "process.py",
+        "line": 10,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "gray"
+            },
+            "field": "material"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "gray"
+            },
+            "field": "source"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C4"
+            },
+            "field": "entry"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "pick_and_place"
+    },
+    "R1_retreat": {
+      "source": {
+        "file": "process.py",
+        "line": 11,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose"
+    },
+    "C4_transport": {
+      "source": {
+        "file": "process.py",
+        "line": 12,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "gray"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C4"
+      },
+      "behavior": "transport_to_exit"
+    },
+    "C4_release": {
+      "source": {
+        "file": "process.py",
+        "line": 13,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "gray"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C4"
+      },
+      "behavior": "release_material"
+    },
+    "C4_stop": {
+      "source": {
+        "file": "process.py",
+        "line": 14,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "device": {
+        "kind": "ref",
+        "name": "C4"
+      },
+      "behavior": "stop_conveying"
+    },
+    "brown_items": {
+      "source": {
+        "file": "process.py",
+        "line": 15,
+        "column": 21
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "select",
+        "args": [
+          {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "pallet"
+            },
+            "field": "items"
+          }
+        ],
+        "kwargs": {
+          "category": {
+            "kind": "literal",
+            "value": "B"
+          }
+        }
+      },
+      "bind": "brown",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "max_items_per_pallet"
+      }
+    },
+    "brown_item": {
+      "source": {
+        "file": "process.py",
+        "line": 16,
+        "column": 25
+      },
+      "kind": "seq"
+    },
+    "R2_pick_place": {
+      "source": {
+        "file": "process.py",
+        "line": 17,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R2.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "brown"
+            },
+            "field": "material"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "brown"
+            },
+            "field": "source"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C3"
+            },
+            "field": "entry"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R2"
+      },
+      "behavior": "pick_and_place"
+    },
+    "R2_retreat": {
+      "source": {
+        "file": "process.py",
+        "line": 18,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R2.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R2"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R2"
+      },
+      "behavior": "move_to_pose"
+    },
+    "C3_transport": {
+      "source": {
+        "file": "process.py",
+        "line": 19,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "brown"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C3"
+      },
+      "behavior": "transport_to_exit"
+    },
+    "C3_release": {
+      "source": {
+        "file": "process.py",
+        "line": 20,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "brown"
+              },
+              "field": "material"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C3"
+      },
+      "behavior": "release_material"
+    },
+    "C3_stop": {
+      "source": {
+        "file": "process.py",
+        "line": 21,
+        "column": 29
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "device": {
+        "kind": "ref",
+        "name": "C3"
+      },
+      "behavior": "stop_conveying"
+    },
+    "mainline_to_exit": {
+      "source": {
+        "file": "process.py",
+        "line": 22,
+        "column": 17
+      },
+      "kind": "invoke",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "id"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "literal",
+          "value": "C2.exit"
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position"
+    }
+  },
+  "states": [
+    {
+      "state": 1,
+      "source": "batch",
+      "parent": 0,
+      "lane": 1,
+      "ordinal": 0,
+      "children": [
+        2
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 2,
+      "source": "pallet_cycles",
+      "parent": 1,
+      "lane": 1,
+      "ordinal": 0,
+      "children": [
+        3,
+        81,
+        159
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 3,
+      "source": "pallet_cycle",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        4,
+        5,
+        80
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 4,
+      "source": "mainline_to_work",
+      "parent": 3,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 1,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M01_01",
+        "material/M01_02",
+        "material/M01_03",
+        "material/M01_04",
+        "material/M01_05",
+        "material/M01_06",
+        "material/M01_07",
+        "material/M01_08",
+        "material/M01_09",
+        "material/M01_10",
+        "material/M01_11",
+        "material/M01_12",
+        "material/P01"
+      ]
+    },
+    {
+      "state": 5,
+      "source": "sort_pallet",
+      "parent": 3,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        6,
+        43
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 6,
+      "source": "gray_items",
+      "parent": 5,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        7,
+        13,
+        19,
+        25,
+        31,
+        37
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 7,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 8,
+      "source": "R1_pick_place_renamed",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 2,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_01"
+      ]
+    },
+    {
+      "state": 9,
+      "source": "R1_retreat",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 10,
+      "source": "C4_transport",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 4,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_01"
+      ]
+    },
+    {
+      "state": 11,
+      "source": "C4_release",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 5,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_01"
+      ]
+    },
+    {
+      "state": 12,
+      "source": "C4_stop",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 13,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 14,
+      "source": "R1_pick_place_renamed",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 7,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_02"
+      ]
+    },
+    {
+      "state": 15,
+      "source": "R1_retreat",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 16,
+      "source": "C4_transport",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 8,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_02"
+      ]
+    },
+    {
+      "state": 17,
+      "source": "C4_release",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 9,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_02"
+      ]
+    },
+    {
+      "state": 18,
+      "source": "C4_stop",
+      "parent": 13,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 19,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 20,
+      "source": "R1_pick_place_renamed",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 10,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_04"
+      ]
+    },
+    {
+      "state": 21,
+      "source": "R1_retreat",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 22,
+      "source": "C4_transport",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 11,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_04"
+      ]
+    },
+    {
+      "state": 23,
+      "source": "C4_release",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 12,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_04"
+      ]
+    },
+    {
+      "state": 24,
+      "source": "C4_stop",
+      "parent": 19,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 25,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 26,
+      "source": "R1_pick_place_renamed",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 13,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_05"
+      ]
+    },
+    {
+      "state": 27,
+      "source": "R1_retreat",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 28,
+      "source": "C4_transport",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 14,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_05"
+      ]
+    },
+    {
+      "state": 29,
+      "source": "C4_release",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 15,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_05"
+      ]
+    },
+    {
+      "state": 30,
+      "source": "C4_stop",
+      "parent": 25,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 31,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 32,
+      "source": "R1_pick_place_renamed",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 16,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_06"
+      ]
+    },
+    {
+      "state": 33,
+      "source": "R1_retreat",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 34,
+      "source": "C4_transport",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 17,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_06"
+      ]
+    },
+    {
+      "state": 35,
+      "source": "C4_release",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 18,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_06"
+      ]
+    },
+    {
+      "state": 36,
+      "source": "C4_stop",
+      "parent": 31,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 37,
+      "source": "gray_item",
+      "parent": 6,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 38,
+      "source": "R1_pick_place_renamed",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 19,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M01_07"
+      ]
+    },
+    {
+      "state": 39,
+      "source": "R1_retreat",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 40,
+      "source": "C4_transport",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 20,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_07"
+      ]
+    },
+    {
+      "state": 41,
+      "source": "C4_release",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 21,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M01_07"
+      ]
+    },
+    {
+      "state": 42,
+      "source": "C4_stop",
+      "parent": 37,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 43,
+      "source": "brown_items",
+      "parent": 5,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [
+        44,
+        50,
+        56,
+        62,
+        68,
+        74
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 44,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 45,
+      "source": "R2_pick_place",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 22,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_03"
+      ]
+    },
+    {
+      "state": 46,
+      "source": "R2_retreat",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 47,
+      "source": "C3_transport",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 24,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_03"
+      ]
+    },
+    {
+      "state": 48,
+      "source": "C3_release",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 25,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_03"
+      ]
+    },
+    {
+      "state": 49,
+      "source": "C3_stop",
+      "parent": 44,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 50,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 51,
+      "source": "R2_pick_place",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 27,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_08"
+      ]
+    },
+    {
+      "state": 52,
+      "source": "R2_retreat",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 53,
+      "source": "C3_transport",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 28,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_08"
+      ]
+    },
+    {
+      "state": 54,
+      "source": "C3_release",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 29,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_08"
+      ]
+    },
+    {
+      "state": 55,
+      "source": "C3_stop",
+      "parent": 50,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 56,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 57,
+      "source": "R2_pick_place",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 30,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_09"
+      ]
+    },
+    {
+      "state": 58,
+      "source": "R2_retreat",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 59,
+      "source": "C3_transport",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 31,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_09"
+      ]
+    },
+    {
+      "state": 60,
+      "source": "C3_release",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 32,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_09"
+      ]
+    },
+    {
+      "state": 61,
+      "source": "C3_stop",
+      "parent": 56,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 62,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 63,
+      "source": "R2_pick_place",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 33,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_10"
+      ]
+    },
+    {
+      "state": 64,
+      "source": "R2_retreat",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 65,
+      "source": "C3_transport",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 34,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_10"
+      ]
+    },
+    {
+      "state": 66,
+      "source": "C3_release",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 35,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_10"
+      ]
+    },
+    {
+      "state": 67,
+      "source": "C3_stop",
+      "parent": 62,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 68,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 69,
+      "source": "R2_pick_place",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 36,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_11"
+      ]
+    },
+    {
+      "state": 70,
+      "source": "R2_retreat",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 71,
+      "source": "C3_transport",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 37,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_11"
+      ]
+    },
+    {
+      "state": 72,
+      "source": "C3_release",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 38,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_11"
+      ]
+    },
+    {
+      "state": 73,
+      "source": "C3_stop",
+      "parent": 68,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 74,
+      "source": "brown_item",
+      "parent": 43,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 75,
+      "source": "R2_pick_place",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 39,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M01_12"
+      ]
+    },
+    {
+      "state": 76,
+      "source": "R2_retreat",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 77,
+      "source": "C3_transport",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 40,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_12"
+      ]
+    },
+    {
+      "state": 78,
+      "source": "C3_release",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 41,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M01_12"
+      ]
+    },
+    {
+      "state": 79,
+      "source": "C3_stop",
+      "parent": 74,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 80,
+      "source": "mainline_to_exit",
+      "parent": 3,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 42,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M01_01",
+        "material/M01_02",
+        "material/M01_03",
+        "material/M01_04",
+        "material/M01_05",
+        "material/M01_06",
+        "material/M01_07",
+        "material/M01_08",
+        "material/M01_09",
+        "material/M01_10",
+        "material/M01_11",
+        "material/M01_12",
+        "material/P01"
+      ]
+    },
+    {
+      "state": 81,
+      "source": "pallet_cycle",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        82,
+        83,
+        158
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 82,
+      "source": "mainline_to_work",
+      "parent": 81,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 43,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M02_01",
+        "material/M02_02",
+        "material/M02_03",
+        "material/M02_04",
+        "material/M02_05",
+        "material/M02_06",
+        "material/M02_07",
+        "material/M02_08",
+        "material/M02_09",
+        "material/M02_10",
+        "material/M02_11",
+        "material/M02_12",
+        "material/P02"
+      ]
+    },
+    {
+      "state": 83,
+      "source": "sort_pallet",
+      "parent": 81,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        84,
+        121
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 84,
+      "source": "gray_items",
+      "parent": 83,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        85,
+        91,
+        97,
+        103,
+        109,
+        115
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 85,
+      "source": "gray_item",
+      "parent": 84,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 86,
+      "source": "R1_pick_place_renamed",
+      "parent": 85,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 44,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M02_01"
+      ]
+    },
+    {
+      "state": 87,
+      "source": "R1_retreat",
+      "parent": 85,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 88,
+      "source": "C4_transport",
+      "parent": 85,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 45,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_01"
+      ]
+    },
+    {
+      "state": 89,
+      "source": "C4_release",
+      "parent": 85,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 46,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_01"
+      ]
+    },
+    {
+      "state": 90,
+      "source": "C4_stop",
+      "parent": 85,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 91,
+      "source": "gray_item",
+      "parent": 84,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 92,
+      "source": "R1_pick_place_renamed",
+      "parent": 91,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 47,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M02_02"
+      ]
+    },
+    {
+      "state": 93,
+      "source": "R1_retreat",
+      "parent": 91,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 94,
+      "source": "C4_transport",
+      "parent": 91,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 48,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_02"
+      ]
+    },
+    {
+      "state": 95,
+      "source": "C4_release",
+      "parent": 91,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 49,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_02"
+      ]
+    },
+    {
+      "state": 96,
+      "source": "C4_stop",
+      "parent": 91,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 97,
+      "source": "gray_item",
+      "parent": 84,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        98,
+        99,
+        100,
+        101,
+        102
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 98,
+      "source": "R1_pick_place_renamed",
+      "parent": 97,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 50,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M02_04"
+      ]
+    },
+    {
+      "state": 99,
+      "source": "R1_retreat",
+      "parent": 97,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 100,
+      "source": "C4_transport",
+      "parent": 97,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 51,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_04"
+      ]
+    },
+    {
+      "state": 101,
+      "source": "C4_release",
+      "parent": 97,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 52,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_04"
+      ]
+    },
+    {
+      "state": 102,
+      "source": "C4_stop",
+      "parent": 97,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 103,
+      "source": "gray_item",
+      "parent": 84,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [
+        104,
+        105,
+        106,
+        107,
+        108
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 104,
+      "source": "R1_pick_place_renamed",
+      "parent": 103,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 53,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M02_05"
+      ]
+    },
+    {
+      "state": 105,
+      "source": "R1_retreat",
+      "parent": 103,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 106,
+      "source": "C4_transport",
+      "parent": 103,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 54,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_05"
+      ]
+    },
+    {
+      "state": 107,
+      "source": "C4_release",
+      "parent": 103,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 55,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_05"
+      ]
+    },
+    {
+      "state": 108,
+      "source": "C4_stop",
+      "parent": 103,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 109,
+      "source": "gray_item",
+      "parent": 84,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 110,
+      "source": "R1_pick_place_renamed",
+      "parent": 109,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 56,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M02_06"
+      ]
+    },
+    {
+      "state": 111,
+      "source": "R1_retreat",
+      "parent": 109,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 112,
+      "source": "C4_transport",
+      "parent": 109,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 57,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_06"
+      ]
+    },
+    {
+      "state": 113,
+      "source": "C4_release",
+      "parent": 109,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 58,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_06"
+      ]
+    },
+    {
+      "state": 114,
+      "source": "C4_stop",
+      "parent": 109,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 115,
+      "source": "gray_item",
+      "parent": 84,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 116,
+      "source": "R1_pick_place_renamed",
+      "parent": 115,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 59,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M02_07"
+      ]
+    },
+    {
+      "state": 117,
+      "source": "R1_retreat",
+      "parent": 115,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 118,
+      "source": "C4_transport",
+      "parent": 115,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 60,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_07"
+      ]
+    },
+    {
+      "state": 119,
+      "source": "C4_release",
+      "parent": 115,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 61,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M02_07"
+      ]
+    },
+    {
+      "state": 120,
+      "source": "C4_stop",
+      "parent": 115,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 121,
+      "source": "brown_items",
+      "parent": 83,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [
+        122,
+        128,
+        134,
+        140,
+        146,
+        152
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 122,
+      "source": "brown_item",
+      "parent": 121,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 123,
+      "source": "R2_pick_place",
+      "parent": 122,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 62,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M02_03"
+      ]
+    },
+    {
+      "state": 124,
+      "source": "R2_retreat",
+      "parent": 122,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 125,
+      "source": "C3_transport",
+      "parent": 122,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 63,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_03"
+      ]
+    },
+    {
+      "state": 126,
+      "source": "C3_release",
+      "parent": 122,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 64,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_03"
+      ]
+    },
+    {
+      "state": 127,
+      "source": "C3_stop",
+      "parent": 122,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 128,
+      "source": "brown_item",
+      "parent": 121,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [
+        129,
+        130,
+        131,
+        132,
+        133
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 129,
+      "source": "R2_pick_place",
+      "parent": 128,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 65,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M02_08"
+      ]
+    },
+    {
+      "state": 130,
+      "source": "R2_retreat",
+      "parent": 128,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 131,
+      "source": "C3_transport",
+      "parent": 128,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 66,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_08"
+      ]
+    },
+    {
+      "state": 132,
+      "source": "C3_release",
+      "parent": 128,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 67,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_08"
+      ]
+    },
+    {
+      "state": 133,
+      "source": "C3_stop",
+      "parent": 128,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 134,
+      "source": "brown_item",
+      "parent": 121,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 135,
+      "source": "R2_pick_place",
+      "parent": 134,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 68,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M02_09"
+      ]
+    },
+    {
+      "state": 136,
+      "source": "R2_retreat",
+      "parent": 134,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 137,
+      "source": "C3_transport",
+      "parent": 134,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 69,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_09"
+      ]
+    },
+    {
+      "state": 138,
+      "source": "C3_release",
+      "parent": 134,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 70,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_09"
+      ]
+    },
+    {
+      "state": 139,
+      "source": "C3_stop",
+      "parent": 134,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 140,
+      "source": "brown_item",
+      "parent": 121,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 141,
+      "source": "R2_pick_place",
+      "parent": 140,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 71,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M02_10"
+      ]
+    },
+    {
+      "state": 142,
+      "source": "R2_retreat",
+      "parent": 140,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 143,
+      "source": "C3_transport",
+      "parent": 140,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 72,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_10"
+      ]
+    },
+    {
+      "state": 144,
+      "source": "C3_release",
+      "parent": 140,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 73,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_10"
+      ]
+    },
+    {
+      "state": 145,
+      "source": "C3_stop",
+      "parent": 140,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 146,
+      "source": "brown_item",
+      "parent": 121,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [
+        147,
+        148,
+        149,
+        150,
+        151
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 147,
+      "source": "R2_pick_place",
+      "parent": 146,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 74,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M02_11"
+      ]
+    },
+    {
+      "state": 148,
+      "source": "R2_retreat",
+      "parent": 146,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 149,
+      "source": "C3_transport",
+      "parent": 146,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 75,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_11"
+      ]
+    },
+    {
+      "state": 150,
+      "source": "C3_release",
+      "parent": 146,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 76,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_11"
+      ]
+    },
+    {
+      "state": 151,
+      "source": "C3_stop",
+      "parent": 146,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 152,
+      "source": "brown_item",
+      "parent": 121,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [
+        153,
+        154,
+        155,
+        156,
+        157
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 153,
+      "source": "R2_pick_place",
+      "parent": 152,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 77,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M02_12"
+      ]
+    },
+    {
+      "state": 154,
+      "source": "R2_retreat",
+      "parent": 152,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 155,
+      "source": "C3_transport",
+      "parent": 152,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 78,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_12"
+      ]
+    },
+    {
+      "state": 156,
+      "source": "C3_release",
+      "parent": 152,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 79,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M02_12"
+      ]
+    },
+    {
+      "state": 157,
+      "source": "C3_stop",
+      "parent": 152,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 158,
+      "source": "mainline_to_exit",
+      "parent": 81,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 80,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M02_01",
+        "material/M02_02",
+        "material/M02_03",
+        "material/M02_04",
+        "material/M02_05",
+        "material/M02_06",
+        "material/M02_07",
+        "material/M02_08",
+        "material/M02_09",
+        "material/M02_10",
+        "material/M02_11",
+        "material/M02_12",
+        "material/P02"
+      ]
+    },
+    {
+      "state": 159,
+      "source": "pallet_cycle",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        160,
+        161,
+        236
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 160,
+      "source": "mainline_to_work",
+      "parent": 159,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 81,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M03_01",
+        "material/M03_02",
+        "material/M03_03",
+        "material/M03_04",
+        "material/M03_05",
+        "material/M03_06",
+        "material/M03_07",
+        "material/M03_08",
+        "material/M03_09",
+        "material/M03_10",
+        "material/M03_11",
+        "material/M03_12",
+        "material/P03"
+      ]
+    },
+    {
+      "state": 161,
+      "source": "sort_pallet",
+      "parent": 159,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        162,
+        199
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 162,
+      "source": "gray_items",
+      "parent": 161,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        163,
+        169,
+        175,
+        181,
+        187,
+        193
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 163,
+      "source": "gray_item",
+      "parent": 162,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        164,
+        165,
+        166,
+        167,
+        168
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 164,
+      "source": "R1_pick_place_renamed",
+      "parent": 163,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 82,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M03_01"
+      ]
+    },
+    {
+      "state": 165,
+      "source": "R1_retreat",
+      "parent": 163,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 166,
+      "source": "C4_transport",
+      "parent": 163,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 83,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_01"
+      ]
+    },
+    {
+      "state": 167,
+      "source": "C4_release",
+      "parent": 163,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 84,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_01"
+      ]
+    },
+    {
+      "state": 168,
+      "source": "C4_stop",
+      "parent": 163,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 169,
+      "source": "gray_item",
+      "parent": 162,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        170,
+        171,
+        172,
+        173,
+        174
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 170,
+      "source": "R1_pick_place_renamed",
+      "parent": 169,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 85,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M03_02"
+      ]
+    },
+    {
+      "state": 171,
+      "source": "R1_retreat",
+      "parent": 169,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 172,
+      "source": "C4_transport",
+      "parent": 169,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 86,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_02"
+      ]
+    },
+    {
+      "state": 173,
+      "source": "C4_release",
+      "parent": 169,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 87,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_02"
+      ]
+    },
+    {
+      "state": 174,
+      "source": "C4_stop",
+      "parent": 169,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 175,
+      "source": "gray_item",
+      "parent": 162,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        176,
+        177,
+        178,
+        179,
+        180
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 176,
+      "source": "R1_pick_place_renamed",
+      "parent": 175,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 88,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M03_04"
+      ]
+    },
+    {
+      "state": 177,
+      "source": "R1_retreat",
+      "parent": 175,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 178,
+      "source": "C4_transport",
+      "parent": 175,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 89,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_04"
+      ]
+    },
+    {
+      "state": 179,
+      "source": "C4_release",
+      "parent": 175,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 90,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_04"
+      ]
+    },
+    {
+      "state": 180,
+      "source": "C4_stop",
+      "parent": 175,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 181,
+      "source": "gray_item",
+      "parent": 162,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [
+        182,
+        183,
+        184,
+        185,
+        186
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 182,
+      "source": "R1_pick_place_renamed",
+      "parent": 181,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 91,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M03_05"
+      ]
+    },
+    {
+      "state": 183,
+      "source": "R1_retreat",
+      "parent": 181,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 184,
+      "source": "C4_transport",
+      "parent": 181,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 92,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_05"
+      ]
+    },
+    {
+      "state": 185,
+      "source": "C4_release",
+      "parent": 181,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 93,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_05"
+      ]
+    },
+    {
+      "state": 186,
+      "source": "C4_stop",
+      "parent": 181,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 187,
+      "source": "gray_item",
+      "parent": 162,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 188,
+      "source": "R1_pick_place_renamed",
+      "parent": 187,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 94,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M03_06"
+      ]
+    },
+    {
+      "state": 189,
+      "source": "R1_retreat",
+      "parent": 187,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 190,
+      "source": "C4_transport",
+      "parent": 187,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 95,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_06"
+      ]
+    },
+    {
+      "state": 191,
+      "source": "C4_release",
+      "parent": 187,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 96,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_06"
+      ]
+    },
+    {
+      "state": 192,
+      "source": "C4_stop",
+      "parent": 187,
+      "lane": 1,
+      "ordinal": 5,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 193,
+      "source": "gray_item",
+      "parent": 162,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [
+        194,
+        195,
+        196,
+        197,
+        198
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 194,
+      "source": "R1_pick_place_renamed",
+      "parent": 193,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 97,
+      "resources": [
+        "capacity/C4",
+        "device/R1",
+        "material/M03_07"
+      ]
+    },
+    {
+      "state": 195,
+      "source": "R1_retreat",
+      "parent": 193,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/R1"
+      ]
+    },
+    {
+      "state": 196,
+      "source": "C4_transport",
+      "parent": 193,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 98,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_07"
+      ]
+    },
+    {
+      "state": 197,
+      "source": "C4_release",
+      "parent": 193,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 99,
+      "resources": [
+        "capacity/C4",
+        "device/C4",
+        "material/M03_07"
+      ]
+    },
+    {
+      "state": 198,
+      "source": "C4_stop",
+      "parent": 193,
+      "lane": 1,
+      "ordinal": 6,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "capacity/C4",
+        "device/C4"
+      ]
+    },
+    {
+      "state": 199,
+      "source": "brown_items",
+      "parent": 161,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [
+        200,
+        206,
+        212,
+        218,
+        224,
+        230
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 200,
+      "source": "brown_item",
+      "parent": 199,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 201,
+      "source": "R2_pick_place",
+      "parent": 200,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 100,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M03_03"
+      ]
+    },
+    {
+      "state": 202,
+      "source": "R2_retreat",
+      "parent": 200,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 203,
+      "source": "C3_transport",
+      "parent": 200,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 101,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_03"
+      ]
+    },
+    {
+      "state": 204,
+      "source": "C3_release",
+      "parent": 200,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 102,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_03"
+      ]
+    },
+    {
+      "state": 205,
+      "source": "C3_stop",
+      "parent": 200,
+      "lane": 2,
+      "ordinal": 1,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 206,
+      "source": "brown_item",
+      "parent": 199,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [
+        207,
+        208,
+        209,
+        210,
+        211
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 207,
+      "source": "R2_pick_place",
+      "parent": 206,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 103,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M03_08"
+      ]
+    },
+    {
+      "state": 208,
+      "source": "R2_retreat",
+      "parent": 206,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 209,
+      "source": "C3_transport",
+      "parent": 206,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 104,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_08"
+      ]
+    },
+    {
+      "state": 210,
+      "source": "C3_release",
+      "parent": 206,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 105,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_08"
+      ]
+    },
+    {
+      "state": 211,
+      "source": "C3_stop",
+      "parent": 206,
+      "lane": 2,
+      "ordinal": 2,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 212,
+      "source": "brown_item",
+      "parent": 199,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [
+        213,
+        214,
+        215,
+        216,
+        217
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 213,
+      "source": "R2_pick_place",
+      "parent": 212,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 106,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M03_09"
+      ]
+    },
+    {
+      "state": 214,
+      "source": "R2_retreat",
+      "parent": 212,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 215,
+      "source": "C3_transport",
+      "parent": 212,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 107,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_09"
+      ]
+    },
+    {
+      "state": 216,
+      "source": "C3_release",
+      "parent": 212,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 108,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_09"
+      ]
+    },
+    {
+      "state": 217,
+      "source": "C3_stop",
+      "parent": 212,
+      "lane": 2,
+      "ordinal": 3,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 218,
+      "source": "brown_item",
+      "parent": 199,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [
+        219,
+        220,
+        221,
+        222,
+        223
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 219,
+      "source": "R2_pick_place",
+      "parent": 218,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 109,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M03_10"
+      ]
+    },
+    {
+      "state": 220,
+      "source": "R2_retreat",
+      "parent": 218,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 221,
+      "source": "C3_transport",
+      "parent": 218,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 110,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_10"
+      ]
+    },
+    {
+      "state": 222,
+      "source": "C3_release",
+      "parent": 218,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 111,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_10"
+      ]
+    },
+    {
+      "state": 223,
+      "source": "C3_stop",
+      "parent": 218,
+      "lane": 2,
+      "ordinal": 4,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 224,
+      "source": "brown_item",
+      "parent": 199,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [
+        225,
+        226,
+        227,
+        228,
+        229
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 225,
+      "source": "R2_pick_place",
+      "parent": 224,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 112,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M03_11"
+      ]
+    },
+    {
+      "state": 226,
+      "source": "R2_retreat",
+      "parent": 224,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 227,
+      "source": "C3_transport",
+      "parent": 224,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 113,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_11"
+      ]
+    },
+    {
+      "state": 228,
+      "source": "C3_release",
+      "parent": 224,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 114,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_11"
+      ]
+    },
+    {
+      "state": 229,
+      "source": "C3_stop",
+      "parent": 224,
+      "lane": 2,
+      "ordinal": 5,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 230,
+      "source": "brown_item",
+      "parent": 199,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [
+        231,
+        232,
+        233,
+        234,
+        235
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 231,
+      "source": "R2_pick_place",
+      "parent": 230,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 115,
+      "resources": [
+        "capacity/C3",
+        "device/R2",
+        "material/M03_12"
+      ]
+    },
+    {
+      "state": 232,
+      "source": "R2_retreat",
+      "parent": 230,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 23,
+      "resources": [
+        "device/R2"
+      ]
+    },
+    {
+      "state": 233,
+      "source": "C3_transport",
+      "parent": 230,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 116,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_12"
+      ]
+    },
+    {
+      "state": 234,
+      "source": "C3_release",
+      "parent": 230,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 117,
+      "resources": [
+        "capacity/C3",
+        "device/C3",
+        "material/M03_12"
+      ]
+    },
+    {
+      "state": 235,
+      "source": "C3_stop",
+      "parent": 230,
+      "lane": 2,
+      "ordinal": 6,
+      "children": [],
+      "command": 26,
+      "resources": [
+        "capacity/C3",
+        "device/C3"
+      ]
+    },
+    {
+      "state": 236,
+      "source": "mainline_to_exit",
+      "parent": 159,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 118,
+      "resources": [
+        "capacity/C2",
+        "device/C1",
+        "device/C2",
+        "device/R1",
+        "device/R2",
+        "material/M03_01",
+        "material/M03_02",
+        "material/M03_03",
+        "material/M03_04",
+        "material/M03_05",
+        "material/M03_06",
+        "material/M03_07",
+        "material/M03_08",
+        "material/M03_09",
+        "material/M03_10",
+        "material/M03_11",
+        "material/M03_12",
+        "material/P03"
+      ]
+    }
+  ]
+}

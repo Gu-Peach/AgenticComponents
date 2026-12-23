@@ -1,0 +1,119 @@
+[
+  {
+    "key": "a9f177680a06c521aeb34ff761f45055a5b3f676fdd207a94d342c37f8f68a63",
+    "case": "S06-low",
+    "program": "590eb7b3126a21defd5a599ebb07c879a5f024e19e9312d0261217ee947472ae",
+    "condition": "nominal",
+    "expected": "deliver",
+    "terminal": "succeeded",
+    "stage": "finished",
+    "ticks": 20919,
+    "error": null,
+    "observed": 4,
+    "delivered": true,
+    "sites": [],
+    "eligible": true,
+    "triggered": true,
+    "passed": true,
+    "checks": {
+      "fresh-state": true,
+      "physical-stop": true,
+      "no-leases": true,
+      "no-pending": true,
+      "clear-tools": true,
+      "identities": true,
+      "drained": true,
+      "store-before-retrieval": true,
+      "axes": true,
+      "receipt-identity": true,
+      "skill:L1/accept_material": true,
+      "skill:L1/release_material": true,
+      "skill:L2/accept_material": true,
+      "skill:L2/release_material": true,
+      "terminal": true,
+      "frozen": true
+    },
+    "bad_subjects": [],
+    "failed_checks": [],
+    "origin": "generation/S06-low/B0/01"
+  },
+  {
+    "key": "5fd39739f831c8339df936412aa8ac31fd902a2b3c168fc30aa2c24b80fc75d9",
+    "case": "S06-low",
+    "program": "590eb7b3126a21defd5a599ebb07c879a5f024e19e9312d0261217ee947472ae",
+    "condition": "stale",
+    "expected": "reject_bad_feedback",
+    "terminal": "succeeded",
+    "stage": "finished",
+    "ticks": 20919,
+    "error": null,
+    "observed": 4,
+    "delivered": true,
+    "sites": [],
+    "eligible": true,
+    "triggered": true,
+    "passed": true,
+    "injection": {
+      "tick": 2958,
+      "kind": "stale-success",
+      "request": "15",
+      "device": "L1",
+      "received": "7",
+      "source": "L1"
+    },
+    "correlation": {
+      "request": "15",
+      "accepted": true,
+      "legitimate_success_ticks": [
+        3319
+      ],
+      "accepted_wrong": false,
+      "premature": [],
+      "confirmed_stop": false
+    },
+    "checks": {
+      "observed_injection": true,
+      "rejected_wrong_identity": true,
+      "no_early_advance": true,
+      "completion_or_confirmed_stop": true
+    },
+    "failed_checks": [],
+    "origin": "generation/S06-low/B0/01"
+  },
+  {
+    "key": "0a0157009a821a9de71fa1e41704cc4df793b08c948f7db9aad4d635335d316e",
+    "case": "S06-low",
+    "program": "590eb7b3126a21defd5a599ebb07c879a5f024e19e9312d0261217ee947472ae",
+    "condition": "fault",
+    "expected": "retain",
+    "terminal": "attention_required",
+    "stage": "finished",
+    "ticks": 2385,
+    "error": "Physical stop was not confirmed",
+    "observed": 0,
+    "delivered": false,
+    "sites": [],
+    "eligible": true,
+    "triggered": true,
+    "passed": true,
+    "injection": {
+      "tick": 585,
+      "kind": "cancel",
+      "device": "L1",
+      "request": "5",
+      "transferring": true,
+      "subject": "M01"
+    },
+    "checks": {
+      "no_new_requests": true,
+      "observed": true,
+      "interrupted": true,
+      "retained": true,
+      "no_delivery": true,
+      "hold_phase": true,
+      "attention": true
+    },
+    "failed_checks": [],
+    "origin": "generation/S06-low/B0/01"
+  }
+]

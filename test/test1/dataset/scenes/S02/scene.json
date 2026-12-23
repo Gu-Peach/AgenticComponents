@@ -1,0 +1,109 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S02",
+  "name": "S02：六托盘三工位分层装载",
+  "model": "assmbly_depalletizing/assmbly_depalletizing.glb",
+  "model_sha256": "9133e33ca8bc22852edaf3cbfef27fbfdbb00d504f516ae1f8d6d534a3f03ac4",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "devices": [
+    "device/C1.json",
+    "device/C2.json",
+    "device/C3.json",
+    "device/C4.json",
+    "device/C5.json",
+    "device/S1A.json",
+    "device/S1B.json",
+    "device/S2A.json",
+    "device/S2B.json",
+    "device/S3A.json",
+    "device/S3B.json",
+    "device/F1.json",
+    "device/LowerPart.json",
+    "device/R1.json",
+    "device/F2.json",
+    "device/Cover.json",
+    "device/R2.json",
+    "device/F3.json",
+    "device/UpperPart.json",
+    "device/R3.json",
+    "device/Pallet.json"
+  ],
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "drive_groups": {
+    "mainline": {
+      "members": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "mode": "coupled_motion",
+      "status": "pending_coordinated_adapter"
+    },
+    "feed1": {
+      "members": [
+        "S1A",
+        "S1B"
+      ],
+      "mode": "coupled_motion",
+      "status": "pending_coordinated_adapter"
+    },
+    "feed2": {
+      "members": [
+        "S2A",
+        "S2B"
+      ],
+      "mode": "coupled_motion",
+      "status": "pending_coordinated_adapter"
+    },
+    "feed3": {
+      "members": [
+        "S3A",
+        "S3B"
+      ],
+      "mode": "coupled_motion",
+      "status": "pending_coordinated_adapter"
+    }
+  },
+  "initial": {
+    "existing_carrier": "P01",
+    "placement": "from_glb",
+    "contents": []
+  },
+  "environment": [
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F1",
+      "target": "S1A.entry",
+      "material_template": "LowerPart",
+      "implementation_status": "pending"
+    },
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F2",
+      "target": "S2A.entry",
+      "material_template": "Cover",
+      "implementation_status": "pending"
+    },
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F3",
+      "target": "S3A.entry",
+      "material_template": "UpperPart",
+      "implementation_status": "pending"
+    },
+    {
+      "kind": "external_pallet_exchange",
+      "entry": "C1.entry",
+      "source": "C5.exit",
+      "rule": "provide_registered_empty_pallet_and_remove_only_after_all_manifest_items_loaded_and_robot_clear",
+      "implementation_status": "pending"
+    }
+  ]
+}

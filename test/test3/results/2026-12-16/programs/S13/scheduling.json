@@ -1,0 +1,156 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "align",
+        "row1"
+      ],
+      [
+        "push1"
+      ],
+      [
+        "row2"
+      ],
+      [
+        "push2"
+      ],
+      [
+        "row3"
+      ],
+      [
+        "push3"
+      ],
+      [
+        "dispatch"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "align",
+      "row1"
+    ],
+    [
+      "push1"
+    ],
+    [
+      "row2"
+    ],
+    [
+      "push2"
+    ],
+    [
+      "row3"
+    ],
+    [
+      "push3"
+    ],
+    [
+      "dispatch"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "align",
+      "purpose": "空盘到位并对准装盘面",
+      "scope": "once",
+      "after": [],
+      "join": "feed",
+      "owners": [
+        "Deck",
+        "L1"
+      ]
+    },
+    {
+      "id": "row1",
+      "purpose": "集齐整排",
+      "scope": "once",
+      "after": [],
+      "join": "feed",
+      "owners": [
+        "Roller"
+      ]
+    },
+    {
+      "id": "push1",
+      "purpose": "推排并退出",
+      "scope": "once",
+      "after": [
+        "align",
+        "row1"
+      ],
+      "join": null,
+      "owners": [
+        "Push"
+      ]
+    },
+    {
+      "id": "row2",
+      "purpose": "集齐整排",
+      "scope": "once",
+      "after": [
+        "push1"
+      ],
+      "join": null,
+      "owners": [
+        "Roller"
+      ]
+    },
+    {
+      "id": "push2",
+      "purpose": "推排并退出",
+      "scope": "once",
+      "after": [
+        "align",
+        "row2"
+      ],
+      "join": null,
+      "owners": [
+        "Push"
+      ]
+    },
+    {
+      "id": "row3",
+      "purpose": "集齐整排",
+      "scope": "once",
+      "after": [
+        "push2"
+      ],
+      "join": null,
+      "owners": [
+        "Roller"
+      ]
+    },
+    {
+      "id": "push3",
+      "purpose": "推排并退出",
+      "scope": "once",
+      "after": [
+        "align",
+        "row3"
+      ],
+      "join": null,
+      "owners": [
+        "Push"
+      ]
+    },
+    {
+      "id": "dispatch",
+      "purpose": "升至交付高度，整盘出线",
+      "scope": "once",
+      "after": [
+        "push3"
+      ],
+      "join": null,
+      "owners": [
+        "Deck",
+        "L1"
+      ]
+    }
+  ],
+  "outer": [],
+  "decisions": {},
+  "source": "ec28e9db22aff02e40846ceea65449fbed69404b57f7cf36ef836de653a8449f"
+}

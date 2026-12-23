@@ -1,0 +1,9 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -3,5 +3,5 @@
+         with seq('seq_1'):
+             with repeat('repeat_2', over=pallet.items, bind='item', limit=task.max_items_per_pallet):
+-                with par('par_1', join='all'):
++                with seq('par_1'):
+                     with seq('seq_2'):
+                         invoke('R1_pick_and_place_1', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=C1.place, grasp='grip'))

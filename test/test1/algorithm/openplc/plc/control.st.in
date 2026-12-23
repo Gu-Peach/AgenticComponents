@@ -1,0 +1,283 @@
+(* Generated from ac-coordination-ir/0.4. One complete input frame advances one logical tick.
+   1=seq, 2=bounded repeat, 3=parallel all-join, 4=invoke. Arrays are indexed by instance, not step number. *)
+@FUNCTIONS@
+
+PROGRAM ACMain
+VAR
+@PORTS@
+@TABLES@
+  rx : ARRAY[0..119] OF INT;
+  tx : ARRAY[0..47] OF INT;
+  liveNode, previousNode, pulse : ARRAY[1..2] OF INT;
+  gotStop : ARRAY[1..2] OF BOOL;
+  rootState : INT := 1;
+  faultCode, faultNode, runTag, guardMode, serial, serialReq, turn : INT;
+  logicalTick : DINT := -1;
+  finalTick, stopTick : DINT;
+  stageLo, stageHi, pos, childNode, spawnA, spawnB, nodeNew, siblingNo, laneIx : INT;
+  eventIx, wordIx, msgId, msgNode, feedbackKind, mismatchIx, resIx, resourceId, otherLane : INT;
+  gateNode, gateSeen, gateResult, joined, frameCode : INT;
+  counter, outBase, leafBase, refNode, s, t : INT;
+  goingUp, isReady, isGranted, isAuthorized, isSafe, isComplete, isFinal, allowed, matchOk : BOOL;
+  enabled, validFrame : BOOL;
+  readyT, authT, sustainT, finishT : INT;
+@DOMAIN_VARS@
+END_VAR
+
+stageLo := In000;
+stageHi := In001;
+IF (stageLo <> Out000 OR stageHi <> Out001) AND (stageLo > 0) THEN
+    validFrame := (stageLo = In118) AND (stageHi = In119)
+        AND (In004 > 0) AND (In005 >= 0) AND (In005 <= 4);
+    IF Out000 < 30000 THEN
+        validFrame := validFrame AND (stageLo = Out000 + 1) AND (stageHi = Out001);
+    ELSE
+        validFrame := validFrame AND (stageLo = 1) AND (stageHi = Out001 + 1);
+    END_IF;
+    IF logicalTick >= 0 THEN
+        validFrame := validFrame AND (In004 = runTag) AND (In003 = guardMode);
+    END_IF;
+    IF validFrame THEN
+@READ@
+        IF (In000 = stageLo) AND (In001 = stageHi) AND (rx[118] = stageLo) AND (rx[119] = stageHi) THEN
+            logicalTick := logicalTick + 1;
+            IF logicalTick = 0 THEN
+                runTag := rx[4];
+                guardMode := rx[3];
+                enabled := guardMode = 1;
+                serial := 1;
+                activation[1] := serial;
+                born[1] := logicalTick;
+            END_IF;
+            gateNode := 0; gateSeen := 0; gateResult := 0; mismatchIx := 0; joined := 0; frameCode := 0;
+            FOR laneIx := 1 TO 2 DO
+                pulse[laneIx] := 0;
+                previousNode[laneIx] := liveNode[laneIx];
+                leafBase := 40 + (laneIx-1)*28;
+                gotStop[laneIx] := rx[leafBase+1] = 1;
+                IF (laneIx <= @LANES@) AND (rx[leafBase] <> liveNode[laneIx]) THEN frameCode := 1; END_IF;
+            END_FOR;
+            IF rootState <= 3 THEN
+                (* Correlate every receipt before evaluating any transition. *)
+                FOR eventIx := 1 TO rx[5] DO
+                    wordIx := 8 + (eventIx-1)*8;
+                    msgId := rx[wordIx];
+                    IF (msgId >= 1) AND (msgId <= serialReq) AND (rx[wordIx+6] = runTag) THEN
+                        msgNode := requestNode[msgId];
+                        feedbackKind := rx[wordIx+7];
+                        IF (msgNode > 0) AND issued[msgNode] THEN
+                            matchOk := (rx[wordIx+1] = activation[msgNode]) AND (rx[wordIx+2] = nodeSymbol[msgNode])
+                                AND (rx[wordIx+3] = actor[msgNode])
+                                AND ((rx[wordIx+4] = 0) OR (rx[wordIx+4] = subject[msgNode]))
+                                AND ((rx[wordIx+5] = 0) OR (rx[wordIx+5] = payloadMaterial[msgNode]));
+                            IF NOT matchOk THEN
+                                faultCode := 10; faultNode := msgNode; mismatchIx := eventIx;
+                            ELSIF feedbackKind = 1 THEN
+                                IF (outcome[msgNode] = 0) AND NOT stopped[msgNode] THEN accepted[msgNode] := TRUE; END_IF;
+                            ELSIF feedbackKind = 4 THEN
+                                stopped[msgNode] := TRUE;
+                            ELSIF (feedbackKind = 2) OR (feedbackKind = 3) THEN
+                                IF ((feedbackKind = 2) AND NOT accepted[msgNode]) OR
+                                    ((outcome[msgNode] <> 0) AND (outcome[msgNode] <> feedbackKind)) THEN
+                                    faultCode := 10; faultNode := msgNode;
+                                ELSIF (feedbackKind = 2) AND (outcome[msgNode] = 2) THEN
+                                    FOR s := 1 TO 2 DO
+                                        t := liveNode[s];
+                                        IF (t <> 0) AND (t <> msgNode) AND (actor[t] = actor[msgNode])
+                                          AND issued[t] AND accepted[t] AND NOT stopped[t] AND (outcome[t] = 0)
+                                        THEN mismatchIx := eventIx; END_IF;
+                                    END_FOR;
+                                ELSE
+                                    outcome[msgNode] := feedbackKind;
+                                END_IF;
+                            ELSE frameCode := 2;
+                            END_IF;
+                        END_IF;
+                    END_IF;
+                END_FOR;
+@PHYSICAL_LEDGER@
+                IF frameCode <> 0 THEN faultCode := 11; END_IF;
+                IF (rx[2] = 1) AND (rootState <> 3) THEN rootState := 3; stopTick := logicalTick; END_IF;
+                IF (rootState = 1) AND (faultCode = 0) THEN
+                    pos := 1; goingUp := FALSE; counter := 0;
+                    WHILE (pos > 0) AND (faultCode = 0) AND (counter < @BOUND@) DO
+                        counter := counter + 1;
+                        spawnA := 0; spawnB := 0;
+                        IF NOT goingUp THEN
+                            IF opcode[pos] = 4 THEN
+                                laneIx := channel[pos];
+                                leafBase := 40 + (laneIx-1)*28;
+                                IF requestNo[pos] = 0 THEN
+                                    serialReq := serialReq + 1; requestNo[pos] := serialReq;
+                                    requestNode[serialReq] := pos;
+                                END_IF;
+                                isGranted := issued[pos];
+                                IF NOT issued[pos] THEN
+                                    (* Preflight all keys before taking any. Earlier waiters have priority. *)
+                                    isGranted := TRUE;
+                                    FOR resIx := keyStart[pos] TO keyEnd[pos] DO
+                                        resourceId := keyPool[resIx];
+                                        IF (holder[resourceId] <> 0) OR
+                                            ((waiter[resourceId] <> 0) AND (waiter[resourceId] <> pos)
+                                             AND ((ticket[pos] = 0) OR (ticket[waiter[resourceId]] < ticket[pos])))
+                                        THEN isGranted := FALSE; END_IF;
+                                    END_FOR;
+                                END_IF;
+                                readyT := 1; authT := 1; sustainT := 1; finishT := 1;
+@CONDITIONS@
+                                isReady := readyT = 1;
+                                isAuthorized := authT = 1;
+                                isSafe := sustainT = 1;
+                                isComplete := finishT = 1;
+                                IF NOT issued[pos] THEN
+                                    IF isReady AND isGranted AND isAuthorized THEN
+                                        allowed := TRUE;
+@GUARD@
+                                        IF allowed THEN
+                                            FOR resIx := keyStart[pos] TO keyEnd[pos] DO
+                                                resourceId := keyPool[resIx];
+                                                holder[resourceId] := pos;
+                                                IF waiter[resourceId] = pos THEN waiter[resourceId] := 0; END_IF;
+                                            END_FOR;
+                                            issued[pos] := TRUE; sentAt[pos] := logicalTick;
+                                            pulse[laneIx] := 1;
+                                        ELSE faultCode := 8;
+                                        END_IF;
+                                    ELSE
+                                        IF isReady AND NOT isGranted THEN
+                                            IF ticket[pos] = 0 THEN turn := turn + 1; ticket[pos] := turn; END_IF;
+                                            FOR resIx := keyStart[pos] TO keyEnd[pos] DO
+                                                resourceId := keyPool[resIx];
+                                                IF waiter[resourceId] = 0 THEN waiter[resourceId] := pos; END_IF;
+                                            END_FOR;
+                                        ELSE
+                                            ticket[pos] := 0;
+                                            FOR resIx := keyStart[pos] TO keyEnd[pos] DO
+                                                resourceId := keyPool[resIx];
+                                                IF waiter[resourceId] = pos THEN waiter[resourceId] := 0; END_IF;
+                                            END_FOR;
+                                        END_IF;
+                                        IF logicalTick - born[pos] >= @PRE@ THEN
+                                            IF NOT isReady THEN faultCode := 1;
+                                            ELSIF NOT isGranted THEN faultCode := 2;
+                                            ELSE faultCode := 3;
+                                            END_IF;
+                                        END_IF;
+                                    END_IF;
+                                ELSIF outcome[pos] = 3 THEN faultCode := 7;
+                                ELSIF NOT accepted[pos] THEN
+                                    IF logicalTick - sentAt[pos] >= @ACCEPT@ THEN faultCode := 4; END_IF;
+                                ELSIF NOT isSafe THEN faultCode := 5;
+                                ELSIF (outcome[pos] = 2) AND isComplete THEN
+                                    FOR resIx := keyStart[pos] TO keyEnd[pos] DO holder[keyPool[resIx]] := 0; END_FOR;
+                                    finished[pos] := TRUE; liveNode[laneIx] := 0; pulse[laneIx] := 4;
+                                ELSIF logicalTick - sentAt[pos] >= @EXEC@ THEN faultCode := 6;
+                                END_IF;
+                                IF faultCode <> 0 THEN faultNode := pos; END_IF;
+                                goingUp := TRUE;
+                            ELSIF NOT opened[pos] THEN
+                                opened[pos] := TRUE; cursorNode[pos] := firstChild[pos]; spawnA := cursorNode[pos];
+                                IF opcode[pos] = 3 THEN spawnB := nextChild[spawnA]; END_IF;
+                                goingUp := TRUE;
+                            ELSIF (opcode[pos] = 2) AND deferred[pos] THEN
+                                deferred[pos] := FALSE; cursorNode[pos] := nextChild[cursorNode[pos]];
+                                spawnA := cursorNode[pos];
+                                IF spawnA = 0 THEN finished[pos] := TRUE; END_IF;
+                                goingUp := TRUE;
+                            ELSE
+                                childNode := cursorNode[pos];
+                                IF (opcode[pos] = 3) AND finished[childNode] THEN childNode := nextChild[childNode]; END_IF;
+                                pos := childNode;
+                            END_IF;
+                        ELSE
+                            childNode := pos; pos := ancestor[childNode];
+                            IF pos > 0 THEN
+                                IF opcode[pos] = 3 THEN
+                                    refNode := nextChild[childNode];
+                                    IF (refNode <> 0) AND NOT finished[refNode] THEN
+                                        pos := refNode; goingUp := FALSE;
+                                    ELSE
+                                        finished[pos] := finished[firstChild[pos]] AND finished[nextChild[firstChild[pos]]];
+                                        IF finished[pos] THEN joined := pos; END_IF;
+                                    END_IF;
+                                ELSIF finished[childNode] THEN
+                                    IF opcode[pos] = 2 THEN deferred[pos] := TRUE;
+                                    ELSE
+                                        cursorNode[pos] := nextChild[childNode]; spawnA := cursorNode[pos];
+                                        IF spawnA = 0 THEN finished[pos] := TRUE; END_IF;
+                                    END_IF;
+                                END_IF;
+                            END_IF;
+                        END_IF;
+                        (* A new activation becomes visitable on the following logical tick. *)
+                        FOR siblingNo := 1 TO 2 DO
+                            IF siblingNo = 1 THEN nodeNew := spawnA; ELSE nodeNew := spawnB; END_IF;
+                            IF nodeNew > 0 THEN
+                                serial := serial + 1; activation[nodeNew] := serial; born[nodeNew] := logicalTick;
+                                IF opcode[nodeNew] = 4 THEN
+                                    IF liveNode[channel[nodeNew]] <> 0 THEN faultCode := 11; END_IF;
+                                    liveNode[channel[nodeNew]] := nodeNew;
+                                END_IF;
+                            END_IF;
+                        END_FOR;
+                    END_WHILE;
+                    IF counter >= @BOUND@ THEN faultCode := 11; END_IF;
+                    IF finished[1] THEN rootState := 2; finalTick := logicalTick; END_IF;
+                END_IF;
+                IF (rootState = 2) AND (faultCode = 0) THEN
+@FINAL@
+                    IF isFinal THEN rootState := 4;
+                    ELSIF logicalTick - finalTick >= @FINAL_LIMIT@ THEN faultCode := 9;
+                    END_IF;
+                END_IF;
+                IF (faultCode <> 0) AND (rootState <> 3) THEN rootState := 3; stopTick := logicalTick; END_IF;
+                IF rootState = 3 THEN
+                    FOR laneIx := 1 TO 2 DO
+                        pos := liveNode[laneIx];
+                        IF pos > 0 THEN
+                            IF issued[pos] AND NOT cancelling[pos] THEN
+                                pulse[laneIx] := pulse[laneIx] + 2; cancelling[pos] := TRUE;
+                            END_IF;
+                            IF NOT issued[pos] OR (stopped[pos] AND gotStop[laneIx]) THEN
+                                FOR resIx := keyStart[pos] TO keyEnd[pos] DO
+                                    resourceId := keyPool[resIx];
+                                    IF holder[resourceId] = pos THEN holder[resourceId] := 0; END_IF;
+                                    IF waiter[resourceId] = pos THEN waiter[resourceId] := 0; END_IF;
+                                END_FOR;
+                                IF issued[pos] THEN pulse[laneIx] := pulse[laneIx] + 8; END_IF;
+                                liveNode[laneIx] := 0;
+                            END_IF;
+                        END_IF;
+                    END_FOR;
+                    IF (liveNode[1] = 0) AND (liveNode[2] = 0) THEN
+                        IF faultCode = 0 THEN rootState := 6; ELSE rootState := 5; END_IF;
+                    ELSIF logicalTick - stopTick >= @STOP@ THEN rootState := 7;
+                    END_IF;
+                END_IF;
+            END_IF;
+            tx[0] := stageLo; tx[1] := stageHi;
+            tx[2] := rootState; tx[3] := faultCode; tx[4] := faultNode; tx[5] := mismatchIx;
+            tx[6] := gateNode; tx[7] := gateResult; tx[8] := gateSeen; tx[9] := joined;
+            tx[10] := serial; tx[11] := frameCode;
+            FOR laneIx := 1 TO 2 DO
+                outBase := 12 + (laneIx-1)*18;
+                s := liveNode[laneIx]; t := previousNode[laneIx];
+                tx[outBase] := s; tx[outBase+1] := activation[s]; tx[outBase+2] := requestNo[s];
+                tx[outBase+3] := BOOL_TO_INT(issued[s]); tx[outBase+4] := BOOL_TO_INT(accepted[s]); tx[outBase+5] := outcome[s];
+                tx[outBase+6] := t; tx[outBase+7] := activation[t]; tx[outBase+8] := requestNo[t];
+                tx[outBase+9] := pulse[laneIx]; tx[outBase+10] := actor[t]; tx[outBase+11] := behaviorId[t];
+                tx[outBase+12] := subject[t]; tx[outBase+13] := materialId[t]; tx[outBase+14] := originId[t];
+                tx[outBase+15] := targetId[t]; tx[outBase+16] := angleDeg[t]; tx[outBase+17] := commandId[t];
+            END_FOR;
+@WRITE@
+        END_IF;
+    END_IF;
+END_IF;
+END_PROGRAM
+
+CONFIGURATION Config0
+    RESOURCE Res0 ON PLC
+        TASK Control(INTERVAL := T#@PERIOD@ms, PRIORITY := 1);
+        PROGRAM MainInst WITH Control : ACMain;
+    END_RESOURCE
+END_CONFIGURATION

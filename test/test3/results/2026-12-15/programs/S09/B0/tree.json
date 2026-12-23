@@ -1,0 +1,564 @@
+{
+  "id": "seq_1",
+  "kind": "seq",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "children": [
+    {
+      "id": "par_1",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "C1_transport_to_position_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 4,
+            "column": 13
+          },
+          "device": {
+            "kind": "ref",
+            "name": "C1"
+          },
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "ref",
+                  "name": "Wheel"
+                }
+              ],
+              "kwargs": {}
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "C1"
+              },
+              "field": "pick"
+            }
+          }
+        },
+        {
+          "id": "seq_2",
+          "kind": "seq",
+          "source": {
+            "file": "process.py",
+            "line": 5,
+            "column": 13
+          },
+          "children": [
+            {
+              "id": "H1_carry_material_1",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 6,
+                "column": 17
+              },
+              "payload": {
+                "kind": "payload",
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "H1.carry_material"
+                  }
+                ],
+                "kwargs": {
+                  "material": {
+                    "kind": "ref",
+                    "name": "Spacer"
+                  },
+                  "source": {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "Bin1"
+                    },
+                    "field": "stock"
+                  },
+                  "target": {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "Bench"
+                    },
+                    "field": "spacer"
+                  },
+                  "grasp": {
+                    "kind": "literal",
+                    "value": "grip"
+                  }
+                }
+              },
+              "device": {
+                "kind": "ref",
+                "name": "H1"
+              },
+              "behavior": "carry_material",
+              "arguments": {}
+            },
+            {
+              "id": "H1_carry_material_2",
+              "kind": "invoke",
+              "source": {
+                "file": "process.py",
+                "line": 7,
+                "column": 17
+              },
+              "payload": {
+                "kind": "payload",
+                "args": [
+                  {
+                    "kind": "literal",
+                    "value": "H1.carry_material"
+                  }
+                ],
+                "kwargs": {
+                  "material": {
+                    "kind": "ref",
+                    "name": "Disc"
+                  },
+                  "source": {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "Bin2"
+                    },
+                    "field": "stock"
+                  },
+                  "target": {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "Bench"
+                    },
+                    "field": "disc"
+                  },
+                  "grasp": {
+                    "kind": "literal",
+                    "value": "grip"
+                  }
+                }
+              },
+              "device": {
+                "kind": "ref",
+                "name": "H1"
+              },
+              "behavior": "carry_material",
+              "arguments": {}
+            }
+          ]
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "R1_pick_and_place_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 8,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "ref",
+            "name": "Wheel"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C1"
+            },
+            "field": "pick"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Bench"
+            },
+            "field": "wheel"
+          },
+          "grasp": {
+            "kind": "literal",
+            "value": "grip"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "pick_and_place",
+      "arguments": {}
+    },
+    {
+      "id": "R1_move_to_pose_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 9,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose",
+      "arguments": {}
+    },
+    {
+      "id": "H1_carry_material_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 10,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "H1.carry_material"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "ref",
+            "name": "Gear"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Bin3"
+            },
+            "field": "stock"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Bench"
+            },
+            "field": "gear"
+          },
+          "grasp": {
+            "kind": "literal",
+            "value": "grip"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "H1"
+      },
+      "behavior": "carry_material",
+      "arguments": {}
+    },
+    {
+      "id": "R1_move_to_pose_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 11,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Stand"
+            },
+            "field": "coupling"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose",
+      "arguments": {}
+    },
+    {
+      "id": "R1_grip_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 12,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "grip",
+      "arguments": {}
+    },
+    {
+      "id": "R1_process_material_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 13,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.process_material"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "ref",
+            "name": "Gear"
+          },
+          "station": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Bench"
+            },
+            "field": "gear"
+          },
+          "tool": {
+            "kind": "literal",
+            "value": "fastener"
+          },
+          "process": {
+            "kind": "literal",
+            "value": "grip"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "process_material",
+      "arguments": {}
+    },
+    {
+      "id": "R1_move_to_pose_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 14,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Stand"
+            },
+            "field": "coupling"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose",
+      "arguments": {}
+    },
+    {
+      "id": "R1_release_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 15,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "release",
+      "arguments": {}
+    },
+    {
+      "id": "R1_pick_and_place_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 16,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "ref",
+            "name": "Gear"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Bench"
+            },
+            "field": "gear"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "field": "entry"
+          },
+          "grasp": {
+            "kind": "literal",
+            "value": "grip"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "pick_and_place",
+      "arguments": {}
+    },
+    {
+      "id": "R1_move_to_pose_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 17,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose",
+      "arguments": {}
+    },
+    {
+      "id": "C2_transport_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 18,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "Wheel"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "C2"
+          },
+          "field": "exit"
+        }
+      }
+    }
+  ]
+}

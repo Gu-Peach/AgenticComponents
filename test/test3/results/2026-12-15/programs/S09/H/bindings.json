@@ -1,0 +1,436 @@
+[
+  {
+    "id": "C1_transport_to_position_1",
+    "line": 4,
+    "owner": "C1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/C1_transport_to_position_1/3",
+        "request": "1",
+        "subject": "4"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_1",
+    "line": 6,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Spacer",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Bin1.stock",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "Bench.spacer",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3,
+        "activation": "fixed/H1_carry_material_1/5",
+        "request": "2",
+        "subject": "Spacer"
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_2",
+    "line": 7,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Disc",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Bin2.stock",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "Bench.disc",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 320,
+        "activation": "fixed/H1_carry_material_2/6",
+        "request": "3",
+        "subject": "Disc"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 8,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Wheel",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "Bench.wheel",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 855,
+        "activation": "fixed/R1_pick_and_place_1/7",
+        "request": "4",
+        "subject": "Wheel"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 9,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2007,
+        "activation": "fixed/R1_move_to_pose_1/8",
+        "request": "5",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_3",
+    "line": 10,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Bin3.stock",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "Bench.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2114,
+        "activation": "fixed/H1_carry_material_3/9",
+        "request": "6",
+        "subject": "Gear"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_2",
+    "line": 11,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "Stand.coupling",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2561,
+        "activation": "fixed/R1_move_to_pose_2/10",
+        "request": "7",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R1_grip_1",
+    "line": 12,
+    "owner": "R1",
+    "skill": "grip",
+    "binding": null,
+    "arguments": {},
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2625,
+        "activation": "fixed/R1_grip_1/11",
+        "request": "8",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R1_process_material_1",
+    "line": 13,
+    "owner": "R1",
+    "skill": "process_material",
+    "binding": "R1.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Gear",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "Bench.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'fastener'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2627,
+        "activation": "fixed/R1_process_material_1/12",
+        "request": "9",
+        "subject": "Gear"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_3",
+    "line": 14,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "Stand.coupling",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3127,
+        "activation": "fixed/R1_move_to_pose_3/13",
+        "request": "10",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R1_release_1",
+    "line": 15,
+    "owner": "R1",
+    "skill": "release",
+    "binding": null,
+    "arguments": {},
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3191,
+        "activation": "fixed/R1_release_1/14",
+        "request": "11",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_2",
+    "line": 16,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Gear",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Bench.gear",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C2.entry",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3193,
+        "activation": "fixed/R1_pick_and_place_2/15",
+        "request": "12",
+        "subject": "Gear"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_4",
+    "line": 17,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4230,
+        "activation": "fixed/R1_move_to_pose_4/16",
+        "request": "13",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_1",
+    "line": 18,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Wheel)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4330,
+        "activation": "fixed/C2_transport_to_position_1/17",
+        "request": "14",
+        "subject": "4"
+      }
+    ]
+  }
+]

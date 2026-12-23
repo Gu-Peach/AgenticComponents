@@ -1,0 +1,99 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "s1"
+      ],
+      [
+        "s2",
+        "s3"
+      ],
+      [
+        "s4"
+      ]
+    ],
+    "clearance": "carrier",
+    "stop": "explicit"
+  },
+  "execution": [
+    [
+      "s1"
+    ],
+    [
+      "s2",
+      "s3"
+    ],
+    [
+      "s4"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "s1",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C2"
+      ]
+    },
+    {
+      "id": "s2",
+      "purpose": "卸件并分类交付 A",
+      "scope": "select(pallet.items, category='A')",
+      "after": [
+        "s1"
+      ],
+      "join": "sort",
+      "owners": [
+        "C4",
+        "R1"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "卸件并分类交付 B",
+      "scope": "select(pallet.items, category='B')",
+      "after": [
+        "s1"
+      ],
+      "join": "sort",
+      "owners": [
+        "C3",
+        "R2"
+      ]
+    },
+    {
+      "id": "s4",
+      "purpose": "空载具退出",
+      "scope": "carrier",
+      "after": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "join": null,
+      "owners": [
+        "C2"
+      ]
+    }
+  ],
+  "outer": [
+    "pallet",
+    "task.pallets"
+  ],
+  "decisions": {
+    "clearance": [
+      "item",
+      "carrier"
+    ],
+    "stop": [
+      "explicit",
+      "observed"
+    ]
+  },
+  "source": "373502e3e2d98b7b4fa3d672f3ce23fd1aa382a1a77e0921302420ccbfbebb16"
+}

@@ -1,0 +1,3362 @@
+[
+  {
+    "id": "C5_transport_to_position_1",
+    "line": 5,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.station1",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 3,
+        "activation": "fixed/C5_transport_to_position_1/4",
+        "request": "1",
+        "subject": "151"
+      },
+      {
+        "tick": 43384,
+        "activation": "fixed/C5_transport_to_position_1/118",
+        "request": "82",
+        "subject": "152"
+      },
+      {
+        "tick": 86763,
+        "activation": "fixed/C5_transport_to_position_1/232",
+        "request": "163",
+        "subject": "153"
+      },
+      {
+        "tick": 130142,
+        "activation": "fixed/C5_transport_to_position_1/346",
+        "request": "244",
+        "subject": "154"
+      },
+      {
+        "tick": 173523,
+        "activation": "fixed/C5_transport_to_position_1/460",
+        "request": "325",
+        "subject": "155"
+      },
+      {
+        "tick": 216902,
+        "activation": "fixed/C5_transport_to_position_1/574",
+        "request": "406",
+        "subject": "156"
+      }
+    ]
+  },
+  {
+    "id": "S1B_transport_to_position_1",
+    "line": 8,
+    "owner": "S1B",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "S1B.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='lower')"
+    ],
+    "requests": [
+      {
+        "tick": 370,
+        "activation": "fixed/S1B_transport_to_position_1/7",
+        "request": "2",
+        "subject": "1"
+      },
+      {
+        "tick": 1993,
+        "activation": "fixed/S1B_transport_to_position_1/11",
+        "request": "5",
+        "subject": "2"
+      },
+      {
+        "tick": 3654,
+        "activation": "fixed/S1B_transport_to_position_1/15",
+        "request": "8",
+        "subject": "3"
+      },
+      {
+        "tick": 5360,
+        "activation": "fixed/S1B_transport_to_position_1/19",
+        "request": "11",
+        "subject": "4"
+      },
+      {
+        "tick": 7105,
+        "activation": "fixed/S1B_transport_to_position_1/23",
+        "request": "14",
+        "subject": "5"
+      },
+      {
+        "tick": 8720,
+        "activation": "fixed/S1B_transport_to_position_1/27",
+        "request": "17",
+        "subject": "6"
+      },
+      {
+        "tick": 10382,
+        "activation": "fixed/S1B_transport_to_position_1/31",
+        "request": "20",
+        "subject": "7"
+      },
+      {
+        "tick": 12098,
+        "activation": "fixed/S1B_transport_to_position_1/35",
+        "request": "23",
+        "subject": "8"
+      },
+      {
+        "tick": 13861,
+        "activation": "fixed/S1B_transport_to_position_1/39",
+        "request": "26",
+        "subject": "9"
+      },
+      {
+        "tick": 15480,
+        "activation": "fixed/S1B_transport_to_position_1/43",
+        "request": "29",
+        "subject": "10"
+      },
+      {
+        "tick": 17156,
+        "activation": "fixed/S1B_transport_to_position_1/47",
+        "request": "32",
+        "subject": "11"
+      },
+      {
+        "tick": 18896,
+        "activation": "fixed/S1B_transport_to_position_1/51",
+        "request": "35",
+        "subject": "12"
+      },
+      {
+        "tick": 43751,
+        "activation": "fixed/S1B_transport_to_position_1/121",
+        "request": "83",
+        "subject": "26"
+      },
+      {
+        "tick": 45374,
+        "activation": "fixed/S1B_transport_to_position_1/125",
+        "request": "86",
+        "subject": "27"
+      },
+      {
+        "tick": 47035,
+        "activation": "fixed/S1B_transport_to_position_1/129",
+        "request": "89",
+        "subject": "28"
+      },
+      {
+        "tick": 48741,
+        "activation": "fixed/S1B_transport_to_position_1/133",
+        "request": "92",
+        "subject": "29"
+      },
+      {
+        "tick": 50486,
+        "activation": "fixed/S1B_transport_to_position_1/137",
+        "request": "95",
+        "subject": "30"
+      },
+      {
+        "tick": 52101,
+        "activation": "fixed/S1B_transport_to_position_1/141",
+        "request": "98",
+        "subject": "31"
+      },
+      {
+        "tick": 53763,
+        "activation": "fixed/S1B_transport_to_position_1/145",
+        "request": "101",
+        "subject": "32"
+      },
+      {
+        "tick": 55479,
+        "activation": "fixed/S1B_transport_to_position_1/149",
+        "request": "104",
+        "subject": "33"
+      },
+      {
+        "tick": 57242,
+        "activation": "fixed/S1B_transport_to_position_1/153",
+        "request": "107",
+        "subject": "34"
+      },
+      {
+        "tick": 58861,
+        "activation": "fixed/S1B_transport_to_position_1/157",
+        "request": "110",
+        "subject": "35"
+      },
+      {
+        "tick": 60537,
+        "activation": "fixed/S1B_transport_to_position_1/161",
+        "request": "113",
+        "subject": "36"
+      },
+      {
+        "tick": 62277,
+        "activation": "fixed/S1B_transport_to_position_1/165",
+        "request": "116",
+        "subject": "37"
+      },
+      {
+        "tick": 87130,
+        "activation": "fixed/S1B_transport_to_position_1/235",
+        "request": "164",
+        "subject": "51"
+      },
+      {
+        "tick": 88753,
+        "activation": "fixed/S1B_transport_to_position_1/239",
+        "request": "167",
+        "subject": "52"
+      },
+      {
+        "tick": 90414,
+        "activation": "fixed/S1B_transport_to_position_1/243",
+        "request": "170",
+        "subject": "53"
+      },
+      {
+        "tick": 92120,
+        "activation": "fixed/S1B_transport_to_position_1/247",
+        "request": "173",
+        "subject": "54"
+      },
+      {
+        "tick": 93865,
+        "activation": "fixed/S1B_transport_to_position_1/251",
+        "request": "176",
+        "subject": "55"
+      },
+      {
+        "tick": 95480,
+        "activation": "fixed/S1B_transport_to_position_1/255",
+        "request": "179",
+        "subject": "56"
+      },
+      {
+        "tick": 97142,
+        "activation": "fixed/S1B_transport_to_position_1/259",
+        "request": "182",
+        "subject": "57"
+      },
+      {
+        "tick": 98858,
+        "activation": "fixed/S1B_transport_to_position_1/263",
+        "request": "185",
+        "subject": "58"
+      },
+      {
+        "tick": 100621,
+        "activation": "fixed/S1B_transport_to_position_1/267",
+        "request": "188",
+        "subject": "59"
+      },
+      {
+        "tick": 102240,
+        "activation": "fixed/S1B_transport_to_position_1/271",
+        "request": "191",
+        "subject": "60"
+      },
+      {
+        "tick": 103916,
+        "activation": "fixed/S1B_transport_to_position_1/275",
+        "request": "194",
+        "subject": "61"
+      },
+      {
+        "tick": 105656,
+        "activation": "fixed/S1B_transport_to_position_1/279",
+        "request": "197",
+        "subject": "62"
+      },
+      {
+        "tick": 130509,
+        "activation": "fixed/S1B_transport_to_position_1/349",
+        "request": "245",
+        "subject": "76"
+      },
+      {
+        "tick": 132132,
+        "activation": "fixed/S1B_transport_to_position_1/353",
+        "request": "248",
+        "subject": "77"
+      },
+      {
+        "tick": 133793,
+        "activation": "fixed/S1B_transport_to_position_1/357",
+        "request": "251",
+        "subject": "78"
+      },
+      {
+        "tick": 135499,
+        "activation": "fixed/S1B_transport_to_position_1/361",
+        "request": "254",
+        "subject": "79"
+      },
+      {
+        "tick": 137244,
+        "activation": "fixed/S1B_transport_to_position_1/365",
+        "request": "257",
+        "subject": "80"
+      },
+      {
+        "tick": 138859,
+        "activation": "fixed/S1B_transport_to_position_1/369",
+        "request": "260",
+        "subject": "81"
+      },
+      {
+        "tick": 140521,
+        "activation": "fixed/S1B_transport_to_position_1/373",
+        "request": "263",
+        "subject": "82"
+      },
+      {
+        "tick": 142237,
+        "activation": "fixed/S1B_transport_to_position_1/377",
+        "request": "266",
+        "subject": "83"
+      },
+      {
+        "tick": 144000,
+        "activation": "fixed/S1B_transport_to_position_1/381",
+        "request": "269",
+        "subject": "84"
+      },
+      {
+        "tick": 145619,
+        "activation": "fixed/S1B_transport_to_position_1/385",
+        "request": "272",
+        "subject": "85"
+      },
+      {
+        "tick": 147295,
+        "activation": "fixed/S1B_transport_to_position_1/389",
+        "request": "275",
+        "subject": "86"
+      },
+      {
+        "tick": 149035,
+        "activation": "fixed/S1B_transport_to_position_1/393",
+        "request": "278",
+        "subject": "87"
+      },
+      {
+        "tick": 173890,
+        "activation": "fixed/S1B_transport_to_position_1/463",
+        "request": "326",
+        "subject": "101"
+      },
+      {
+        "tick": 175513,
+        "activation": "fixed/S1B_transport_to_position_1/467",
+        "request": "329",
+        "subject": "102"
+      },
+      {
+        "tick": 177174,
+        "activation": "fixed/S1B_transport_to_position_1/471",
+        "request": "332",
+        "subject": "103"
+      },
+      {
+        "tick": 178880,
+        "activation": "fixed/S1B_transport_to_position_1/475",
+        "request": "335",
+        "subject": "104"
+      },
+      {
+        "tick": 180625,
+        "activation": "fixed/S1B_transport_to_position_1/479",
+        "request": "338",
+        "subject": "105"
+      },
+      {
+        "tick": 182240,
+        "activation": "fixed/S1B_transport_to_position_1/483",
+        "request": "341",
+        "subject": "106"
+      },
+      {
+        "tick": 183902,
+        "activation": "fixed/S1B_transport_to_position_1/487",
+        "request": "344",
+        "subject": "107"
+      },
+      {
+        "tick": 185618,
+        "activation": "fixed/S1B_transport_to_position_1/491",
+        "request": "347",
+        "subject": "108"
+      },
+      {
+        "tick": 187381,
+        "activation": "fixed/S1B_transport_to_position_1/495",
+        "request": "350",
+        "subject": "109"
+      },
+      {
+        "tick": 189000,
+        "activation": "fixed/S1B_transport_to_position_1/499",
+        "request": "353",
+        "subject": "110"
+      },
+      {
+        "tick": 190676,
+        "activation": "fixed/S1B_transport_to_position_1/503",
+        "request": "356",
+        "subject": "111"
+      },
+      {
+        "tick": 192416,
+        "activation": "fixed/S1B_transport_to_position_1/507",
+        "request": "359",
+        "subject": "112"
+      },
+      {
+        "tick": 217269,
+        "activation": "fixed/S1B_transport_to_position_1/577",
+        "request": "407",
+        "subject": "126"
+      },
+      {
+        "tick": 218892,
+        "activation": "fixed/S1B_transport_to_position_1/581",
+        "request": "410",
+        "subject": "127"
+      },
+      {
+        "tick": 220553,
+        "activation": "fixed/S1B_transport_to_position_1/585",
+        "request": "413",
+        "subject": "128"
+      },
+      {
+        "tick": 222259,
+        "activation": "fixed/S1B_transport_to_position_1/589",
+        "request": "416",
+        "subject": "129"
+      },
+      {
+        "tick": 224004,
+        "activation": "fixed/S1B_transport_to_position_1/593",
+        "request": "419",
+        "subject": "130"
+      },
+      {
+        "tick": 225619,
+        "activation": "fixed/S1B_transport_to_position_1/597",
+        "request": "422",
+        "subject": "131"
+      },
+      {
+        "tick": 227281,
+        "activation": "fixed/S1B_transport_to_position_1/601",
+        "request": "425",
+        "subject": "132"
+      },
+      {
+        "tick": 228997,
+        "activation": "fixed/S1B_transport_to_position_1/605",
+        "request": "428",
+        "subject": "133"
+      },
+      {
+        "tick": 230760,
+        "activation": "fixed/S1B_transport_to_position_1/609",
+        "request": "431",
+        "subject": "134"
+      },
+      {
+        "tick": 232379,
+        "activation": "fixed/S1B_transport_to_position_1/613",
+        "request": "434",
+        "subject": "135"
+      },
+      {
+        "tick": 234055,
+        "activation": "fixed/S1B_transport_to_position_1/617",
+        "request": "437",
+        "subject": "136"
+      },
+      {
+        "tick": 235795,
+        "activation": "fixed/S1B_transport_to_position_1/621",
+        "request": "440",
+        "subject": "137"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 9,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "S1B.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='lower')"
+    ],
+    "requests": [
+      {
+        "tick": 909,
+        "activation": "fixed/R1_pick_and_place_1/8",
+        "request": "3",
+        "subject": "M01_01"
+      },
+      {
+        "tick": 2532,
+        "activation": "fixed/R1_pick_and_place_1/12",
+        "request": "6",
+        "subject": "M01_02"
+      },
+      {
+        "tick": 4193,
+        "activation": "fixed/R1_pick_and_place_1/16",
+        "request": "9",
+        "subject": "M01_03"
+      },
+      {
+        "tick": 5899,
+        "activation": "fixed/R1_pick_and_place_1/20",
+        "request": "12",
+        "subject": "M01_04"
+      },
+      {
+        "tick": 7644,
+        "activation": "fixed/R1_pick_and_place_1/24",
+        "request": "15",
+        "subject": "M01_05"
+      },
+      {
+        "tick": 9259,
+        "activation": "fixed/R1_pick_and_place_1/28",
+        "request": "18",
+        "subject": "M01_06"
+      },
+      {
+        "tick": 10921,
+        "activation": "fixed/R1_pick_and_place_1/32",
+        "request": "21",
+        "subject": "M01_07"
+      },
+      {
+        "tick": 12637,
+        "activation": "fixed/R1_pick_and_place_1/36",
+        "request": "24",
+        "subject": "M01_08"
+      },
+      {
+        "tick": 14400,
+        "activation": "fixed/R1_pick_and_place_1/40",
+        "request": "27",
+        "subject": "M01_09"
+      },
+      {
+        "tick": 16019,
+        "activation": "fixed/R1_pick_and_place_1/44",
+        "request": "30",
+        "subject": "M01_10"
+      },
+      {
+        "tick": 17695,
+        "activation": "fixed/R1_pick_and_place_1/48",
+        "request": "33",
+        "subject": "M01_11"
+      },
+      {
+        "tick": 19435,
+        "activation": "fixed/R1_pick_and_place_1/52",
+        "request": "36",
+        "subject": "M01_12"
+      },
+      {
+        "tick": 44290,
+        "activation": "fixed/R1_pick_and_place_1/122",
+        "request": "84",
+        "subject": "M02_01"
+      },
+      {
+        "tick": 45913,
+        "activation": "fixed/R1_pick_and_place_1/126",
+        "request": "87",
+        "subject": "M02_02"
+      },
+      {
+        "tick": 47574,
+        "activation": "fixed/R1_pick_and_place_1/130",
+        "request": "90",
+        "subject": "M02_03"
+      },
+      {
+        "tick": 49280,
+        "activation": "fixed/R1_pick_and_place_1/134",
+        "request": "93",
+        "subject": "M02_04"
+      },
+      {
+        "tick": 51025,
+        "activation": "fixed/R1_pick_and_place_1/138",
+        "request": "96",
+        "subject": "M02_05"
+      },
+      {
+        "tick": 52640,
+        "activation": "fixed/R1_pick_and_place_1/142",
+        "request": "99",
+        "subject": "M02_06"
+      },
+      {
+        "tick": 54302,
+        "activation": "fixed/R1_pick_and_place_1/146",
+        "request": "102",
+        "subject": "M02_07"
+      },
+      {
+        "tick": 56018,
+        "activation": "fixed/R1_pick_and_place_1/150",
+        "request": "105",
+        "subject": "M02_08"
+      },
+      {
+        "tick": 57781,
+        "activation": "fixed/R1_pick_and_place_1/154",
+        "request": "108",
+        "subject": "M02_09"
+      },
+      {
+        "tick": 59400,
+        "activation": "fixed/R1_pick_and_place_1/158",
+        "request": "111",
+        "subject": "M02_10"
+      },
+      {
+        "tick": 61076,
+        "activation": "fixed/R1_pick_and_place_1/162",
+        "request": "114",
+        "subject": "M02_11"
+      },
+      {
+        "tick": 62816,
+        "activation": "fixed/R1_pick_and_place_1/166",
+        "request": "117",
+        "subject": "M02_12"
+      },
+      {
+        "tick": 87669,
+        "activation": "fixed/R1_pick_and_place_1/236",
+        "request": "165",
+        "subject": "M03_01"
+      },
+      {
+        "tick": 89292,
+        "activation": "fixed/R1_pick_and_place_1/240",
+        "request": "168",
+        "subject": "M03_02"
+      },
+      {
+        "tick": 90953,
+        "activation": "fixed/R1_pick_and_place_1/244",
+        "request": "171",
+        "subject": "M03_03"
+      },
+      {
+        "tick": 92659,
+        "activation": "fixed/R1_pick_and_place_1/248",
+        "request": "174",
+        "subject": "M03_04"
+      },
+      {
+        "tick": 94404,
+        "activation": "fixed/R1_pick_and_place_1/252",
+        "request": "177",
+        "subject": "M03_05"
+      },
+      {
+        "tick": 96019,
+        "activation": "fixed/R1_pick_and_place_1/256",
+        "request": "180",
+        "subject": "M03_06"
+      },
+      {
+        "tick": 97681,
+        "activation": "fixed/R1_pick_and_place_1/260",
+        "request": "183",
+        "subject": "M03_07"
+      },
+      {
+        "tick": 99397,
+        "activation": "fixed/R1_pick_and_place_1/264",
+        "request": "186",
+        "subject": "M03_08"
+      },
+      {
+        "tick": 101160,
+        "activation": "fixed/R1_pick_and_place_1/268",
+        "request": "189",
+        "subject": "M03_09"
+      },
+      {
+        "tick": 102779,
+        "activation": "fixed/R1_pick_and_place_1/272",
+        "request": "192",
+        "subject": "M03_10"
+      },
+      {
+        "tick": 104455,
+        "activation": "fixed/R1_pick_and_place_1/276",
+        "request": "195",
+        "subject": "M03_11"
+      },
+      {
+        "tick": 106195,
+        "activation": "fixed/R1_pick_and_place_1/280",
+        "request": "198",
+        "subject": "M03_12"
+      },
+      {
+        "tick": 131048,
+        "activation": "fixed/R1_pick_and_place_1/350",
+        "request": "246",
+        "subject": "M04_01"
+      },
+      {
+        "tick": 132671,
+        "activation": "fixed/R1_pick_and_place_1/354",
+        "request": "249",
+        "subject": "M04_02"
+      },
+      {
+        "tick": 134332,
+        "activation": "fixed/R1_pick_and_place_1/358",
+        "request": "252",
+        "subject": "M04_03"
+      },
+      {
+        "tick": 136038,
+        "activation": "fixed/R1_pick_and_place_1/362",
+        "request": "255",
+        "subject": "M04_04"
+      },
+      {
+        "tick": 137783,
+        "activation": "fixed/R1_pick_and_place_1/366",
+        "request": "258",
+        "subject": "M04_05"
+      },
+      {
+        "tick": 139398,
+        "activation": "fixed/R1_pick_and_place_1/370",
+        "request": "261",
+        "subject": "M04_06"
+      },
+      {
+        "tick": 141060,
+        "activation": "fixed/R1_pick_and_place_1/374",
+        "request": "264",
+        "subject": "M04_07"
+      },
+      {
+        "tick": 142776,
+        "activation": "fixed/R1_pick_and_place_1/378",
+        "request": "267",
+        "subject": "M04_08"
+      },
+      {
+        "tick": 144539,
+        "activation": "fixed/R1_pick_and_place_1/382",
+        "request": "270",
+        "subject": "M04_09"
+      },
+      {
+        "tick": 146158,
+        "activation": "fixed/R1_pick_and_place_1/386",
+        "request": "273",
+        "subject": "M04_10"
+      },
+      {
+        "tick": 147834,
+        "activation": "fixed/R1_pick_and_place_1/390",
+        "request": "276",
+        "subject": "M04_11"
+      },
+      {
+        "tick": 149574,
+        "activation": "fixed/R1_pick_and_place_1/394",
+        "request": "279",
+        "subject": "M04_12"
+      },
+      {
+        "tick": 174429,
+        "activation": "fixed/R1_pick_and_place_1/464",
+        "request": "327",
+        "subject": "M05_01"
+      },
+      {
+        "tick": 176052,
+        "activation": "fixed/R1_pick_and_place_1/468",
+        "request": "330",
+        "subject": "M05_02"
+      },
+      {
+        "tick": 177713,
+        "activation": "fixed/R1_pick_and_place_1/472",
+        "request": "333",
+        "subject": "M05_03"
+      },
+      {
+        "tick": 179419,
+        "activation": "fixed/R1_pick_and_place_1/476",
+        "request": "336",
+        "subject": "M05_04"
+      },
+      {
+        "tick": 181164,
+        "activation": "fixed/R1_pick_and_place_1/480",
+        "request": "339",
+        "subject": "M05_05"
+      },
+      {
+        "tick": 182779,
+        "activation": "fixed/R1_pick_and_place_1/484",
+        "request": "342",
+        "subject": "M05_06"
+      },
+      {
+        "tick": 184441,
+        "activation": "fixed/R1_pick_and_place_1/488",
+        "request": "345",
+        "subject": "M05_07"
+      },
+      {
+        "tick": 186157,
+        "activation": "fixed/R1_pick_and_place_1/492",
+        "request": "348",
+        "subject": "M05_08"
+      },
+      {
+        "tick": 187920,
+        "activation": "fixed/R1_pick_and_place_1/496",
+        "request": "351",
+        "subject": "M05_09"
+      },
+      {
+        "tick": 189539,
+        "activation": "fixed/R1_pick_and_place_1/500",
+        "request": "354",
+        "subject": "M05_10"
+      },
+      {
+        "tick": 191215,
+        "activation": "fixed/R1_pick_and_place_1/504",
+        "request": "357",
+        "subject": "M05_11"
+      },
+      {
+        "tick": 192955,
+        "activation": "fixed/R1_pick_and_place_1/508",
+        "request": "360",
+        "subject": "M05_12"
+      },
+      {
+        "tick": 217808,
+        "activation": "fixed/R1_pick_and_place_1/578",
+        "request": "408",
+        "subject": "M06_01"
+      },
+      {
+        "tick": 219431,
+        "activation": "fixed/R1_pick_and_place_1/582",
+        "request": "411",
+        "subject": "M06_02"
+      },
+      {
+        "tick": 221092,
+        "activation": "fixed/R1_pick_and_place_1/586",
+        "request": "414",
+        "subject": "M06_03"
+      },
+      {
+        "tick": 222798,
+        "activation": "fixed/R1_pick_and_place_1/590",
+        "request": "417",
+        "subject": "M06_04"
+      },
+      {
+        "tick": 224543,
+        "activation": "fixed/R1_pick_and_place_1/594",
+        "request": "420",
+        "subject": "M06_05"
+      },
+      {
+        "tick": 226158,
+        "activation": "fixed/R1_pick_and_place_1/598",
+        "request": "423",
+        "subject": "M06_06"
+      },
+      {
+        "tick": 227820,
+        "activation": "fixed/R1_pick_and_place_1/602",
+        "request": "426",
+        "subject": "M06_07"
+      },
+      {
+        "tick": 229536,
+        "activation": "fixed/R1_pick_and_place_1/606",
+        "request": "429",
+        "subject": "M06_08"
+      },
+      {
+        "tick": 231299,
+        "activation": "fixed/R1_pick_and_place_1/610",
+        "request": "432",
+        "subject": "M06_09"
+      },
+      {
+        "tick": 232918,
+        "activation": "fixed/R1_pick_and_place_1/614",
+        "request": "435",
+        "subject": "M06_10"
+      },
+      {
+        "tick": 234594,
+        "activation": "fixed/R1_pick_and_place_1/618",
+        "request": "438",
+        "subject": "M06_11"
+      },
+      {
+        "tick": 236334,
+        "activation": "fixed/R1_pick_and_place_1/622",
+        "request": "441",
+        "subject": "M06_12"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 10,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='lower')"
+    ],
+    "requests": [
+      {
+        "tick": 1880,
+        "activation": "fixed/R1_move_to_pose_1/9",
+        "request": "4",
+        "subject": null
+      },
+      {
+        "tick": 3525,
+        "activation": "fixed/R1_move_to_pose_1/13",
+        "request": "7",
+        "subject": null
+      },
+      {
+        "tick": 5213,
+        "activation": "fixed/R1_move_to_pose_1/17",
+        "request": "10",
+        "subject": null
+      },
+      {
+        "tick": 6940,
+        "activation": "fixed/R1_move_to_pose_1/21",
+        "request": "13",
+        "subject": null
+      },
+      {
+        "tick": 8610,
+        "activation": "fixed/R1_move_to_pose_1/25",
+        "request": "16",
+        "subject": null
+      },
+      {
+        "tick": 10258,
+        "activation": "fixed/R1_move_to_pose_1/29",
+        "request": "19",
+        "subject": null
+      },
+      {
+        "tick": 11952,
+        "activation": "fixed/R1_move_to_pose_1/33",
+        "request": "22",
+        "subject": null
+      },
+      {
+        "tick": 13693,
+        "activation": "fixed/R1_move_to_pose_1/37",
+        "request": "25",
+        "subject": null
+      },
+      {
+        "tick": 15373,
+        "activation": "fixed/R1_move_to_pose_1/41",
+        "request": "28",
+        "subject": null
+      },
+      {
+        "tick": 17038,
+        "activation": "fixed/R1_move_to_pose_1/45",
+        "request": "31",
+        "subject": null
+      },
+      {
+        "tick": 18751,
+        "activation": "fixed/R1_move_to_pose_1/49",
+        "request": "34",
+        "subject": null
+      },
+      {
+        "tick": 20522,
+        "activation": "fixed/R1_move_to_pose_1/53",
+        "request": "37",
+        "subject": null
+      },
+      {
+        "tick": 45261,
+        "activation": "fixed/R1_move_to_pose_1/123",
+        "request": "85",
+        "subject": null
+      },
+      {
+        "tick": 46906,
+        "activation": "fixed/R1_move_to_pose_1/127",
+        "request": "88",
+        "subject": null
+      },
+      {
+        "tick": 48594,
+        "activation": "fixed/R1_move_to_pose_1/131",
+        "request": "91",
+        "subject": null
+      },
+      {
+        "tick": 50321,
+        "activation": "fixed/R1_move_to_pose_1/135",
+        "request": "94",
+        "subject": null
+      },
+      {
+        "tick": 51991,
+        "activation": "fixed/R1_move_to_pose_1/139",
+        "request": "97",
+        "subject": null
+      },
+      {
+        "tick": 53639,
+        "activation": "fixed/R1_move_to_pose_1/143",
+        "request": "100",
+        "subject": null
+      },
+      {
+        "tick": 55333,
+        "activation": "fixed/R1_move_to_pose_1/147",
+        "request": "103",
+        "subject": null
+      },
+      {
+        "tick": 57074,
+        "activation": "fixed/R1_move_to_pose_1/151",
+        "request": "106",
+        "subject": null
+      },
+      {
+        "tick": 58754,
+        "activation": "fixed/R1_move_to_pose_1/155",
+        "request": "109",
+        "subject": null
+      },
+      {
+        "tick": 60419,
+        "activation": "fixed/R1_move_to_pose_1/159",
+        "request": "112",
+        "subject": null
+      },
+      {
+        "tick": 62132,
+        "activation": "fixed/R1_move_to_pose_1/163",
+        "request": "115",
+        "subject": null
+      },
+      {
+        "tick": 63903,
+        "activation": "fixed/R1_move_to_pose_1/167",
+        "request": "118",
+        "subject": null
+      },
+      {
+        "tick": 88640,
+        "activation": "fixed/R1_move_to_pose_1/237",
+        "request": "166",
+        "subject": null
+      },
+      {
+        "tick": 90285,
+        "activation": "fixed/R1_move_to_pose_1/241",
+        "request": "169",
+        "subject": null
+      },
+      {
+        "tick": 91973,
+        "activation": "fixed/R1_move_to_pose_1/245",
+        "request": "172",
+        "subject": null
+      },
+      {
+        "tick": 93700,
+        "activation": "fixed/R1_move_to_pose_1/249",
+        "request": "175",
+        "subject": null
+      },
+      {
+        "tick": 95370,
+        "activation": "fixed/R1_move_to_pose_1/253",
+        "request": "178",
+        "subject": null
+      },
+      {
+        "tick": 97018,
+        "activation": "fixed/R1_move_to_pose_1/257",
+        "request": "181",
+        "subject": null
+      },
+      {
+        "tick": 98712,
+        "activation": "fixed/R1_move_to_pose_1/261",
+        "request": "184",
+        "subject": null
+      },
+      {
+        "tick": 100453,
+        "activation": "fixed/R1_move_to_pose_1/265",
+        "request": "187",
+        "subject": null
+      },
+      {
+        "tick": 102133,
+        "activation": "fixed/R1_move_to_pose_1/269",
+        "request": "190",
+        "subject": null
+      },
+      {
+        "tick": 103798,
+        "activation": "fixed/R1_move_to_pose_1/273",
+        "request": "193",
+        "subject": null
+      },
+      {
+        "tick": 105511,
+        "activation": "fixed/R1_move_to_pose_1/277",
+        "request": "196",
+        "subject": null
+      },
+      {
+        "tick": 107282,
+        "activation": "fixed/R1_move_to_pose_1/281",
+        "request": "199",
+        "subject": null
+      },
+      {
+        "tick": 132019,
+        "activation": "fixed/R1_move_to_pose_1/351",
+        "request": "247",
+        "subject": null
+      },
+      {
+        "tick": 133664,
+        "activation": "fixed/R1_move_to_pose_1/355",
+        "request": "250",
+        "subject": null
+      },
+      {
+        "tick": 135352,
+        "activation": "fixed/R1_move_to_pose_1/359",
+        "request": "253",
+        "subject": null
+      },
+      {
+        "tick": 137079,
+        "activation": "fixed/R1_move_to_pose_1/363",
+        "request": "256",
+        "subject": null
+      },
+      {
+        "tick": 138749,
+        "activation": "fixed/R1_move_to_pose_1/367",
+        "request": "259",
+        "subject": null
+      },
+      {
+        "tick": 140397,
+        "activation": "fixed/R1_move_to_pose_1/371",
+        "request": "262",
+        "subject": null
+      },
+      {
+        "tick": 142091,
+        "activation": "fixed/R1_move_to_pose_1/375",
+        "request": "265",
+        "subject": null
+      },
+      {
+        "tick": 143832,
+        "activation": "fixed/R1_move_to_pose_1/379",
+        "request": "268",
+        "subject": null
+      },
+      {
+        "tick": 145512,
+        "activation": "fixed/R1_move_to_pose_1/383",
+        "request": "271",
+        "subject": null
+      },
+      {
+        "tick": 147177,
+        "activation": "fixed/R1_move_to_pose_1/387",
+        "request": "274",
+        "subject": null
+      },
+      {
+        "tick": 148890,
+        "activation": "fixed/R1_move_to_pose_1/391",
+        "request": "277",
+        "subject": null
+      },
+      {
+        "tick": 150661,
+        "activation": "fixed/R1_move_to_pose_1/395",
+        "request": "280",
+        "subject": null
+      },
+      {
+        "tick": 175400,
+        "activation": "fixed/R1_move_to_pose_1/465",
+        "request": "328",
+        "subject": null
+      },
+      {
+        "tick": 177045,
+        "activation": "fixed/R1_move_to_pose_1/469",
+        "request": "331",
+        "subject": null
+      },
+      {
+        "tick": 178733,
+        "activation": "fixed/R1_move_to_pose_1/473",
+        "request": "334",
+        "subject": null
+      },
+      {
+        "tick": 180460,
+        "activation": "fixed/R1_move_to_pose_1/477",
+        "request": "337",
+        "subject": null
+      },
+      {
+        "tick": 182130,
+        "activation": "fixed/R1_move_to_pose_1/481",
+        "request": "340",
+        "subject": null
+      },
+      {
+        "tick": 183778,
+        "activation": "fixed/R1_move_to_pose_1/485",
+        "request": "343",
+        "subject": null
+      },
+      {
+        "tick": 185472,
+        "activation": "fixed/R1_move_to_pose_1/489",
+        "request": "346",
+        "subject": null
+      },
+      {
+        "tick": 187213,
+        "activation": "fixed/R1_move_to_pose_1/493",
+        "request": "349",
+        "subject": null
+      },
+      {
+        "tick": 188893,
+        "activation": "fixed/R1_move_to_pose_1/497",
+        "request": "352",
+        "subject": null
+      },
+      {
+        "tick": 190558,
+        "activation": "fixed/R1_move_to_pose_1/501",
+        "request": "355",
+        "subject": null
+      },
+      {
+        "tick": 192271,
+        "activation": "fixed/R1_move_to_pose_1/505",
+        "request": "358",
+        "subject": null
+      },
+      {
+        "tick": 194042,
+        "activation": "fixed/R1_move_to_pose_1/509",
+        "request": "361",
+        "subject": null
+      },
+      {
+        "tick": 218779,
+        "activation": "fixed/R1_move_to_pose_1/579",
+        "request": "409",
+        "subject": null
+      },
+      {
+        "tick": 220424,
+        "activation": "fixed/R1_move_to_pose_1/583",
+        "request": "412",
+        "subject": null
+      },
+      {
+        "tick": 222112,
+        "activation": "fixed/R1_move_to_pose_1/587",
+        "request": "415",
+        "subject": null
+      },
+      {
+        "tick": 223839,
+        "activation": "fixed/R1_move_to_pose_1/591",
+        "request": "418",
+        "subject": null
+      },
+      {
+        "tick": 225509,
+        "activation": "fixed/R1_move_to_pose_1/595",
+        "request": "421",
+        "subject": null
+      },
+      {
+        "tick": 227157,
+        "activation": "fixed/R1_move_to_pose_1/599",
+        "request": "424",
+        "subject": null
+      },
+      {
+        "tick": 228851,
+        "activation": "fixed/R1_move_to_pose_1/603",
+        "request": "427",
+        "subject": null
+      },
+      {
+        "tick": 230592,
+        "activation": "fixed/R1_move_to_pose_1/607",
+        "request": "430",
+        "subject": null
+      },
+      {
+        "tick": 232272,
+        "activation": "fixed/R1_move_to_pose_1/611",
+        "request": "433",
+        "subject": null
+      },
+      {
+        "tick": 233937,
+        "activation": "fixed/R1_move_to_pose_1/615",
+        "request": "436",
+        "subject": null
+      },
+      {
+        "tick": 235650,
+        "activation": "fixed/R1_move_to_pose_1/619",
+        "request": "439",
+        "subject": null
+      },
+      {
+        "tick": 237421,
+        "activation": "fixed/R1_move_to_pose_1/623",
+        "request": "442",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_2",
+    "line": 12,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.station2",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 20695,
+        "activation": "fixed/C5_transport_to_position_2/55",
+        "request": "38",
+        "subject": "151"
+      },
+      {
+        "tick": 64076,
+        "activation": "fixed/C5_transport_to_position_2/169",
+        "request": "119",
+        "subject": "152"
+      },
+      {
+        "tick": 107455,
+        "activation": "fixed/C5_transport_to_position_2/283",
+        "request": "200",
+        "subject": "153"
+      },
+      {
+        "tick": 150834,
+        "activation": "fixed/C5_transport_to_position_2/397",
+        "request": "281",
+        "subject": "154"
+      },
+      {
+        "tick": 194215,
+        "activation": "fixed/C5_transport_to_position_2/511",
+        "request": "362",
+        "subject": "155"
+      },
+      {
+        "tick": 237594,
+        "activation": "fixed/C5_transport_to_position_2/625",
+        "request": "443",
+        "subject": "156"
+      }
+    ]
+  },
+  {
+    "id": "S2B_transport_to_position_1",
+    "line": 15,
+    "owner": "S2B",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "S2B.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 21152,
+        "activation": "fixed/S2B_transport_to_position_1/58",
+        "request": "39",
+        "subject": "13"
+      },
+      {
+        "tick": 64533,
+        "activation": "fixed/S2B_transport_to_position_1/172",
+        "request": "120",
+        "subject": "38"
+      },
+      {
+        "tick": 107912,
+        "activation": "fixed/S2B_transport_to_position_1/286",
+        "request": "201",
+        "subject": "63"
+      },
+      {
+        "tick": 151291,
+        "activation": "fixed/S2B_transport_to_position_1/400",
+        "request": "282",
+        "subject": "88"
+      },
+      {
+        "tick": 194672,
+        "activation": "fixed/S2B_transport_to_position_1/514",
+        "request": "363",
+        "subject": "113"
+      },
+      {
+        "tick": 238051,
+        "activation": "fixed/S2B_transport_to_position_1/628",
+        "request": "444",
+        "subject": "138"
+      }
+    ]
+  },
+  {
+    "id": "R2_pick_and_place_1",
+    "line": 16,
+    "owner": "R2",
+    "skill": "pick_and_place",
+    "binding": "R2.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "S2B.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 21617,
+        "activation": "fixed/R2_pick_and_place_1/59",
+        "request": "40",
+        "subject": "M01_13"
+      },
+      {
+        "tick": 64998,
+        "activation": "fixed/R2_pick_and_place_1/173",
+        "request": "121",
+        "subject": "M02_13"
+      },
+      {
+        "tick": 108377,
+        "activation": "fixed/R2_pick_and_place_1/287",
+        "request": "202",
+        "subject": "M03_13"
+      },
+      {
+        "tick": 151756,
+        "activation": "fixed/R2_pick_and_place_1/401",
+        "request": "283",
+        "subject": "M04_13"
+      },
+      {
+        "tick": 195137,
+        "activation": "fixed/R2_pick_and_place_1/515",
+        "request": "364",
+        "subject": "M05_13"
+      },
+      {
+        "tick": 238516,
+        "activation": "fixed/R2_pick_and_place_1/629",
+        "request": "445",
+        "subject": "M06_13"
+      }
+    ]
+  },
+  {
+    "id": "R2_move_to_pose_1",
+    "line": 17,
+    "owner": "R2",
+    "skill": "move_to_pose",
+    "binding": "R2.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R2.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='cover')"
+    ],
+    "requests": [
+      {
+        "tick": 22730,
+        "activation": "fixed/R2_move_to_pose_1/60",
+        "request": "41",
+        "subject": null
+      },
+      {
+        "tick": 66111,
+        "activation": "fixed/R2_move_to_pose_1/174",
+        "request": "122",
+        "subject": null
+      },
+      {
+        "tick": 109490,
+        "activation": "fixed/R2_move_to_pose_1/288",
+        "request": "203",
+        "subject": null
+      },
+      {
+        "tick": 152869,
+        "activation": "fixed/R2_move_to_pose_1/402",
+        "request": "284",
+        "subject": null
+      },
+      {
+        "tick": 196250,
+        "activation": "fixed/R2_move_to_pose_1/516",
+        "request": "365",
+        "subject": null
+      },
+      {
+        "tick": 239629,
+        "activation": "fixed/R2_move_to_pose_1/630",
+        "request": "446",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_3",
+    "line": 19,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.station3",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 22986,
+        "activation": "fixed/C5_transport_to_position_3/62",
+        "request": "42",
+        "subject": "151"
+      },
+      {
+        "tick": 66367,
+        "activation": "fixed/C5_transport_to_position_3/176",
+        "request": "123",
+        "subject": "152"
+      },
+      {
+        "tick": 109746,
+        "activation": "fixed/C5_transport_to_position_3/290",
+        "request": "204",
+        "subject": "153"
+      },
+      {
+        "tick": 153125,
+        "activation": "fixed/C5_transport_to_position_3/404",
+        "request": "285",
+        "subject": "154"
+      },
+      {
+        "tick": 196506,
+        "activation": "fixed/C5_transport_to_position_3/518",
+        "request": "366",
+        "subject": "155"
+      },
+      {
+        "tick": 239885,
+        "activation": "fixed/C5_transport_to_position_3/632",
+        "request": "447",
+        "subject": "156"
+      }
+    ]
+  },
+  {
+    "id": "S3B_transport_to_position_1",
+    "line": 22,
+    "owner": "S3B",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "S3B.pick",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='upper')"
+    ],
+    "requests": [
+      {
+        "tick": 23342,
+        "activation": "fixed/S3B_transport_to_position_1/65",
+        "request": "43",
+        "subject": "14"
+      },
+      {
+        "tick": 24913,
+        "activation": "fixed/S3B_transport_to_position_1/69",
+        "request": "46",
+        "subject": "15"
+      },
+      {
+        "tick": 26519,
+        "activation": "fixed/S3B_transport_to_position_1/73",
+        "request": "49",
+        "subject": "16"
+      },
+      {
+        "tick": 28168,
+        "activation": "fixed/S3B_transport_to_position_1/77",
+        "request": "52",
+        "subject": "17"
+      },
+      {
+        "tick": 29859,
+        "activation": "fixed/S3B_transport_to_position_1/81",
+        "request": "55",
+        "subject": "18"
+      },
+      {
+        "tick": 31415,
+        "activation": "fixed/S3B_transport_to_position_1/85",
+        "request": "58",
+        "subject": "19"
+      },
+      {
+        "tick": 33015,
+        "activation": "fixed/S3B_transport_to_position_1/89",
+        "request": "61",
+        "subject": "20"
+      },
+      {
+        "tick": 34663,
+        "activation": "fixed/S3B_transport_to_position_1/93",
+        "request": "64",
+        "subject": "21"
+      },
+      {
+        "tick": 36359,
+        "activation": "fixed/S3B_transport_to_position_1/97",
+        "request": "67",
+        "subject": "22"
+      },
+      {
+        "tick": 37915,
+        "activation": "fixed/S3B_transport_to_position_1/101",
+        "request": "70",
+        "subject": "23"
+      },
+      {
+        "tick": 39516,
+        "activation": "fixed/S3B_transport_to_position_1/105",
+        "request": "73",
+        "subject": "24"
+      },
+      {
+        "tick": 41181,
+        "activation": "fixed/S3B_transport_to_position_1/109",
+        "request": "76",
+        "subject": "25"
+      },
+      {
+        "tick": 66723,
+        "activation": "fixed/S3B_transport_to_position_1/179",
+        "request": "124",
+        "subject": "39"
+      },
+      {
+        "tick": 68292,
+        "activation": "fixed/S3B_transport_to_position_1/183",
+        "request": "127",
+        "subject": "40"
+      },
+      {
+        "tick": 69898,
+        "activation": "fixed/S3B_transport_to_position_1/187",
+        "request": "130",
+        "subject": "41"
+      },
+      {
+        "tick": 71547,
+        "activation": "fixed/S3B_transport_to_position_1/191",
+        "request": "133",
+        "subject": "42"
+      },
+      {
+        "tick": 73238,
+        "activation": "fixed/S3B_transport_to_position_1/195",
+        "request": "136",
+        "subject": "43"
+      },
+      {
+        "tick": 74794,
+        "activation": "fixed/S3B_transport_to_position_1/199",
+        "request": "139",
+        "subject": "44"
+      },
+      {
+        "tick": 76394,
+        "activation": "fixed/S3B_transport_to_position_1/203",
+        "request": "142",
+        "subject": "45"
+      },
+      {
+        "tick": 78042,
+        "activation": "fixed/S3B_transport_to_position_1/207",
+        "request": "145",
+        "subject": "46"
+      },
+      {
+        "tick": 79738,
+        "activation": "fixed/S3B_transport_to_position_1/211",
+        "request": "148",
+        "subject": "47"
+      },
+      {
+        "tick": 81294,
+        "activation": "fixed/S3B_transport_to_position_1/215",
+        "request": "151",
+        "subject": "48"
+      },
+      {
+        "tick": 82895,
+        "activation": "fixed/S3B_transport_to_position_1/219",
+        "request": "154",
+        "subject": "49"
+      },
+      {
+        "tick": 84560,
+        "activation": "fixed/S3B_transport_to_position_1/223",
+        "request": "157",
+        "subject": "50"
+      },
+      {
+        "tick": 110102,
+        "activation": "fixed/S3B_transport_to_position_1/293",
+        "request": "205",
+        "subject": "64"
+      },
+      {
+        "tick": 111671,
+        "activation": "fixed/S3B_transport_to_position_1/297",
+        "request": "208",
+        "subject": "65"
+      },
+      {
+        "tick": 113277,
+        "activation": "fixed/S3B_transport_to_position_1/301",
+        "request": "211",
+        "subject": "66"
+      },
+      {
+        "tick": 114926,
+        "activation": "fixed/S3B_transport_to_position_1/305",
+        "request": "214",
+        "subject": "67"
+      },
+      {
+        "tick": 116617,
+        "activation": "fixed/S3B_transport_to_position_1/309",
+        "request": "217",
+        "subject": "68"
+      },
+      {
+        "tick": 118173,
+        "activation": "fixed/S3B_transport_to_position_1/313",
+        "request": "220",
+        "subject": "69"
+      },
+      {
+        "tick": 119773,
+        "activation": "fixed/S3B_transport_to_position_1/317",
+        "request": "223",
+        "subject": "70"
+      },
+      {
+        "tick": 121421,
+        "activation": "fixed/S3B_transport_to_position_1/321",
+        "request": "226",
+        "subject": "71"
+      },
+      {
+        "tick": 123117,
+        "activation": "fixed/S3B_transport_to_position_1/325",
+        "request": "229",
+        "subject": "72"
+      },
+      {
+        "tick": 124673,
+        "activation": "fixed/S3B_transport_to_position_1/329",
+        "request": "232",
+        "subject": "73"
+      },
+      {
+        "tick": 126274,
+        "activation": "fixed/S3B_transport_to_position_1/333",
+        "request": "235",
+        "subject": "74"
+      },
+      {
+        "tick": 127939,
+        "activation": "fixed/S3B_transport_to_position_1/337",
+        "request": "238",
+        "subject": "75"
+      },
+      {
+        "tick": 153481,
+        "activation": "fixed/S3B_transport_to_position_1/407",
+        "request": "286",
+        "subject": "89"
+      },
+      {
+        "tick": 155052,
+        "activation": "fixed/S3B_transport_to_position_1/411",
+        "request": "289",
+        "subject": "90"
+      },
+      {
+        "tick": 156658,
+        "activation": "fixed/S3B_transport_to_position_1/415",
+        "request": "292",
+        "subject": "91"
+      },
+      {
+        "tick": 158307,
+        "activation": "fixed/S3B_transport_to_position_1/419",
+        "request": "295",
+        "subject": "92"
+      },
+      {
+        "tick": 159998,
+        "activation": "fixed/S3B_transport_to_position_1/423",
+        "request": "298",
+        "subject": "93"
+      },
+      {
+        "tick": 161554,
+        "activation": "fixed/S3B_transport_to_position_1/427",
+        "request": "301",
+        "subject": "94"
+      },
+      {
+        "tick": 163154,
+        "activation": "fixed/S3B_transport_to_position_1/431",
+        "request": "304",
+        "subject": "95"
+      },
+      {
+        "tick": 164802,
+        "activation": "fixed/S3B_transport_to_position_1/435",
+        "request": "307",
+        "subject": "96"
+      },
+      {
+        "tick": 166498,
+        "activation": "fixed/S3B_transport_to_position_1/439",
+        "request": "310",
+        "subject": "97"
+      },
+      {
+        "tick": 168054,
+        "activation": "fixed/S3B_transport_to_position_1/443",
+        "request": "313",
+        "subject": "98"
+      },
+      {
+        "tick": 169655,
+        "activation": "fixed/S3B_transport_to_position_1/447",
+        "request": "316",
+        "subject": "99"
+      },
+      {
+        "tick": 171320,
+        "activation": "fixed/S3B_transport_to_position_1/451",
+        "request": "319",
+        "subject": "100"
+      },
+      {
+        "tick": 196862,
+        "activation": "fixed/S3B_transport_to_position_1/521",
+        "request": "367",
+        "subject": "114"
+      },
+      {
+        "tick": 198431,
+        "activation": "fixed/S3B_transport_to_position_1/525",
+        "request": "370",
+        "subject": "115"
+      },
+      {
+        "tick": 200037,
+        "activation": "fixed/S3B_transport_to_position_1/529",
+        "request": "373",
+        "subject": "116"
+      },
+      {
+        "tick": 201686,
+        "activation": "fixed/S3B_transport_to_position_1/533",
+        "request": "376",
+        "subject": "117"
+      },
+      {
+        "tick": 203377,
+        "activation": "fixed/S3B_transport_to_position_1/537",
+        "request": "379",
+        "subject": "118"
+      },
+      {
+        "tick": 204933,
+        "activation": "fixed/S3B_transport_to_position_1/541",
+        "request": "382",
+        "subject": "119"
+      },
+      {
+        "tick": 206533,
+        "activation": "fixed/S3B_transport_to_position_1/545",
+        "request": "385",
+        "subject": "120"
+      },
+      {
+        "tick": 208181,
+        "activation": "fixed/S3B_transport_to_position_1/549",
+        "request": "388",
+        "subject": "121"
+      },
+      {
+        "tick": 209877,
+        "activation": "fixed/S3B_transport_to_position_1/553",
+        "request": "391",
+        "subject": "122"
+      },
+      {
+        "tick": 211433,
+        "activation": "fixed/S3B_transport_to_position_1/557",
+        "request": "394",
+        "subject": "123"
+      },
+      {
+        "tick": 213034,
+        "activation": "fixed/S3B_transport_to_position_1/561",
+        "request": "397",
+        "subject": "124"
+      },
+      {
+        "tick": 214699,
+        "activation": "fixed/S3B_transport_to_position_1/565",
+        "request": "400",
+        "subject": "125"
+      },
+      {
+        "tick": 240241,
+        "activation": "fixed/S3B_transport_to_position_1/635",
+        "request": "448",
+        "subject": "139"
+      },
+      {
+        "tick": 241810,
+        "activation": "fixed/S3B_transport_to_position_1/639",
+        "request": "451",
+        "subject": "140"
+      },
+      {
+        "tick": 243416,
+        "activation": "fixed/S3B_transport_to_position_1/643",
+        "request": "454",
+        "subject": "141"
+      },
+      {
+        "tick": 245065,
+        "activation": "fixed/S3B_transport_to_position_1/647",
+        "request": "457",
+        "subject": "142"
+      },
+      {
+        "tick": 246756,
+        "activation": "fixed/S3B_transport_to_position_1/651",
+        "request": "460",
+        "subject": "143"
+      },
+      {
+        "tick": 248312,
+        "activation": "fixed/S3B_transport_to_position_1/655",
+        "request": "463",
+        "subject": "144"
+      },
+      {
+        "tick": 249912,
+        "activation": "fixed/S3B_transport_to_position_1/659",
+        "request": "466",
+        "subject": "145"
+      },
+      {
+        "tick": 251560,
+        "activation": "fixed/S3B_transport_to_position_1/663",
+        "request": "469",
+        "subject": "146"
+      },
+      {
+        "tick": 253256,
+        "activation": "fixed/S3B_transport_to_position_1/667",
+        "request": "472",
+        "subject": "147"
+      },
+      {
+        "tick": 254812,
+        "activation": "fixed/S3B_transport_to_position_1/671",
+        "request": "475",
+        "subject": "148"
+      },
+      {
+        "tick": 256413,
+        "activation": "fixed/S3B_transport_to_position_1/675",
+        "request": "478",
+        "subject": "149"
+      },
+      {
+        "tick": 258078,
+        "activation": "fixed/S3B_transport_to_position_1/679",
+        "request": "481",
+        "subject": "150"
+      }
+    ]
+  },
+  {
+    "id": "R3_pick_and_place_1",
+    "line": 23,
+    "owner": "R3",
+    "skill": "pick_and_place",
+    "binding": "R3.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "S3B.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='upper')"
+    ],
+    "requests": [
+      {
+        "tick": 23881,
+        "activation": "fixed/R3_pick_and_place_1/66",
+        "request": "44",
+        "subject": "M01_14"
+      },
+      {
+        "tick": 25452,
+        "activation": "fixed/R3_pick_and_place_1/70",
+        "request": "47",
+        "subject": "M01_15"
+      },
+      {
+        "tick": 27058,
+        "activation": "fixed/R3_pick_and_place_1/74",
+        "request": "50",
+        "subject": "M01_16"
+      },
+      {
+        "tick": 28707,
+        "activation": "fixed/R3_pick_and_place_1/78",
+        "request": "53",
+        "subject": "M01_17"
+      },
+      {
+        "tick": 30398,
+        "activation": "fixed/R3_pick_and_place_1/82",
+        "request": "56",
+        "subject": "M01_18"
+      },
+      {
+        "tick": 31954,
+        "activation": "fixed/R3_pick_and_place_1/86",
+        "request": "59",
+        "subject": "M01_19"
+      },
+      {
+        "tick": 33554,
+        "activation": "fixed/R3_pick_and_place_1/90",
+        "request": "62",
+        "subject": "M01_20"
+      },
+      {
+        "tick": 35202,
+        "activation": "fixed/R3_pick_and_place_1/94",
+        "request": "65",
+        "subject": "M01_21"
+      },
+      {
+        "tick": 36898,
+        "activation": "fixed/R3_pick_and_place_1/98",
+        "request": "68",
+        "subject": "M01_22"
+      },
+      {
+        "tick": 38454,
+        "activation": "fixed/R3_pick_and_place_1/102",
+        "request": "71",
+        "subject": "M01_23"
+      },
+      {
+        "tick": 40055,
+        "activation": "fixed/R3_pick_and_place_1/106",
+        "request": "74",
+        "subject": "M01_24"
+      },
+      {
+        "tick": 41720,
+        "activation": "fixed/R3_pick_and_place_1/110",
+        "request": "77",
+        "subject": "M01_25"
+      },
+      {
+        "tick": 67262,
+        "activation": "fixed/R3_pick_and_place_1/180",
+        "request": "125",
+        "subject": "M02_14"
+      },
+      {
+        "tick": 68831,
+        "activation": "fixed/R3_pick_and_place_1/184",
+        "request": "128",
+        "subject": "M02_15"
+      },
+      {
+        "tick": 70437,
+        "activation": "fixed/R3_pick_and_place_1/188",
+        "request": "131",
+        "subject": "M02_16"
+      },
+      {
+        "tick": 72086,
+        "activation": "fixed/R3_pick_and_place_1/192",
+        "request": "134",
+        "subject": "M02_17"
+      },
+      {
+        "tick": 73777,
+        "activation": "fixed/R3_pick_and_place_1/196",
+        "request": "137",
+        "subject": "M02_18"
+      },
+      {
+        "tick": 75333,
+        "activation": "fixed/R3_pick_and_place_1/200",
+        "request": "140",
+        "subject": "M02_19"
+      },
+      {
+        "tick": 76933,
+        "activation": "fixed/R3_pick_and_place_1/204",
+        "request": "143",
+        "subject": "M02_20"
+      },
+      {
+        "tick": 78581,
+        "activation": "fixed/R3_pick_and_place_1/208",
+        "request": "146",
+        "subject": "M02_21"
+      },
+      {
+        "tick": 80277,
+        "activation": "fixed/R3_pick_and_place_1/212",
+        "request": "149",
+        "subject": "M02_22"
+      },
+      {
+        "tick": 81833,
+        "activation": "fixed/R3_pick_and_place_1/216",
+        "request": "152",
+        "subject": "M02_23"
+      },
+      {
+        "tick": 83434,
+        "activation": "fixed/R3_pick_and_place_1/220",
+        "request": "155",
+        "subject": "M02_24"
+      },
+      {
+        "tick": 85099,
+        "activation": "fixed/R3_pick_and_place_1/224",
+        "request": "158",
+        "subject": "M02_25"
+      },
+      {
+        "tick": 110641,
+        "activation": "fixed/R3_pick_and_place_1/294",
+        "request": "206",
+        "subject": "M03_14"
+      },
+      {
+        "tick": 112210,
+        "activation": "fixed/R3_pick_and_place_1/298",
+        "request": "209",
+        "subject": "M03_15"
+      },
+      {
+        "tick": 113816,
+        "activation": "fixed/R3_pick_and_place_1/302",
+        "request": "212",
+        "subject": "M03_16"
+      },
+      {
+        "tick": 115465,
+        "activation": "fixed/R3_pick_and_place_1/306",
+        "request": "215",
+        "subject": "M03_17"
+      },
+      {
+        "tick": 117156,
+        "activation": "fixed/R3_pick_and_place_1/310",
+        "request": "218",
+        "subject": "M03_18"
+      },
+      {
+        "tick": 118712,
+        "activation": "fixed/R3_pick_and_place_1/314",
+        "request": "221",
+        "subject": "M03_19"
+      },
+      {
+        "tick": 120312,
+        "activation": "fixed/R3_pick_and_place_1/318",
+        "request": "224",
+        "subject": "M03_20"
+      },
+      {
+        "tick": 121960,
+        "activation": "fixed/R3_pick_and_place_1/322",
+        "request": "227",
+        "subject": "M03_21"
+      },
+      {
+        "tick": 123656,
+        "activation": "fixed/R3_pick_and_place_1/326",
+        "request": "230",
+        "subject": "M03_22"
+      },
+      {
+        "tick": 125212,
+        "activation": "fixed/R3_pick_and_place_1/330",
+        "request": "233",
+        "subject": "M03_23"
+      },
+      {
+        "tick": 126813,
+        "activation": "fixed/R3_pick_and_place_1/334",
+        "request": "236",
+        "subject": "M03_24"
+      },
+      {
+        "tick": 128478,
+        "activation": "fixed/R3_pick_and_place_1/338",
+        "request": "239",
+        "subject": "M03_25"
+      },
+      {
+        "tick": 154020,
+        "activation": "fixed/R3_pick_and_place_1/408",
+        "request": "287",
+        "subject": "M04_14"
+      },
+      {
+        "tick": 155591,
+        "activation": "fixed/R3_pick_and_place_1/412",
+        "request": "290",
+        "subject": "M04_15"
+      },
+      {
+        "tick": 157197,
+        "activation": "fixed/R3_pick_and_place_1/416",
+        "request": "293",
+        "subject": "M04_16"
+      },
+      {
+        "tick": 158846,
+        "activation": "fixed/R3_pick_and_place_1/420",
+        "request": "296",
+        "subject": "M04_17"
+      },
+      {
+        "tick": 160537,
+        "activation": "fixed/R3_pick_and_place_1/424",
+        "request": "299",
+        "subject": "M04_18"
+      },
+      {
+        "tick": 162093,
+        "activation": "fixed/R3_pick_and_place_1/428",
+        "request": "302",
+        "subject": "M04_19"
+      },
+      {
+        "tick": 163693,
+        "activation": "fixed/R3_pick_and_place_1/432",
+        "request": "305",
+        "subject": "M04_20"
+      },
+      {
+        "tick": 165341,
+        "activation": "fixed/R3_pick_and_place_1/436",
+        "request": "308",
+        "subject": "M04_21"
+      },
+      {
+        "tick": 167037,
+        "activation": "fixed/R3_pick_and_place_1/440",
+        "request": "311",
+        "subject": "M04_22"
+      },
+      {
+        "tick": 168593,
+        "activation": "fixed/R3_pick_and_place_1/444",
+        "request": "314",
+        "subject": "M04_23"
+      },
+      {
+        "tick": 170194,
+        "activation": "fixed/R3_pick_and_place_1/448",
+        "request": "317",
+        "subject": "M04_24"
+      },
+      {
+        "tick": 171859,
+        "activation": "fixed/R3_pick_and_place_1/452",
+        "request": "320",
+        "subject": "M04_25"
+      },
+      {
+        "tick": 197401,
+        "activation": "fixed/R3_pick_and_place_1/522",
+        "request": "368",
+        "subject": "M05_14"
+      },
+      {
+        "tick": 198970,
+        "activation": "fixed/R3_pick_and_place_1/526",
+        "request": "371",
+        "subject": "M05_15"
+      },
+      {
+        "tick": 200576,
+        "activation": "fixed/R3_pick_and_place_1/530",
+        "request": "374",
+        "subject": "M05_16"
+      },
+      {
+        "tick": 202225,
+        "activation": "fixed/R3_pick_and_place_1/534",
+        "request": "377",
+        "subject": "M05_17"
+      },
+      {
+        "tick": 203916,
+        "activation": "fixed/R3_pick_and_place_1/538",
+        "request": "380",
+        "subject": "M05_18"
+      },
+      {
+        "tick": 205472,
+        "activation": "fixed/R3_pick_and_place_1/542",
+        "request": "383",
+        "subject": "M05_19"
+      },
+      {
+        "tick": 207072,
+        "activation": "fixed/R3_pick_and_place_1/546",
+        "request": "386",
+        "subject": "M05_20"
+      },
+      {
+        "tick": 208720,
+        "activation": "fixed/R3_pick_and_place_1/550",
+        "request": "389",
+        "subject": "M05_21"
+      },
+      {
+        "tick": 210416,
+        "activation": "fixed/R3_pick_and_place_1/554",
+        "request": "392",
+        "subject": "M05_22"
+      },
+      {
+        "tick": 211972,
+        "activation": "fixed/R3_pick_and_place_1/558",
+        "request": "395",
+        "subject": "M05_23"
+      },
+      {
+        "tick": 213573,
+        "activation": "fixed/R3_pick_and_place_1/562",
+        "request": "398",
+        "subject": "M05_24"
+      },
+      {
+        "tick": 215238,
+        "activation": "fixed/R3_pick_and_place_1/566",
+        "request": "401",
+        "subject": "M05_25"
+      },
+      {
+        "tick": 240780,
+        "activation": "fixed/R3_pick_and_place_1/636",
+        "request": "449",
+        "subject": "M06_14"
+      },
+      {
+        "tick": 242349,
+        "activation": "fixed/R3_pick_and_place_1/640",
+        "request": "452",
+        "subject": "M06_15"
+      },
+      {
+        "tick": 243955,
+        "activation": "fixed/R3_pick_and_place_1/644",
+        "request": "455",
+        "subject": "M06_16"
+      },
+      {
+        "tick": 245604,
+        "activation": "fixed/R3_pick_and_place_1/648",
+        "request": "458",
+        "subject": "M06_17"
+      },
+      {
+        "tick": 247295,
+        "activation": "fixed/R3_pick_and_place_1/652",
+        "request": "461",
+        "subject": "M06_18"
+      },
+      {
+        "tick": 248851,
+        "activation": "fixed/R3_pick_and_place_1/656",
+        "request": "464",
+        "subject": "M06_19"
+      },
+      {
+        "tick": 250451,
+        "activation": "fixed/R3_pick_and_place_1/660",
+        "request": "467",
+        "subject": "M06_20"
+      },
+      {
+        "tick": 252099,
+        "activation": "fixed/R3_pick_and_place_1/664",
+        "request": "470",
+        "subject": "M06_21"
+      },
+      {
+        "tick": 253795,
+        "activation": "fixed/R3_pick_and_place_1/668",
+        "request": "473",
+        "subject": "M06_22"
+      },
+      {
+        "tick": 255351,
+        "activation": "fixed/R3_pick_and_place_1/672",
+        "request": "476",
+        "subject": "M06_23"
+      },
+      {
+        "tick": 256952,
+        "activation": "fixed/R3_pick_and_place_1/676",
+        "request": "479",
+        "subject": "M06_24"
+      },
+      {
+        "tick": 258617,
+        "activation": "fixed/R3_pick_and_place_1/680",
+        "request": "482",
+        "subject": "M06_25"
+      }
+    ]
+  },
+  {
+    "id": "R3_move_to_pose_1",
+    "line": 24,
+    "owner": "R3",
+    "skill": "move_to_pose",
+    "binding": "R3.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R3.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.pallets",
+      "select(pallet.items, category='upper')"
+    ],
+    "requests": [
+      {
+        "tick": 24802,
+        "activation": "fixed/R3_move_to_pose_1/67",
+        "request": "45",
+        "subject": null
+      },
+      {
+        "tick": 26394,
+        "activation": "fixed/R3_move_to_pose_1/71",
+        "request": "48",
+        "subject": null
+      },
+      {
+        "tick": 28025,
+        "activation": "fixed/R3_move_to_pose_1/75",
+        "request": "51",
+        "subject": null
+      },
+      {
+        "tick": 29698,
+        "activation": "fixed/R3_move_to_pose_1/79",
+        "request": "54",
+        "subject": null
+      },
+      {
+        "tick": 31307,
+        "activation": "fixed/R3_move_to_pose_1/83",
+        "request": "57",
+        "subject": null
+      },
+      {
+        "tick": 32895,
+        "activation": "fixed/R3_move_to_pose_1/87",
+        "request": "60",
+        "subject": null
+      },
+      {
+        "tick": 34522,
+        "activation": "fixed/R3_move_to_pose_1/91",
+        "request": "63",
+        "subject": null
+      },
+      {
+        "tick": 36195,
+        "activation": "fixed/R3_move_to_pose_1/95",
+        "request": "66",
+        "subject": null
+      },
+      {
+        "tick": 37808,
+        "activation": "fixed/R3_move_to_pose_1/99",
+        "request": "69",
+        "subject": null
+      },
+      {
+        "tick": 39403,
+        "activation": "fixed/R3_move_to_pose_1/103",
+        "request": "72",
+        "subject": null
+      },
+      {
+        "tick": 41042,
+        "activation": "fixed/R3_move_to_pose_1/107",
+        "request": "75",
+        "subject": null
+      },
+      {
+        "tick": 42741,
+        "activation": "fixed/R3_move_to_pose_1/111",
+        "request": "78",
+        "subject": null
+      },
+      {
+        "tick": 68181,
+        "activation": "fixed/R3_move_to_pose_1/181",
+        "request": "126",
+        "subject": null
+      },
+      {
+        "tick": 69773,
+        "activation": "fixed/R3_move_to_pose_1/185",
+        "request": "129",
+        "subject": null
+      },
+      {
+        "tick": 71404,
+        "activation": "fixed/R3_move_to_pose_1/189",
+        "request": "132",
+        "subject": null
+      },
+      {
+        "tick": 73077,
+        "activation": "fixed/R3_move_to_pose_1/193",
+        "request": "135",
+        "subject": null
+      },
+      {
+        "tick": 74686,
+        "activation": "fixed/R3_move_to_pose_1/197",
+        "request": "138",
+        "subject": null
+      },
+      {
+        "tick": 76274,
+        "activation": "fixed/R3_move_to_pose_1/201",
+        "request": "141",
+        "subject": null
+      },
+      {
+        "tick": 77901,
+        "activation": "fixed/R3_move_to_pose_1/205",
+        "request": "144",
+        "subject": null
+      },
+      {
+        "tick": 79574,
+        "activation": "fixed/R3_move_to_pose_1/209",
+        "request": "147",
+        "subject": null
+      },
+      {
+        "tick": 81187,
+        "activation": "fixed/R3_move_to_pose_1/213",
+        "request": "150",
+        "subject": null
+      },
+      {
+        "tick": 82782,
+        "activation": "fixed/R3_move_to_pose_1/217",
+        "request": "153",
+        "subject": null
+      },
+      {
+        "tick": 84421,
+        "activation": "fixed/R3_move_to_pose_1/221",
+        "request": "156",
+        "subject": null
+      },
+      {
+        "tick": 86120,
+        "activation": "fixed/R3_move_to_pose_1/225",
+        "request": "159",
+        "subject": null
+      },
+      {
+        "tick": 111560,
+        "activation": "fixed/R3_move_to_pose_1/295",
+        "request": "207",
+        "subject": null
+      },
+      {
+        "tick": 113152,
+        "activation": "fixed/R3_move_to_pose_1/299",
+        "request": "210",
+        "subject": null
+      },
+      {
+        "tick": 114783,
+        "activation": "fixed/R3_move_to_pose_1/303",
+        "request": "213",
+        "subject": null
+      },
+      {
+        "tick": 116456,
+        "activation": "fixed/R3_move_to_pose_1/307",
+        "request": "216",
+        "subject": null
+      },
+      {
+        "tick": 118065,
+        "activation": "fixed/R3_move_to_pose_1/311",
+        "request": "219",
+        "subject": null
+      },
+      {
+        "tick": 119653,
+        "activation": "fixed/R3_move_to_pose_1/315",
+        "request": "222",
+        "subject": null
+      },
+      {
+        "tick": 121280,
+        "activation": "fixed/R3_move_to_pose_1/319",
+        "request": "225",
+        "subject": null
+      },
+      {
+        "tick": 122953,
+        "activation": "fixed/R3_move_to_pose_1/323",
+        "request": "228",
+        "subject": null
+      },
+      {
+        "tick": 124566,
+        "activation": "fixed/R3_move_to_pose_1/327",
+        "request": "231",
+        "subject": null
+      },
+      {
+        "tick": 126161,
+        "activation": "fixed/R3_move_to_pose_1/331",
+        "request": "234",
+        "subject": null
+      },
+      {
+        "tick": 127800,
+        "activation": "fixed/R3_move_to_pose_1/335",
+        "request": "237",
+        "subject": null
+      },
+      {
+        "tick": 129499,
+        "activation": "fixed/R3_move_to_pose_1/339",
+        "request": "240",
+        "subject": null
+      },
+      {
+        "tick": 154941,
+        "activation": "fixed/R3_move_to_pose_1/409",
+        "request": "288",
+        "subject": null
+      },
+      {
+        "tick": 156533,
+        "activation": "fixed/R3_move_to_pose_1/413",
+        "request": "291",
+        "subject": null
+      },
+      {
+        "tick": 158164,
+        "activation": "fixed/R3_move_to_pose_1/417",
+        "request": "294",
+        "subject": null
+      },
+      {
+        "tick": 159837,
+        "activation": "fixed/R3_move_to_pose_1/421",
+        "request": "297",
+        "subject": null
+      },
+      {
+        "tick": 161446,
+        "activation": "fixed/R3_move_to_pose_1/425",
+        "request": "300",
+        "subject": null
+      },
+      {
+        "tick": 163034,
+        "activation": "fixed/R3_move_to_pose_1/429",
+        "request": "303",
+        "subject": null
+      },
+      {
+        "tick": 164661,
+        "activation": "fixed/R3_move_to_pose_1/433",
+        "request": "306",
+        "subject": null
+      },
+      {
+        "tick": 166334,
+        "activation": "fixed/R3_move_to_pose_1/437",
+        "request": "309",
+        "subject": null
+      },
+      {
+        "tick": 167947,
+        "activation": "fixed/R3_move_to_pose_1/441",
+        "request": "312",
+        "subject": null
+      },
+      {
+        "tick": 169542,
+        "activation": "fixed/R3_move_to_pose_1/445",
+        "request": "315",
+        "subject": null
+      },
+      {
+        "tick": 171181,
+        "activation": "fixed/R3_move_to_pose_1/449",
+        "request": "318",
+        "subject": null
+      },
+      {
+        "tick": 172880,
+        "activation": "fixed/R3_move_to_pose_1/453",
+        "request": "321",
+        "subject": null
+      },
+      {
+        "tick": 198320,
+        "activation": "fixed/R3_move_to_pose_1/523",
+        "request": "369",
+        "subject": null
+      },
+      {
+        "tick": 199912,
+        "activation": "fixed/R3_move_to_pose_1/527",
+        "request": "372",
+        "subject": null
+      },
+      {
+        "tick": 201543,
+        "activation": "fixed/R3_move_to_pose_1/531",
+        "request": "375",
+        "subject": null
+      },
+      {
+        "tick": 203216,
+        "activation": "fixed/R3_move_to_pose_1/535",
+        "request": "378",
+        "subject": null
+      },
+      {
+        "tick": 204825,
+        "activation": "fixed/R3_move_to_pose_1/539",
+        "request": "381",
+        "subject": null
+      },
+      {
+        "tick": 206413,
+        "activation": "fixed/R3_move_to_pose_1/543",
+        "request": "384",
+        "subject": null
+      },
+      {
+        "tick": 208040,
+        "activation": "fixed/R3_move_to_pose_1/547",
+        "request": "387",
+        "subject": null
+      },
+      {
+        "tick": 209713,
+        "activation": "fixed/R3_move_to_pose_1/551",
+        "request": "390",
+        "subject": null
+      },
+      {
+        "tick": 211326,
+        "activation": "fixed/R3_move_to_pose_1/555",
+        "request": "393",
+        "subject": null
+      },
+      {
+        "tick": 212921,
+        "activation": "fixed/R3_move_to_pose_1/559",
+        "request": "396",
+        "subject": null
+      },
+      {
+        "tick": 214560,
+        "activation": "fixed/R3_move_to_pose_1/563",
+        "request": "399",
+        "subject": null
+      },
+      {
+        "tick": 216259,
+        "activation": "fixed/R3_move_to_pose_1/567",
+        "request": "402",
+        "subject": null
+      },
+      {
+        "tick": 241699,
+        "activation": "fixed/R3_move_to_pose_1/637",
+        "request": "450",
+        "subject": null
+      },
+      {
+        "tick": 243291,
+        "activation": "fixed/R3_move_to_pose_1/641",
+        "request": "453",
+        "subject": null
+      },
+      {
+        "tick": 244922,
+        "activation": "fixed/R3_move_to_pose_1/645",
+        "request": "456",
+        "subject": null
+      },
+      {
+        "tick": 246595,
+        "activation": "fixed/R3_move_to_pose_1/649",
+        "request": "459",
+        "subject": null
+      },
+      {
+        "tick": 248204,
+        "activation": "fixed/R3_move_to_pose_1/653",
+        "request": "462",
+        "subject": null
+      },
+      {
+        "tick": 249792,
+        "activation": "fixed/R3_move_to_pose_1/657",
+        "request": "465",
+        "subject": null
+      },
+      {
+        "tick": 251419,
+        "activation": "fixed/R3_move_to_pose_1/661",
+        "request": "468",
+        "subject": null
+      },
+      {
+        "tick": 253092,
+        "activation": "fixed/R3_move_to_pose_1/665",
+        "request": "471",
+        "subject": null
+      },
+      {
+        "tick": 254705,
+        "activation": "fixed/R3_move_to_pose_1/669",
+        "request": "474",
+        "subject": null
+      },
+      {
+        "tick": 256300,
+        "activation": "fixed/R3_move_to_pose_1/673",
+        "request": "477",
+        "subject": null
+      },
+      {
+        "tick": 257939,
+        "activation": "fixed/R3_move_to_pose_1/677",
+        "request": "480",
+        "subject": null
+      },
+      {
+        "tick": 259638,
+        "activation": "fixed/R3_move_to_pose_1/681",
+        "request": "483",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "C5_transport_to_position_4",
+    "line": 26,
+    "owner": "C5",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C5.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 42908,
+        "activation": "fixed/C5_transport_to_position_4/113",
+        "request": "79",
+        "subject": "151"
+      },
+      {
+        "tick": 86287,
+        "activation": "fixed/C5_transport_to_position_4/227",
+        "request": "160",
+        "subject": "152"
+      },
+      {
+        "tick": 129666,
+        "activation": "fixed/C5_transport_to_position_4/341",
+        "request": "241",
+        "subject": "153"
+      },
+      {
+        "tick": 173047,
+        "activation": "fixed/C5_transport_to_position_4/455",
+        "request": "322",
+        "subject": "154"
+      },
+      {
+        "tick": 216426,
+        "activation": "fixed/C5_transport_to_position_4/569",
+        "request": "403",
+        "subject": "155"
+      },
+      {
+        "tick": 259805,
+        "activation": "fixed/C5_transport_to_position_4/683",
+        "request": "484",
+        "subject": "156"
+      }
+    ]
+  },
+  {
+    "id": "C5_release_material_1",
+    "line": 27,
+    "owner": "C5",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(pallet.id)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 43373,
+        "activation": "fixed/C5_release_material_1/114",
+        "request": "80",
+        "subject": "151"
+      },
+      {
+        "tick": 86752,
+        "activation": "fixed/C5_release_material_1/228",
+        "request": "161",
+        "subject": "152"
+      },
+      {
+        "tick": 130131,
+        "activation": "fixed/C5_release_material_1/342",
+        "request": "242",
+        "subject": "153"
+      },
+      {
+        "tick": 173512,
+        "activation": "fixed/C5_release_material_1/456",
+        "request": "323",
+        "subject": "154"
+      },
+      {
+        "tick": 216891,
+        "activation": "fixed/C5_release_material_1/570",
+        "request": "404",
+        "subject": "155"
+      },
+      {
+        "tick": 260270,
+        "activation": "fixed/C5_release_material_1/684",
+        "request": "485",
+        "subject": "156"
+      }
+    ]
+  },
+  {
+    "id": "C5_stop_conveying_1",
+    "line": 28,
+    "owner": "C5",
+    "skill": "stop_conveying",
+    "binding": null,
+    "arguments": {},
+    "scope": [
+      "task.pallets"
+    ],
+    "requests": [
+      {
+        "tick": 43377,
+        "activation": "fixed/C5_stop_conveying_1/115",
+        "request": "81",
+        "subject": null
+      },
+      {
+        "tick": 86756,
+        "activation": "fixed/C5_stop_conveying_1/229",
+        "request": "162",
+        "subject": null
+      },
+      {
+        "tick": 130135,
+        "activation": "fixed/C5_stop_conveying_1/343",
+        "request": "243",
+        "subject": null
+      },
+      {
+        "tick": 173516,
+        "activation": "fixed/C5_stop_conveying_1/457",
+        "request": "324",
+        "subject": null
+      },
+      {
+        "tick": 216895,
+        "activation": "fixed/C5_stop_conveying_1/571",
+        "request": "405",
+        "subject": null
+      },
+      {
+        "tick": 260274,
+        "activation": "fixed/C5_stop_conveying_1/685",
+        "request": "486",
+        "subject": null
+      }
+    ]
+  }
+]

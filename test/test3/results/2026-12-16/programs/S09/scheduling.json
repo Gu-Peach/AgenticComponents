@@ -1,0 +1,170 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "base",
+        "infeed"
+      ],
+      [
+        "mount"
+      ],
+      [
+        "s5"
+      ],
+      [
+        "tool"
+      ],
+      [
+        "work"
+      ],
+      [
+        "return"
+      ],
+      [
+        "unload"
+      ],
+      [
+        "out"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "base",
+      "infeed"
+    ],
+    [
+      "mount"
+    ],
+    [
+      "s5"
+    ],
+    [
+      "tool"
+    ],
+    [
+      "work"
+    ],
+    [
+      "return"
+    ],
+    [
+      "unload"
+    ],
+    [
+      "out"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "infeed",
+      "purpose": "上料带输送基体",
+      "scope": "once",
+      "after": [],
+      "join": "intake",
+      "owners": [
+        "C1"
+      ]
+    },
+    {
+      "id": "base",
+      "purpose": "人工备件按装配层序就位",
+      "scope": "once",
+      "after": [],
+      "join": "intake",
+      "owners": [
+        "H1"
+      ]
+    },
+    {
+      "id": "mount",
+      "purpose": "装配来料并清空工位",
+      "scope": "once",
+      "after": [
+        "base",
+        "infeed"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "s5",
+      "purpose": "追加零件 Gear",
+      "scope": "once",
+      "after": [
+        "mount"
+      ],
+      "join": null,
+      "owners": [
+        "H1"
+      ]
+    },
+    {
+      "id": "tool",
+      "purpose": "对接并取工具",
+      "scope": "once",
+      "after": [
+        "s5"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "work",
+      "purpose": "经上层操作口紧固",
+      "scope": "once",
+      "after": [
+        "tool"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "return",
+      "purpose": "对接工具架再释放工具",
+      "scope": "once",
+      "after": [
+        "work"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "unload",
+      "purpose": "卸总成并退出工位",
+      "scope": "once",
+      "after": [
+        "return"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "out",
+      "purpose": "输送整件到交付口",
+      "scope": "once",
+      "after": [
+        "unload"
+      ],
+      "join": null,
+      "owners": [
+        "C2"
+      ]
+    }
+  ],
+  "outer": [],
+  "decisions": {},
+  "source": "f4490a96a7ba1c15520a312e010ae7a7402816b027c00e38e000045586bf3cc2"
+}

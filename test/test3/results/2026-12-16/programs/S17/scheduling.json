@@ -1,0 +1,50 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "sheets",
+        "freight"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "sheets",
+      "freight"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "sheets",
+      "purpose": "逐张加工、入箱、退余料",
+      "scope": "once",
+      "after": [],
+      "join": "stream",
+      "owners": [
+        "C1",
+        "C2",
+        "C3",
+        "Laser",
+        "Lift",
+        "R1",
+        "Rail"
+      ]
+    },
+    {
+      "id": "freight",
+      "purpose": "达到库存门槛后按组出货",
+      "scope": "once",
+      "after": [],
+      "join": "stream",
+      "owners": [
+        "AGV",
+        "C4"
+      ]
+    }
+  ],
+  "outer": [],
+  "decisions": {},
+  "source": "07b658f804ae53161e860d39ce2df6495bc6fbacf3b2b5d1b15b918ed09e4b7c"
+}

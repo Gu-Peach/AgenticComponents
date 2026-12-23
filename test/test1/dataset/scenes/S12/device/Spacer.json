@@ -1,0 +1,113 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "Spacer",
+  "contract_ref": "../contracts/workpiece.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "VC_Motorcycle_Wheel_Spacer_35mm_02Fn",
+    "model_sha256": "581e5848dfd854ffc18b93784af0839c8c0c0fa8cb11c692818739da58fe4b24"
+  },
+  "asset_kind": "material_prefab",
+  "parameters": {
+    "mass_kg": 0.35
+  },
+  "model": {
+    "process_points": {
+      "frame_source": "material_local_m",
+      "frames": {
+        "grip": {
+          "position_m": [
+            -0.000107682,
+            6.6042e-05,
+            0.034886123
+          ],
+          "approach_axis": [
+            0.0,
+            -0.0,
+            -1.0
+          ]
+        },
+        "mate": {
+          "position_m": [
+            -0.000107682,
+            6.6042e-05,
+            -7.6576e-05
+          ],
+          "approach_axis": [
+            -0.0,
+            0.0,
+            1.0
+          ]
+        }
+      }
+    },
+    "fixture_fit": {
+      "flat_rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "flat_size_m": [
+        0.08029302,
+        0.034962699,
+        0.080293028
+      ],
+      "shape": "cylinder"
+    },
+    "collision": {
+      "kind": "assembly_box_proxy"
+    },
+    "assembly": {
+      "mode": "rigid_compound",
+      "trigger": "on_confirmation",
+      "frame": "root_body_local_m",
+      "position_tolerance_m": 0.014,
+      "angle_tolerance_deg": 5,
+      "members": [
+        {
+          "material": "Disc",
+          "match": {
+            "point": "mate",
+            "other_material": "Spacer",
+            "other_point": "grip"
+          },
+          "rotation_quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "material": "Wheel",
+          "match": {
+            "point": "mate",
+            "other_material": "Disc",
+            "other_point": "grip"
+          },
+          "rotation_quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "material": "Gear",
+          "match": {
+            "point": "mate",
+            "other_material": "Wheel",
+            "other_point": "grip"
+          },
+          "rotation_quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  }
+}

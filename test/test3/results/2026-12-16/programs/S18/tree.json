@@ -1,0 +1,722 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "invoke",
+      "device": "Infeed",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Infeed.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Infeed_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Lane1.load"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Lane1_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Infeed",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "Infeed.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Infeed_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Transfer",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Transfer.far"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Transfer_move_to_location_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "Lane2.load"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Lane2_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Transfer",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Transfer.near"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Transfer_move_to_location_2"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "repeat",
+          "over": "select(task.pallets, id='P01')",
+          "bind": "pallet",
+          "limit": "task.pallet_count",
+          "children": [
+            {
+              "kind": "repeat",
+              "over": "pallet.items",
+              "bind": "item",
+              "limit": "task.max_items_per_pallet",
+              "children": [
+                {
+                  "kind": "seq",
+                  "children": [
+                    {
+                      "kind": "invoke",
+                      "device": "Belt",
+                      "behavior": "transport_to_position",
+                      "args": {
+                        "subject_id": "subject_id(item.material)",
+                        "target": "Belt.near"
+                      },
+                      "fields": {},
+                      "sources": [
+                        "b1_t21"
+                      ],
+                      "reason": "load_slot",
+                      "id": "Belt_transport_to_position_1"
+                    },
+                    {
+                      "kind": "invoke",
+                      "device": "R1",
+                      "behavior": "pick_and_place",
+                      "args": {},
+                      "fields": {
+                        "material": "item.material",
+                        "source": "Belt.near",
+                        "target": "item.target",
+                        "grasp": "'grip'"
+                      },
+                      "sources": [
+                        "b1_t21"
+                      ],
+                      "reason": "load_slot",
+                      "id": "R1_pick_and_place_1"
+                    }
+                  ],
+                  "id": "seq_2"
+                }
+              ],
+              "id": "repeat_2"
+            }
+          ],
+          "id": "repeat_1"
+        },
+        {
+          "kind": "repeat",
+          "over": "select(task.pallets, id='P02')",
+          "bind": "pallet",
+          "limit": "task.pallet_count",
+          "children": [
+            {
+              "kind": "repeat",
+              "over": "pallet.items",
+              "bind": "item",
+              "limit": "task.max_items_per_pallet",
+              "children": [
+                {
+                  "kind": "seq",
+                  "children": [
+                    {
+                      "kind": "invoke",
+                      "device": "Belt",
+                      "behavior": "transport_to_position",
+                      "args": {
+                        "subject_id": "subject_id(item.material)",
+                        "target": "Belt.far"
+                      },
+                      "fields": {},
+                      "sources": [
+                        "b2_t28"
+                      ],
+                      "reason": "load_slot",
+                      "id": "Belt_transport_to_position_2"
+                    },
+                    {
+                      "kind": "invoke",
+                      "device": "R2",
+                      "behavior": "pick_and_place",
+                      "args": {},
+                      "fields": {
+                        "material": "item.material",
+                        "source": "Belt.far",
+                        "target": "item.target",
+                        "grasp": "'grip'"
+                      },
+                      "sources": [
+                        "b2_t28"
+                      ],
+                      "reason": "load_slot",
+                      "id": "R2_pick_and_place_1"
+                    }
+                  ],
+                  "id": "seq_3"
+                }
+              ],
+              "id": "repeat_4"
+            }
+          ],
+          "id": "repeat_3"
+        }
+      ],
+      "id": "par_1"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "args": {},
+          "fields": {
+            "target": "R1.home"
+          },
+          "sources": [
+            "b1_t21"
+          ],
+          "reason": "arm_clear",
+          "id": "R1_move_to_pose_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "args": {},
+          "fields": {
+            "target": "R2.home"
+          },
+          "sources": [
+            "b2_t28"
+          ],
+          "reason": "arm_clear",
+          "id": "R2_move_to_pose_1"
+        }
+      ],
+      "id": "par_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.near"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "Lane1.merge"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Lane1_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.out"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P01)",
+        "target": "End.park01"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "End_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.far"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "Lane2.merge"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Lane2_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.out"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P02)",
+        "target": "End.park02"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "End_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "Infeed",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "Infeed.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Infeed_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "Lane1.load"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Lane1_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Infeed",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "Infeed.receive"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Infeed_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Transfer",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Transfer.far"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Transfer_move_to_location_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "Lane2.load"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Lane2_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Transfer",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Transfer.near"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Transfer_move_to_location_4"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "repeat",
+          "over": "select(task.pallets, id='P03')",
+          "bind": "pallet",
+          "limit": "task.pallet_count",
+          "children": [
+            {
+              "kind": "repeat",
+              "over": "pallet.items",
+              "bind": "item",
+              "limit": "task.max_items_per_pallet",
+              "children": [
+                {
+                  "kind": "seq",
+                  "children": [
+                    {
+                      "kind": "invoke",
+                      "device": "Belt",
+                      "behavior": "transport_to_position",
+                      "args": {
+                        "subject_id": "subject_id(item.material)",
+                        "target": "Belt.near"
+                      },
+                      "fields": {},
+                      "sources": [
+                        "b1_t21"
+                      ],
+                      "reason": "load_slot",
+                      "id": "Belt_transport_to_position_3"
+                    },
+                    {
+                      "kind": "invoke",
+                      "device": "R1",
+                      "behavior": "pick_and_place",
+                      "args": {},
+                      "fields": {
+                        "material": "item.material",
+                        "source": "Belt.near",
+                        "target": "item.target",
+                        "grasp": "'grip'"
+                      },
+                      "sources": [
+                        "b1_t21"
+                      ],
+                      "reason": "load_slot",
+                      "id": "R1_pick_and_place_2"
+                    }
+                  ],
+                  "id": "seq_4"
+                }
+              ],
+              "id": "repeat_6"
+            }
+          ],
+          "id": "repeat_5"
+        },
+        {
+          "kind": "repeat",
+          "over": "select(task.pallets, id='P04')",
+          "bind": "pallet",
+          "limit": "task.pallet_count",
+          "children": [
+            {
+              "kind": "repeat",
+              "over": "pallet.items",
+              "bind": "item",
+              "limit": "task.max_items_per_pallet",
+              "children": [
+                {
+                  "kind": "seq",
+                  "children": [
+                    {
+                      "kind": "invoke",
+                      "device": "Belt",
+                      "behavior": "transport_to_position",
+                      "args": {
+                        "subject_id": "subject_id(item.material)",
+                        "target": "Belt.far"
+                      },
+                      "fields": {},
+                      "sources": [
+                        "b2_t28"
+                      ],
+                      "reason": "load_slot",
+                      "id": "Belt_transport_to_position_4"
+                    },
+                    {
+                      "kind": "invoke",
+                      "device": "R2",
+                      "behavior": "pick_and_place",
+                      "args": {},
+                      "fields": {
+                        "material": "item.material",
+                        "source": "Belt.far",
+                        "target": "item.target",
+                        "grasp": "'grip'"
+                      },
+                      "sources": [
+                        "b2_t28"
+                      ],
+                      "reason": "load_slot",
+                      "id": "R2_pick_and_place_2"
+                    }
+                  ],
+                  "id": "seq_5"
+                }
+              ],
+              "id": "repeat_8"
+            }
+          ],
+          "id": "repeat_7"
+        }
+      ],
+      "id": "par_3"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "args": {},
+          "fields": {
+            "target": "R1.home"
+          },
+          "sources": [
+            "b1_t21"
+          ],
+          "reason": "arm_clear",
+          "id": "R1_move_to_pose_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "args": {},
+          "fields": {
+            "target": "R2.home"
+          },
+          "sources": [
+            "b2_t28"
+          ],
+          "reason": "arm_clear",
+          "id": "R2_move_to_pose_2"
+        }
+      ],
+      "id": "par_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.near"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_5"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane1",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "Lane1.merge"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Lane1_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.out"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_6"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P03)",
+        "target": "End.park03"
+      },
+      "fields": {},
+      "sources": [
+        "b1_t21"
+      ],
+      "reason": "load_slot",
+      "id": "End_transport_to_position_3"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.far"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_7"
+    },
+    {
+      "kind": "invoke",
+      "device": "Lane2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "Lane2.merge"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Lane2_transport_to_position_4"
+    },
+    {
+      "kind": "invoke",
+      "device": "Return",
+      "behavior": "move_to_location",
+      "args": {
+        "target": "Return.out"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "Return_move_to_location_8"
+    },
+    {
+      "kind": "invoke",
+      "device": "End",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(P04)",
+        "target": "End.park04"
+      },
+      "fields": {},
+      "sources": [
+        "b2_t28"
+      ],
+      "reason": "load_slot",
+      "id": "End_transport_to_position_4"
+    }
+  ],
+  "id": "seq_1"
+}

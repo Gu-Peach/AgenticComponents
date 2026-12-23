@@ -1,0 +1,437 @@
+{
+  "kind": "par",
+  "join": "all",
+  "children": [
+    {
+      "kind": "repeat",
+      "over": "select(task.jobs, kind='sheet')",
+      "bind": "job",
+      "limit": "task.job_count",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "C1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(job.material)",
+                "target": "C1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "t1"
+              ],
+              "reason": "convey",
+              "id": "C1_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "Rail",
+              "behavior": "move_to_location",
+              "args": {
+                "target": "Rail.feed"
+              },
+              "fields": {},
+              "sources": [
+                "t6"
+              ],
+              "reason": "carry_rail",
+              "id": "Rail_move_to_location_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "Lift",
+              "behavior": "accept_material",
+              "args": {},
+              "fields": {
+                "material": "job.material",
+                "source": "C1.pick"
+              },
+              "sources": [
+                "t5"
+              ],
+              "reason": "lift_accept_release",
+              "id": "Lift_accept_material_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "Rail",
+              "behavior": "move_to_location",
+              "args": {
+                "target": "Rail.table"
+              },
+              "fields": {},
+              "sources": [
+                "t6"
+              ],
+              "reason": "carry_rail",
+              "id": "Rail_move_to_location_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "Lift",
+              "behavior": "release_material",
+              "args": {},
+              "fields": {
+                "material": "job.material",
+                "target": "C3.sort"
+              },
+              "sources": [
+                "t7"
+              ],
+              "reason": "lift_release",
+              "id": "Lift_release_material_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C3",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(job.material)",
+                "target": "C3.cut"
+              },
+              "fields": {},
+              "sources": [
+                "t9"
+              ],
+              "reason": "process_machine",
+              "id": "C3_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "Laser",
+              "behavior": "machine_material",
+              "args": {
+                "subject_id": "subject_id(job.material)"
+              },
+              "fields": {},
+              "sources": [
+                "t9"
+              ],
+              "reason": "process_machine",
+              "id": "Laser_machine_material_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C3",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(job.material)",
+                "target": "C3.sort"
+              },
+              "fields": {},
+              "sources": [
+                "t9"
+              ],
+              "reason": "process_machine",
+              "id": "C3_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "job.a",
+                "source": "C3.sort",
+                "target": "BinC.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t11"
+              ],
+              "reason": "transfer",
+              "id": "R1_pick_and_place_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "job.b",
+                "source": "C3.sort",
+                "target": "BinA.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t23"
+              ],
+              "reason": "transfer",
+              "id": "R1_pick_and_place_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "pick_and_place",
+              "args": {},
+              "fields": {
+                "material": "job.c",
+                "source": "C3.sort",
+                "target": "BinB.load",
+                "grasp": "'grip'"
+              },
+              "sources": [
+                "t35"
+              ],
+              "reason": "transfer",
+              "id": "R1_pick_and_place_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "R1",
+              "behavior": "move_to_pose",
+              "args": {},
+              "fields": {
+                "target": "R1.home"
+              },
+              "sources": [
+                "t35"
+              ],
+              "reason": "arm_clear",
+              "id": "R1_move_to_pose_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "Lift",
+              "behavior": "accept_material",
+              "args": {},
+              "fields": {
+                "material": "job.material",
+                "source": "C3.sort"
+              },
+              "sources": [
+                "t47"
+              ],
+              "reason": "lift_accept_release",
+              "id": "Lift_accept_material_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "Rail",
+              "behavior": "move_to_location",
+              "args": {
+                "target": "Rail.waste"
+              },
+              "fields": {},
+              "sources": [
+                "t48"
+              ],
+              "reason": "carry_rail",
+              "id": "Rail_move_to_location_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "Lift",
+              "behavior": "release_material",
+              "args": {},
+              "fields": {
+                "material": "job.material",
+                "target": "C2.drop"
+              },
+              "sources": [
+                "t49"
+              ],
+              "reason": "lift_release",
+              "id": "Lift_release_material_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(job.material)",
+                "target": "C2.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t51"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C2",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(job.material)"
+              },
+              "fields": {},
+              "sources": [
+                "t51"
+              ],
+              "reason": "deliver_exit",
+              "id": "C2_release_material_1"
+            }
+          ],
+          "id": "seq_1"
+        }
+      ],
+      "id": "repeat_1"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "AGV",
+              "behavior": "transport_group",
+              "args": {
+                "group": "'GA'",
+                "source": "BinC.pickup",
+                "target": "AGV.unload"
+              },
+              "fields": {},
+              "sources": [
+                "t53"
+              ],
+              "reason": "agv_group",
+              "id": "AGV_transport_group_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C4",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(A01)",
+                "target": "C4.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t57"
+              ],
+              "reason": "deliver_exit",
+              "id": "C4_transport_to_position_1"
+            },
+            {
+              "kind": "invoke",
+              "device": "C4",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(A01)"
+              },
+              "fields": {},
+              "sources": [
+                "t57"
+              ],
+              "reason": "deliver_exit",
+              "id": "C4_release_material_1"
+            }
+          ],
+          "id": "seq_2"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "AGV",
+              "behavior": "transport_group",
+              "args": {
+                "group": "'GB'",
+                "source": "BinA.pickup",
+                "target": "AGV.unload"
+              },
+              "fields": {},
+              "sources": [
+                "t89"
+              ],
+              "reason": "agv_group",
+              "id": "AGV_transport_group_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "C4",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(B01)",
+                "target": "C4.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t93"
+              ],
+              "reason": "deliver_exit",
+              "id": "C4_transport_to_position_2"
+            },
+            {
+              "kind": "invoke",
+              "device": "C4",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(B01)"
+              },
+              "fields": {},
+              "sources": [
+                "t93"
+              ],
+              "reason": "deliver_exit",
+              "id": "C4_release_material_2"
+            }
+          ],
+          "id": "seq_3"
+        },
+        {
+          "kind": "seq",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "AGV",
+              "behavior": "transport_group",
+              "args": {
+                "group": "'GC'",
+                "source": "BinB.pickup",
+                "target": "AGV.unload"
+              },
+              "fields": {},
+              "sources": [
+                "t125"
+              ],
+              "reason": "agv_group",
+              "id": "AGV_transport_group_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "C4",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(C01)",
+                "target": "C4.exit"
+              },
+              "fields": {},
+              "sources": [
+                "t129"
+              ],
+              "reason": "deliver_exit",
+              "id": "C4_transport_to_position_3"
+            },
+            {
+              "kind": "invoke",
+              "device": "C4",
+              "behavior": "release_material",
+              "args": {
+                "subject_id": "subject_id(C01)"
+              },
+              "fields": {},
+              "sources": [
+                "t129"
+              ],
+              "reason": "deliver_exit",
+              "id": "C4_release_material_3"
+            }
+          ],
+          "id": "seq_4"
+        }
+      ],
+      "id": "par_2"
+    }
+  ],
+  "id": "par_1"
+}

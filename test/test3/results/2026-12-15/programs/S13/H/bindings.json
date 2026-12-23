@@ -1,0 +1,808 @@
+[
+  {
+    "id": "Deck_transport_to_position_1",
+    "line": 5,
+    "owner": "Deck",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Deck.dock",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3,
+        "activation": "fixed/Deck_transport_to_position_1/5",
+        "request": "1",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "L1_lift_to_level_1",
+    "line": 6,
+    "owner": "L1",
+    "skill": "lift_to_level",
+    "binding": null,
+    "arguments": {
+      "move_to_level": {
+        "expression": "quantity(0.9185, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 727,
+        "activation": "fixed/L1_lift_to_level_1/7",
+        "request": "3",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_1",
+    "line": 8,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col1",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3,
+        "activation": "fixed/Roller_transport_to_position_1/6",
+        "request": "2",
+        "subject": "1"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_2",
+    "line": 9,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col2",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1010,
+        "activation": "fixed/Roller_transport_to_position_2/8",
+        "request": "4",
+        "subject": "2"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_3",
+    "line": 10,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col3",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1204,
+        "activation": "fixed/Roller_transport_to_position_3/9",
+        "request": "5",
+        "subject": "3"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_4",
+    "line": 11,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col4",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1397,
+        "activation": "fixed/Roller_transport_to_position_4/10",
+        "request": "6",
+        "subject": "4"
+      }
+    ]
+  },
+  {
+    "id": "Push_move_to_position_1",
+    "line": 12,
+    "owner": "Push",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(1.4045367941994293, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1590,
+        "activation": "fixed/Push_move_to_position_1/11",
+        "request": "7",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Push_move_to_position_2",
+    "line": 13,
+    "owner": "Push",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(0, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2310,
+        "activation": "fixed/Push_move_to_position_2/12",
+        "request": "8",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_5",
+    "line": 15,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_05)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col1",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3031,
+        "activation": "fixed/Roller_transport_to_position_5/14",
+        "request": "9",
+        "subject": "5"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_6",
+    "line": 16,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_06)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col2",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3338,
+        "activation": "fixed/Roller_transport_to_position_6/15",
+        "request": "10",
+        "subject": "6"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_7",
+    "line": 17,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_07)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col3",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3531,
+        "activation": "fixed/Roller_transport_to_position_7/16",
+        "request": "11",
+        "subject": "7"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_8",
+    "line": 18,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_08)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col4",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3724,
+        "activation": "fixed/Roller_transport_to_position_8/17",
+        "request": "12",
+        "subject": "8"
+      }
+    ]
+  },
+  {
+    "id": "Push_move_to_position_3",
+    "line": 19,
+    "owner": "Push",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(1.1045367941994304, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3917,
+        "activation": "fixed/Push_move_to_position_3/18",
+        "request": "13",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Push_move_to_position_4",
+    "line": 20,
+    "owner": "Push",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(0, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 4531,
+        "activation": "fixed/Push_move_to_position_4/19",
+        "request": "14",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_9",
+    "line": 22,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_09)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col1",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5146,
+        "activation": "fixed/Roller_transport_to_position_9/21",
+        "request": "15",
+        "subject": "9"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_10",
+    "line": 23,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_10)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col2",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 5881,
+        "activation": "fixed/Roller_transport_to_position_10/22",
+        "request": "16",
+        "subject": "10"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_11",
+    "line": 24,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_11)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col3",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6075,
+        "activation": "fixed/Roller_transport_to_position_11/23",
+        "request": "17",
+        "subject": "11"
+      }
+    ]
+  },
+  {
+    "id": "Roller_transport_to_position_12",
+    "line": 25,
+    "owner": "Roller",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(M01_12)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Roller.col4",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6264,
+        "activation": "fixed/Roller_transport_to_position_12/24",
+        "request": "18",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "Push_move_to_position_5",
+    "line": 26,
+    "owner": "Push",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(0.8045367941994315, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6454,
+        "activation": "fixed/Push_move_to_position_5/25",
+        "request": "19",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Push_move_to_position_6",
+    "line": 27,
+    "owner": "Push",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(0, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 6962,
+        "activation": "fixed/Push_move_to_position_6/26",
+        "request": "20",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L1_lift_to_level_2",
+    "line": 28,
+    "owner": "L1",
+    "skill": "lift_to_level",
+    "binding": null,
+    "arguments": {
+      "move_to_level": {
+        "expression": "quantity(1.112, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7470,
+        "activation": "fixed/L1_lift_to_level_2/27",
+        "request": "21",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Deck_transport_to_position_2",
+    "line": 29,
+    "owner": "Deck",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Deck.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 7651,
+        "activation": "fixed/Deck_transport_to_position_2/28",
+        "request": "22",
+        "subject": "13"
+      }
+    ]
+  },
+  {
+    "id": "Deck_release_material_1",
+    "line": 30,
+    "owner": "Deck",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 8887,
+        "activation": "fixed/Deck_release_material_1/29",
+        "request": "23",
+        "subject": "13"
+      }
+    ]
+  }
+]

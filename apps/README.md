@@ -69,7 +69,7 @@ npm run dev
 
 “保存到浏览器”存储项目及已导入 GLB；“导出项目数据”只下载 JSON，不含模型二进制。跨浏览器导入时，模型显示缺失提示，需要重新关联。支持资源嵌入式 GLB；外部纹理/buffer 路径被拒绝，压缩资源所需的额外解码器尚未配置。
 
-十一类设备的默认契约由 `npm run catalog:models` 发布。四份旧 DeviceSpec 导入样例来自 `../test/test1/docs/scene1/device_specs/`，可用 `npm run catalog:sync` 同步。
+十一类设备的默认契约由 `npm run catalog:models` 发布。四份旧 DeviceSpec 导入样例来自 `public/docs/scene1/device_specs/`，可用 `npm run catalog:sync` 同步。
 
 坐标约定：右手系、Y 向上、米；项目旋转存弧度，属性输入显示度。旧设备定义完整保留在 `source`；其 process port、关节/TCP 原始坐标不进行猜测式转换。真实模型需要显式校准。
 

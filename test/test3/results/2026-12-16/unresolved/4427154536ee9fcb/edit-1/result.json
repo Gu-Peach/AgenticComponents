@@ -1,0 +1,94 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "load_door",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "load_left",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "load_right",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "unload_r3",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "c1_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "c1_release"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "c2_entry"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "c2_exit",
+      "key": "target",
+      "before": null,
+      "after": "C2.exit"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    }
+  ],
+  "footprint": {
+    "before": 14,
+    "after": 11,
+    "kept_roles": 10,
+    "untouched_calls": 6,
+    "removed": [
+      "c1_exit",
+      "c1_release",
+      "c2_entry"
+    ],
+    "inserted": [],
+    "changed": [
+      "c2_exit",
+      "load_door",
+      "load_left",
+      "load_right",
+      "unload_r3"
+    ]
+  },
+  "passed": false,
+  "compiled": false,
+  "assembled": false,
+  "stage": "compile",
+  "status": "rejected",
+  "source": "006835873632d4e3e3f72a4cf57587a3fa58f17c1144fcdd7608a8e02adc3b53",
+  "key": "a48b631a391676ad352c8274594f5895d289c3e2cf48e592acbcd4b803c28091",
+  "ticks": null,
+  "error": "declarative_frontend.DeclarationError: process.py:5: 仅允许固定DSL构造",
+  "observed": 0
+}

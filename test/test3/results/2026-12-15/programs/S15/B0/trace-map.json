@@ -1,0 +1,258 @@
+{
+  "s1": [
+    {
+      "transition": "t1",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t1.transport.1"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t2",
+      "actor": "C1",
+      "action": "seam_transfer",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t2.seam.2"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t3",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t3.transport.3"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t4",
+      "actor": "C2",
+      "action": "dock",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t4.stop.4"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    }
+  ],
+  "s2": [
+    {
+      "transition": "t5",
+      "actor": "Rack",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Roof",
+      "points": [
+        "t5.source.5"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t6",
+      "actor": "R1",
+      "action": "assemble",
+      "skill": "pick_and_place",
+      "batches": [
+        1
+      ],
+      "subject": "Roof",
+      "points": [
+        "t6.approach.1",
+        "t6.pick.2",
+        "t6.raise.3",
+        "t6.above.4",
+        "t6.release.5",
+        "t6.retreat.6"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1"
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "transition": "t7",
+      "actor": "R2",
+      "action": "process_tool",
+      "skill": "process_material",
+      "batches": [
+        1
+      ],
+      "subject": "Roof",
+      "points": [
+        "t7.approach.7",
+        "t7.process.8",
+        "t7.retreat.9"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R2_process_material_1"
+      ]
+    }
+  ],
+  "s4": [
+    {
+      "transition": "t8",
+      "actor": "R3",
+      "action": "process_tool",
+      "skill": "process_material",
+      "batches": [
+        1
+      ],
+      "subject": "Roof",
+      "points": [
+        "t8.approach.10",
+        "t8.process.11",
+        "t8.retreat.12"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R3_process_material_1"
+      ]
+    }
+  ],
+  "s5": [
+    {
+      "transition": "t9",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t9.transport.6"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t10",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t10.transport.7"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t11",
+      "actor": "C2",
+      "action": "seam_transfer",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t11.seam.8"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t12",
+      "actor": "C3",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t12.transport.9"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    },
+    {
+      "transition": "t13",
+      "actor": "C3",
+      "action": "deliver_exit",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Shell",
+      "points": [
+        "t13.delivery.10"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1",
+        "C2_transport_to_position_2",
+        "C2_release_material_1"
+      ]
+    }
+  ]
+}

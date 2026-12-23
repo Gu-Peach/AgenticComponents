@@ -1,0 +1,20 @@
+{
+  "model": "qwen3.8-flash",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你负责编排制造工步。请返回单个JSON对象，包含 waves 和可选策略表给出的每个键，不返回说明。\nwaves 是包含若干阶段的二维数组。阶段按顺序执行，阶段内同一列表中的工步并发并全部汇合。\n只填写实际工步 id，每个恰好出现一次。after 中的前驱必须在更早的阶段。同名非空 join 组必须并发。\n不要重写或拆开动作。每个块内部的技能参数、循环及单次交接由工具绑定。独立支路尽量并行，保留先来先出。\n策略项必须从各自列表选一个字符串。clearance 表示逐件 item 或整盘汇合后 carrier 退回。\nstop 表示每次物理交付后追加显式停带 explicit，或使用设备已确认的停稳状态 observed。\nstation_priority 表示多个工位同拍申请资源时优先上料 load 或卸料 unload。仅当表中提供该键时才可填写。\n若高效完成且满足必要条件，优先选择减少动作数的方式。无策略项时仅给 waves。"
+    },
+    {
+      "role": "user",
+      "content": "{\"订单\":\"一盘按上层 A、盖板、下层 B 三个阶段全部交付，随后空托盘退出主线。\",\"工步\":[{\"id\":\"s2\",\"purpose\":\"卸件并分类交付 A\",\"scope\":\"select(pallet.items, category='A')\",\"after\":[\"s1\"],\"join\":null,\"owners\":[\"R1\",\"S1B\"]},{\"id\":\"s5\",\"purpose\":\"托盘进站停靠\",\"scope\":\"carrier\",\"after\":[\"s3\",\"s4\"],\"join\":null,\"owners\":[\"C5\"]},{\"id\":\"s1\",\"purpose\":\"托盘进站停靠\",\"scope\":\"carrier\",\"after\":[],\"join\":null,\"owners\":[\"C5\"]},{\"id\":\"s6\",\"purpose\":\"卸件并分类交付 B\",\"scope\":\"select(pallet.items, category='B')\",\"after\":[\"s4\",\"s5\"],\"join\":null,\"owners\":[\"R3\",\"S3B\"]},{\"id\":\"s3\",\"purpose\":\"托盘进站停靠\",\"scope\":\"carrier\",\"after\":[\"s1\",\"s2\"],\"join\":null,\"owners\":[\"C5\"]},{\"id\":\"s4\",\"purpose\":\"卸件并分类交付 cover\",\"scope\":\"select(pallet.items, category='cover')\",\"after\":[\"s2\",\"s3\"],\"join\":null,\"owners\":[\"R2\",\"S2B\"]},{\"id\":\"s7\",\"purpose\":\"空载具退出\",\"scope\":\"carrier\",\"after\":[\"s2\",\"s4\",\"s5\",\"s6\"],\"join\":null,\"owners\":[\"C5\"]}],\"策略\":{}}"
+    }
+  ],
+  "max_tokens": 1800,
+  "temperature": 0.3,
+  "enable_thinking": false,
+  "stream": false,
+  "response_format": {
+    "type": "json_object"
+  }
+}

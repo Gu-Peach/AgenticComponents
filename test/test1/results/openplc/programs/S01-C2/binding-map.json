@@ -1,0 +1,3179 @@
+{
+  "C2/transport_to_position.ready": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(TCompare(1,BOOL_TO_INT(rx[leafBase+2]>0),rx[leafBase+2],0,0,0,1,76,0,0,0),rx[leafBase+3]),rx[leafBase+4])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "compare",
+          "operator": "eq",
+          "left": {
+            "op": "ref",
+            "binding": "transport_to_position.transport_mode"
+          },
+          "right": {
+            "op": "literal",
+            "value": "continuous",
+            "unit": "1"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_position.target_and_subject_valid"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_position.environment_ready"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_position.transport_mode": {
+        "behavior": "transport_to_position",
+        "value_type": "string",
+        "unit": "1",
+        "kind": "parameter",
+        "parameter": "transport_mode"
+      },
+      "transport_to_position.target_and_subject_valid": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_and_subject_valid@1",
+        "description": "解析 arguments.subject_id/target、主体参考点、方向和路径，并检查实际支承与停稳。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_position.environment_ready": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.environment_ready@1",
+        "description": "按入口/加工点/出口语义核对供盘、机械臂退位、载荷身份和交付回执。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C2/transport_to_position.motion_authorized": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "authorization",
+    "expression": "TBoth(BOOL_TO_INT(isGranted),rx[leafBase+5])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_position.resources_granted"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_position.motion_interlocks_clear"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_position.resources_granted": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "authorization",
+        "provider": "scheduler.resources_granted@1",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "resource_set": "compiled_action_footprint",
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_position.motion_interlocks_clear": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.motion_interlocks_clear@1",
+        "description": "资源获授后重检当前机械臂退位及运动区互锁。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C2/transport_to_position.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(BOOL_TO_INT(accepted[pos]),TSelect(outcome[pos]=2,rx[leafBase+6],rx[leafBase+7]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_position.matching_accepted"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_position.transport_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_position.matching_accepted": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "transport_to_position.transport_integrity": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.transport_integrity@1",
+        "description": "冻结主体、全部耦合驱动、支承和互锁持续成立。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C2/transport_to_position.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17])),rx[leafBase+18]),rx[leafBase+19])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_position.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "transport_to_position.target_error_m"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "transport_to_position.position_tolerance_m"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_position.target_supported"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_position.subject_and_drives_stationary"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_position.matching_success": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "transport_to_position.target_error_m": {
+        "behavior": "transport_to_position",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_error_m@1",
+        "description": "指定主体参考点到解析目标的实际距离，不能以编码器替代。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_position.position_tolerance_m": {
+        "behavior": "transport_to_position",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "profile",
+        "profile": "scene.assembly@1",
+        "parameter": "position_tolerance_m",
+        "implementation_status": "pending_profile_binding"
+      },
+      "transport_to_position.target_supported": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_supported@1",
+        "description": "同主体在声明目标支承上。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_position.subject_and_drives_stationary": {
+        "behavior": "transport_to_position",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_and_drives_stationary@1",
+        "description": "同主体及全部关联驱动实际停稳。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          },
+          "target": {
+            "from": "argument",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R1/pick_and_place.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),TNeg(rx[leafBase+4])),rx[leafBase+5]),rx[leafBase+6])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.busy_run"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.error_run"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.holding_material_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.source_pickable"
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.target_admissible"
+        }
+      ]
+    },
+    "bindings": {
+      "pick_and_place.busy_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "busy",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.error_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.holding_material_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "holding_material",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.source_pickable": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.source_pickable@1",
+        "description": "按 payload.material/source 解析主体、实际支承、停稳及可抓取条件；不是固定材料 ID。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "pick_and_place.target_admissible": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.target_admissible@1",
+        "description": "按 payload.target 检查类型、几何与可申请容量；不要求尚未授予的资源。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R1/pick_and_place.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+7])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "pick_and_place.matching_accepted"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.phase_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "pick_and_place.matching_accepted": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "pick_and_place.error_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.phase_integrity": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.phase_integrity@1",
+        "description": "按当前接近/持有/释放阶段检查主体、抓取约束与运动证据；不要求全程夹具为空。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R1/pick_and_place.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TNeg(rx[leafBase+8])),rx[leafBase+9])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "pick_and_place.matching_success"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.holding_material_request_subject"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.placement_confirmed"
+        }
+      ]
+    },
+    "bindings": {
+      "pick_and_place.matching_success": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "pick_and_place.holding_material_request_subject": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "holding_material",
+        "scope": "request_subject",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.placement_confirmed": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.placement_confirmed@1",
+        "description": "本次物料在目标支承上的稳定放置与实际持有解除；不得读取由本条件生成的 done 或仅在 done 后填充的汇总表。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R1/move_to_pose.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),rx[leafBase+4])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "move_to_pose.busy_run"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "move_to_pose.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "move_to_pose.pose_plan_valid"
+        }
+      ]
+    },
+    "bindings": {
+      "move_to_pose.busy_run": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "busy",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "move_to_pose.error_run": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "move_to_pose.pose_plan_valid": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.pose_plan_valid@1",
+        "description": "目标解析、关节限制、请求模式及可执行路径检查；使能命令由网关提交，不能等待自己的启动输入。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R1/move_to_pose.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+5])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "move_to_pose.matching_accepted"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "move_to_pose.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "move_to_pose.motion_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "move_to_pose.matching_accepted": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "move_to_pose.error_run": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "move_to_pose.motion_integrity": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.motion_integrity@1",
+        "description": "当前请求的实际运动与允许工作区证据。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R1/move_to_pose.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15])),TCompare(4,rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20],rx[leafBase+21],rx[leafBase+22],rx[leafBase+23],rx[leafBase+24],rx[leafBase+25])),rx[leafBase+26])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "move_to_pose.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "move_to_pose.tcp_position_error_m"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "move_to_pose.ik_position_tolerance_m"
+          }
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "move_to_pose.max_joint_speed_rad_s"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "move_to_pose.settle_speed_rad_s"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "move_to_pose.requested_orientation_satisfied"
+        }
+      ]
+    },
+    "bindings": {
+      "move_to_pose.matching_success": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "move_to_pose.tcp_position_error_m": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "observation",
+        "provider": "scene.robot_arm.tcp_position_error_m@1",
+        "description": "实际 TCP 相对本次目标的位置误差。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "move_to_pose.ik_position_tolerance_m": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "parameter",
+        "parameter": "ik_position_tolerance_m"
+      },
+      "move_to_pose.max_joint_speed_rad_s": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "rad/s",
+        "kind": "observation",
+        "provider": "scene.robot_arm.max_joint_speed_rad_s@1",
+        "description": "实际各关节角速度绝对值最大值。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "move_to_pose.settle_speed_rad_s": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "rad/s",
+        "kind": "parameter",
+        "parameter": "settle_speed_rad_s"
+      },
+      "move_to_pose.requested_orientation_satisfied": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.requested_orientation_satisfied@1",
+        "description": "仅在请求要求姿态时检查姿态误差；position_only 不能被表述为已完成任意姿态控制。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/transport_to_exit.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(rx[leafBase+2],rx[leafBase+3])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.subject_admitted"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.exit_path_valid"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_exit.subject_admitted": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_admitted@1",
+        "description": "指定物料已实际进入本设备并被有效支承。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_exit.exit_path_valid": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.exit_path_valid@1",
+        "description": "本设备出口、输送方向与路径已解析且可用。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/transport_to_exit.pre_2": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "rx[leafBase+4]",
+    "expr": {
+      "op": "ref",
+      "binding": "transport_to_exit.path_unblocked"
+    },
+    "bindings": {
+      "transport_to_exit.path_unblocked": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.path_unblocked@1",
+        "description": "无禁止推进的区域或下游阻塞；占用包含当前任务自己的物料，不把入口满误当出口路径阻塞。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/transport_to_exit.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+5])),TSelect(outcome[pos]=2,rx[leafBase+6],rx[leafBase+7]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.matching_accepted"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "transport_to_exit.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.transport_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_exit.matching_accepted": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "transport_to_exit.error_run": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "transport_to_exit.transport_integrity": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.transport_integrity@1",
+        "description": "本次主体仍受有效支承，运动与互锁证据有效。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/transport_to_exit.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17])),rx[leafBase+18]),rx[leafBase+19])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "transport_to_exit.target_error_m"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "transport_to_exit.position_tolerance_m"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.target_supported"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.subject_and_drives_stationary"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_exit.matching_success": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "transport_to_exit.target_error_m": {
+        "behavior": "transport_to_exit",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_error_m@1",
+        "description": "指定主体参考点到解析目标的实际距离，不能以编码器替代。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_exit.position_tolerance_m": {
+        "behavior": "transport_to_exit",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "profile",
+        "profile": "scene.assembly@1",
+        "parameter": "position_tolerance_m",
+        "implementation_status": "pending_profile_binding"
+      },
+      "transport_to_exit.target_supported": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_supported@1",
+        "description": "同主体在声明目标支承上。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_exit.subject_and_drives_stationary": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_and_drives_stationary@1",
+        "description": "同主体及全部关联驱动实际停稳。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/release_material.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(rx[leafBase+2],rx[leafBase+3]),TEither(TNeg(rx[leafBase+4]),TCompare(6,rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14])))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "release_material.subject_at_exit"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.receiver_admissible"
+        },
+        {
+          "op": "any",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "ref",
+                "binding": "release_material.release_history_exists"
+              }
+            },
+            {
+              "op": "compare",
+              "operator": "ge",
+              "left": {
+                "op": "ref",
+                "binding": "release_material.elapsed_since_release_s"
+              },
+              "right": {
+                "op": "ref",
+                "binding": "release_material.release_gap_s"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bindings": {
+      "release_material.subject_at_exit": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_at_exit@1",
+        "description": "指定物料实际到出口且停稳。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.receiver_admissible": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.receiver_admissible@1",
+        "description": "下游可接收且交接命令有合法来源；资源在候选成立后原子申请，不等待本动作提交后才写入的放行输入。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.release_history_exists": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.release_history_exists@1",
+        "description": "当前运行中本设备存在上一件成功交付记录。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.elapsed_since_release_s": {
+        "behavior": "release_material",
+        "value_type": "number",
+        "unit": "s",
+        "kind": "observation",
+        "provider": "scene.conveyor.elapsed_since_release_s@1",
+        "description": "当前仿真时间减上一成功交付时刻；无历史时为 unknown，由另一 OR 支路处理。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.release_gap_s": {
+        "behavior": "release_material",
+        "value_type": "number",
+        "unit": "s",
+        "kind": "parameter",
+        "parameter": "release_gap_s"
+      }
+    }
+  },
+  "C4/release_material.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+15]),TBoth(BOOL_TO_INT(isGranted AND accepted[pos]),rx[leafBase+16]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "release_material.matching_accepted"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.release_waiting_material_run"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.handoff_ownership_valid"
+        }
+      ]
+    },
+    "bindings": {
+      "release_material.matching_accepted": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "release_material.release_waiting_material_run": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "release_waiting_material",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "release_material.handoff_ownership_valid": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.handoff_ownership_valid@1",
+        "description": "本次交接预留、主体身份及接收许可仍有效。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/release_material.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),rx[leafBase+17]),TNeg(rx[leafBase+18]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "release_material.matching_success"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.receiver_receipt"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "release_material.subject_on_device"
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "release_material.matching_success": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "release_material.receiver_receipt": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.receiver_receipt@1",
+        "description": "接收方提供同运行、同主体的真实交付回执。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.subject_on_device": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_on_device@1",
+        "description": "指定主体当前仍归属或占用本输送设备。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/stop_conveying.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TEither(rx[leafBase+2],rx[leafBase+3])",
+    "expr": {
+      "op": "any",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "stop_conveying.already_stationary"
+        },
+        {
+          "op": "ref",
+          "binding": "stop_conveying.controlled_stop_supported"
+        }
+      ]
+    },
+    "bindings": {
+      "stop_conveying.already_stationary": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.already_stationary@1",
+        "description": "设备已经实际静止，允许幂等停止。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "stop_conveying.controlled_stop_supported": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.controlled_stop_supported@1",
+        "description": "当前驱动有受控停止能力。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/stop_conveying.pre_2": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TCompare(6,rx[leafBase+4],rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],1,0,-32768,-32768,-32768)",
+    "expr": {
+      "op": "compare",
+      "operator": "ge",
+      "left": {
+        "op": "ref",
+        "binding": "stop_conveying.decel_time_s"
+      },
+      "right": {
+        "op": "literal",
+        "value": 0,
+        "unit": "s"
+      }
+    },
+    "bindings": {
+      "stop_conveying.decel_time_s": {
+        "behavior": "stop_conveying",
+        "value_type": "number",
+        "unit": "s",
+        "kind": "parameter",
+        "parameter": "decel_time_s"
+      }
+    }
+  },
+  "C4/stop_conveying.pre_3": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "rx[leafBase+9]",
+    "expr": {
+      "op": "ref",
+      "binding": "stop_conveying.load_tracking_available"
+    },
+    "bindings": {
+      "stop_conveying.load_tracking_available": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.load_tracking_available@1",
+        "description": "已有载荷身份可继续保持，不要求设备为空。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/stop_conveying.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+10])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "stop_conveying.matching_accepted"
+        },
+        {
+          "op": "ref",
+          "binding": "stop_conveying.stop_retains_loads"
+        }
+      ]
+    },
+    "bindings": {
+      "stop_conveying.matching_accepted": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "stop_conveying.stop_retains_loads": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.stop_retains_loads@1",
+        "description": "减速过程中保持载荷及其归属；故障停止不能依赖 error=false 才允许运行。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C4/stop_conveying.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "stop_conveying.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "stop_conveying.max_drive_speed_mps"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "stop_conveying.speed_tolerance_mps"
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "stop_conveying.matching_success": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "stop_conveying.max_drive_speed_mps": {
+        "behavior": "stop_conveying",
+        "value_type": "number",
+        "unit": "m/s",
+        "kind": "observation",
+        "provider": "scene.conveyor.max_drive_speed_mps@1",
+        "description": "所有参与驱动的实际速度绝对值最大值。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "{self}/drive_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "stop_conveying.speed_tolerance_mps": {
+        "behavior": "stop_conveying",
+        "value_type": "number",
+        "unit": "m/s",
+        "kind": "profile",
+        "profile": "scene.assembly@1",
+        "parameter": "speed_tolerance_mps",
+        "implementation_status": "pending_profile_binding"
+      }
+    }
+  },
+  "R2/pick_and_place.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),TNeg(rx[leafBase+4])),rx[leafBase+5]),rx[leafBase+6])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.busy_run"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.error_run"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.holding_material_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.source_pickable"
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.target_admissible"
+        }
+      ]
+    },
+    "bindings": {
+      "pick_and_place.busy_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "busy",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.error_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.holding_material_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "holding_material",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.source_pickable": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.source_pickable@1",
+        "description": "按 payload.material/source 解析主体、实际支承、停稳及可抓取条件；不是固定材料 ID。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "pick_and_place.target_admissible": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.target_admissible@1",
+        "description": "按 payload.target 检查类型、几何与可申请容量；不要求尚未授予的资源。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R2/pick_and_place.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+7])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "pick_and_place.matching_accepted"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.phase_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "pick_and_place.matching_accepted": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "pick_and_place.error_run": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.phase_integrity": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.phase_integrity@1",
+        "description": "按当前接近/持有/释放阶段检查主体、抓取约束与运动证据；不要求全程夹具为空。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R2/pick_and_place.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TNeg(rx[leafBase+8])),rx[leafBase+9])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "pick_and_place.matching_success"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "pick_and_place.holding_material_request_subject"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "pick_and_place.placement_confirmed"
+        }
+      ]
+    },
+    "bindings": {
+      "pick_and_place.matching_success": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "pick_and_place.holding_material_request_subject": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "holding_material",
+        "scope": "request_subject",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "pick_and_place.placement_confirmed": {
+        "behavior": "pick_and_place",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.placement_confirmed@1",
+        "description": "本次物料在目标支承上的稳定放置与实际持有解除；不得读取由本条件生成的 done 或仅在 done 后填充的汇总表。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "material": {
+            "from": "payload",
+            "name": "material"
+          },
+          "source": {
+            "from": "payload",
+            "name": "source"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R2/move_to_pose.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(TNeg(rx[leafBase+2]),TNeg(rx[leafBase+3])),rx[leafBase+4])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "move_to_pose.busy_run"
+          }
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "move_to_pose.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "move_to_pose.pose_plan_valid"
+        }
+      ]
+    },
+    "bindings": {
+      "move_to_pose.busy_run": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "busy",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "move_to_pose.error_run": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "move_to_pose.pose_plan_valid": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.pose_plan_valid@1",
+        "description": "目标解析、关节限制、请求模式及可执行路径检查；使能命令由网关提交，不能等待自己的启动输入。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R2/move_to_pose.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+3])),rx[leafBase+5])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "move_to_pose.matching_accepted"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "move_to_pose.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "move_to_pose.motion_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "move_to_pose.matching_accepted": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "move_to_pose.error_run": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "move_to_pose.motion_integrity": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.motion_integrity@1",
+        "description": "当前请求的实际运动与允许工作区证据。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "R2/move_to_pose.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15])),TCompare(4,rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20],rx[leafBase+21],rx[leafBase+22],rx[leafBase+23],rx[leafBase+24],rx[leafBase+25])),rx[leafBase+26])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "move_to_pose.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "move_to_pose.tcp_position_error_m"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "move_to_pose.ik_position_tolerance_m"
+          }
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "move_to_pose.max_joint_speed_rad_s"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "move_to_pose.settle_speed_rad_s"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "move_to_pose.requested_orientation_satisfied"
+        }
+      ]
+    },
+    "bindings": {
+      "move_to_pose.matching_success": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "move_to_pose.tcp_position_error_m": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "observation",
+        "provider": "scene.robot_arm.tcp_position_error_m@1",
+        "description": "实际 TCP 相对本次目标的位置误差。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "move_to_pose.ik_position_tolerance_m": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "parameter",
+        "parameter": "ik_position_tolerance_m"
+      },
+      "move_to_pose.max_joint_speed_rad_s": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "rad/s",
+        "kind": "observation",
+        "provider": "scene.robot_arm.max_joint_speed_rad_s@1",
+        "description": "实际各关节角速度绝对值最大值。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "move_to_pose.settle_speed_rad_s": {
+        "behavior": "move_to_pose",
+        "value_type": "number",
+        "unit": "rad/s",
+        "kind": "parameter",
+        "parameter": "settle_speed_rad_s"
+      },
+      "move_to_pose.requested_orientation_satisfied": {
+        "behavior": "move_to_pose",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.robot_arm.requested_orientation_satisfied@1",
+        "description": "仅在请求要求姿态时检查姿态误差；position_only 不能被表述为已完成任意姿态控制。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "target": {
+            "from": "payload",
+            "name": "target"
+          }
+        },
+        "sample_keys": [
+          "{self}/robot_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/transport_to_exit.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(rx[leafBase+2],rx[leafBase+3])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.subject_admitted"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.exit_path_valid"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_exit.subject_admitted": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_admitted@1",
+        "description": "指定物料已实际进入本设备并被有效支承。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_exit.exit_path_valid": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.exit_path_valid@1",
+        "description": "本设备出口、输送方向与路径已解析且可用。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/transport_to_exit.pre_2": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "rx[leafBase+4]",
+    "expr": {
+      "op": "ref",
+      "binding": "transport_to_exit.path_unblocked"
+    },
+    "bindings": {
+      "transport_to_exit.path_unblocked": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.path_unblocked@1",
+        "description": "无禁止推进的区域或下游阻塞；占用包含当前任务自己的物料，不把入口满误当出口路径阻塞。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/transport_to_exit.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),TNeg(rx[leafBase+5])),TSelect(outcome[pos]=2,rx[leafBase+6],rx[leafBase+7]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.matching_accepted"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "transport_to_exit.error_run"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.transport_integrity"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_exit.matching_accepted": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "transport_to_exit.error_run": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "error",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "transport_to_exit.transport_integrity": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.transport_integrity@1",
+        "description": "本次主体仍受有效支承，运动与互锁证据有效。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/transport_to_exit.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17])),rx[leafBase+18]),rx[leafBase+19])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "transport_to_exit.target_error_m"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "transport_to_exit.position_tolerance_m"
+          }
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.target_supported"
+        },
+        {
+          "op": "ref",
+          "binding": "transport_to_exit.subject_and_drives_stationary"
+        }
+      ]
+    },
+    "bindings": {
+      "transport_to_exit.matching_success": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "transport_to_exit.target_error_m": {
+        "behavior": "transport_to_exit",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_error_m@1",
+        "description": "指定主体参考点到解析目标的实际距离，不能以编码器替代。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_exit.position_tolerance_m": {
+        "behavior": "transport_to_exit",
+        "value_type": "number",
+        "unit": "m",
+        "kind": "profile",
+        "profile": "scene.assembly@1",
+        "parameter": "position_tolerance_m",
+        "implementation_status": "pending_profile_binding"
+      },
+      "transport_to_exit.target_supported": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.target_supported@1",
+        "description": "同主体在声明目标支承上。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "transport_to_exit.subject_and_drives_stationary": {
+        "behavior": "transport_to_exit",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_and_drives_stationary@1",
+        "description": "同主体及全部关联驱动实际停稳。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "{self}/transport",
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/release_material.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TBoth(TBoth(rx[leafBase+2],rx[leafBase+3]),TEither(TNeg(rx[leafBase+4]),TCompare(6,rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],rx[leafBase+9],rx[leafBase+10],rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14])))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "release_material.subject_at_exit"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.receiver_admissible"
+        },
+        {
+          "op": "any",
+          "args": [
+            {
+              "op": "not",
+              "arg": {
+                "op": "ref",
+                "binding": "release_material.release_history_exists"
+              }
+            },
+            {
+              "op": "compare",
+              "operator": "ge",
+              "left": {
+                "op": "ref",
+                "binding": "release_material.elapsed_since_release_s"
+              },
+              "right": {
+                "op": "ref",
+                "binding": "release_material.release_gap_s"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bindings": {
+      "release_material.subject_at_exit": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_at_exit@1",
+        "description": "指定物料实际到出口且停稳。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.receiver_admissible": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.receiver_admissible@1",
+        "description": "下游可接收且交接命令有合法来源；资源在候选成立后原子申请，不等待本动作提交后才写入的放行输入。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.release_history_exists": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.release_history_exists@1",
+        "description": "当前运行中本设备存在上一件成功交付记录。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.elapsed_since_release_s": {
+        "behavior": "release_material",
+        "value_type": "number",
+        "unit": "s",
+        "kind": "observation",
+        "provider": "scene.conveyor.elapsed_since_release_s@1",
+        "description": "当前仿真时间减上一成功交付时刻；无历史时为 unknown，由另一 OR 支路处理。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.release_gap_s": {
+        "behavior": "release_material",
+        "value_type": "number",
+        "unit": "s",
+        "kind": "parameter",
+        "parameter": "release_gap_s"
+      }
+    }
+  },
+  "C3/release_material.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+15]),TBoth(BOOL_TO_INT(isGranted AND accepted[pos]),rx[leafBase+16]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "release_material.matching_accepted"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.release_waiting_material_run"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.handoff_ownership_valid"
+        }
+      ]
+    },
+    "bindings": {
+      "release_material.matching_accepted": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "release_material.release_waiting_material_run": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "signal",
+        "device": "self",
+        "port": "release_waiting_material",
+        "scope": "run",
+        "required_quality": "good",
+        "freshness": "signal_definition"
+      },
+      "release_material.handoff_ownership_valid": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.handoff_ownership_valid@1",
+        "description": "本次交接预留、主体身份及接收许可仍有效。",
+        "scope": "request_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/release_material.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),rx[leafBase+17]),TNeg(rx[leafBase+18]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "release_material.matching_success"
+        },
+        {
+          "op": "ref",
+          "binding": "release_material.receiver_receipt"
+        },
+        {
+          "op": "not",
+          "arg": {
+            "op": "ref",
+            "binding": "release_material.subject_on_device"
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "release_material.matching_success": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request_subject",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "release_material.receiver_receipt": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.receiver_receipt@1",
+        "description": "接收方提供同运行、同主体的真实交付回执。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "release_material.subject_on_device": {
+        "behavior": "release_material",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.subject_on_device@1",
+        "description": "指定主体当前仍归属或占用本输送设备。",
+        "scope": "run_subject",
+        "arguments": {
+          "device": {
+            "from": "self"
+          },
+          "subject_id": {
+            "from": "argument",
+            "name": "subject_id"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/stop_conveying.pre_1": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TEither(rx[leafBase+2],rx[leafBase+3])",
+    "expr": {
+      "op": "any",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "stop_conveying.already_stationary"
+        },
+        {
+          "op": "ref",
+          "binding": "stop_conveying.controlled_stop_supported"
+        }
+      ]
+    },
+    "bindings": {
+      "stop_conveying.already_stationary": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.already_stationary@1",
+        "description": "设备已经实际静止，允许幂等停止。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "stop_conveying.controlled_stop_supported": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.controlled_stop_supported@1",
+        "description": "当前驱动有受控停止能力。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/stop_conveying.pre_2": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "TCompare(6,rx[leafBase+4],rx[leafBase+5],rx[leafBase+6],rx[leafBase+7],rx[leafBase+8],1,0,-32768,-32768,-32768)",
+    "expr": {
+      "op": "compare",
+      "operator": "ge",
+      "left": {
+        "op": "ref",
+        "binding": "stop_conveying.decel_time_s"
+      },
+      "right": {
+        "op": "literal",
+        "value": 0,
+        "unit": "s"
+      }
+    },
+    "bindings": {
+      "stop_conveying.decel_time_s": {
+        "behavior": "stop_conveying",
+        "value_type": "number",
+        "unit": "s",
+        "kind": "parameter",
+        "parameter": "decel_time_s"
+      }
+    }
+  },
+  "C3/stop_conveying.pre_3": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "preconditions",
+    "expression": "rx[leafBase+9]",
+    "expr": {
+      "op": "ref",
+      "binding": "stop_conveying.load_tracking_available"
+    },
+    "bindings": {
+      "stop_conveying.load_tracking_available": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.load_tracking_available@1",
+        "description": "已有载荷身份可继续保持，不要求设备为空。",
+        "scope": "run",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/stop_conveying.sustaining": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "sustaining",
+    "expression": "TBoth(BOOL_TO_INT(accepted[pos]),rx[leafBase+10])",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "stop_conveying.matching_accepted"
+        },
+        {
+          "op": "ref",
+          "binding": "stop_conveying.stop_retains_loads"
+        }
+      ]
+    },
+    "bindings": {
+      "stop_conveying.matching_accepted": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_accepted",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "stop_conveying.stop_retains_loads": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "observation",
+        "provider": "scene.conveyor.stop_retains_loads@1",
+        "description": "减速过程中保持载荷及其归属；故障停止不能依赖 error=false 才允许运行。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "world/state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      }
+    }
+  },
+  "C3/stop_conveying.completion": {
+    "source": "structured",
+    "mode": "ST",
+    "phase": "completion",
+    "expression": "TBoth(BOOL_TO_INT(accepted[pos] AND (outcome[pos]=2)),TCompare(4,rx[leafBase+11],rx[leafBase+12],rx[leafBase+13],rx[leafBase+14],rx[leafBase+15],rx[leafBase+16],rx[leafBase+17],rx[leafBase+18],rx[leafBase+19],rx[leafBase+20]))",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "ref",
+          "binding": "stop_conveying.matching_success"
+        },
+        {
+          "op": "compare",
+          "operator": "le",
+          "left": {
+            "op": "ref",
+            "binding": "stop_conveying.max_drive_speed_mps"
+          },
+          "right": {
+            "op": "ref",
+            "binding": "stop_conveying.speed_tolerance_mps"
+          }
+        }
+      ]
+    },
+    "bindings": {
+      "stop_conveying.matching_success": {
+        "behavior": "stop_conveying",
+        "value_type": "boolean",
+        "unit": "1",
+        "kind": "request",
+        "field": "matching_success",
+        "scope": "request",
+        "implementation_status": "pending_request_trace_binding"
+      },
+      "stop_conveying.max_drive_speed_mps": {
+        "behavior": "stop_conveying",
+        "value_type": "number",
+        "unit": "m/s",
+        "kind": "observation",
+        "provider": "scene.conveyor.max_drive_speed_mps@1",
+        "description": "所有参与驱动的实际速度绝对值最大值。",
+        "scope": "request",
+        "arguments": {
+          "device": {
+            "from": "self"
+          }
+        },
+        "sample_keys": [
+          "{self}/drive_state"
+        ],
+        "max_age_ticks": 1,
+        "implementation_status": "pending_provider_binding"
+      },
+      "stop_conveying.speed_tolerance_mps": {
+        "behavior": "stop_conveying",
+        "value_type": "number",
+        "unit": "m/s",
+        "kind": "profile",
+        "profile": "scene.assembly@1",
+        "parameter": "speed_tolerance_mps",
+        "implementation_status": "pending_profile_binding"
+      }
+    }
+  }
+}

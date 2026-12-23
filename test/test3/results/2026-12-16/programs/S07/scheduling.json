@@ -1,0 +1,72 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ],
+      [
+        "s3"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "s1"
+    ],
+    [
+      "s2"
+    ],
+    [
+      "s3"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "s1",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C3"
+      ]
+    },
+    {
+      "id": "s2",
+      "purpose": "到料并逐件装盘 block",
+      "scope": "pallet.items",
+      "after": [
+        "s1"
+      ],
+      "join": null,
+      "owners": [
+        "C2",
+        "R1"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "满载具交付",
+      "scope": "carrier",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "join": null,
+      "owners": [
+        "C3"
+      ]
+    }
+  ],
+  "outer": [
+    "pallet",
+    "task.pallets"
+  ],
+  "decisions": {},
+  "source": "9f3b01a3af2cb0beccefa1dd12554bc8f184beef8d04d9318a45d1bc8db72ce8"
+}

@@ -1,0 +1,100 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "base"
+      ],
+      [
+        "install"
+      ],
+      [
+        "s3",
+        "s4"
+      ],
+      [
+        "out"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "base"
+    ],
+    [
+      "install"
+    ],
+    [
+      "s3",
+      "s4"
+    ],
+    [
+      "out"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "base",
+      "purpose": "基体装载到位",
+      "scope": "once",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C2"
+      ]
+    },
+    {
+      "id": "install",
+      "purpose": "安装零件及机械臂撤离",
+      "scope": "once",
+      "after": [
+        "base"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "加工 infeed_seam",
+      "scope": "once",
+      "after": [
+        "install"
+      ],
+      "join": "overlapping_process",
+      "owners": [
+        "R2"
+      ]
+    },
+    {
+      "id": "s4",
+      "purpose": "加工 outfeed_seam",
+      "scope": "once",
+      "after": [
+        "install"
+      ],
+      "join": "overlapping_process",
+      "owners": [
+        "R3"
+      ]
+    },
+    {
+      "id": "out",
+      "purpose": "交付成品",
+      "scope": "once",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "join": null,
+      "owners": [
+        "C2"
+      ]
+    }
+  ],
+  "outer": [],
+  "decisions": {},
+  "source": "bb2ad92c07bb1844e42c38ae85fd0dcf918d6b685af8eb4295f6fcec70bcd8be"
+}

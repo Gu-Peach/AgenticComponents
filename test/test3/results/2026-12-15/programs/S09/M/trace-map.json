@@ -1,0 +1,357 @@
+{
+  "s1": [
+    {
+      "transition": "t1",
+      "actor": "Feed",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t1.source.1"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t2",
+      "actor": "Feed",
+      "action": "source_feed",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t2.source_feed.2"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t3",
+      "actor": "C1",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t3.transport.3"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1"
+      ]
+    },
+    {
+      "transition": "t4",
+      "actor": "C1",
+      "action": "seam_transfer",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t4.seam.4"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1"
+      ]
+    },
+    {
+      "transition": "t5",
+      "actor": "Transfer",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t5.transport.5"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C1_transport_to_position_1"
+      ]
+    }
+  ],
+  "s2": [
+    {
+      "transition": "t6",
+      "actor": "Bin1",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Spacer",
+      "points": [
+        "t6.source.6"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t7",
+      "actor": "H1",
+      "action": "assemble",
+      "skill": "carry_material",
+      "batches": [
+        1
+      ],
+      "subject": "Spacer",
+      "points": [
+        "t7.human.7"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "H1_carry_material_1",
+        "H1_carry_material_2",
+        "H1_carry_material_3"
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "transition": "t10",
+      "actor": "Bin2",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Disc",
+      "points": [
+        "t10.source.8"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t11",
+      "actor": "H1",
+      "action": "assemble",
+      "skill": "carry_material",
+      "batches": [
+        1
+      ],
+      "subject": "Disc",
+      "points": [
+        "t11.human.9"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "H1_carry_material_1",
+        "H1_carry_material_2",
+        "H1_carry_material_3"
+      ]
+    }
+  ],
+  "s4": [
+    {
+      "transition": "t14",
+      "actor": "R1",
+      "action": "assemble",
+      "skill": "pick_and_place",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t14.approach.1",
+        "t14.pick.2",
+        "t14.raise.3",
+        "t14.above.4",
+        "t14.release.5",
+        "t14.retreat.6"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2"
+      ]
+    }
+  ],
+  "s5": [
+    {
+      "transition": "t16",
+      "actor": "Bin3",
+      "action": "source",
+      "skill": "present_material",
+      "batches": [
+        1
+      ],
+      "subject": "Gear",
+      "points": [
+        "t16.source.10"
+      ],
+      "implementation": "environment_supply",
+      "candidate_nodes": []
+    },
+    {
+      "transition": "t17",
+      "actor": "H1",
+      "action": "assemble",
+      "skill": "carry_material",
+      "batches": [
+        1
+      ],
+      "subject": "Gear",
+      "points": [
+        "t17.human.11"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "H1_carry_material_1",
+        "H1_carry_material_2",
+        "H1_carry_material_3"
+      ]
+    }
+  ],
+  "s6": [
+    {
+      "transition": "t20",
+      "actor": "R1",
+      "action": "tool_take",
+      "skill": "grip",
+      "batches": [
+        1
+      ],
+      "subject": "Fastener",
+      "points": [
+        "t20.approach.7",
+        "t20.tool_take.8",
+        "t20.retreat.9"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_grip_1"
+      ]
+    }
+  ],
+  "s7": [
+    {
+      "transition": "t21",
+      "actor": "R1",
+      "action": "process_tool",
+      "skill": "process_material",
+      "batches": [
+        1
+      ],
+      "subject": "Gear",
+      "points": [
+        "t21.approach.10",
+        "t21.process.11",
+        "t21.retreat.12"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_process_material_1"
+      ]
+    }
+  ],
+  "s8": [
+    {
+      "transition": "t22",
+      "actor": "R1",
+      "action": "tool_return",
+      "skill": "release",
+      "batches": [
+        1
+      ],
+      "subject": "Fastener",
+      "points": [
+        "t22.approach.13",
+        "t22.tool_return.14",
+        "t22.retreat.15"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_release_1"
+      ]
+    }
+  ],
+  "s9": [
+    {
+      "transition": "t23",
+      "actor": "R1",
+      "action": "transfer",
+      "skill": "pick_and_place",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t23.approach.16",
+        "t23.pick.17",
+        "t23.raise.18",
+        "t23.above.19",
+        "t23.release.20",
+        "t23.retreat.21"
+      ],
+      "implementation": "skill",
+      "candidate_nodes": [
+        "R1_pick_and_place_1",
+        "R1_pick_and_place_2"
+      ]
+    },
+    {
+      "transition": "t24",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_position",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t24.transport.12"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1"
+      ]
+    },
+    {
+      "transition": "t25",
+      "actor": "C2",
+      "action": "convey",
+      "skill": "transport_to_exit",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t25.transport.13"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1"
+      ]
+    },
+    {
+      "transition": "t26",
+      "actor": "C2",
+      "action": "deliver_exit",
+      "skill": "release_material",
+      "batches": [
+        1
+      ],
+      "subject": "Wheel",
+      "points": [
+        "t26.delivery.14"
+      ],
+      "implementation": "drive_or_coupled_service",
+      "candidate_nodes": [
+        "C2_transport_to_position_1"
+      ]
+    }
+  ]
+}

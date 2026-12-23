@@ -1,0 +1,197 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工艺树与 ST 逐例核验 · V4</title>
+<style>
+:root{font:15px/1.56 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#153753;background:#f1f5f9;--blue:#1e63a6;--teal:#087b78;--muted:#526a80;--border:#d9e3ec}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre{margin:0}
+button,input,select{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:transparent;text-align:left}
+button:hover{background:#eaf2fa}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{background:#102e4a;color:white;display:flex;align-items:center;gap:24px;padding:17px 3%;flex-wrap:wrap}
+header strong{font:700 19px Consolas,monospace;color:#80e0d9}
+header h1{font-weight:600;font-size:21px;letter-spacing:1px}
+header nav{margin-left:auto;display:flex;gap:24px}header a{color:#dbeefe;font-size:14px}
+body>section{max-width:1700px;margin:auto;padding:0 3%}
+.summary{display:grid;grid-template-columns:repeat(5,1fr);margin:21px 0;background:white;border:1px solid var(--border);border-radius:10px}
+.summary div{padding:13px 19px}.summary div+div{border-left:1px solid var(--border)}
+.summary b{font:700 25px/1.35 Consolas,monospace;display:block;color:#164e85}.summary span,.hint,.muted{font-size:13px;color:var(--muted)}
+.page{display:grid;grid-template-columns:242px minmax(0,1fr);gap:20px;margin-bottom:26px;align-items:start}
+aside,main{border:1px solid var(--border);background:white;border-radius:10px;min-width:0}
+aside{padding:14px 10px;max-height:calc(100vh - 44px);overflow:auto;position:sticky;top:14px}
+aside h2{font-size:16px;margin:0 7px 6px}aside label{display:block;color:var(--muted);font-size:12px;margin:14px 9px 5px;letter-spacing:1px}
+aside button{display:flex;align-items:center;padding:7px 9px;width:100%;gap:8px;font-size:13px;border-radius:5px}
+aside button strong{font:700 14px Consolas,monospace;min-width:64px}aside button.selected,.tree button.selected{background:#deedfc;color:#114f89;box-shadow:inset 3px 0 var(--blue)}
+aside button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{padding:22px 24px;min-height:640px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}
+.top h2{font-weight:700;font-size:23px}
+.tag{padding:4px 11px;background:#e4f4ee;color:#076a63;border-radius:5px;font-size:13px;font-weight:600}
+.red{color:#a43725;background:#fff0e7}.hint{margin:8px 0 16px}
+.pair{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}
+.pair th,.pair td{padding:8px 10px;text-align:left;border-bottom:1px solid #e4ebf2}
+.pair th{font-size:13px;font-weight:500;background:#f2f6fa;color:#3c5872}
+.pair td:first-child{font-weight:bold}.pair td:not(:first-child){font-variant-numeric:tabular-nums}
+.sc{overflow:auto}.tabs{display:flex;gap:16px;border-bottom:1px solid #c3d6e6;margin:18px 0 19px}
+.tabs button{font-size:15px;padding:10px 8px;border-bottom:3px solid transparent}
+.tabs button.selected{font-weight:700;color:#155c9e;border-bottom-color:var(--blue)}
+.split{display:grid;grid-template-columns:minmax(275px,32%) minmax(0,1fr);gap:17px}
+.tree{border:1px solid var(--border);border-radius:7px;overflow:auto;max-height:625px;padding:10px 6px}
+.tree button{font:13px/1.5 Consolas,monospace;display:flex;gap:8px;padding:8px 6px;width:100%;border-radius:4px;align-items:center}
+.tree button span{text-align:center;font-size:11px;min-width:39px;color:#126c74;background:#e4f2f2;border-radius:3px;padding:1px 3px}
+.tree button span.call{color:#375c7a;background:#edf3f8}
+.tree button b{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+code,pre,.mono{font-family:Consolas,"Microsoft YaHei",monospace}
+pre{font-size:13px;line-height:1.67;background:#112f49;color:#dfefff;border-radius:7px;padding:14px;overflow:auto;max-height:394px;tab-size:4}
+pre.light{color:#193b55;background:#f2f6fa;border:1px solid var(--border)}
+pre .no{color:#83b2d0;user-select:none;margin-right:14px;display:inline-block;text-align:right;width:36px}
+pre .kw{color:#8ee0d7;font-weight:bold}pre .note{color:#fbd79e}
+.right{min-width:0}h3{font-size:16px;margin-bottom:6px}.right .hint{margin:4px 0 11px;overflow-wrap:anywhere}
+.links{display:flex;gap:13px;flex-wrap:wrap;margin:16px 0 0;font-size:13px}
+details{margin:12px 0;font-size:14px}summary{cursor:pointer;color:var(--blue);margin-bottom:8px}
+.filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select{border:1px solid #bacddb;background:white;border-radius:6px;padding:6px 9px;min-width:110px}
+#rows{font-size:13px}#rows td:first-child{color:var(--blue)}#rows td:nth-child(2){color:var(--teal)}
+#rows tr.emph{background:#fff2e9}#rows th{position:sticky;top:0}#events{max-height:580px}
+.callout{padding:16px 20px;border-left:4px solid var(--teal);background:#edf8f6;margin:15px 0;color:#115958}
+.callout.warn{border-color:#bc632a;background:#fff4e9;color:#8a4315}
+figure{margin:14px 0}figure img{display:block;width:100%;border:1px solid var(--border);border-radius:8px}
+footer{font-size:13px;color:var(--muted);margin:14px 0 24px}
+@media(max-width:1050px){.split{grid-template-columns:1fr}.tree{max-height:204px}.page{grid-template-columns:205px minmax(0,1fr)}.summary div{padding:9px 12px}}
+@media(max-width:800px){.page{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}.summary div+div{border-left:0}aside{max-height:160px;position:static}header{gap:9px}header nav{margin:0}main{padding:16px}.tabs{gap:3px;flex-wrap:wrap}.tabs button{font-size:14px}.top h2{font-size:20px}input{max-width:100%}}
+</style>
+</head>
+<body>
+<header><strong>AC / V4</strong><h1>工艺树与 ST 逐例核验</h1><nav><a href="V4实验结果册.pdf">结果册 ↗</a><a href="pair_verdicts.csv">配对明细</a><a href="plc_runtime_metrics.csv">原始计时表</a></nav></header>
+<section>
+<div class="summary" id="summary"></div>
+<div class="page"><aside><h2>21 项配置</h2><div id="cases"></div></aside>
+<main><div id="head"></div><div class="tabs" id="tabs"></div><div id="content"></div></main></div>
+<footer>主批次固定 5 ms 周期，物理仿真按 1/60 s 推进。初始模型与设备测量实现共用，N 和 P 分别驱动独立副本。静态拒绝、校准和附加计时复验单列。</footer>
+</section>
+<script id="payload" type="application/json">@@AC_DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US'), tag=k=>k.replace('-off','');
+const at=k=>data.cases.find(c=>c.case_id===k);
+const table=(head,rows)=>'<div class="sc"><table class="pair"><thead><tr>'+head.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+let current=location.hash.slice(1),pane='tree',node='';
+if(!at(current))current='S08-D4';
+let s=data.summary;
+$('summary').innerHTML=[['自动部署包',s.loaded_packages+' / 12'],['主输入跨端一致',s.main_equal+' / 16'],['合法任务完成',s.complete_cases+' / 8'],['逐帧一致',s.strict_pairs+' / '+s.pairs],['主输入错交',s.incorrect_main]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+let group='';
+for(let r of data.cases){
+  if(group!==r.group){group=r.group;$('cases').insertAdjacentHTML('beforeend','<label>'+group+'</label>')}
+  let b=document.createElement('button');b.dataset.key=r.case_id;
+  b.innerHTML='<strong>'+tag(r.case_id)+'</strong><span>'+esc(r.case)+'</span>';
+  b.onclick=()=>{current=r.case_id;node='';history.replaceState(null,'','#'+current);show()};
+  $('cases').append(b)
+}
+function excerpt(code,first,limit){
+  const lines=code.split('\n');
+  let a=lines.findIndex(l=>l.includes(first));if(a<0)throw Error('Missing '+first);
+  let b=typeof limit==='number'?a+limit:lines.findIndex((l,i)=>i>a&&l.includes(limit));
+  if(b<=a)b=a+15;
+  return colored(lines.slice(a,b),a)
+}
+function colored(lines,first){
+  const pad=Math.min(...lines.filter(l=>l.trim()).map(l=>l.search(/\S/)));
+  return '<pre>'+lines.map((l,i)=>{
+    let t=esc(l.slice(pad));
+    if(t.includes('(*'))t='<span class="note">'+t+'</span>';
+    else t=t.replace(/\b(IF|THEN|ELSE|ELSIF|END_IF|CASE|OF|FOR|TO|DO|END_FOR|AND|OR|NOT|TRUE|FALSE|END_CASE|WHILE|END_WHILE)\b/g,'<span class="kw">$1</span>');
+    return '<span class="no">'+(first+i+1)+'</span>'+t
+  }).join('\n')+'</pre>'
+}
+function tree(p,b){
+  let target=b.tree.find(t=>t.name===node)||b.tree.find(t=>t.name==='unload_fixture'||t.name==='sort_pallet')||b.tree[0];node=target.name;
+  $('content').innerHTML='<div class="split"><div class="tree" id="nodes"></div><div class="right" id="detail"></div></div>';
+  for(const t of b.tree){
+    let el=document.createElement('button');el.style.paddingLeft=6+t.depth*10+'px';el.title=t.name;el.className=t===target?'selected':'';
+    el.innerHTML='<span class="'+(t.kind==='invoke'?'call':'')+'">'+t.kind+'</span><b>'+esc(t.name)+'</b>';
+    el.onclick=()=>{node=t.name;document.querySelectorAll('#nodes button').forEach(k=>k.classList.toggle('selected',k===el));detail(t,p,b)};
+    $('nodes').append(el)
+  }
+  detail(target,p,b)
+}
+function detail(t,p,b){
+  let text='<h3>'+esc(t.name)+'</h3><p class="hint">process.py 第 '+t.line+' 行 · '+t.instances+' 个展开实例 · 首个状态号 '+t.state+'</p>';
+  if(t.command)text+='<p class="hint">行为 <b>'+esc(t.call)+'</b>　资源数 '+t.resources.length+'</p>';
+  let cut;
+  if(t.kind==='seq')cut=excerpt(b.st,'ELSIF finished[childNode] THEN',9);
+  if(t.kind==='repeat')cut=excerpt(b.st,'ELSIF (opcode[pos] = 2) AND deferred[pos]',9);
+  if(t.kind==='invoke'){
+    if(p.pkg.startsWith('S08'))cut=excerpt(b.st,'(* The adapter reports','IF NOT issued[pos] THEN');
+    else {
+      let start='(* '+t.call+' *)',lines=b.st.split('\n'),i=lines.findIndex(l=>l.includes(start)),j=i+1;
+      while(j<lines.length&&!/^\s*(\d+: \(\*|ELSE readyT)/.test(lines[j]))j++;
+      if(i<0)throw Error('Unmapped behavior '+t.call);
+      cut=colored(lines.slice(i,j),i)
+    }
+  }
+  if(t.kind==='par'){
+    let ls=b.st.split('\n'),k=ls.findIndex(z=>z.includes('finished[pos] := finished[firstChild[pos]]'));
+    cut=colored(ls.slice(k-5,k+4),k-5)
+  }
+  let gate=t.command&&((t.command.payload?.fields?.source===b.gate.trigger.source&&b.gate.trigger.source)||(t.command.arguments.target===b.gate.trigger.target&&b.gate.trigger.target));
+  if(gate)text+='<h3>放行判定 · ST</h3>'+excerpt(b.st,'IF enabled AND (guarded[pos]=1)','pulse[laneIx] := 1;');
+  if(t.command)text+='<details '+(gate?'':'open')+'><summary>首个展开实例的命令与资源</summary><pre class="light">'+esc(JSON.stringify({command:t.command,resources:t.resources},null,2))+'</pre></details>';
+  text+='<h3>'+(t.kind==='invoke'?'行为条件':'控制流')+' · 生成的 ST 原文</h3>'+cut;
+  if(gate)text+='<details><summary>从任务书导出的放行规约</summary><pre class="light">'+esc(JSON.stringify(b.gate,null,2))+'</pre></details>';
+  text+='<div class="links">'+['program.st','node-map.json','binding-map.json','ports.json'].map(n=>'<a target="_blank" rel="noopener" href="programs/'+p.pkg+'/'+n+'">'+n+'</a>').join('')+'</div>';
+  $('detail').innerHTML=text;
+}
+</script>
+
+<script>
+const labels={submit:'提交',accept:'接受',device_success:'设备成功回执',complete:'确认完成',cancel:'撤销',stop_ack:'停稳回执',state:'控制器状态',inject:'注入',presented_feedback:'注入后反馈',guard_pass:'放行通过',guard_reject:'拒绝放行',delivery:'交付',departure:'空盘退出',take_from_fixture:'从工装取离',rotation:'分度到位',weld:'加工完成',overlap:'双臂同时忙碌',join:'PLC 汇合信号',identity:'身份核对',diagnosis:'诊断'};
+function events(p){
+  $('content').innerHTML='<p class="hint">第 1 轮按事件身份与次序对齐。N 和 P 列为各自的逻辑 tick。汇合信号直接读取 PLC 的 QW9，工作台未单独输出该寄存器。</p><div class="filter"><input type="search" id="search" placeholder="筛选设备、工件、请求号"><select id="mode"><option value="all">全部事件</option><option value="submit">动作提交</option><option value="guard">放行检查</option><option value="end">交付与异常</option></select><span class="muted" id="matches"></span></div><div class="sc" id="events"><table class="pair" id="rows"><thead><tr>'+['N tick','P tick','事件','设备','对象','请求','行为或状态','目标'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody></tbody></table></div>';
+  const render=()=>{
+    const q=$('search').value.trim().toLowerCase(),type=$('mode').value;
+    const records=p.events.filter(r=>(type==='all'||(type==='end'?['delivery','cancel','departure','diagnosis','guard_reject','identity','inject'].includes(r[2]):r[2].startsWith(type)))&&[...r.slice(2),labels[r[2]]].join(' ').toLowerCase().includes(q));
+    $('matches').textContent=records.length+' 条';
+    $('rows').querySelector('tbody').innerHTML=records.map(r=>{
+      const [n,p,e,d,m,id,a,angle,t,act,extra]=r;
+      const hi=['guard_reject','cancel','diagnosis','inject','identity'].includes(e)||(e==='delivery'&&current.endsWith('-off'));
+      return '<tr class="'+(hi?'emph':'')+'" title="'+esc(act)+'">'+[n??'—',p??'—',labels[e]||e,d,m,id,a||extra,angle!=null?angle+'°':t].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>'
+    }).join('')
+  };$('search').oninput=render;$('mode').onchange=render;render()
+}
+function show(){
+  const r=at(current),p=data.profiles[current],b=p&&data.packages[p.pkg];
+  document.querySelectorAll('#cases button').forEach(btn=>btn.classList.toggle('selected',btn.dataset.key===current));
+  const desc=p?p.stage+'　·　'+b.tree.length+' 个源节点　·　'+b.expanded+' 个展开节点　·　'+b.roots+' 个条件根　·　'+b.lines+' 行 ST　·　'+b.pou+' 个 POU':'静态缺陷 · 共用前端校验';
+  $('head').innerHTML='<div class="top"><h2>'+tag(current)+'　'+esc(r.case)+'</h2><span class="tag '+(r.accepted.includes('合格')?'':'red')+'">'+(p?'跨端'+r.semantic+'　任务'+r.accepted.split(' / ')[0]:'未生成 ST')+'</span></div><div class="hint">'+desc+'</div>';
+  if(!p){
+    $('head').innerHTML+='<p class="callout warn">共用前端拒绝　'+esc(r.reason)+'</p>';
+    $('tabs').innerHTML='';$('content').innerHTML='<p>该输入在两个后端之前被拒绝，不计入动态配对与实际部署。</p><div class="links"><a href="static-rejections.csv">查看四项静态拒绝</a></div>';return
+  }
+  $('head').innerHTML+=table(['后端','结果','请求','放行核对','总 tick','错交','三轮两两一致'],['N','P'].map(k=>[k==='N'?'N　工作台':'P　OpenPLC',r[k],p.metrics[k][2],p.metrics[k][3],fmt(p.metrics[k][4]),p.metrics[k][5],r.repeats.split(' / ')[k==='N'?0:1]+' / 3']));
+  let note={'S08-D4':'漏焊后首件 M01 留在转台，卸料请求未发出。两端都在第 1,097 tick 拒绝放行。','S08-D4-off':'与放行开启组共用工艺包和 ST 二进制。每端每轮有 4 件未焊工件被交付，随后终验失败。','S01-D3':'停稳尚未确认。R2 仍持件，资源表保留设备、容量和工件三项占用。','S01-D4':'仅灰件支路完成。前置条件先行阻断发盘，跨工步放行检查未触发。','S01-F1':'旧成功回执替换了新回执，受影响请求缺少有效完成凭证，等待超时后停止。','S08-F1':'在有效回执之外追加一条旧回执。过滤后，任务继续完成。'}[current];
+  if(note)$('head').innerHTML+='<p class="callout '+(current.endsWith('-off')||current==='S01-D3'?'warn':'')+'">'+esc(note)+'</p>';
+  $('tabs').innerHTML='';
+  for(let [id,text] of [['tree','工艺树与 ST'],['events','双端事件'],['metrics','逐轮计时'],['program','完整 ST']]){
+    let el=document.createElement('button');el.textContent=text;el.dataset.pane=id;el.className=pane===id?'selected':'';
+    el.onclick=()=>{pane=id;show()};$('tabs').append(el)
+  }
+  if(pane==='tree')tree(p,b);
+  if(pane==='events')events(p);
+  if(pane==='program')$('content').innerHTML='<p class="hint">程序按原始行号显示。设备符号、物料身份和载荷字典见 <a href="programs/'+p.pkg+'/ports.json">ports.json</a>。</p>'+colored(b.st.split('\n'),0);
+  if(pane==='metrics'){
+    const series=data.timings.filter(t=>t.case_id===current);
+    $('content').innerHTML=table(['轮次','扫描次数','扫描均值 / µs','扫描最大 / µs','往返 P95 / ms','整步最大 / ms','跳过周期'],
+      series.map(t=>[t.rep,fmt(t.scans),Number(t.scan_us_mean).toFixed(2),Number(t.scan_us_max).toFixed(2),Number(t.RTT_ms_p95).toFixed(3),Number(t.full_step_ms_max).toFixed(3),t.overruns]))+
+     '<p class="hint">跳过周期按相邻计划时刻复算。扫描均值和最大值只包含实际执行的扫描。通信往返含等待任务调度的时间，整步耗时还包含物理推进。</p>'+
+     '<details open><summary>场景包与部署二进制 SHA-256</summary><pre class="light">'+b.source+'\n'+b.image+'</pre></details>'
+  }
+}
+show();
+</script>
+</body>
+</html>

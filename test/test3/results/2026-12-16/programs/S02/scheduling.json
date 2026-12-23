@@ -1,0 +1,156 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ],
+      [
+        "s3"
+      ],
+      [
+        "s4",
+        "s5"
+      ],
+      [
+        "s6"
+      ],
+      [
+        "s7"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "s1"
+    ],
+    [
+      "s2"
+    ],
+    [
+      "s3"
+    ],
+    [
+      "s4"
+    ],
+    [
+      "s5"
+    ],
+    [
+      "s6"
+    ],
+    [
+      "s7"
+    ]
+  ],
+  "projected": true,
+  "constraints": [
+    [
+      "precedence",
+      "s4",
+      "s5"
+    ]
+  ],
+  "graph": [
+    {
+      "id": "s1",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    },
+    {
+      "id": "s2",
+      "purpose": "到料并逐件装盘 lower",
+      "scope": "select(pallet.items, category='lower')",
+      "after": [
+        "s1"
+      ],
+      "join": null,
+      "owners": [
+        "R1",
+        "S1B"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    },
+    {
+      "id": "s4",
+      "purpose": "到料并逐件装盘 cover",
+      "scope": "select(pallet.items, category='cover')",
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "join": null,
+      "owners": [
+        "R2",
+        "S2B"
+      ]
+    },
+    {
+      "id": "s5",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    },
+    {
+      "id": "s6",
+      "purpose": "到料并逐件装盘 upper",
+      "scope": "select(pallet.items, category='upper')",
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "join": null,
+      "owners": [
+        "R3",
+        "S3B"
+      ]
+    },
+    {
+      "id": "s7",
+      "purpose": "满载具交付",
+      "scope": "carrier",
+      "after": [
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "join": null,
+      "owners": [
+        "C5"
+      ]
+    }
+  ],
+  "outer": [
+    "pallet",
+    "task.pallets"
+  ],
+  "decisions": {},
+  "source": "2913ddc96869ba12be511b2832f560b7799c20e01210a065ac180e080cc6dc17"
+}

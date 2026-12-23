@@ -1,0 +1,77 @@
+{
+  "schema_version": "ac-flow-task/0.2",
+  "id": "three_groups_of_five",
+  "scene_id": "S17",
+  "expected": {
+    "material_count": 20,
+    "material_ids": [
+      "S01",
+      "A01",
+      "B01",
+      "C01",
+      "S02",
+      "A02",
+      "B02",
+      "C02",
+      "S03",
+      "A03",
+      "B03",
+      "C03",
+      "S04",
+      "A04",
+      "B04",
+      "C04",
+      "S05",
+      "A05",
+      "B05",
+      "C05"
+    ],
+    "pallet_count": 0,
+    "pallet_ids": []
+  },
+  "all": [
+    {
+      "kind": "three_contours_per_sheet",
+      "sheets": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "station": "C3.cut"
+    },
+    {
+      "kind": "sorted_groups_delivered",
+      "groups": {
+        "GA": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05"
+        ],
+        "GB": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05"
+        ],
+        "GC": [
+          "C01",
+          "C02",
+          "C03",
+          "C04",
+          "C05"
+        ]
+      },
+      "receiver": "C4.exit",
+      "size": 5
+    },
+    {
+      "kind": "skeletons_removed",
+      "receiver": "C2.exit"
+    }
+  ]
+}

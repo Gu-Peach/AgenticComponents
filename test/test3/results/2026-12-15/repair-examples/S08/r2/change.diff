@@ -1,0 +1,9 @@
+--- before/process.py
++++ after/process.py
+@@ -6,5 +6,5 @@
+                 invoke('H1_carry_material_1', H1, 'carry_material', payload=payload('H1.carry_material', grasp='grip', material=job.material, source=F1.work, target=T1.slot1))
+                 invoke('T1_rotate_to_station_1', T1, 'rotate_to_station', angleTag=quantity(180, '°'))
+-                invoke('R1_process_material_1', R1, 'process_material', payload=payload('R1.process_material', material=job.material, process=Workpiece.weld, station=T1.index2, tool=R1.torch))
++                invoke('R1_process_material_1', R1, 'process_material', payload=payload('R1.process_material', material=job.material, process=Workpiece.weld, station=T1.index2, tool='torch'))
+                 invoke('T1_rotate_to_station_2', T1, 'rotate_to_station', angleTag=0)
+                 invoke('H1_carry_material_2', H1, 'carry_material', payload=payload('H1.carry_material', grasp='grip', material=job.material, source=T1.slot1, target=F1.work))

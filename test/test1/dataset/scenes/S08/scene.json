@@ -1,0 +1,38 @@
+{
+  "id": "S08",
+  "model": "Robot Welding cell/Robot Welding cell.glb",
+  "model_sha256": "527ddb9592f311dda119b1a3006fffff540999a5bec21fee1b3ee3b5dc0bba11",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "schema_version": "scene-package/0.2",
+  "name": "S08：人工搬运与转台分度焊接",
+  "runtime_profile": "human-indexed-processing@1",
+  "devices": [
+    "device/H1.json",
+    "device/T1.json",
+    "device/R1.json",
+    "device/F1.json",
+    "device/Workpiece.json"
+  ],
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "environment": [
+    {
+      "kind": "finite_material_supply",
+      "source_device": "F1",
+      "target": "F1.work",
+      "material_template": "Workpiece",
+      "implementation_status": "candidate_simulation"
+    },
+    {
+      "kind": "material_takeaway",
+      "sources": [
+        "F1.work"
+      ],
+      "implementation_status": "candidate_simulation"
+    }
+  ]
+}

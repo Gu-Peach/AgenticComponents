@@ -1,0 +1,122 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "invoke",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(Shell)",
+        "target": "C2.dock"
+      },
+      "fields": {},
+      "sources": [
+        "t4"
+      ],
+      "reason": "dock",
+      "id": "C2_transport_to_position_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "args": {},
+      "fields": {
+        "material": "Roof",
+        "source": "Rack.pick",
+        "target": "C2.dock",
+        "grasp": "'grip'"
+      },
+      "sources": [
+        "t6"
+      ],
+      "reason": "assemble",
+      "id": "R1_pick_and_place_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "sources": [
+        "t6"
+      ],
+      "reason": "arm_clear",
+      "id": "R1_move_to_pose_1"
+    },
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "R2",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Roof",
+            "station": "C2.dock",
+            "tool": "'electrode'",
+            "process": "'infeed_seam'"
+          },
+          "sources": [
+            "t7"
+          ],
+          "reason": "process_tool",
+          "id": "R2_process_material_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "R3",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "Roof",
+            "station": "C2.dock",
+            "tool": "'electrode'",
+            "process": "'outfeed_seam'"
+          },
+          "sources": [
+            "t8"
+          ],
+          "reason": "process_tool",
+          "id": "R3_process_material_1"
+        }
+      ],
+      "id": "par_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "args": {
+        "subject_id": "subject_id(Shell)",
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "sources": [
+        "t13"
+      ],
+      "reason": "deliver_exit",
+      "id": "C2_transport_to_position_2"
+    },
+    {
+      "kind": "invoke",
+      "device": "C2",
+      "behavior": "release_material",
+      "args": {
+        "subject_id": "subject_id(Shell)"
+      },
+      "fields": {},
+      "sources": [
+        "t13"
+      ],
+      "reason": "deliver_exit",
+      "id": "C2_release_material_1"
+    }
+  ],
+  "id": "seq_1"
+}

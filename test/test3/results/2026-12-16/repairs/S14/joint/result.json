@@ -1,0 +1,130 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "f1_present"
+    },
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "f1_feed"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "r1_pick_mc2",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "r1_place_out_mc2",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "r1_pick_mc1",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "required by published role",
+      "node": "r1_place_out_mc1",
+      "key": "grasp",
+      "before": null,
+      "after": "'grip'"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "c2_convey_out_mc2",
+      "key": "target",
+      "before": null,
+      "after": "C2.exit"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "c2_convey_out_mc1",
+      "key": "target",
+      "before": null,
+      "after": "C2.exit"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    },
+    {
+      "op": "loop-domain",
+      "reason": "resolve collection by consumer role",
+      "node": null,
+      "expression": "task.jobs"
+    },
+    {
+      "op": "loop-domain",
+      "reason": "resolve collection by consumer role",
+      "node": null,
+      "expression": "select(task.jobs, machine='MC2')"
+    },
+    {
+      "op": "loop-domain",
+      "reason": "resolve collection by consumer role",
+      "node": null,
+      "expression": "select(task.jobs, machine='MC1')"
+    },
+    {
+      "op": "join",
+      "reason": "park only after the tending branches finish",
+      "node": "r1_home"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    }
+  ],
+  "footprint": {
+    "before": 14,
+    "after": 12,
+    "kept_roles": 10,
+    "untouched_calls": 6,
+    "removed": [
+      "f1_feed",
+      "f1_present"
+    ],
+    "inserted": [],
+    "changed": [
+      "c2_convey_out_mc1",
+      "c2_convey_out_mc2",
+      "r1_pick_mc1",
+      "r1_pick_mc2",
+      "r1_place_out_mc1",
+      "r1_place_out_mc2"
+    ]
+  },
+  "passed": true,
+  "compiled": true,
+  "assembled": true,
+  "stage": "finished",
+  "status": "succeeded",
+  "source": "3b6c39e14939d950f72d8fcb4ce40f3a0e7523816087fecae7328a21c85ce49a",
+  "key": "73b0ecf6025b63b85f23995f66fe28faff862c5ffcd65cceba1caf1ab8ac5370",
+  "ticks": 15827,
+  "error": null,
+  "observed": 6
+}

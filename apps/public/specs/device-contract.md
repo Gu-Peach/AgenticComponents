@@ -2,7 +2,7 @@
 
 工作台规范 2026-11-25 · 基准 `3c0feda`
 
-适用对象为设备类型模板、整场景的设备定义与实例，以及工作台发布的独立 GLB 型号。本文承接仓库中的 `test1/docs/设备契约.md`、`参数契约.md`、`schema.md` 和 `统一条件表达式.md`，以实际支持的编译、装配和物理执行路径确定每个字段的含义。工步、批次和动作调用见[工作台 DSL 规范](./dsl.md)。
+适用对象为设备类型模板、整场景的设备定义与实例，以及工作台发布的独立 GLB 型号。本文承接仓库中的 `apps/public/docs/设备契约.md`、`参数契约.md`、`schema.md` 和 `统一条件表达式.md`，以实际支持的编译、装配和物理执行路径确定每个字段的含义。工步、批次和动作调用见[工作台 DSL 规范](./dsl.md)。
 
 ## 设备应满足的四项要求
 
@@ -56,7 +56,7 @@
 | 单次结构化载荷 | `runtime_execution_contract.payload_templates.<行为>` 用 `fields` 登记必填字段、`optional_fields` 登记可选字段，二者键不重叠。构建器按实例生成 `command_payloads`，DSL 选取绑定并按类型提供字段。 | 普通 `pick_and_place` 指定物料、来源和目标。支持具名抓取的型号可传 `grasp`。S03 的双臂交接还需要接收方与两端抓取帧。 |
 | 实测反馈 | 传感、刚体接触、持有关系、轴读数、槽位台账和请求回执由运行时产生，按实例与请求关联。 | 命令值、参数默认值和实测 `actual_height` 分别保留。 |
 
-新设备的动作参数可以直接采用本型号的既有签名。旧 S06 的米制动作参数只有 `type`、`required`、`unit` 一类的紧凑写法。`params_schema` 的四个必填元字段适用于设备配置参数。S03/S06 等发布物在 `test1/dsl_new` 原八类待接入模板的严格模式下不能直接通过。新增字段要先声明、接入校验与执行器，再用于正常 DSL 调用。
+新设备的动作参数可以直接采用本型号的既有签名。旧 S06 的米制动作参数只有 `type`、`required`、`unit` 一类的紧凑写法。`params_schema` 的四个必填元字段适用于设备配置参数。S03/S06 等发布物在 早期八类待接入模板的严格模式下不能直接通过。新增字段要先声明、接入校验与执行器，再用于正常 DSL 调用。
 
 下面是 [S01 机械臂契约](../scene/S01/contracts/robot_arm.json)中 `runtime_execution_contract.payload_templates.pick_and_place` 的实际值。动作的 `arguments_schema` 可以为空。传入的结构载荷仍受此绑定约束。
 
@@ -174,4 +174,4 @@
 1. **声明与绑定。** 整场实例使用 `schema_version: "scene-device/0.2"`、唯一 `instance_id`、包内相对 `contract_ref`、`node_binding`。按需要提供 `parameters`、`locations`、`calibrations`、`model` 或预制体信息。已绑定节点引用对应 GLB 及其哈希，按实际层级确定拥有的网格。可选 `geometry_nodes` 限定所有权。设备间的挂载和运行物料的支承分别建模。
 2. **发布与编译。** 在 `apps` 下运行 `npm run catalog:models` 与 `npm run catalog:scenes`。检查发布快照、实例参数、工步引用的行为和目标、单位、资源、信号方向、条件注册键以及包源哈希。绑定未解析、实验能力、缺校准等阻塞应保留到准备阶段解释。
 3. **准备与执行。** 选择支持该设备组合的运行配置，按设备库检查型号签名与可用观察者。用一条合法请求验证从提交、接单、持续监控、完成到下一步。再以错误接口、错主体、越限或失效支承核对拒绝路径。对抓放或带载运动，还需核对停止时的实际归属。
-4. **验收范围。** 工作台构建检查和 `python -B -m unittest discover -s scripts/tests` 可验证作者输入及构建层。执行能力由实际物理回放、PLC 信号核对和独立目标验收确认。`test1/dsl_new/asset_contracts` 保留八类待接入模板的历史校验基线。当前十类工作台及其已注册型号使用本文口径。
+4. **验收范围。** 工作台构建检查和 `python -B -m unittest discover -s scripts/tests` 可验证作者输入及构建层。执行能力由实际物理回放、PLC 信号核对和独立目标验收确认。当前工作台的十一类模板及其已注册型号使用本文口径。

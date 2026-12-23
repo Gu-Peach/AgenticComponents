@@ -1,0 +1,293 @@
+{
+  "id": "seq_1",
+  "kind": "seq",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "children": [
+    {
+      "id": "C2_transport_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "Shell"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "C2"
+          },
+          "field": "dock"
+        }
+      }
+    },
+    {
+      "id": "R1_pick_and_place_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 4,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.pick_and_place"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "ref",
+            "name": "Roof"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "Rack"
+            },
+            "field": "pick"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "field": "dock"
+          },
+          "grasp": {
+            "kind": "literal",
+            "value": "grip"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "pick_and_place",
+      "arguments": {}
+    },
+    {
+      "id": "R1_move_to_pose_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 5,
+        "column": 9
+      },
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "R1.move_to_pose"
+          }
+        ],
+        "kwargs": {
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "field": "home"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "R1"
+      },
+      "behavior": "move_to_pose",
+      "arguments": {}
+    },
+    {
+      "id": "par_1",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 6,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "R2_process_material_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 7,
+            "column": 13
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R2.process_material"
+              }
+            ],
+            "kwargs": {
+              "material": {
+                "kind": "ref",
+                "name": "Roof"
+              },
+              "station": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C2"
+                },
+                "field": "dock"
+              },
+              "tool": {
+                "kind": "literal",
+                "value": "electrode"
+              },
+              "process": {
+                "kind": "literal",
+                "value": "infeed_seam"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R2"
+          },
+          "behavior": "process_material",
+          "arguments": {}
+        },
+        {
+          "id": "R3_process_material_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 8,
+            "column": 13
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R3.process_material"
+              }
+            ],
+            "kwargs": {
+              "material": {
+                "kind": "ref",
+                "name": "Roof"
+              },
+              "station": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C2"
+                },
+                "field": "dock"
+              },
+              "tool": {
+                "kind": "literal",
+                "value": "electrode"
+              },
+              "process": {
+                "kind": "literal",
+                "value": "outfeed_seam"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R3"
+          },
+          "behavior": "process_material",
+          "arguments": {}
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "C2_transport_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 9,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "Shell"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "C2"
+          },
+          "field": "exit"
+        }
+      }
+    },
+    {
+      "id": "C2_release_material_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 10,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "C2"
+      },
+      "behavior": "release_material",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "Shell"
+            }
+          ],
+          "kwargs": {}
+        }
+      }
+    }
+  ]
+}

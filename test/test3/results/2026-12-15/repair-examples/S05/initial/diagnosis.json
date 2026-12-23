@@ -1,0 +1,59 @@
+{
+  "issues": [
+    {
+      "layer": "L3",
+      "code": "NO_OPERATION",
+      "message": "Missing required machining operation",
+      "device": "MC1",
+      "skill": "machine_material",
+      "step": "s2"
+    },
+    {
+      "layer": "L4",
+      "code": "EXECUTION",
+      "message": "Independent finalization timed out",
+      "tick": 25823,
+      "last_requests": [
+        {
+          "tick": 23197,
+          "id": "37",
+          "device": "R1",
+          "skill": "move_to_pose",
+          "subject": null
+        },
+        {
+          "tick": 23310,
+          "id": "38",
+          "device": "C3",
+          "skill": "transport_to_position",
+          "subject": "10"
+        },
+        {
+          "tick": 24015,
+          "id": "39",
+          "device": "C3",
+          "skill": "release_material",
+          "subject": "10"
+        },
+        {
+          "tick": 24019,
+          "id": "40",
+          "device": "C3",
+          "skill": "stop_conveying",
+          "subject": null
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "producer": "k34",
+      "consumer": "k35",
+      "state": "Same subject must reach the exit first",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    }
+  ]
+}

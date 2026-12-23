@@ -1,0 +1,799 @@
+{
+  "phases": [
+    [
+      [
+        {
+          "name": "mainline_to_work",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 13,
+            "target": "scene.sorting"
+          },
+          "uid": "0.0.0",
+          "phase": 0,
+          "lane": 0
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "name": "R1_pick_place",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_01",
+              "source": "P01.slot1",
+              "target": "C4.entry"
+            }
+          },
+          "uid": "1.0.0",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_retreat",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.1",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_transport",
+          "device": "C4",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 1
+          },
+          "uid": "1.0.2",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_release",
+          "device": "C4",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 1
+          },
+          "uid": "1.0.3",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_stop",
+          "device": "C4",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.0.4",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_pick_place",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_02",
+              "source": "P01.slot2",
+              "target": "C4.entry"
+            }
+          },
+          "uid": "1.0.5",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_retreat",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.6",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_transport",
+          "device": "C4",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 2
+          },
+          "uid": "1.0.7",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_release",
+          "device": "C4",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 2
+          },
+          "uid": "1.0.8",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_stop",
+          "device": "C4",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.0.9",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_pick_place",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_04",
+              "source": "P01.slot4",
+              "target": "C4.entry"
+            }
+          },
+          "uid": "1.0.10",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_retreat",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.11",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_transport",
+          "device": "C4",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 4
+          },
+          "uid": "1.0.12",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_release",
+          "device": "C4",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 4
+          },
+          "uid": "1.0.13",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_stop",
+          "device": "C4",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.0.14",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_pick_place",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_05",
+              "source": "P01.slot5",
+              "target": "C4.entry"
+            }
+          },
+          "uid": "1.0.15",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_retreat",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.16",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_transport",
+          "device": "C4",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 5
+          },
+          "uid": "1.0.17",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_release",
+          "device": "C4",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 5
+          },
+          "uid": "1.0.18",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_stop",
+          "device": "C4",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.0.19",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_pick_place",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_06",
+              "source": "P01.slot6",
+              "target": "C4.entry"
+            }
+          },
+          "uid": "1.0.20",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_retreat",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.21",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_transport",
+          "device": "C4",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 6
+          },
+          "uid": "1.0.22",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_release",
+          "device": "C4",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 6
+          },
+          "uid": "1.0.23",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_stop",
+          "device": "C4",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.0.24",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_pick_place",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_07",
+              "source": "P01.slot7",
+              "target": "C4.entry"
+            }
+          },
+          "uid": "1.0.25",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "R1_retreat",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "1.0.26",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_transport",
+          "device": "C4",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 7
+          },
+          "uid": "1.0.27",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_release",
+          "device": "C4",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 7
+          },
+          "uid": "1.0.28",
+          "phase": 1,
+          "lane": 0
+        },
+        {
+          "name": "C4_stop",
+          "device": "C4",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.0.29",
+          "phase": 1,
+          "lane": 0
+        }
+      ],
+      [
+        {
+          "name": "R2_pick_place",
+          "device": "R2",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.pick_and_place",
+            "fields": {
+              "material": "M01_03",
+              "source": "P01.slot3",
+              "target": "C3.entry"
+            }
+          },
+          "uid": "1.1.0",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_retreat",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "1.1.1",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_transport",
+          "device": "C3",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 3
+          },
+          "uid": "1.1.2",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_release",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 3
+          },
+          "uid": "1.1.3",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_stop",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.1.4",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_pick_place",
+          "device": "R2",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.pick_and_place",
+            "fields": {
+              "material": "M01_08",
+              "source": "P01.slot8",
+              "target": "C3.entry"
+            }
+          },
+          "uid": "1.1.5",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_retreat",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "1.1.6",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_transport",
+          "device": "C3",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 8
+          },
+          "uid": "1.1.7",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_release",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 8
+          },
+          "uid": "1.1.8",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_stop",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.1.9",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_pick_place",
+          "device": "R2",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.pick_and_place",
+            "fields": {
+              "material": "M01_09",
+              "source": "P01.slot9",
+              "target": "C3.entry"
+            }
+          },
+          "uid": "1.1.10",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_retreat",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "1.1.11",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_transport",
+          "device": "C3",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 9
+          },
+          "uid": "1.1.12",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_release",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 9
+          },
+          "uid": "1.1.13",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_stop",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.1.14",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_pick_place",
+          "device": "R2",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.pick_and_place",
+            "fields": {
+              "material": "M01_10",
+              "source": "P01.slot10",
+              "target": "C3.entry"
+            }
+          },
+          "uid": "1.1.15",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_retreat",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "1.1.16",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_transport",
+          "device": "C3",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 10
+          },
+          "uid": "1.1.17",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_release",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 10
+          },
+          "uid": "1.1.18",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_stop",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.1.19",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_pick_place",
+          "device": "R2",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.pick_and_place",
+            "fields": {
+              "material": "M01_11",
+              "source": "P01.slot11",
+              "target": "C3.entry"
+            }
+          },
+          "uid": "1.1.20",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_retreat",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "1.1.21",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_transport",
+          "device": "C3",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 11
+          },
+          "uid": "1.1.22",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_release",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 11
+          },
+          "uid": "1.1.23",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_stop",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.1.24",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_pick_place",
+          "device": "R2",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.pick_and_place",
+            "fields": {
+              "material": "M01_12",
+              "source": "P01.slot12",
+              "target": "C3.entry"
+            }
+          },
+          "uid": "1.1.25",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "R2_retreat",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "1.1.26",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_transport",
+          "device": "C3",
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": 12
+          },
+          "uid": "1.1.27",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_release",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 12
+          },
+          "uid": "1.1.28",
+          "phase": 1,
+          "lane": 1
+        },
+        {
+          "name": "C3_stop",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "1.1.29",
+          "phase": 1,
+          "lane": 1
+        }
+      ]
+    ],
+    [
+      [
+        {
+          "name": "mainline_to_exit",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 13,
+            "target": "C2.exit"
+          },
+          "uid": "2.0.0",
+          "phase": 2,
+          "lane": 0
+        }
+      ]
+    ]
+  ],
+  "task_sha": "5889f5fc854ac48bc66e3cd23d76f83d11717409da37f4fb38c13ec6aa10cec3"
+}

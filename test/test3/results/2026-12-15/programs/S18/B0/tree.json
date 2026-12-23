@@ -1,0 +1,1691 @@
+{
+  "id": "seq_1",
+  "kind": "seq",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "children": [
+    {
+      "id": "Infeed_transport_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 3,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Infeed"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P01"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Infeed"
+          },
+          "field": "receive"
+        }
+      }
+    },
+    {
+      "id": "Lane1_transport_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 4,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane1"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P01"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane1"
+          },
+          "field": "load"
+        }
+      }
+    },
+    {
+      "id": "Infeed_transport_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 5,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Infeed"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P02"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Infeed"
+          },
+          "field": "receive"
+        }
+      }
+    },
+    {
+      "id": "Transfer_move_to_location_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 6,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Transfer"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Transfer"
+          },
+          "field": "far"
+        }
+      }
+    },
+    {
+      "id": "Lane2_transport_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 7,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P02"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane2"
+          },
+          "field": "load"
+        }
+      }
+    },
+    {
+      "id": "Transfer_move_to_location_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 8,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Transfer"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Transfer"
+          },
+          "field": "near"
+        }
+      }
+    },
+    {
+      "id": "par_1",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 9,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "repeat_1",
+          "kind": "repeat",
+          "source": {
+            "file": "process.py",
+            "line": 10,
+            "column": 13
+          },
+          "over": {
+            "kind": "select",
+            "args": [
+              {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "task"
+                },
+                "field": "pallets"
+              }
+            ],
+            "kwargs": {
+              "id": {
+                "kind": "literal",
+                "value": "P01"
+              }
+            }
+          },
+          "bind": "pallet",
+          "limit": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "task"
+            },
+            "field": "pallet_count"
+          },
+          "body": {
+            "id": "repeat_2",
+            "kind": "repeat",
+            "source": {
+              "file": "process.py",
+              "line": 11,
+              "column": 17
+            },
+            "over": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "items"
+            },
+            "bind": "item",
+            "limit": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "task"
+              },
+              "field": "max_items_per_pallet"
+            },
+            "body": {
+              "id": "seq_2",
+              "kind": "seq",
+              "source": {
+                "file": "process.py",
+                "line": 12,
+                "column": 21
+              },
+              "children": [
+                {
+                  "id": "Belt_transport_to_position_1",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 13,
+                    "column": 25
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "Belt"
+                  },
+                  "behavior": "transport_to_position",
+                  "arguments": {
+                    "subject_id": {
+                      "kind": "subject_id",
+                      "args": [
+                        {
+                          "kind": "field",
+                          "base": {
+                            "kind": "ref",
+                            "name": "item"
+                          },
+                          "field": "material"
+                        }
+                      ],
+                      "kwargs": {}
+                    },
+                    "target": {
+                      "kind": "field",
+                      "base": {
+                        "kind": "ref",
+                        "name": "Belt"
+                      },
+                      "field": "near"
+                    }
+                  }
+                },
+                {
+                  "id": "R1_pick_and_place_1",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 14,
+                    "column": 25
+                  },
+                  "payload": {
+                    "kind": "payload",
+                    "args": [
+                      {
+                        "kind": "literal",
+                        "value": "R1.pick_and_place"
+                      }
+                    ],
+                    "kwargs": {
+                      "material": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "material"
+                      },
+                      "source": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "Belt"
+                        },
+                        "field": "near"
+                      },
+                      "target": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "target"
+                      },
+                      "grasp": {
+                        "kind": "literal",
+                        "value": "grip"
+                      }
+                    }
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "R1"
+                  },
+                  "behavior": "pick_and_place",
+                  "arguments": {}
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "repeat_3",
+          "kind": "repeat",
+          "source": {
+            "file": "process.py",
+            "line": 15,
+            "column": 13
+          },
+          "over": {
+            "kind": "select",
+            "args": [
+              {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "task"
+                },
+                "field": "pallets"
+              }
+            ],
+            "kwargs": {
+              "id": {
+                "kind": "literal",
+                "value": "P02"
+              }
+            }
+          },
+          "bind": "pallet",
+          "limit": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "task"
+            },
+            "field": "pallet_count"
+          },
+          "body": {
+            "id": "repeat_4",
+            "kind": "repeat",
+            "source": {
+              "file": "process.py",
+              "line": 16,
+              "column": 17
+            },
+            "over": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "items"
+            },
+            "bind": "item",
+            "limit": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "task"
+              },
+              "field": "max_items_per_pallet"
+            },
+            "body": {
+              "id": "seq_3",
+              "kind": "seq",
+              "source": {
+                "file": "process.py",
+                "line": 17,
+                "column": 21
+              },
+              "children": [
+                {
+                  "id": "Belt_transport_to_position_2",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 18,
+                    "column": 25
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "Belt"
+                  },
+                  "behavior": "transport_to_position",
+                  "arguments": {
+                    "subject_id": {
+                      "kind": "subject_id",
+                      "args": [
+                        {
+                          "kind": "field",
+                          "base": {
+                            "kind": "ref",
+                            "name": "item"
+                          },
+                          "field": "material"
+                        }
+                      ],
+                      "kwargs": {}
+                    },
+                    "target": {
+                      "kind": "field",
+                      "base": {
+                        "kind": "ref",
+                        "name": "Belt"
+                      },
+                      "field": "far"
+                    }
+                  }
+                },
+                {
+                  "id": "R2_pick_and_place_1",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 19,
+                    "column": 25
+                  },
+                  "payload": {
+                    "kind": "payload",
+                    "args": [
+                      {
+                        "kind": "literal",
+                        "value": "R2.pick_and_place"
+                      }
+                    ],
+                    "kwargs": {
+                      "material": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "material"
+                      },
+                      "source": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "Belt"
+                        },
+                        "field": "far"
+                      },
+                      "target": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "target"
+                      },
+                      "grasp": {
+                        "kind": "literal",
+                        "value": "grip"
+                      }
+                    }
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "R2"
+                  },
+                  "behavior": "pick_and_place",
+                  "arguments": {}
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "par_2",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 20,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "R1_move_to_pose_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 21,
+            "column": 13
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R1.move_to_pose"
+              }
+            ],
+            "kwargs": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "R1"
+                },
+                "field": "home"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R1"
+          },
+          "behavior": "move_to_pose",
+          "arguments": {}
+        },
+        {
+          "id": "R2_move_to_pose_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 22,
+            "column": 13
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R2.move_to_pose"
+              }
+            ],
+            "kwargs": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "R2"
+                },
+                "field": "home"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R2"
+          },
+          "behavior": "move_to_pose",
+          "arguments": {}
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "Return_move_to_location_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 23,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "near"
+        }
+      }
+    },
+    {
+      "id": "Lane1_transport_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 24,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane1"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P01"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane1"
+          },
+          "field": "merge"
+        }
+      }
+    },
+    {
+      "id": "Return_move_to_location_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 25,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "out"
+        }
+      }
+    },
+    {
+      "id": "End_transport_to_position_1",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 26,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "End"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P01"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "End"
+          },
+          "field": "park01"
+        }
+      }
+    },
+    {
+      "id": "Return_move_to_location_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 27,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "far"
+        }
+      }
+    },
+    {
+      "id": "Lane2_transport_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 28,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P02"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane2"
+          },
+          "field": "merge"
+        }
+      }
+    },
+    {
+      "id": "Return_move_to_location_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 29,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "out"
+        }
+      }
+    },
+    {
+      "id": "End_transport_to_position_2",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 30,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "End"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P02"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "End"
+          },
+          "field": "park02"
+        }
+      }
+    },
+    {
+      "id": "Infeed_transport_to_position_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 31,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Infeed"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P03"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Infeed"
+          },
+          "field": "receive"
+        }
+      }
+    },
+    {
+      "id": "Lane1_transport_to_position_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 32,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane1"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P03"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane1"
+          },
+          "field": "load"
+        }
+      }
+    },
+    {
+      "id": "Infeed_transport_to_position_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 33,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Infeed"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P04"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Infeed"
+          },
+          "field": "receive"
+        }
+      }
+    },
+    {
+      "id": "Transfer_move_to_location_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 34,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Transfer"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Transfer"
+          },
+          "field": "far"
+        }
+      }
+    },
+    {
+      "id": "Lane2_transport_to_position_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 35,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P04"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane2"
+          },
+          "field": "load"
+        }
+      }
+    },
+    {
+      "id": "Transfer_move_to_location_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 36,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Transfer"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Transfer"
+          },
+          "field": "near"
+        }
+      }
+    },
+    {
+      "id": "par_3",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 37,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "repeat_5",
+          "kind": "repeat",
+          "source": {
+            "file": "process.py",
+            "line": 38,
+            "column": 13
+          },
+          "over": {
+            "kind": "select",
+            "args": [
+              {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "task"
+                },
+                "field": "pallets"
+              }
+            ],
+            "kwargs": {
+              "id": {
+                "kind": "literal",
+                "value": "P03"
+              }
+            }
+          },
+          "bind": "pallet",
+          "limit": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "task"
+            },
+            "field": "pallet_count"
+          },
+          "body": {
+            "id": "repeat_6",
+            "kind": "repeat",
+            "source": {
+              "file": "process.py",
+              "line": 39,
+              "column": 17
+            },
+            "over": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "items"
+            },
+            "bind": "item",
+            "limit": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "task"
+              },
+              "field": "max_items_per_pallet"
+            },
+            "body": {
+              "id": "seq_4",
+              "kind": "seq",
+              "source": {
+                "file": "process.py",
+                "line": 40,
+                "column": 21
+              },
+              "children": [
+                {
+                  "id": "Belt_transport_to_position_3",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 41,
+                    "column": 25
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "Belt"
+                  },
+                  "behavior": "transport_to_position",
+                  "arguments": {
+                    "subject_id": {
+                      "kind": "subject_id",
+                      "args": [
+                        {
+                          "kind": "field",
+                          "base": {
+                            "kind": "ref",
+                            "name": "item"
+                          },
+                          "field": "material"
+                        }
+                      ],
+                      "kwargs": {}
+                    },
+                    "target": {
+                      "kind": "field",
+                      "base": {
+                        "kind": "ref",
+                        "name": "Belt"
+                      },
+                      "field": "near"
+                    }
+                  }
+                },
+                {
+                  "id": "R1_pick_and_place_2",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 42,
+                    "column": 25
+                  },
+                  "payload": {
+                    "kind": "payload",
+                    "args": [
+                      {
+                        "kind": "literal",
+                        "value": "R1.pick_and_place"
+                      }
+                    ],
+                    "kwargs": {
+                      "material": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "material"
+                      },
+                      "source": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "Belt"
+                        },
+                        "field": "near"
+                      },
+                      "target": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "target"
+                      },
+                      "grasp": {
+                        "kind": "literal",
+                        "value": "grip"
+                      }
+                    }
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "R1"
+                  },
+                  "behavior": "pick_and_place",
+                  "arguments": {}
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "repeat_7",
+          "kind": "repeat",
+          "source": {
+            "file": "process.py",
+            "line": 43,
+            "column": 13
+          },
+          "over": {
+            "kind": "select",
+            "args": [
+              {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "task"
+                },
+                "field": "pallets"
+              }
+            ],
+            "kwargs": {
+              "id": {
+                "kind": "literal",
+                "value": "P04"
+              }
+            }
+          },
+          "bind": "pallet",
+          "limit": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "task"
+            },
+            "field": "pallet_count"
+          },
+          "body": {
+            "id": "repeat_8",
+            "kind": "repeat",
+            "source": {
+              "file": "process.py",
+              "line": 44,
+              "column": 17
+            },
+            "over": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "pallet"
+              },
+              "field": "items"
+            },
+            "bind": "item",
+            "limit": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "task"
+              },
+              "field": "max_items_per_pallet"
+            },
+            "body": {
+              "id": "seq_5",
+              "kind": "seq",
+              "source": {
+                "file": "process.py",
+                "line": 45,
+                "column": 21
+              },
+              "children": [
+                {
+                  "id": "Belt_transport_to_position_4",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 46,
+                    "column": 25
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "Belt"
+                  },
+                  "behavior": "transport_to_position",
+                  "arguments": {
+                    "subject_id": {
+                      "kind": "subject_id",
+                      "args": [
+                        {
+                          "kind": "field",
+                          "base": {
+                            "kind": "ref",
+                            "name": "item"
+                          },
+                          "field": "material"
+                        }
+                      ],
+                      "kwargs": {}
+                    },
+                    "target": {
+                      "kind": "field",
+                      "base": {
+                        "kind": "ref",
+                        "name": "Belt"
+                      },
+                      "field": "far"
+                    }
+                  }
+                },
+                {
+                  "id": "R2_pick_and_place_2",
+                  "kind": "invoke",
+                  "source": {
+                    "file": "process.py",
+                    "line": 47,
+                    "column": 25
+                  },
+                  "payload": {
+                    "kind": "payload",
+                    "args": [
+                      {
+                        "kind": "literal",
+                        "value": "R2.pick_and_place"
+                      }
+                    ],
+                    "kwargs": {
+                      "material": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "material"
+                      },
+                      "source": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "Belt"
+                        },
+                        "field": "far"
+                      },
+                      "target": {
+                        "kind": "field",
+                        "base": {
+                          "kind": "ref",
+                          "name": "item"
+                        },
+                        "field": "target"
+                      },
+                      "grasp": {
+                        "kind": "literal",
+                        "value": "grip"
+                      }
+                    }
+                  },
+                  "device": {
+                    "kind": "ref",
+                    "name": "R2"
+                  },
+                  "behavior": "pick_and_place",
+                  "arguments": {}
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "par_4",
+      "kind": "par",
+      "source": {
+        "file": "process.py",
+        "line": 48,
+        "column": 9
+      },
+      "children": [
+        {
+          "id": "R1_move_to_pose_2",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 49,
+            "column": 13
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R1.move_to_pose"
+              }
+            ],
+            "kwargs": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "R1"
+                },
+                "field": "home"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R1"
+          },
+          "behavior": "move_to_pose",
+          "arguments": {}
+        },
+        {
+          "id": "R2_move_to_pose_2",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 50,
+            "column": 13
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R2.move_to_pose"
+              }
+            ],
+            "kwargs": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "R2"
+                },
+                "field": "home"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R2"
+          },
+          "behavior": "move_to_pose",
+          "arguments": {}
+        }
+      ],
+      "join": "all"
+    },
+    {
+      "id": "Return_move_to_location_5",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 51,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "near"
+        }
+      }
+    },
+    {
+      "id": "Lane1_transport_to_position_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 52,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane1"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P03"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane1"
+          },
+          "field": "merge"
+        }
+      }
+    },
+    {
+      "id": "Return_move_to_location_6",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 53,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "out"
+        }
+      }
+    },
+    {
+      "id": "End_transport_to_position_3",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 54,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "End"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P03"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "End"
+          },
+          "field": "park03"
+        }
+      }
+    },
+    {
+      "id": "Return_move_to_location_7",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 55,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "far"
+        }
+      }
+    },
+    {
+      "id": "Lane2_transport_to_position_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 56,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Lane2"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P04"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Lane2"
+          },
+          "field": "merge"
+        }
+      }
+    },
+    {
+      "id": "Return_move_to_location_8",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 57,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "Return"
+      },
+      "behavior": "move_to_location",
+      "arguments": {
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "Return"
+          },
+          "field": "out"
+        }
+      }
+    },
+    {
+      "id": "End_transport_to_position_4",
+      "kind": "invoke",
+      "source": {
+        "file": "process.py",
+        "line": 58,
+        "column": 9
+      },
+      "device": {
+        "kind": "ref",
+        "name": "End"
+      },
+      "behavior": "transport_to_position",
+      "arguments": {
+        "subject_id": {
+          "kind": "subject_id",
+          "args": [
+            {
+              "kind": "ref",
+              "name": "P04"
+            }
+          ],
+          "kwargs": {}
+        },
+        "target": {
+          "kind": "field",
+          "base": {
+            "kind": "ref",
+            "name": "End"
+          },
+          "field": "park04"
+        }
+      }
+    }
+  ]
+}

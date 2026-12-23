@@ -1,0 +1,132 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R1",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "RobotController_01Gn",
+    "model_sha256": "fc956e9876bba60447ffa9119e81469f0c3886ab7bc0afcd88538c633ea9d548"
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.0025,
+    "joint_speed_rad_s": 2.0,
+    "joint_accel_rad_s2": 4.0,
+    "max_payload_kg": 5
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "由本场六个关节枢轴、法兰和三爪夹具 TCP 的导入姿态确定。角度范围待标定。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "Axis_1_01Jn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_2_01Kn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_3_01Ln",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_4_01Mn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_5_01Nn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis_6_01On",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_01Pn",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0.118999994
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "locations": {
+    "R1.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        0.47220343,
+        1.846249907,
+        -1.277635809
+      ],
+      "rotation_quaternion": [
+        -0.707106781,
+        0.707106781,
+        -3.1e-08,
+        0.0
+      ],
+      "reference": "robot_rest_pose"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "layer": "L2",
+    "code": "LOCATION",
+    "message": "Location not registered on instance",
+    "node": "s1_c1_in",
+    "line": 4,
+    "device": "C1",
+    "skill": "transport_to_position",
+    "material": "pallet.id",
+    "scope": [],
+    "field": "target"
+  },
+  {
+    "layer": "L2",
+    "code": "LOCATION",
+    "message": "Location not registered on instance",
+    "node": "s1_c2_in",
+    "line": 7,
+    "device": "C2",
+    "skill": "transport_to_position",
+    "material": "pallet.id",
+    "scope": [],
+    "field": "target"
+  },
+  {
+    "layer": "L3",
+    "code": "MULTIPLE_OWNERS",
+    "message": "Multiple logical drive owners",
+    "owners": [
+      "C1",
+      "C2",
+      "C3"
+    ]
+  },
+  {
+    "layer": "L3",
+    "code": "MACHINE_ORDER",
+    "message": "Same material must be loaded before processing",
+    "node": "s2_proc",
+    "line": 12,
+    "device": "MC1",
+    "skill": "machine_material",
+    "material": "item.material",
+    "scope": [
+      "pallet.items"
+    ],
+    "producer": {
+      "node": "s2_pick",
+      "line": 11,
+      "device": "R1",
+      "skill": "pick_and_place",
+      "material": "item.material",
+      "scope": [
+        "pallet.items"
+      ]
+    }
+  },
+  {
+    "layer": "L3",
+    "code": "MACHINE_ORDER",
+    "message": "Same material must be processed before unload",
+    "node": "s2_place",
+    "line": 13,
+    "device": "R1",
+    "skill": "pick_and_place",
+    "material": "item.material",
+    "scope": [
+      "pallet.items"
+    ],
+    "producer": {
+      "node": "s2_proc",
+      "line": 12,
+      "device": "MC1",
+      "skill": "machine_material",
+      "material": "item.material",
+      "scope": [
+        "pallet.items"
+      ]
+    }
+  },
+  {
+    "layer": "L1/L2",
+    "code": "COMPILER",
+    "message": "declarative_frontend.DeclarationError: process.py:10: 此节点须有唯一子树；多个步骤请显式使用seq"
+  }
+]

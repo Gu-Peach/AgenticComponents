@@ -1,0 +1,149 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "remove",
+      "reason": "environment supply",
+      "node": "feed_pallet"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "transport_c1_entry"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "convey_c1_exit"
+    },
+    {
+      "op": "remove",
+      "reason": "passive member of coordinated drive",
+      "node": "release_c1"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "transport_c2_entry",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "dock_c2_sorting",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "move_gray_c4_pos"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "move_gray_c4_exit",
+      "key": "subject_id",
+      "before": "item.material",
+      "after": "subject_id(item.material)"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "deliver_gray_c4",
+      "key": "subject_id",
+      "before": "item.material",
+      "after": "subject_id(item.material)"
+    },
+    {
+      "op": "remove",
+      "reason": "internal conveyor surface",
+      "node": "move_brown_c3_pos"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "move_brown_c3_exit",
+      "key": "subject_id",
+      "before": "item.material",
+      "after": "subject_id(item.material)"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "deliver_brown_c3",
+      "key": "subject_id",
+      "before": "item.material",
+      "after": "subject_id(item.material)"
+    },
+    {
+      "op": "remove",
+      "reason": "empty carrier takeaway service",
+      "node": "deliver_empty_pallet"
+    },
+    {
+      "op": "remove",
+      "reason": "entry is supplied by coordinated motion to the joint stop",
+      "node": "transport_c2_entry"
+    },
+    {
+      "op": "field",
+      "reason": "logical endpoint of a coordinated exit",
+      "node": "move_empty_pallet_out",
+      "key": "target",
+      "before": null,
+      "after": "C2.exit"
+    },
+    {
+      "op": "field",
+      "reason": "registry lookup",
+      "node": "move_empty_pallet_out",
+      "key": "subject_id",
+      "before": "pallet.id",
+      "after": "subject_id(pallet.id)"
+    },
+    {
+      "op": "wrap",
+      "reason": "single bounded loop body",
+      "node": null
+    }
+  ],
+  "footprint": {
+    "before": 20,
+    "after": 12,
+    "kept_roles": 11,
+    "untouched_calls": 6,
+    "removed": [
+      "convey_c1_exit",
+      "deliver_empty_pallet",
+      "feed_pallet",
+      "move_brown_c3_pos",
+      "move_gray_c4_pos",
+      "release_c1",
+      "transport_c1_entry",
+      "transport_c2_entry"
+    ],
+    "inserted": [],
+    "changed": [
+      "deliver_brown_c3",
+      "deliver_gray_c4",
+      "dock_c2_sorting",
+      "move_brown_c3_exit",
+      "move_empty_pallet_out",
+      "move_gray_c4_exit"
+    ]
+  },
+  "passed": true,
+  "compiled": true,
+  "assembled": true,
+  "stage": "finished",
+  "status": "succeeded",
+  "source": "94e3ec10de8aea1d9daa5e8a320cca5d3a6236076e4b962bd117c8c6fd985bb0",
+  "key": "39e590dff836d443ea77e43d574328cb2aa73f50903b85389ee3414ccb8a9802",
+  "ticks": 40258,
+  "error": null,
+  "observed": 36
+}

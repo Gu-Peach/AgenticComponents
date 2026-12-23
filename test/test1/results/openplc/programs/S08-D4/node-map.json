@@ -1,0 +1,535 @@
+{
+  "pou": "ACMain",
+  "source": {
+    "workpieces": {
+      "source": {
+        "file": "process.py",
+        "line": 8,
+        "column": 5
+      },
+      "kind": "repeat",
+      "over": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "jobs"
+      },
+      "bind": "job",
+      "limit": {
+        "kind": "field",
+        "base": {
+          "kind": "ref",
+          "name": "task"
+        },
+        "field": "material_count"
+      }
+    },
+    "weld_one": {
+      "source": {
+        "file": "process.py",
+        "line": 9,
+        "column": 9
+      },
+      "kind": "seq"
+    },
+    "load_fixture": {
+      "source": {
+        "file": "process.py",
+        "line": 10,
+        "column": 13
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "H1.carry_material"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "job"
+            },
+            "field": "material"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "job"
+            },
+            "field": "input"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "T1"
+            },
+            "field": "slot1"
+          },
+          "grasp": {
+            "kind": "literal",
+            "value": "handle"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "H1"
+      },
+      "behavior": "carry_material"
+    },
+    "index_to_robot": {
+      "source": {
+        "file": "process.py",
+        "line": 13,
+        "column": 13
+      },
+      "kind": "invoke",
+      "arguments": {
+        "angleTag": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 180
+            },
+            {
+              "kind": "literal",
+              "value": "°"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "T1"
+      },
+      "behavior": "rotate_to_station"
+    },
+    "index_to_operator": {
+      "source": {
+        "file": "process.py",
+        "line": 14,
+        "column": 13
+      },
+      "kind": "invoke",
+      "arguments": {
+        "angleTag": {
+          "kind": "quantity",
+          "args": [
+            {
+              "kind": "literal",
+              "value": 0
+            },
+            {
+              "kind": "literal",
+              "value": "°"
+            }
+          ],
+          "kwargs": {}
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "T1"
+      },
+      "behavior": "rotate_to_station"
+    },
+    "unload_fixture": {
+      "source": {
+        "file": "process.py",
+        "line": 15,
+        "column": 13
+      },
+      "kind": "invoke",
+      "arguments": {},
+      "payload": {
+        "kind": "payload",
+        "args": [
+          {
+            "kind": "literal",
+            "value": "H1.carry_material"
+          }
+        ],
+        "kwargs": {
+          "material": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "job"
+            },
+            "field": "material"
+          },
+          "source": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "T1"
+            },
+            "field": "slot1"
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "job"
+            },
+            "field": "target"
+          },
+          "grasp": {
+            "kind": "literal",
+            "value": "handle"
+          }
+        }
+      },
+      "device": {
+        "kind": "ref",
+        "name": "H1"
+      },
+      "behavior": "carry_material"
+    }
+  },
+  "states": [
+    {
+      "state": 1,
+      "source": "workpieces",
+      "parent": 0,
+      "lane": 1,
+      "ordinal": 0,
+      "children": [
+        2,
+        7,
+        12,
+        17
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 2,
+      "source": "weld_one",
+      "parent": 1,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 3,
+      "source": "load_fixture",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 1,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M01"
+      ]
+    },
+    {
+      "state": 4,
+      "source": "index_to_robot",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 2,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M01"
+      ]
+    },
+    {
+      "state": 5,
+      "source": "index_to_operator",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M01"
+      ]
+    },
+    {
+      "state": 6,
+      "source": "unload_fixture",
+      "parent": 2,
+      "lane": 1,
+      "ordinal": 1,
+      "children": [],
+      "command": 4,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M01"
+      ]
+    },
+    {
+      "state": 7,
+      "source": "weld_one",
+      "parent": 1,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 8,
+      "source": "load_fixture",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 5,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M02"
+      ]
+    },
+    {
+      "state": 9,
+      "source": "index_to_robot",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 2,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M02"
+      ]
+    },
+    {
+      "state": 10,
+      "source": "index_to_operator",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M02"
+      ]
+    },
+    {
+      "state": 11,
+      "source": "unload_fixture",
+      "parent": 7,
+      "lane": 1,
+      "ordinal": 2,
+      "children": [],
+      "command": 6,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M02"
+      ]
+    },
+    {
+      "state": 12,
+      "source": "weld_one",
+      "parent": 1,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 13,
+      "source": "load_fixture",
+      "parent": 12,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 7,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M03"
+      ]
+    },
+    {
+      "state": 14,
+      "source": "index_to_robot",
+      "parent": 12,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 2,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M03"
+      ]
+    },
+    {
+      "state": 15,
+      "source": "index_to_operator",
+      "parent": 12,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M03"
+      ]
+    },
+    {
+      "state": 16,
+      "source": "unload_fixture",
+      "parent": 12,
+      "lane": 1,
+      "ordinal": 3,
+      "children": [],
+      "command": 8,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M03"
+      ]
+    },
+    {
+      "state": 17,
+      "source": "weld_one",
+      "parent": 1,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "command": 0,
+      "resources": []
+    },
+    {
+      "state": 18,
+      "source": "load_fixture",
+      "parent": 17,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 9,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M04"
+      ]
+    },
+    {
+      "state": 19,
+      "source": "index_to_robot",
+      "parent": 17,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 2,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M04"
+      ]
+    },
+    {
+      "state": 20,
+      "source": "index_to_operator",
+      "parent": 17,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 3,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M04"
+      ]
+    },
+    {
+      "state": 21,
+      "source": "unload_fixture",
+      "parent": 17,
+      "lane": 1,
+      "ordinal": 4,
+      "children": [],
+      "command": 10,
+      "resources": [
+        "device/H1",
+        "device/R1",
+        "device/T1",
+        "location/T1.slot1",
+        "subject/M04"
+      ]
+    }
+  ]
+}

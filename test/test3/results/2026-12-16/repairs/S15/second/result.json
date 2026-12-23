@@ -1,0 +1,129 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "field",
+      "reason": "assembly root identity",
+      "node": "s1_c2_pos",
+      "key": "subject_id",
+      "before": "subject_id(job.material)",
+      "after": "subject_id(Shell)"
+    },
+    {
+      "op": "field",
+      "reason": "assembly root identity",
+      "node": "s1_c2_dock",
+      "key": "subject_id",
+      "before": "subject_id(job.material)",
+      "after": "subject_id(Shell)"
+    },
+    {
+      "op": "field",
+      "reason": "physical workpiece at fixture",
+      "node": "s2_r1_assemble",
+      "key": "material",
+      "before": "job.material",
+      "after": "Roof"
+    },
+    {
+      "op": "field",
+      "reason": "physical workpiece at fixture",
+      "node": "s3_r2_weld",
+      "key": "material",
+      "before": "job.material",
+      "after": "Roof"
+    },
+    {
+      "op": "field",
+      "reason": "physical workpiece at fixture",
+      "node": "s4_r3_weld",
+      "key": "material",
+      "before": "job.material",
+      "after": "Roof"
+    },
+    {
+      "op": "remove",
+      "reason": "unregistered intermediate motion",
+      "node": "s5_c2_end"
+    },
+    {
+      "op": "field",
+      "reason": "assembly root identity",
+      "node": "s5_c2_end",
+      "key": "subject_id",
+      "before": "subject_id(job.material)",
+      "after": "subject_id(Shell)"
+    },
+    {
+      "op": "field",
+      "reason": "use registered coupled endpoint",
+      "node": "s5_c2_exit",
+      "key": "target",
+      "before": null,
+      "after": "C2.exit"
+    },
+    {
+      "op": "field",
+      "reason": "assembly root identity",
+      "node": "s5_c2_exit",
+      "key": "subject_id",
+      "before": "subject_id(job.material)",
+      "after": "subject_id(Shell)"
+    },
+    {
+      "op": "field",
+      "reason": "assembly root identity",
+      "node": "s5_c2_release",
+      "key": "subject_id",
+      "before": "subject_id(job.material)",
+      "after": "subject_id(Shell)"
+    },
+    {
+      "op": "remove",
+      "reason": "duplicate request on a coupled drive",
+      "node": "s1_c2_dock"
+    },
+    {
+      "op": "order",
+      "reason": "mount the member before the processing fan-out",
+      "node": "s2_r1_assemble"
+    },
+    {
+      "op": "insert",
+      "reason": "clear the loading tool",
+      "node": "s2_r1_assemble",
+      "call": "invoke('repair_invoke', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))"
+    }
+  ],
+  "footprint": {
+    "before": 8,
+    "after": 7,
+    "kept_roles": 5,
+    "untouched_calls": 0,
+    "removed": [
+      "s1_c2_dock",
+      "s5_c2_end"
+    ],
+    "inserted": [
+      "repair_invoke"
+    ],
+    "changed": [
+      "s1_c2_pos",
+      "s2_r1_assemble",
+      "s3_r2_weld",
+      "s4_r3_weld",
+      "s5_c2_exit",
+      "s5_c2_release"
+    ]
+  },
+  "passed": true,
+  "compiled": true,
+  "assembled": true,
+  "stage": "finished",
+  "status": "succeeded",
+  "source": "f86c7dd7df375bd70f491d1a1fce8b888dec87afb6aa4f46437593fa3e69e5b9",
+  "key": "eb86dc589a3fd86614dae27542386b8c0fa07c203a22e3381a85b0d9d0335039",
+  "ticks": 3945,
+  "error": null,
+  "observed": 1
+}

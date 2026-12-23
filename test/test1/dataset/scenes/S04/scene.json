@@ -1,0 +1,181 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S04",
+  "name": "S04：三工位分层拆垛",
+  "model": "PM Assembly Palletizing/PM Assembly Palletizing.glb",
+  "model_sha256": "615bd08b362d00ec9ecb5b3af18eec52a551b48185061310c55889569c649e07",
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "devices": [
+    "device/C1.json",
+    "device/C2.json",
+    "device/C3.json",
+    "device/C4.json",
+    "device/C5.json",
+    "device/S1A.json",
+    "device/S1B.json",
+    "device/S2A.json",
+    "device/S2B.json",
+    "device/S3A.json",
+    "device/S3B.json",
+    "device/R1.json",
+    "device/R2.json",
+    "device/R3.json",
+    "device/F1.json",
+    "device/Workpiece.json",
+    "device/Cover.json",
+    "device/Pallet.json"
+  ],
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "initial": {
+    "existing_carrier": "P01",
+    "carrier_template": "Pallet",
+    "placement": "from_glb"
+  },
+  "environment": [
+    {
+      "kind": "finite_loaded_carrier_supply",
+      "carrier_template": "Pallet",
+      "source_device": "F1",
+      "target": "C1.entry",
+      "task_source": "process",
+      "spawn_policy": "on_admission",
+      "status": "candidate"
+    },
+    {
+      "kind": "empty_carrier_takeaway",
+      "source": "C5.exit",
+      "status": "candidate"
+    },
+    {
+      "kind": "material_takeaway",
+      "sources": [
+        "S1B.exit",
+        "S2B.exit",
+        "S3B.exit"
+      ],
+      "status": "candidate"
+    }
+  ],
+  "drive_groups": {
+    "mainline": {
+      "members": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    },
+    "outfeed1": {
+      "members": [
+        "S1A",
+        "S1B"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    },
+    "outfeed2": {
+      "members": [
+        "S2A",
+        "S2B"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    },
+    "outfeed3": {
+      "members": [
+        "S3A",
+        "S3B"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  },
+  "connections": [
+    {
+      "id": "C1-C2",
+      "a": {
+        "instanceId": "C1",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C2",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "C2-C3",
+      "a": {
+        "instanceId": "C2",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C3",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "C3-C4",
+      "a": {
+        "instanceId": "C3",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C4",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "C4-C5",
+      "a": {
+        "instanceId": "C4",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C5",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "S1A-S1B",
+      "a": {
+        "instanceId": "S1A",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "S1B",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "S2A-S2B",
+      "a": {
+        "instanceId": "S2A",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "S2B",
+        "interfaceId": "end_negative_x"
+      }
+    },
+    {
+      "id": "S3A-S3B",
+      "a": {
+        "instanceId": "S3A",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "S3B",
+        "interfaceId": "end_negative_x"
+      }
+    }
+  ],
+  "runtime_profile": "layered-unloading@1"
+}

@@ -1,0 +1,84 @@
+{
+  "changed": true,
+  "edits": [
+    {
+      "op": "field",
+      "reason": "match empty or loaded axis target",
+      "node": "L1_lift_to_level_1",
+      "key": "move_to_level",
+      "before": "quantity(job.in_slot_height, 'm')",
+      "after": "quantity(0.539999988, 'm')"
+    },
+    {
+      "op": "field",
+      "reason": "match empty or loaded axis target",
+      "node": "L1_lift_to_level_2",
+      "key": "move_to_level",
+      "before": "quantity(0.539999988, 'm')",
+      "after": "quantity(job.in_slot_height, 'm')"
+    },
+    {
+      "op": "precedence",
+      "reason": "accept after empty alignment and before loaded motion",
+      "node": "L1_accept_material_1"
+    },
+    {
+      "op": "field",
+      "reason": "match empty or loaded axis target",
+      "node": "L2_lift_to_level_1",
+      "key": "move_to_level",
+      "before": "quantity(0.539999988, 'm')",
+      "after": "quantity(job.out_slot_height, 'm')"
+    },
+    {
+      "op": "field",
+      "reason": "match empty or loaded axis target",
+      "node": "L2_lift_to_level_2",
+      "key": "move_to_level",
+      "before": "quantity(job.out_slot_height, 'm')",
+      "after": "quantity(0.539999988, 'm')"
+    },
+    {
+      "op": "order",
+      "reason": "empty docking precedes receiving from stopped belt",
+      "node": "L1_accept_material_1"
+    },
+    {
+      "op": "insert",
+      "reason": "restore missing inbound motion",
+      "node": "C1_stop_conveying_1",
+      "call": "invoke('repair_invoke', C1, 'transport_to_exit', subject_id=subject_id(job.material))"
+    },
+    {
+      "op": "split",
+      "reason": "complete storage batch before retrieval batch",
+      "node": "L1_accept_material_1"
+    }
+  ],
+  "footprint": {
+    "before": 16,
+    "after": 17,
+    "kept_roles": 16,
+    "untouched_calls": 12,
+    "removed": [],
+    "inserted": [
+      "repair_invoke"
+    ],
+    "changed": [
+      "L1_lift_to_level_1",
+      "L1_lift_to_level_2",
+      "L2_lift_to_level_1",
+      "L2_lift_to_level_2"
+    ]
+  },
+  "passed": true,
+  "compiled": true,
+  "assembled": true,
+  "stage": "finished",
+  "status": "succeeded",
+  "source": "8acee09fac367f3ffc060efa1052ea10b00e59cfccba1c03cfbbed37f44c54f0",
+  "key": "03370becf66fc1a26a532aa5d63e8d320e4ba868136376aa811aa3f80741d094",
+  "ticks": 20919,
+  "error": null,
+  "observed": 4
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "Wheel",
+  "contract_ref": "../contracts/workpiece.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "VC_Motorcycle_Wheel_02cn",
+    "model_sha256": "7e31a03e90b6c1177dec888c834c63f614ea49ea66b5c0041512d6e363dcd543"
+  },
+  "model": {
+    "collision": {
+      "kind": "assembly_box_proxy"
+    },
+    "assembly": {
+      "mode": "rigid_compound",
+      "trigger": "on_confirmation",
+      "frame": "root_body_local_m",
+      "position_tolerance_m": 0.012,
+      "angle_tolerance_deg": 5,
+      "members": [
+        {
+          "material": "Spacer",
+          "rotation_quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "match": {
+            "point": "grip",
+            "other_material": "Disc",
+            "other_point": "mate"
+          }
+        },
+        {
+          "material": "Disc",
+          "rotation_quaternion": [
+            -0.7071067811865476,
+            0,
+            0,
+            0.7071067811865476
+          ],
+          "match": {
+            "point": "grip",
+            "other_material": "Wheel",
+            "other_point": "mate"
+          }
+        },
+        {
+          "material": "Gear",
+          "rotation_quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "match": {
+            "point": "mate",
+            "other_material": "Wheel",
+            "other_point": "grip"
+          }
+        }
+      ]
+    },
+    "process_points": {
+      "frame_source": "material_local_m",
+      "frames": {
+        "mate": {
+          "position_m": [
+            0,
+            0,
+            0.0003232
+          ],
+          "approach_axis": [
+            0,
+            0,
+            1
+          ]
+        },
+        "grip": {
+          "position_m": [
+            0,
+            0,
+            0.1996768
+          ],
+          "approach_axis": [
+            0,
+            0,
+            -1
+          ]
+        }
+      }
+    }
+  },
+  "parameters": {
+    "mass_kg": 2.5
+  }
+}

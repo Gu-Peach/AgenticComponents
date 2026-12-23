@@ -1,0 +1,94 @@
+{
+  "kind": "repeat",
+  "over": "task.jobs",
+  "bind": "job",
+  "limit": "task.job_count",
+  "children": [
+    {
+      "kind": "seq",
+      "children": [
+        {
+          "kind": "invoke",
+          "device": "H1",
+          "behavior": "carry_material",
+          "args": {},
+          "fields": {
+            "material": "job.material",
+            "source": "job.input",
+            "target": "T1.slot1",
+            "grasp": "'handle'"
+          },
+          "sources": [
+            "t2"
+          ],
+          "reason": "human_transfer",
+          "id": "H1_carry_material_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "args": {
+            "angleTag": "quantity(180, '°')"
+          },
+          "fields": {},
+          "sources": [
+            "t3"
+          ],
+          "reason": "index",
+          "id": "T1_rotate_to_station_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "R1",
+          "behavior": "process_material",
+          "args": {},
+          "fields": {
+            "material": "job.material",
+            "station": "T1.slot1",
+            "tool": "'torch'",
+            "process": "'weld'"
+          },
+          "sources": [
+            "t4"
+          ],
+          "reason": "process_tool",
+          "id": "R1_process_material_1"
+        },
+        {
+          "kind": "invoke",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "args": {
+            "angleTag": "quantity(0, '°')"
+          },
+          "fields": {},
+          "sources": [
+            "t5"
+          ],
+          "reason": "index",
+          "id": "T1_rotate_to_station_2"
+        },
+        {
+          "kind": "invoke",
+          "device": "H1",
+          "behavior": "carry_material",
+          "args": {},
+          "fields": {
+            "material": "job.material",
+            "source": "T1.slot1",
+            "target": "job.target",
+            "grasp": "'handle'"
+          },
+          "sources": [
+            "t6"
+          ],
+          "reason": "human_transfer",
+          "id": "H1_carry_material_2"
+        }
+      ],
+      "id": "seq_1"
+    }
+  ],
+  "id": "repeat_1"
+}

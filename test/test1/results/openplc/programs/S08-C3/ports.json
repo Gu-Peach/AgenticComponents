@@ -1,0 +1,362 @@
+{
+  "schema": "ac-openplc-io/1",
+  "iw": 120,
+  "qw": 48,
+  "symbols": [
+    null,
+    "workpieces",
+    "weld_one",
+    "load_fixture",
+    "H1",
+    "carry_material",
+    "M01",
+    "F1.work",
+    "T1.slot1",
+    "index_mid",
+    "T1",
+    "rotate_to_station",
+    "index_to_robot",
+    "weld_and_retreat",
+    "R1",
+    "process_material",
+    "index_to_operator",
+    "unload_fixture",
+    "M02",
+    "M03",
+    "M04",
+    "welding",
+    "torch",
+    "weld"
+  ],
+  "commands": [
+    null,
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M01",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M01",
+          "source": "F1.work",
+          "target": "T1.slot1",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "arguments": {
+        "angleTag": {
+          "value": 30,
+          "unit": "°"
+        }
+      }
+    },
+    {
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "arguments": {
+        "angleTag": {
+          "value": 90,
+          "unit": "°"
+        }
+      }
+    },
+    {
+      "device": "R1",
+      "behavior": "process_material",
+      "subjectId": "M01",
+      "arguments": {},
+      "payload": {
+        "binding": "R1.process_material",
+        "fields": {
+          "material": "M01",
+          "station": "T1.slot1",
+          "tool": "torch",
+          "process": "weld"
+        }
+      }
+    },
+    {
+      "device": "T1",
+      "behavior": "rotate_to_station",
+      "arguments": {
+        "angleTag": {
+          "value": 0,
+          "unit": "°"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M01",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M01",
+          "source": "T1.slot1",
+          "target": "F1.work",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M02",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M02",
+          "source": "F1.work",
+          "target": "T1.slot1",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "R1",
+      "behavior": "process_material",
+      "subjectId": "M02",
+      "arguments": {},
+      "payload": {
+        "binding": "R1.process_material",
+        "fields": {
+          "material": "M02",
+          "station": "T1.slot1",
+          "tool": "torch",
+          "process": "weld"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M02",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M02",
+          "source": "T1.slot1",
+          "target": "F1.work",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M03",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M03",
+          "source": "F1.work",
+          "target": "T1.slot1",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "R1",
+      "behavior": "process_material",
+      "subjectId": "M03",
+      "arguments": {},
+      "payload": {
+        "binding": "R1.process_material",
+        "fields": {
+          "material": "M03",
+          "station": "T1.slot1",
+          "tool": "torch",
+          "process": "weld"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M03",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M03",
+          "source": "T1.slot1",
+          "target": "F1.work",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M04",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M04",
+          "source": "F1.work",
+          "target": "T1.slot1",
+          "grasp": "handle"
+        }
+      }
+    },
+    {
+      "device": "R1",
+      "behavior": "process_material",
+      "subjectId": "M04",
+      "arguments": {},
+      "payload": {
+        "binding": "R1.process_material",
+        "fields": {
+          "material": "M04",
+          "station": "T1.slot1",
+          "tool": "torch",
+          "process": "weld"
+        }
+      }
+    },
+    {
+      "device": "H1",
+      "behavior": "carry_material",
+      "subjectId": "M04",
+      "arguments": {},
+      "payload": {
+        "binding": "H1.carry_material",
+        "fields": {
+          "material": "M04",
+          "source": "T1.slot1",
+          "target": "F1.work",
+          "grasp": "handle"
+        }
+      }
+    }
+  ],
+  "resource_keys": [
+    null,
+    "device/H1",
+    "device/R1",
+    "device/T1",
+    "location/T1.slot1",
+    "subject/M01",
+    "subject/M02",
+    "subject/M03",
+    "subject/M04"
+  ],
+  "condition_inputs": {},
+  "condition_roots": {
+    "H1/carry_material.ready": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "precondition",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "H1/carry_material.authorized": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "authorization",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "H1/carry_material.sustaining": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "sustaining",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "H1/carry_material.completion": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "completion",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "T1/rotate_to_station.ready": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "precondition",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "T1/rotate_to_station.authorized": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "authorization",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "T1/rotate_to_station.sustaining": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "sustaining",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "T1/rotate_to_station.completion": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "completion",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "R1/process_material.ready": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "precondition",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "R1/process_material.authorized": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "authorization",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "R1/process_material.sustaining": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "sustaining",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    },
+    "R1/process_material.completion": {
+      "source": "opaque",
+      "mode": "ST + physical data",
+      "phase": "completion",
+      "ports": "IW42..76, IW6",
+      "policy": "indexed/1"
+    }
+  },
+  "action_types": [
+    "H1.carry_material",
+    "T1.rotate_to_station",
+    "R1.process_material"
+  ],
+  "source_node_counts": {
+    "repeat": 1,
+    "seq": 1,
+    "invoke": 6
+  },
+  "expanded_nodes": 29,
+  "period_ms": 5,
+  "inputs": {
+    "tree.json": "94c8209753dd03ce4737ff5bc3941e68d61dd45369e1f10313ae1184f546cb7b",
+    "obligations.json": "4064a4a53d74d4fed5653a05b9d1c6a0d5a57a3ea992d7ec69d19eeeeb9ba632",
+    "plan.json": "48f2b6ec13b5f3cb3e73a26b90bb8a47efffacc4696187452652252180404969",
+    "scene.bundle.json": "8c77e6e3b3bce48ed124802704c2f2c7c58189cce66ea791f067148999b4146d",
+    "commands": "6309e4c1e94a6a2f6d46e1708a053ab83eddf68d21f4504de98af253de61d2bd"
+  },
+  "st_sha256": "39a67535c741e3ceebf3d88de6d5831daad3c6357be089100b11cfcba6c541be"
+}

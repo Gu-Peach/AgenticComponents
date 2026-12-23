@@ -1,0 +1,278 @@
+[
+  {
+    "id": "H1_carry_material_1",
+    "line": 4,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "job.input",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "T1.slot1",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'handle'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 2,
+        "activation": "fixed/H1_carry_material_1/3",
+        "request": "1",
+        "subject": "M01"
+      },
+      {
+        "tick": 2316,
+        "activation": "fixed/H1_carry_material_1/9",
+        "request": "6",
+        "subject": "M02"
+      },
+      {
+        "tick": 4630,
+        "activation": "fixed/H1_carry_material_1/15",
+        "request": "11",
+        "subject": "M03"
+      },
+      {
+        "tick": 6944,
+        "activation": "fixed/H1_carry_material_1/21",
+        "request": "16",
+        "subject": "M04"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_1",
+    "line": 5,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(180, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 433,
+        "activation": "fixed/T1_rotate_to_station_1/4",
+        "request": "2",
+        "subject": null
+      },
+      {
+        "tick": 2747,
+        "activation": "fixed/T1_rotate_to_station_1/10",
+        "request": "7",
+        "subject": null
+      },
+      {
+        "tick": 5061,
+        "activation": "fixed/T1_rotate_to_station_1/16",
+        "request": "12",
+        "subject": null
+      },
+      {
+        "tick": 7375,
+        "activation": "fixed/T1_rotate_to_station_1/22",
+        "request": "17",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R1_process_material_1",
+    "line": 6,
+    "owner": "R1",
+    "skill": "process_material",
+    "binding": "R1.process_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "T1.slot1",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'torch'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'weld'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 765,
+        "activation": "fixed/R1_process_material_1/5",
+        "request": "3",
+        "subject": "M01"
+      },
+      {
+        "tick": 3079,
+        "activation": "fixed/R1_process_material_1/11",
+        "request": "8",
+        "subject": "M02"
+      },
+      {
+        "tick": 5393,
+        "activation": "fixed/R1_process_material_1/17",
+        "request": "13",
+        "subject": "M03"
+      },
+      {
+        "tick": 7707,
+        "activation": "fixed/R1_process_material_1/23",
+        "request": "18",
+        "subject": "M04"
+      }
+    ]
+  },
+  {
+    "id": "T1_rotate_to_station_2",
+    "line": 7,
+    "owner": "T1",
+    "skill": "rotate_to_station",
+    "binding": null,
+    "arguments": {
+      "angleTag": {
+        "expression": "quantity(0, '°')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 1549,
+        "activation": "fixed/T1_rotate_to_station_2/6",
+        "request": "4",
+        "subject": null
+      },
+      {
+        "tick": 3863,
+        "activation": "fixed/T1_rotate_to_station_2/12",
+        "request": "9",
+        "subject": null
+      },
+      {
+        "tick": 6177,
+        "activation": "fixed/T1_rotate_to_station_2/18",
+        "request": "14",
+        "subject": null
+      },
+      {
+        "tick": 8491,
+        "activation": "fixed/T1_rotate_to_station_2/24",
+        "request": "19",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "H1_carry_material_2",
+    "line": 8,
+    "owner": "H1",
+    "skill": "carry_material",
+    "binding": "H1.carry_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "T1.slot1",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "job.target",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'handle'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 1881,
+        "activation": "fixed/H1_carry_material_2/7",
+        "request": "5",
+        "subject": "M01"
+      },
+      {
+        "tick": 4195,
+        "activation": "fixed/H1_carry_material_2/13",
+        "request": "10",
+        "subject": "M02"
+      },
+      {
+        "tick": 6509,
+        "activation": "fixed/H1_carry_material_2/19",
+        "request": "15",
+        "subject": "M03"
+      },
+      {
+        "tick": 8823,
+        "activation": "fixed/H1_carry_material_2/25",
+        "request": "20",
+        "subject": "M04"
+      }
+    ]
+  }
+]

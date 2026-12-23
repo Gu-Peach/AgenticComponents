@@ -1,0 +1,489 @@
+{
+  "phases": [
+    [
+      [
+        {
+          "name": "upright_transport",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 1,
+            "target": "C1.exit"
+          },
+          "uid": "0.0.0",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_infeed",
+          "device": "C1",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.1",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "head_to_tail_handoff",
+          "device": "R1",
+          "behavior": "pick_and_handoff",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_handoff",
+            "fields": {
+              "material": "M01",
+              "source": "C1.exit",
+              "target": "R1.handoff",
+              "giver_grasp": "head",
+              "receiver_grasp": "tail"
+            }
+          },
+          "uid": "0.0.2",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "giver_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.3",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "place_head_down",
+          "device": "R2",
+          "behavior": "place_held_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.place_held_material",
+            "fields": {
+              "material": "M01",
+              "target": "C2.entry",
+              "grasp": "tail"
+            }
+          },
+          "uid": "0.0.4",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "receiver_home",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "0.0.5",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "inverted_transport",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 1,
+            "target": "C2.exit"
+          },
+          "uid": "0.0.6",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "deliver_bottle",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 1
+          },
+          "uid": "0.0.7",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_outfeed",
+          "device": "C2",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.8",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "upright_transport",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 2,
+            "target": "C1.exit"
+          },
+          "uid": "0.0.9",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_infeed",
+          "device": "C1",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.10",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "head_to_tail_handoff",
+          "device": "R1",
+          "behavior": "pick_and_handoff",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_handoff",
+            "fields": {
+              "material": "M02",
+              "source": "C1.exit",
+              "target": "R1.handoff",
+              "giver_grasp": "head",
+              "receiver_grasp": "tail"
+            }
+          },
+          "uid": "0.0.11",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "giver_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.12",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "place_head_down",
+          "device": "R2",
+          "behavior": "place_held_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.place_held_material",
+            "fields": {
+              "material": "M02",
+              "target": "C2.entry",
+              "grasp": "tail"
+            }
+          },
+          "uid": "0.0.13",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "receiver_home",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "0.0.14",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "inverted_transport",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 2,
+            "target": "C2.exit"
+          },
+          "uid": "0.0.15",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "deliver_bottle",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 2
+          },
+          "uid": "0.0.16",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_outfeed",
+          "device": "C2",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.17",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "upright_transport",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 3,
+            "target": "C1.exit"
+          },
+          "uid": "0.0.18",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_infeed",
+          "device": "C1",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.19",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "head_to_tail_handoff",
+          "device": "R1",
+          "behavior": "pick_and_handoff",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_handoff",
+            "fields": {
+              "material": "M03",
+              "source": "C1.exit",
+              "target": "R1.handoff",
+              "giver_grasp": "head",
+              "receiver_grasp": "tail"
+            }
+          },
+          "uid": "0.0.20",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "giver_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.21",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "place_head_down",
+          "device": "R2",
+          "behavior": "place_held_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.place_held_material",
+            "fields": {
+              "material": "M03",
+              "target": "C2.entry",
+              "grasp": "tail"
+            }
+          },
+          "uid": "0.0.22",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "receiver_home",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "0.0.23",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "inverted_transport",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 3,
+            "target": "C2.exit"
+          },
+          "uid": "0.0.24",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "deliver_bottle",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 3
+          },
+          "uid": "0.0.25",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_outfeed",
+          "device": "C2",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.26",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "upright_transport",
+          "device": "C1",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 4,
+            "target": "C1.exit"
+          },
+          "uid": "0.0.27",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_infeed",
+          "device": "C1",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.28",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "head_to_tail_handoff",
+          "device": "R1",
+          "behavior": "pick_and_handoff",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_handoff",
+            "fields": {
+              "material": "M04",
+              "source": "C1.exit",
+              "target": "R1.handoff",
+              "giver_grasp": "head",
+              "receiver_grasp": "tail"
+            }
+          },
+          "uid": "0.0.29",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "giver_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.30",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "place_head_down",
+          "device": "R2",
+          "behavior": "place_held_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.place_held_material",
+            "fields": {
+              "material": "M04",
+              "target": "C2.entry",
+              "grasp": "tail"
+            }
+          },
+          "uid": "0.0.31",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "receiver_home",
+          "device": "R2",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R2.move_to_pose",
+            "fields": {
+              "target": "R2.home"
+            }
+          },
+          "uid": "0.0.32",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "inverted_transport",
+          "device": "C2",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 4,
+            "target": "C2.exit"
+          },
+          "uid": "0.0.33",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "deliver_bottle",
+          "device": "C2",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 4
+          },
+          "uid": "0.0.34",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_outfeed",
+          "device": "C2",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.35",
+          "phase": 0,
+          "lane": 0
+        }
+      ]
+    ]
+  ],
+  "task_sha": "6c6f2478b4a44ab4e42c88f0ca405de8fc8422de4ca7656ad1f8bd1d07562edb",
+  "rejection": {
+    "stage": "shape",
+    "error": "head_to_tail_handoff: missing receiver"
+  }
+}

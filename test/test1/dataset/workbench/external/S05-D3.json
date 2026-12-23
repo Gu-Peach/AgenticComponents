@@ -1,0 +1,728 @@
+{
+  "phases": [
+    [
+      [
+        {
+          "name": "index_to_station",
+          "device": "C3",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 10,
+            "target": "C3.station"
+          },
+          "uid": "0.0.0",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 1
+          },
+          "uid": "0.0.1",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_01",
+              "source": "P01.slot1",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.2",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.3",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_01",
+              "source": "MC1.work",
+              "target": "P01.slot1"
+            }
+          },
+          "uid": "0.0.4",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.5",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 2
+          },
+          "uid": "0.0.6",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_02",
+              "source": "P01.slot2",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.7",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.8",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_02",
+              "source": "MC1.work",
+              "target": "P01.slot2"
+            }
+          },
+          "uid": "0.0.9",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.10",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 3
+          },
+          "uid": "0.0.11",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_03",
+              "source": "P01.slot3",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.12",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.13",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_03",
+              "source": "MC1.work",
+              "target": "P01.slot3"
+            }
+          },
+          "uid": "0.0.14",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.15",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 4
+          },
+          "uid": "0.0.16",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_04",
+              "source": "P01.slot4",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.17",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.18",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_04",
+              "source": "MC1.work",
+              "target": "P01.slot4"
+            }
+          },
+          "uid": "0.0.19",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.20",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 5
+          },
+          "uid": "0.0.21",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_05",
+              "source": "P01.slot5",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.22",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.23",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_05",
+              "source": "MC1.work",
+              "target": "P01.slot5"
+            }
+          },
+          "uid": "0.0.24",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.25",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 6
+          },
+          "uid": "0.0.26",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_06",
+              "source": "P01.slot6",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.27",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.28",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_06",
+              "source": "MC1.work",
+              "target": "P01.slot6"
+            }
+          },
+          "uid": "0.0.29",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.30",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 7
+          },
+          "uid": "0.0.31",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_07",
+              "source": "P01.slot7",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.32",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.33",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_07",
+              "source": "MC1.work",
+              "target": "P01.slot7"
+            }
+          },
+          "uid": "0.0.34",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.35",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 8
+          },
+          "uid": "0.0.36",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_08",
+              "source": "P01.slot8",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.37",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.38",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_08",
+              "source": "MC1.work",
+              "target": "P01.slot8"
+            }
+          },
+          "uid": "0.0.39",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.40",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "machine_workpiece",
+          "device": "MC1",
+          "behavior": "machine_material",
+          "arguments": {
+            "subject_id": 9
+          },
+          "uid": "0.0.41",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_machine",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_09",
+              "source": "P01.slot9",
+              "target": "MC1.work"
+            }
+          },
+          "uid": "0.0.42",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "clear_machine",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.43",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_to_slot",
+          "device": "R1",
+          "behavior": "pick_and_place",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.pick_and_place",
+            "fields": {
+              "material": "M01_09",
+              "source": "MC1.work",
+              "target": "P01.slot9"
+            }
+          },
+          "uid": "0.0.44",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "return_home",
+          "device": "R1",
+          "behavior": "move_to_pose",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.move_to_pose",
+            "fields": {
+              "target": "R1.home"
+            }
+          },
+          "uid": "0.0.45",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_exit",
+          "device": "C3",
+          "behavior": "transport_to_position",
+          "arguments": {
+            "subject_id": 10,
+            "target": "C3.exit"
+          },
+          "uid": "0.0.46",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "release_finished_pallet",
+          "device": "C3",
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": 10
+          },
+          "uid": "0.0.47",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "stop_mainline",
+          "device": "C3",
+          "behavior": "stop_conveying",
+          "arguments": {},
+          "uid": "0.0.48",
+          "phase": 0,
+          "lane": 0
+        }
+      ]
+    ]
+  ],
+  "task_sha": "1d7bfaeebea8836f959d046f356fa8d8a034921bfab0cb2056f17b7148a400c3"
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R2",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "KR_16L8-3_arc_HW_#2_01Xn",
+    "model_sha256": "fbbe621921d85feeaec59bc75da3d14a73f0a95ef77c478aea439ffcf57a2a4f"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "从本场 KUKA 六轴枢轴、静止姿态及末端工具测量，采用候选无界关节。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "A1_01Zn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A2_01an",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A3_01bn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A4_01cn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A5_01dn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "A6_01en",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_01fn",
+      "tcp_local_frame": {
+        "position": [
+          0.011317,
+          -2.34e-06,
+          0.3720303
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0.6697524,
+        4e-08,
+        0.74258449
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "locations": {
+    "R2.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        -2.16336167,
+        1.51380907,
+        -5.15248946
+      ],
+      "rotation_quaternion": [
+        -0.13094984,
+        0.73794328,
+        -0.45652158,
+        -0.47945792
+      ],
+      "reference": "robot_rest_pose"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.003,
+    "process_time_s": 1.0,
+    "lift_height": 0.12
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "scene-device/0.2",
+  "instance_id": "R1",
+  "contract_ref": "../contracts/robot_arm.json",
+  "node_binding": {
+    "status": "bound",
+    "node": "IRB_4600-40255_00sn",
+    "model_sha256": "04fe2b90e6761176bf91216bd0fa38b0c2fce78d2bf527b987846b14840fcc13"
+  },
+  "model": {
+    "calibration": {
+      "status": "pending",
+      "source": "由本场 IRB 4600 六个枢轴和吸盘 TCP 实测，关节限位为候选。"
+    },
+    "urdf": {
+      "joints": [
+        {
+          "nodeName": "Axis1_00tn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis2_00un",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis3_00vn",
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis4_00wn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis5_00xn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        },
+        {
+          "nodeName": "Axis6_00yn",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "tooling": {
+      "flange_node_name": "mountplate_00zn",
+      "tcp_local_frame": {
+        "position": [
+          0,
+          0,
+          0.15000001
+        ],
+        "rotation_quaternion": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "simulation_tool": true,
+      "approach_axis_local": [
+        0,
+        0,
+        1
+      ]
+    },
+    "gripper": {
+      "type": "virtual_fixed_grasp",
+      "capture_radius_m": 0.06,
+      "max_relative_speed_mps": 0.08,
+      "max_payload_param": "max_payload_kg",
+      "tool_size_m": [
+        0.025,
+        0.025,
+        0.025
+      ],
+      "constraint_tolerance_m": 0.015,
+      "orientation_policy": "spherical_virtual_capture"
+    }
+  },
+  "parameters": {
+    "ik_position_tolerance_m": 0.002,
+    "joint_speed_rad_s": 2,
+    "joint_accel_rad_s2": 5
+  },
+  "locations": {
+    "R1.home": {
+      "frame": "flange_pose_scene_world_m",
+      "position": [
+        3.3071488,
+        1.04705904,
+        -4.06968415
+      ],
+      "rotation_quaternion": [
+        -0.49999995,
+        -0.50000002,
+        0.50000007,
+        -0.49999996
+      ],
+      "reference": "robot_rest_pose"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "ac-flow-task/0.2",
+  "id": "park_all_loaded_pallets",
+  "scene_id": "S18",
+  "description": "按来料先后交替抓箱。各盘六件，全部满载停在卡车侧末端。",
+  "expected": {
+    "material_ids": [
+      "M01_01",
+      "M01_02",
+      "M01_03",
+      "M01_04",
+      "M01_05",
+      "M01_06",
+      "M02_01",
+      "M02_02",
+      "M02_03",
+      "M02_04",
+      "M02_05",
+      "M02_06",
+      "M03_01",
+      "M03_02",
+      "M03_03",
+      "M03_04",
+      "M03_05",
+      "M03_06",
+      "M04_01",
+      "M04_02",
+      "M04_03",
+      "M04_04",
+      "M04_05",
+      "M04_06"
+    ],
+    "material_count": 24,
+    "pallet_ids": [
+      "P01",
+      "P02",
+      "P03",
+      "P04"
+    ],
+    "pallet_count": 4
+  },
+  "all": [
+    {
+      "kind": "loaded_pallets_parked",
+      "pallets": [
+        {
+          "id": "P01",
+          "items": [
+            "M01_01",
+            "M01_02",
+            "M01_03",
+            "M01_04",
+            "M01_05",
+            "M01_06"
+          ],
+          "robot": "R1",
+          "target": "End.park01"
+        },
+        {
+          "id": "P02",
+          "items": [
+            "M02_01",
+            "M02_02",
+            "M02_03",
+            "M02_04",
+            "M02_05",
+            "M02_06"
+          ],
+          "robot": "R2",
+          "target": "End.park02"
+        },
+        {
+          "id": "P03",
+          "items": [
+            "M03_01",
+            "M03_02",
+            "M03_03",
+            "M03_04",
+            "M03_05",
+            "M03_06"
+          ],
+          "robot": "R1",
+          "target": "End.park03"
+        },
+        {
+          "id": "P04",
+          "items": [
+            "M04_01",
+            "M04_02",
+            "M04_03",
+            "M04_04",
+            "M04_05",
+            "M04_06"
+          ],
+          "robot": "R2",
+          "target": "End.park04"
+        }
+      ]
+    },
+    {
+      "kind": "alternating_parallel_picks",
+      "robots": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "kind": "all_drives_stopped"
+    }
+  ]
+}

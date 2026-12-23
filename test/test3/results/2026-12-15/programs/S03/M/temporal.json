@@ -1,0 +1,1071 @@
+{
+  "expected": 36,
+  "submitted": 36,
+  "edges": 35,
+  "passed": true,
+  "violations": [],
+  "events": [
+    {
+      "index": 0,
+      "node": "C1_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "M01",
+      "args": {
+        "subject_id": 1,
+        "target": "C1.exit"
+      },
+      "fields": {},
+      "after": [],
+      "request": "1",
+      "activation": "fixed/C1_transport_to_position_1/3",
+      "sent": [
+        2,
+        1
+      ],
+      "accepted": [
+        3,
+        2
+      ],
+      "completed": [
+        726,
+        3
+      ]
+    },
+    {
+      "index": 1,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 1,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        0
+      ],
+      "request": "2",
+      "activation": "fixed/C1_stop_conveying_1/5",
+      "sent": [
+        728,
+        4
+      ],
+      "accepted": [
+        729,
+        5
+      ],
+      "completed": [
+        734,
+        6
+      ]
+    },
+    {
+      "index": 2,
+      "node": "R1_pick_and_handoff_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "pick_and_handoff",
+      "material": "M01",
+      "args": {},
+      "fields": {
+        "material": "M01",
+        "source": "C1.exit",
+        "target": "R1.handoff",
+        "receiver": "R2",
+        "giver_grasp": "head",
+        "receiver_grasp": "tail"
+      },
+      "after": [
+        1
+      ],
+      "request": "3",
+      "activation": "fixed/R1_pick_and_handoff_1/6",
+      "sent": [
+        735,
+        7
+      ],
+      "accepted": [
+        736,
+        8
+      ],
+      "completed": [
+        1774,
+        9
+      ]
+    },
+    {
+      "index": 3,
+      "node": "R2_place_held_material_1",
+      "occurrence": 1,
+      "device": "R2",
+      "behavior": "place_held_material",
+      "material": "M01",
+      "args": {},
+      "fields": {
+        "material": "M01",
+        "target": "C2.entry",
+        "grasp": "tail"
+      },
+      "after": [
+        2
+      ],
+      "request": "4",
+      "activation": "fixed/R2_place_held_material_1/7",
+      "sent": [
+        1775,
+        10
+      ],
+      "accepted": [
+        1776,
+        11
+      ],
+      "completed": [
+        3045,
+        12
+      ]
+    },
+    {
+      "index": 4,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        3
+      ],
+      "request": "5",
+      "activation": "fixed/R1_move_to_pose_1/8",
+      "sent": [
+        3046,
+        13
+      ],
+      "accepted": [
+        3047,
+        14
+      ],
+      "completed": [
+        3210,
+        15
+      ]
+    },
+    {
+      "index": 5,
+      "node": "R2_move_to_pose_1",
+      "occurrence": 1,
+      "device": "R2",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R2.home"
+      },
+      "after": [
+        4
+      ],
+      "request": "6",
+      "activation": "fixed/R2_move_to_pose_1/9",
+      "sent": [
+        3211,
+        16
+      ],
+      "accepted": [
+        3212,
+        17
+      ],
+      "completed": [
+        3423,
+        18
+      ]
+    },
+    {
+      "index": 6,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01",
+      "args": {
+        "subject_id": 1,
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "after": [
+        5
+      ],
+      "request": "7",
+      "activation": "fixed/C2_transport_to_position_1/11",
+      "sent": [
+        3425,
+        19
+      ],
+      "accepted": [
+        3426,
+        20
+      ],
+      "completed": [
+        4073,
+        21
+      ]
+    },
+    {
+      "index": 7,
+      "node": "C2_release_material_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M01",
+      "args": {
+        "subject_id": 1
+      },
+      "fields": {},
+      "after": [
+        6
+      ],
+      "request": "8",
+      "activation": "fixed/C2_release_material_1/12",
+      "sent": [
+        4074,
+        22
+      ],
+      "accepted": [
+        4075,
+        23
+      ],
+      "completed": [
+        4080,
+        24
+      ]
+    },
+    {
+      "index": 8,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        7
+      ],
+      "request": "9",
+      "activation": "fixed/C2_stop_conveying_1/13",
+      "sent": [
+        4081,
+        25
+      ],
+      "accepted": [
+        4082,
+        26
+      ],
+      "completed": [
+        4087,
+        27
+      ]
+    },
+    {
+      "index": 9,
+      "node": "C1_transport_to_position_1",
+      "occurrence": 2,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "M02",
+      "args": {
+        "subject_id": 2,
+        "target": "C1.exit"
+      },
+      "fields": {},
+      "after": [
+        8
+      ],
+      "request": "10",
+      "activation": "fixed/C1_transport_to_position_1/15",
+      "sent": [
+        4090,
+        28
+      ],
+      "accepted": [
+        4091,
+        29
+      ],
+      "completed": [
+        4810,
+        30
+      ]
+    },
+    {
+      "index": 10,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 2,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        9
+      ],
+      "request": "11",
+      "activation": "fixed/C1_stop_conveying_1/17",
+      "sent": [
+        4812,
+        31
+      ],
+      "accepted": [
+        4813,
+        32
+      ],
+      "completed": [
+        4818,
+        33
+      ]
+    },
+    {
+      "index": 11,
+      "node": "R1_pick_and_handoff_1",
+      "occurrence": 2,
+      "device": "R1",
+      "behavior": "pick_and_handoff",
+      "material": "M02",
+      "args": {},
+      "fields": {
+        "material": "M02",
+        "source": "C1.exit",
+        "target": "R1.handoff",
+        "receiver": "R2",
+        "giver_grasp": "head",
+        "receiver_grasp": "tail"
+      },
+      "after": [
+        10
+      ],
+      "request": "12",
+      "activation": "fixed/R1_pick_and_handoff_1/18",
+      "sent": [
+        4819,
+        34
+      ],
+      "accepted": [
+        4820,
+        35
+      ],
+      "completed": [
+        6182,
+        36
+      ]
+    },
+    {
+      "index": 12,
+      "node": "R2_place_held_material_1",
+      "occurrence": 2,
+      "device": "R2",
+      "behavior": "place_held_material",
+      "material": "M02",
+      "args": {},
+      "fields": {
+        "material": "M02",
+        "target": "C2.entry",
+        "grasp": "tail"
+      },
+      "after": [
+        11
+      ],
+      "request": "13",
+      "activation": "fixed/R2_place_held_material_1/19",
+      "sent": [
+        6183,
+        37
+      ],
+      "accepted": [
+        6184,
+        38
+      ],
+      "completed": [
+        7453,
+        39
+      ]
+    },
+    {
+      "index": 13,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 2,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        12
+      ],
+      "request": "14",
+      "activation": "fixed/R1_move_to_pose_1/20",
+      "sent": [
+        7454,
+        40
+      ],
+      "accepted": [
+        7455,
+        41
+      ],
+      "completed": [
+        7630,
+        42
+      ]
+    },
+    {
+      "index": 14,
+      "node": "R2_move_to_pose_1",
+      "occurrence": 2,
+      "device": "R2",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R2.home"
+      },
+      "after": [
+        13
+      ],
+      "request": "15",
+      "activation": "fixed/R2_move_to_pose_1/21",
+      "sent": [
+        7631,
+        43
+      ],
+      "accepted": [
+        7632,
+        44
+      ],
+      "completed": [
+        7843,
+        45
+      ]
+    },
+    {
+      "index": 15,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M02",
+      "args": {
+        "subject_id": 2,
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "after": [
+        14
+      ],
+      "request": "16",
+      "activation": "fixed/C2_transport_to_position_1/23",
+      "sent": [
+        7845,
+        46
+      ],
+      "accepted": [
+        7846,
+        47
+      ],
+      "completed": [
+        8479,
+        48
+      ]
+    },
+    {
+      "index": 16,
+      "node": "C2_release_material_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M02",
+      "args": {
+        "subject_id": 2
+      },
+      "fields": {},
+      "after": [
+        15
+      ],
+      "request": "17",
+      "activation": "fixed/C2_release_material_1/24",
+      "sent": [
+        8480,
+        49
+      ],
+      "accepted": [
+        8481,
+        50
+      ],
+      "completed": [
+        8494,
+        51
+      ]
+    },
+    {
+      "index": 17,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        16
+      ],
+      "request": "18",
+      "activation": "fixed/C2_stop_conveying_1/25",
+      "sent": [
+        8495,
+        52
+      ],
+      "accepted": [
+        8496,
+        53
+      ],
+      "completed": [
+        8501,
+        54
+      ]
+    },
+    {
+      "index": 18,
+      "node": "C1_transport_to_position_1",
+      "occurrence": 3,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "M03",
+      "args": {
+        "subject_id": 3,
+        "target": "C1.exit"
+      },
+      "fields": {},
+      "after": [
+        17
+      ],
+      "request": "19",
+      "activation": "fixed/C1_transport_to_position_1/27",
+      "sent": [
+        8504,
+        55
+      ],
+      "accepted": [
+        8505,
+        56
+      ],
+      "completed": [
+        9224,
+        57
+      ]
+    },
+    {
+      "index": 19,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 3,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        18
+      ],
+      "request": "20",
+      "activation": "fixed/C1_stop_conveying_1/29",
+      "sent": [
+        9226,
+        58
+      ],
+      "accepted": [
+        9227,
+        59
+      ],
+      "completed": [
+        9232,
+        60
+      ]
+    },
+    {
+      "index": 20,
+      "node": "R1_pick_and_handoff_1",
+      "occurrence": 3,
+      "device": "R1",
+      "behavior": "pick_and_handoff",
+      "material": "M03",
+      "args": {},
+      "fields": {
+        "material": "M03",
+        "source": "C1.exit",
+        "target": "R1.handoff",
+        "receiver": "R2",
+        "giver_grasp": "head",
+        "receiver_grasp": "tail"
+      },
+      "after": [
+        19
+      ],
+      "request": "21",
+      "activation": "fixed/R1_pick_and_handoff_1/30",
+      "sent": [
+        9233,
+        61
+      ],
+      "accepted": [
+        9234,
+        62
+      ],
+      "completed": [
+        10596,
+        63
+      ]
+    },
+    {
+      "index": 21,
+      "node": "R2_place_held_material_1",
+      "occurrence": 3,
+      "device": "R2",
+      "behavior": "place_held_material",
+      "material": "M03",
+      "args": {},
+      "fields": {
+        "material": "M03",
+        "target": "C2.entry",
+        "grasp": "tail"
+      },
+      "after": [
+        20
+      ],
+      "request": "22",
+      "activation": "fixed/R2_place_held_material_1/31",
+      "sent": [
+        10597,
+        64
+      ],
+      "accepted": [
+        10598,
+        65
+      ],
+      "completed": [
+        11867,
+        66
+      ]
+    },
+    {
+      "index": 22,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 3,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        21
+      ],
+      "request": "23",
+      "activation": "fixed/R1_move_to_pose_1/32",
+      "sent": [
+        11868,
+        67
+      ],
+      "accepted": [
+        11869,
+        68
+      ],
+      "completed": [
+        12044,
+        69
+      ]
+    },
+    {
+      "index": 23,
+      "node": "R2_move_to_pose_1",
+      "occurrence": 3,
+      "device": "R2",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R2.home"
+      },
+      "after": [
+        22
+      ],
+      "request": "24",
+      "activation": "fixed/R2_move_to_pose_1/33",
+      "sent": [
+        12045,
+        70
+      ],
+      "accepted": [
+        12046,
+        71
+      ],
+      "completed": [
+        12257,
+        72
+      ]
+    },
+    {
+      "index": 24,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M03",
+      "args": {
+        "subject_id": 3,
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "after": [
+        23
+      ],
+      "request": "25",
+      "activation": "fixed/C2_transport_to_position_1/35",
+      "sent": [
+        12259,
+        73
+      ],
+      "accepted": [
+        12260,
+        74
+      ],
+      "completed": [
+        12893,
+        75
+      ]
+    },
+    {
+      "index": 25,
+      "node": "C2_release_material_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M03",
+      "args": {
+        "subject_id": 3
+      },
+      "fields": {},
+      "after": [
+        24
+      ],
+      "request": "26",
+      "activation": "fixed/C2_release_material_1/36",
+      "sent": [
+        12894,
+        76
+      ],
+      "accepted": [
+        12895,
+        77
+      ],
+      "completed": [
+        12908,
+        78
+      ]
+    },
+    {
+      "index": 26,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        25
+      ],
+      "request": "27",
+      "activation": "fixed/C2_stop_conveying_1/37",
+      "sent": [
+        12909,
+        79
+      ],
+      "accepted": [
+        12910,
+        80
+      ],
+      "completed": [
+        12915,
+        81
+      ]
+    },
+    {
+      "index": 27,
+      "node": "C1_transport_to_position_1",
+      "occurrence": 4,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "M04",
+      "args": {
+        "subject_id": 4,
+        "target": "C1.exit"
+      },
+      "fields": {},
+      "after": [
+        26
+      ],
+      "request": "28",
+      "activation": "fixed/C1_transport_to_position_1/39",
+      "sent": [
+        12918,
+        82
+      ],
+      "accepted": [
+        12919,
+        83
+      ],
+      "completed": [
+        13630,
+        84
+      ]
+    },
+    {
+      "index": 28,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 4,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        27
+      ],
+      "request": "29",
+      "activation": "fixed/C1_stop_conveying_1/41",
+      "sent": [
+        13636,
+        85
+      ],
+      "accepted": [
+        13637,
+        86
+      ],
+      "completed": [
+        13642,
+        87
+      ]
+    },
+    {
+      "index": 29,
+      "node": "R1_pick_and_handoff_1",
+      "occurrence": 4,
+      "device": "R1",
+      "behavior": "pick_and_handoff",
+      "material": "M04",
+      "args": {},
+      "fields": {
+        "material": "M04",
+        "source": "C1.exit",
+        "target": "R1.handoff",
+        "receiver": "R2",
+        "giver_grasp": "head",
+        "receiver_grasp": "tail"
+      },
+      "after": [
+        28
+      ],
+      "request": "30",
+      "activation": "fixed/R1_pick_and_handoff_1/42",
+      "sent": [
+        13643,
+        88
+      ],
+      "accepted": [
+        13644,
+        89
+      ],
+      "completed": [
+        14747,
+        90
+      ]
+    },
+    {
+      "index": 30,
+      "node": "R2_place_held_material_1",
+      "occurrence": 4,
+      "device": "R2",
+      "behavior": "place_held_material",
+      "material": "M04",
+      "args": {},
+      "fields": {
+        "material": "M04",
+        "target": "C2.entry",
+        "grasp": "tail"
+      },
+      "after": [
+        29
+      ],
+      "request": "31",
+      "activation": "fixed/R2_place_held_material_1/43",
+      "sent": [
+        14748,
+        91
+      ],
+      "accepted": [
+        14749,
+        92
+      ],
+      "completed": [
+        15646,
+        93
+      ]
+    },
+    {
+      "index": 31,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 4,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        30
+      ],
+      "request": "32",
+      "activation": "fixed/R1_move_to_pose_1/44",
+      "sent": [
+        15647,
+        94
+      ],
+      "accepted": [
+        15648,
+        95
+      ],
+      "completed": [
+        15887,
+        96
+      ]
+    },
+    {
+      "index": 32,
+      "node": "R2_move_to_pose_1",
+      "occurrence": 4,
+      "device": "R2",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R2.home"
+      },
+      "after": [
+        31
+      ],
+      "request": "33",
+      "activation": "fixed/R2_move_to_pose_1/45",
+      "sent": [
+        15888,
+        97
+      ],
+      "accepted": [
+        15889,
+        98
+      ],
+      "completed": [
+        16100,
+        99
+      ]
+    },
+    {
+      "index": 33,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M04",
+      "args": {
+        "subject_id": 4,
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "after": [
+        32
+      ],
+      "request": "34",
+      "activation": "fixed/C2_transport_to_position_1/47",
+      "sent": [
+        16102,
+        100
+      ],
+      "accepted": [
+        16103,
+        101
+      ],
+      "completed": [
+        16730,
+        102
+      ]
+    },
+    {
+      "index": 34,
+      "node": "C2_release_material_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M04",
+      "args": {
+        "subject_id": 4
+      },
+      "fields": {},
+      "after": [
+        33
+      ],
+      "request": "35",
+      "activation": "fixed/C2_release_material_1/48",
+      "sent": [
+        16731,
+        103
+      ],
+      "accepted": [
+        16732,
+        104
+      ],
+      "completed": [
+        16752,
+        105
+      ]
+    },
+    {
+      "index": 35,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        34
+      ],
+      "request": "36",
+      "activation": "fixed/C2_stop_conveying_1/49",
+      "sent": [
+        16753,
+        106
+      ],
+      "accepted": [
+        16754,
+        107
+      ],
+      "completed": [
+        16759,
+        108
+      ]
+    }
+  ]
+}

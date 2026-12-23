@@ -1,0 +1,222 @@
+{
+  "expected": 7,
+  "submitted": 7,
+  "edges": 7,
+  "passed": true,
+  "violations": [],
+  "events": [
+    {
+      "index": 0,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "Shell",
+      "args": {
+        "subject_id": 2,
+        "target": "C2.dock"
+      },
+      "fields": {},
+      "after": [],
+      "request": "1",
+      "activation": "fixed/C2_transport_to_position_1/2",
+      "sent": [
+        1,
+        1
+      ],
+      "accepted": [
+        2,
+        2
+      ],
+      "completed": [
+        1240,
+        3
+      ]
+    },
+    {
+      "index": 1,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "Roof",
+      "args": {},
+      "fields": {
+        "material": "Roof",
+        "source": "Rack.pick",
+        "target": "C2.dock",
+        "grasp": "grip"
+      },
+      "after": [
+        0
+      ],
+      "request": "2",
+      "activation": "fixed/R1_pick_and_place_1/3",
+      "sent": [
+        1241,
+        4
+      ],
+      "accepted": [
+        1242,
+        5
+      ],
+      "completed": [
+        2433,
+        6
+      ]
+    },
+    {
+      "index": 2,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        1
+      ],
+      "request": "3",
+      "activation": "fixed/R1_move_to_pose_1/4",
+      "sent": [
+        2434,
+        7
+      ],
+      "accepted": [
+        2435,
+        8
+      ],
+      "completed": [
+        2603,
+        9
+      ]
+    },
+    {
+      "index": 3,
+      "node": "R2_process_material_1",
+      "occurrence": 1,
+      "device": "R2",
+      "behavior": "process_material",
+      "material": "Roof",
+      "args": {},
+      "fields": {
+        "material": "Roof",
+        "station": "C2.dock",
+        "tool": "electrode",
+        "process": "infeed_seam"
+      },
+      "after": [
+        2
+      ],
+      "request": "4",
+      "activation": "fixed/R2_process_material_1/6",
+      "sent": [
+        2605,
+        10
+      ],
+      "accepted": [
+        2606,
+        12
+      ],
+      "completed": [
+        2998,
+        13
+      ]
+    },
+    {
+      "index": 4,
+      "node": "R3_process_material_1",
+      "occurrence": 1,
+      "device": "R3",
+      "behavior": "process_material",
+      "material": "Roof",
+      "args": {},
+      "fields": {
+        "material": "Roof",
+        "station": "C2.dock",
+        "tool": "electrode",
+        "process": "outfeed_seam"
+      },
+      "after": [
+        2
+      ],
+      "request": "5",
+      "activation": "fixed/R3_process_material_1/7",
+      "sent": [
+        2605,
+        11
+      ],
+      "accepted": [
+        2606,
+        12
+      ],
+      "completed": [
+        3054,
+        14
+      ]
+    },
+    {
+      "index": 5,
+      "node": "C2_transport_to_position_2",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "Shell",
+      "args": {
+        "subject_id": 2,
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "after": [
+        3,
+        4
+      ],
+      "request": "6",
+      "activation": "fixed/C2_transport_to_position_2/8",
+      "sent": [
+        3055,
+        15
+      ],
+      "accepted": [
+        3056,
+        16
+      ],
+      "completed": [
+        3936,
+        17
+      ]
+    },
+    {
+      "index": 6,
+      "node": "C2_release_material_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "Shell",
+      "args": {
+        "subject_id": 2
+      },
+      "fields": {},
+      "after": [
+        5
+      ],
+      "request": "7",
+      "activation": "fixed/C2_release_material_1/9",
+      "sent": [
+        3937,
+        18
+      ],
+      "accepted": [
+        3938,
+        19
+      ],
+      "completed": [
+        3941,
+        20
+      ]
+    }
+  ]
+}

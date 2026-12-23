@@ -1,0 +1,34 @@
+{
+  "issues": [],
+  "edges": [
+    {
+      "producer": "R1_pick_and_place_1",
+      "consumer": "MC1_machine_material_1",
+      "state": "Same material must be loaded before processing",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "pallet.items"
+      ]
+    },
+    {
+      "producer": "MC1_machine_material_1",
+      "consumer": "R1_pick_and_place_2",
+      "state": "Same material must be processed before unload",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "pallet.items"
+      ]
+    },
+    {
+      "producer": "C3_transport_to_position_2",
+      "consumer": "C3_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    }
+  ]
+}

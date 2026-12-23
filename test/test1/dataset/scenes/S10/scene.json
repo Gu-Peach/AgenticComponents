@@ -1,0 +1,61 @@
+{
+  "schema_version": "scene-package/0.2",
+  "id": "S10",
+  "name": "S10：料箱活塞逐件抓取与输送",
+  "model": "BinPickingParametric/BinPickingParametric.glb",
+  "model_sha256": "d893ed923b246a705d8bc0a8c3ea7c0bf9b8335f1a0e3cbd726f9bfd1f508a9d",
+  "devices": [
+    "device/C1.json",
+    "device/C2.json",
+    "device/R1.json",
+    "device/Piston.json",
+    "device/Bin.json"
+  ],
+  "process": "process.py",
+  "goal": "task-spec.json",
+  "initial": {
+    "existing_carrier": "P01",
+    "carrier_template": "Bin",
+    "placement": "from_glb"
+  },
+  "coordinate_system": {
+    "frame": "scene_world_m",
+    "length_unit": "m",
+    "up_axis": "Y"
+  },
+  "drive_groups": {
+    "outfeed": {
+      "members": [
+        "C1",
+        "C2"
+      ],
+      "mode": "coupled_motion",
+      "status": "candidate"
+    }
+  },
+  "connections": [
+    {
+      "id": "C1-C2",
+      "a": {
+        "instanceId": "C1",
+        "interfaceId": "end_positive_x"
+      },
+      "b": {
+        "instanceId": "C2",
+        "interfaceId": "end_negative_x"
+      }
+    }
+  ],
+  "environment": [
+    {
+      "kind": "stationary_loaded_bin",
+      "bin": "P01"
+    },
+    {
+      "kind": "material_takeaway",
+      "sources": [
+        "C2.exit"
+      ]
+    }
+  ]
+}

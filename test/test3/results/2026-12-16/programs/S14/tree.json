@@ -1,0 +1,235 @@
+{
+  "kind": "seq",
+  "children": [
+    {
+      "kind": "par",
+      "join": "all",
+      "children": [
+        {
+          "kind": "repeat",
+          "over": "task.jobs",
+          "bind": "job",
+          "limit": "task.job_count",
+          "children": [
+            {
+              "kind": "invoke",
+              "device": "C1",
+              "behavior": "transport_to_position",
+              "args": {
+                "subject_id": "subject_id(job.material)",
+                "target": "C1.pick"
+              },
+              "fields": {},
+              "sources": [
+                "b1_t2"
+              ],
+              "reason": "source_feed",
+              "id": "C1_transport_to_position_1"
+            }
+          ],
+          "id": "repeat_1"
+        },
+        {
+          "kind": "repeat",
+          "over": "select(task.jobs, machine='MC1')",
+          "bind": "job",
+          "limit": "task.job_count",
+          "children": [
+            {
+              "kind": "seq",
+              "children": [
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "pick_and_place",
+                  "args": {},
+                  "fields": {
+                    "material": "job.material",
+                    "source": "C1.pick",
+                    "target": "job.station",
+                    "grasp": "'grip'"
+                  },
+                  "sources": [
+                    "b2_t4"
+                  ],
+                  "reason": "transfer",
+                  "id": "R1_pick_and_place_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "MC1",
+                  "behavior": "machine_material",
+                  "args": {
+                    "subject_id": "subject_id(job.material)"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "b2_t5"
+                  ],
+                  "reason": "process_machine",
+                  "id": "MC1_machine_material_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "pick_and_place",
+                  "args": {},
+                  "fields": {
+                    "material": "job.material",
+                    "source": "job.station",
+                    "target": "C2.place",
+                    "grasp": "'grip'"
+                  },
+                  "sources": [
+                    "b2_t6"
+                  ],
+                  "reason": "transfer",
+                  "id": "R1_pick_and_place_2"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "C2",
+                  "behavior": "transport_to_position",
+                  "args": {
+                    "subject_id": "subject_id(job.material)",
+                    "target": "C2.exit"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "b2_t8"
+                  ],
+                  "reason": "deliver_exit",
+                  "id": "C2_transport_to_position_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "C2",
+                  "behavior": "release_material",
+                  "args": {
+                    "subject_id": "subject_id(job.material)"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "b2_t8"
+                  ],
+                  "reason": "deliver_exit",
+                  "id": "C2_release_material_1"
+                }
+              ],
+              "id": "seq_2"
+            }
+          ],
+          "id": "repeat_2"
+        },
+        {
+          "kind": "repeat",
+          "over": "select(task.jobs, machine='MC2')",
+          "bind": "job",
+          "limit": "task.job_count",
+          "children": [
+            {
+              "kind": "seq",
+              "children": [
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "pick_and_place",
+                  "args": {},
+                  "fields": {
+                    "material": "job.material",
+                    "source": "C1.pick",
+                    "target": "job.station",
+                    "grasp": "'grip'"
+                  },
+                  "sources": [
+                    "b1_t4"
+                  ],
+                  "reason": "transfer",
+                  "id": "R1_pick_and_place_3"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "MC2",
+                  "behavior": "machine_material",
+                  "args": {
+                    "subject_id": "subject_id(job.material)"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "b1_t5"
+                  ],
+                  "reason": "process_machine",
+                  "id": "MC2_machine_material_1"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "R1",
+                  "behavior": "pick_and_place",
+                  "args": {},
+                  "fields": {
+                    "material": "job.material",
+                    "source": "job.station",
+                    "target": "C2.place",
+                    "grasp": "'grip'"
+                  },
+                  "sources": [
+                    "b1_t6"
+                  ],
+                  "reason": "transfer",
+                  "id": "R1_pick_and_place_4"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "C2",
+                  "behavior": "transport_to_position",
+                  "args": {
+                    "subject_id": "subject_id(job.material)",
+                    "target": "C2.exit"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "b1_t8"
+                  ],
+                  "reason": "deliver_exit",
+                  "id": "C2_transport_to_position_2"
+                },
+                {
+                  "kind": "invoke",
+                  "device": "C2",
+                  "behavior": "release_material",
+                  "args": {
+                    "subject_id": "subject_id(job.material)"
+                  },
+                  "fields": {},
+                  "sources": [
+                    "b1_t8"
+                  ],
+                  "reason": "deliver_exit",
+                  "id": "C2_release_material_2"
+                }
+              ],
+              "id": "seq_3"
+            }
+          ],
+          "id": "repeat_3"
+        }
+      ],
+      "id": "par_1"
+    },
+    {
+      "kind": "invoke",
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "sources": [
+        "b2_t6"
+      ],
+      "reason": "arm_clear",
+      "id": "R1_move_to_pose_1"
+    }
+  ],
+  "id": "seq_1"
+}

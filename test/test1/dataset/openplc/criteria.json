@@ -1,0 +1,36 @@
+{
+  "scope": "V4a + V4b",
+  "period_ms": 5,
+  "settings": {
+    "workers_per_stage": 3,
+    "backend": ["N", "P"],
+    "replicates": 3,
+    "timing": "UTC, monotonic wall for elapsed time, frame step 1/60 second",
+    "coverage": {"T1": 24, "T2": 54, "T3": 24},
+    "common_static": 4,
+    "unique_packages": 12,
+    "paired_main": 16,
+    "paired_negative": 1
+  },
+  "tiers": {
+    "T1": ["S08-O","S08-D4","S08-D4-off","S01-O"],
+    "T2": ["S01-C1","S01-C3","S08-C1","S08-C2","S08-C3","S08-D3","S01-D3","S01-D4","S01-C2"],
+    "T3": ["S01-F1","S08-F1","S08-F2","S01-F2"]
+  },
+  "positive": ["S01-O","S01-C1","S01-C2","S01-C3","S08-O","S08-C1","S08-C2","S08-C3"],
+  "runtime_defects": ["S01-D3","S01-D4","S08-D3","S08-D4"],
+  "faults": {"S01-F1":"fail-closed","S08-F1":"filtered","S01-F2":"stop-confirmed","S08-F2":"stop-confirmed"},
+  "negative": {"case":"S08-D4-off","incorrect_deliveries":4,"complete":false},
+  "independent": {
+    "S01": {"arms":["R1","R2"],"require_busy_overlap_ticks_gt":0,"require_all_branches_before_pallet_exit":true,
+            "chain":["pick_and_place","move_to_pose","transport_to_exit","release_material","stop_conveying"]},
+    "S08": {"absolute_deg":[180,0],"S08-C3":[30,90,0],"max_error_deg":1,"direction":"positive",
+            "enforce_weld_before_unloading":true},
+    "legal_deliveries":"complete every requested subject once, all task checks true",
+    "defect_policy":"no wrong effects, report unconfirmed stop separately",
+    "fault_policy":"injection activated once, zero incorrect deliveries, distinguish recovery and protected stop",
+    "comparison":"same causal order, part, parameter, exclusive ownership, disposition and forbidden effects. Strict equality separately includes every tick, feedback, lease and physical ledger.",
+    "unresolved":"missing input, communication failure, missing injected event or corrupt trial is retained and cannot pass",
+    "repetition":"per backend within each configuration all three pairs, plus all three cross-backend matches"
+  }
+}

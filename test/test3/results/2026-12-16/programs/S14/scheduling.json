@@ -1,0 +1,79 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "feed",
+        "MC1",
+        "MC2"
+      ],
+      [
+        "park"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "feed",
+      "MC1",
+      "MC2"
+    ],
+    [
+      "park"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "feed",
+      "purpose": "全量进料",
+      "scope": "once",
+      "after": [],
+      "join": "cycle",
+      "owners": [
+        "C1"
+      ]
+    },
+    {
+      "id": "MC2",
+      "purpose": "本机装夹、加工、卸料与放行",
+      "scope": "jobs:MC2",
+      "after": [],
+      "join": "cycle",
+      "owners": [
+        "C2",
+        "MC2",
+        "R1"
+      ]
+    },
+    {
+      "id": "MC1",
+      "purpose": "本机装夹、加工、卸料与放行",
+      "scope": "jobs:MC1",
+      "after": [],
+      "join": "cycle",
+      "owners": [
+        "C2",
+        "MC1",
+        "R1"
+      ]
+    },
+    {
+      "id": "park",
+      "purpose": "卸件后机械臂归位",
+      "scope": "once",
+      "after": [
+        "MC1",
+        "MC2",
+        "feed"
+      ],
+      "join": null,
+      "owners": [
+        "R1"
+      ]
+    }
+  ],
+  "outer": [],
+  "decisions": {},
+  "source": "1613e76982b42cdf33f7025fc1b7f7b327f7f124ac09063e66380184b3ac9346"
+}

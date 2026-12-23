@@ -1,0 +1,62 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -46,9 +46,6 @@
+                 invoke('H1_carry_material_14', H1, 'carry_material', payload=payload('H1.carry_material', material=Left02, source=BraceRack.Left02, target=T1.load, grasp='grip'))
+                 invoke('H1_carry_material_15', H1, 'carry_material', payload=payload('H1.carry_material', material=Right02, source=BraceRack.Right02, target=T1.load, grasp='grip'))
+-                invoke('T1_rotate_to_station_13', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+                 invoke('R1_process_material_5', R1, 'process_material', payload=payload('R1.process_material', material=Door02, station=T1.first, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_14', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+                 invoke('R2_process_material_5', R2, 'process_material', payload=payload('R2.process_material', material=Left02, station=T1.second, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_15', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+                 invoke('R3_pick_and_place_5', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Right02, source=T1.unload, target=C1.place, grasp='grip'))
+             with seq('seq_7'):
+@@ -56,9 +53,6 @@
+                 invoke('H1_carry_material_17', H1, 'carry_material', payload=payload('H1.carry_material', material=Left08, source=BraceRack.Left08, target=T1.load, grasp='grip'))
+                 invoke('H1_carry_material_18', H1, 'carry_material', payload=payload('H1.carry_material', material=Right08, source=BraceRack.Right08, target=T1.load, grasp='grip'))
+-                invoke('T1_rotate_to_station_16', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+                 invoke('R1_process_material_6', R1, 'process_material', payload=payload('R1.process_material', material=Door08, station=T1.first, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_17', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+                 invoke('R2_process_material_6', R2, 'process_material', payload=payload('R2.process_material', material=Left08, station=T1.second, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_18', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+                 invoke('R3_pick_and_place_6', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Right08, source=T1.unload, target=C1.place, grasp='grip'))
+             with seq('seq_8'):
+@@ -66,9 +60,6 @@
+                 invoke('H1_carry_material_20', H1, 'carry_material', payload=payload('H1.carry_material', material=Left06, source=BraceRack.Left06, target=T1.load, grasp='grip'))
+                 invoke('H1_carry_material_21', H1, 'carry_material', payload=payload('H1.carry_material', material=Right06, source=BraceRack.Right06, target=T1.load, grasp='grip'))
+-                invoke('T1_rotate_to_station_19', T1, 'rotate_to_station', angleTag=quantity(0, '°'))
+                 invoke('R1_process_material_7', R1, 'process_material', payload=payload('R1.process_material', material=Door06, station=T1.first, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_20', T1, 'rotate_to_station', angleTag=quantity(180, '°'))
+                 invoke('R2_process_material_7', R2, 'process_material', payload=payload('R2.process_material', material=Left06, station=T1.second, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_21', T1, 'rotate_to_station', angleTag=quantity(180, '°'))
+                 invoke('R3_pick_and_place_7', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Right06, source=T1.unload, target=C1.place, grasp='grip'))
+             with seq('seq_9'):
+@@ -76,9 +67,6 @@
+                 invoke('H1_carry_material_23', H1, 'carry_material', payload=payload('H1.carry_material', material=Left03, source=BraceRack.Left03, target=T1.load, grasp='grip'))
+                 invoke('H1_carry_material_24', H1, 'carry_material', payload=payload('H1.carry_material', material=Right03, source=BraceRack.Right03, target=T1.load, grasp='grip'))
+-                invoke('T1_rotate_to_station_22', T1, 'rotate_to_station', angleTag=quantity(180, '°'))
+                 invoke('R1_process_material_8', R1, 'process_material', payload=payload('R1.process_material', material=Door03, station=T1.first, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_23', T1, 'rotate_to_station', angleTag=quantity(0, '°'))
+                 invoke('R2_process_material_8', R2, 'process_material', payload=payload('R2.process_material', material=Left03, station=T1.second, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_24', T1, 'rotate_to_station', angleTag=quantity(0, '°'))
+                 invoke('R3_pick_and_place_8', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Right03, source=T1.unload, target=C1.place, grasp='grip'))
+             with seq('seq_10'):
+@@ -86,9 +74,6 @@
+                 invoke('H1_carry_material_26', H1, 'carry_material', payload=payload('H1.carry_material', material=Left09, source=BraceRack.Left09, target=T1.load, grasp='grip'))
+                 invoke('H1_carry_material_27', H1, 'carry_material', payload=payload('H1.carry_material', material=Right09, source=BraceRack.Right09, target=T1.load, grasp='grip'))
+-                invoke('T1_rotate_to_station_25', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+                 invoke('R1_process_material_9', R1, 'process_material', payload=payload('R1.process_material', material=Door09, station=T1.first, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_26', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+                 invoke('R2_process_material_9', R2, 'process_material', payload=payload('R2.process_material', material=Left09, station=T1.second, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_27', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+                 invoke('R3_pick_and_place_9', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Right09, source=T1.unload, target=C1.place, grasp='grip'))
+             with seq('seq_11'):
+@@ -96,9 +81,6 @@
+                 invoke('H1_carry_material_29', H1, 'carry_material', payload=payload('H1.carry_material', material=Left05, source=BraceRack.Left05, target=T1.load, grasp='grip'))
+                 invoke('H1_carry_material_30', H1, 'carry_material', payload=payload('H1.carry_material', material=Right05, source=BraceRack.Right05, target=T1.load, grasp='grip'))
+-                invoke('T1_rotate_to_station_28', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+                 invoke('R1_process_material_10', R1, 'process_material', payload=payload('R1.process_material', material=Door05, station=T1.first, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_29', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+                 invoke('R2_process_material_10', R2, 'process_material', payload=payload('R2.process_material', material=Left05, station=T1.second, tool='torch', process='work'))
+-                invoke('T1_rotate_to_station_30', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+                 invoke('R3_pick_and_place_10', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=Right05, source=T1.unload, target=C1.place, grasp='grip'))
+         invoke('R3_move_to_pose_1', R3, 'move_to_pose', payload=payload('R3.move_to_pose', target=R3.home))

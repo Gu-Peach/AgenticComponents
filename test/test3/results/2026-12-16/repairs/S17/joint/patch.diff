@@ -1,0 +1,15 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -12,11 +12,9 @@
+                     invoke('Laser_machine_material_1', Laser, 'machine_material', subject_id=subject_id(job.material))
+                     invoke('C3_transport_to_position_2', C3, 'transport_to_position', subject_id=subject_id(job.material), target=C3.sort)
+-                with par('par_1', join='all'):
++                with seq('par_1'):
+                     with seq('seq_5'):
+                         invoke('R1_pick_and_place_1', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.a, source=C3.sort, target=BinC.load, grasp='grip'))
+-                        invoke('R1_move_to_pose_1', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))
+                     with seq('seq_6'):
+                         invoke('R1_pick_and_place_2', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.b, source=C3.sort, target=BinA.load, grasp='grip'))
+-                        invoke('R1_move_to_pose_2', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))
+                     with seq('seq_7'):
+                         invoke('R1_pick_and_place_3', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=job.c, source=C3.sort, target=BinB.load, grasp='grip'))

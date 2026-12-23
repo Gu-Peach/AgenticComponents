@@ -1,0 +1,249 @@
+[
+  {
+    "id": "C2_transport_to_position_1",
+    "line": 3,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Shell)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.dock",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1,
+        "activation": "fixed/C2_transport_to_position_1/2",
+        "request": "1",
+        "subject": "2"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 4,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "Roof",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Rack.pick",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "C2.dock",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1241,
+        "activation": "fixed/R1_pick_and_place_1/3",
+        "request": "2",
+        "subject": "Roof"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 5,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2434,
+        "activation": "fixed/R1_move_to_pose_1/4",
+        "request": "3",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R2_process_material_1",
+    "line": 7,
+    "owner": "R2",
+    "skill": "process_material",
+    "binding": "R2.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Roof",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "C2.dock",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'electrode'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'infeed_seam'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2605,
+        "activation": "fixed/R2_process_material_1/6",
+        "request": "4",
+        "subject": "Roof"
+      }
+    ]
+  },
+  {
+    "id": "R3_process_material_1",
+    "line": 8,
+    "owner": "R3",
+    "skill": "process_material",
+    "binding": "R3.process_material",
+    "arguments": {
+      "material": {
+        "expression": "Roof",
+        "from": "device",
+        "schema": "material_ref"
+      },
+      "station": {
+        "expression": "C2.dock",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "tool": {
+        "expression": "'electrode'",
+        "from": "interface",
+        "schema": "tool_interface_ref"
+      },
+      "process": {
+        "expression": "'outfeed_seam'",
+        "from": "interface",
+        "schema": "process_interface_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 2605,
+        "activation": "fixed/R3_process_material_1/7",
+        "request": "5",
+        "subject": "Roof"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_position_2",
+    "line": 9,
+    "owner": "C2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Shell)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "C2.exit",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3055,
+        "activation": "fixed/C2_transport_to_position_2/8",
+        "request": "6",
+        "subject": "2"
+      }
+    ]
+  },
+  {
+    "id": "C2_release_material_1",
+    "line": 10,
+    "owner": "C2",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(Shell)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 3937,
+        "activation": "fixed/C2_release_material_1/9",
+        "request": "7",
+        "subject": "2"
+      }
+    ]
+  }
+]

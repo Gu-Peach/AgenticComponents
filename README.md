@@ -43,7 +43,7 @@ npm run dev
 | [apps/](apps/README.md)                  | 前端工作台、启动/检查命令及功能说明      |
 | [工作台场景编号](apps/docs/scene-packages.md#工作台场景编号) | 工作台场景、原编号及导入方式 |
 | [研究总览](test/README.md) | 三个研究点的进展与源码阅读入口 |
-| [研究点一资料](test/test1/docs/)               | 设备接口与行为规范、参数契约和建模样例   |
+| [研究点一实验](test/test1/README.md)               | 契约与工艺 DSL 实验、数据集和复核入口   |
 | [研究点二](test/test2/README.md) | 三维工艺路径规划的源码、数据集、运行方式与 S01 结果 |
 | [研究点三](test/test3/docs/研究.md) | Agent 生成 DSL 与程序鲁棒性验证的任务基线 |
 | [前端开发计划](apps/docs/前端开发计划.md) | 界面、模块、契约及实施阶段设计           |

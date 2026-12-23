@@ -1,0 +1,48 @@
+{
+  "issues": [
+    {
+      "layer": "L2",
+      "code": "TOOL",
+      "message": "Unknown tool interface",
+      "node": "R1_process_material_1",
+      "line": 8,
+      "device": "R1",
+      "skill": "process_material",
+      "material": "job.material",
+      "scope": [
+        "task.jobs"
+      ],
+      "field": "tool"
+    },
+    {
+      "layer": "L2",
+      "code": "UNIT",
+      "message": "Expected unit °",
+      "node": "T1_rotate_to_station_2",
+      "line": 9,
+      "device": "T1",
+      "skill": "rotate_to_station",
+      "material": null,
+      "scope": [
+        "task.jobs"
+      ],
+      "field": "angleTag"
+    },
+    {
+      "layer": "L1/L2",
+      "code": "COMPILER",
+      "message": "ValueError: Unknown material grasp frame"
+    }
+  ],
+  "edges": [
+    {
+      "producer": "R1_process_material_1",
+      "consumer": "H1_carry_material_2",
+      "state": "Weld receipt must precede unloading",
+      "subject": "job.material",
+      "scope": [
+        "task.jobs"
+      ]
+    }
+  ]
+}

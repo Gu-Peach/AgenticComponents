@@ -1,0 +1,226 @@
+{
+  "id": "repeat_1",
+  "kind": "repeat",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "over": {
+    "kind": "field",
+    "base": {
+      "kind": "ref",
+      "name": "task"
+    },
+    "field": "pallets"
+  },
+  "bind": "pallet",
+  "limit": {
+    "kind": "field",
+    "base": {
+      "kind": "ref",
+      "name": "task"
+    },
+    "field": "pallet_count"
+  },
+  "body": {
+    "id": "repeat_2",
+    "kind": "repeat",
+    "source": {
+      "file": "process.py",
+      "line": 3,
+      "column": 9
+    },
+    "over": {
+      "kind": "field",
+      "base": {
+        "kind": "ref",
+        "name": "pallet"
+      },
+      "field": "items"
+    },
+    "bind": "item",
+    "limit": {
+      "kind": "field",
+      "base": {
+        "kind": "ref",
+        "name": "task"
+      },
+      "field": "max_items_per_pallet"
+    },
+    "body": {
+      "id": "seq_1",
+      "kind": "seq",
+      "source": {
+        "file": "process.py",
+        "line": 4,
+        "column": 13
+      },
+      "children": [
+        {
+          "id": "R1_pick_and_place_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 5,
+            "column": 17
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R1.pick_and_place"
+              }
+            ],
+            "kwargs": {
+              "material": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "item"
+                },
+                "field": "material"
+              },
+              "source": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "item"
+                },
+                "field": "source"
+              },
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C1"
+                },
+                "field": "place"
+              },
+              "grasp": {
+                "kind": "literal",
+                "value": "grip"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R1"
+          },
+          "behavior": "pick_and_place",
+          "arguments": {}
+        },
+        {
+          "id": "R1_move_to_pose_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 6,
+            "column": 17
+          },
+          "payload": {
+            "kind": "payload",
+            "args": [
+              {
+                "kind": "literal",
+                "value": "R1.move_to_pose"
+              }
+            ],
+            "kwargs": {
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "R1"
+                },
+                "field": "home"
+              }
+            }
+          },
+          "device": {
+            "kind": "ref",
+            "name": "R1"
+          },
+          "behavior": "move_to_pose",
+          "arguments": {}
+        },
+        {
+          "id": "C2_transport_to_exit_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 7,
+            "column": 17
+          },
+          "device": {
+            "kind": "ref",
+            "name": "C2"
+          },
+          "behavior": "transport_to_exit",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "item"
+                  },
+                  "field": "material"
+                }
+              ],
+              "kwargs": {}
+            }
+          }
+        },
+        {
+          "id": "C2_release_material_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 8,
+            "column": 17
+          },
+          "device": {
+            "kind": "ref",
+            "name": "C2"
+          },
+          "behavior": "release_material",
+          "arguments": {
+            "subject_id": {
+              "kind": "subject_id",
+              "args": [
+                {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "item"
+                  },
+                  "field": "material"
+                }
+              ],
+              "kwargs": {}
+            }
+          }
+        },
+        {
+          "id": "C2_stop_conveying_1",
+          "kind": "invoke",
+          "source": {
+            "file": "process.py",
+            "line": 9,
+            "column": 17
+          },
+          "device": {
+            "kind": "ref",
+            "name": "C2"
+          },
+          "behavior": "stop_conveying",
+          "arguments": {}
+        }
+      ]
+    }
+  }
+}

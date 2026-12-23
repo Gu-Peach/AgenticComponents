@@ -1,0 +1,120 @@
+{
+  "robot_arm/door-press": {
+    "interfaces": [
+      {
+        "interface_id": "pad",
+        "name": "pad",
+        "capabilities": {
+          "snap": {
+            "role": "press_tool",
+            "accepts": [
+              "process_target"
+            ]
+          }
+        },
+        "local_frame": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "forward": [
+            0,
+            0,
+            1
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "workpiece/door-fit": {
+    "interfaces": [
+      {
+        "interface_id": "work",
+        "name": "work",
+        "capabilities": {
+          "snap": {
+            "role": "process_target",
+            "accepts": [
+              "press_tool",
+              "weld_tool"
+            ]
+          }
+        },
+        "process_point_ref": "grip",
+        "local_frame_pending": true
+      }
+    ]
+  },
+  "human_operator/door-cell": {
+    "interfaces": [
+      {
+        "interface_id": "hand",
+        "name": "右手吸附点",
+        "local_frame": {
+          "position": [
+            0.013514492143504503,
+            -0.21817776429451574,
+            0.678107129999995
+          ],
+          "forward": [
+            0,
+            -1,
+            0
+          ],
+          "up": [
+            0,
+            0,
+            1
+          ]
+        },
+        "capabilities": {
+          "snap": {
+            "role": "human_gripper",
+            "accepts": [
+              "grasp_target"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "robot_arm/door-welder": {
+    "interfaces": [
+      {
+        "interface_id": "torch",
+        "name": "焊枪尖加工口",
+        "local_frame": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "forward": [
+            0.6697524,
+            4e-08,
+            0.74258449
+          ],
+          "up": [
+            -2.679009600000002e-08,
+            0.9999999999999992,
+            -2.9703379600000026e-08
+          ]
+        },
+        "capabilities": {
+          "snap": {
+            "role": "weld_tool",
+            "accepts": [
+              "process_target"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1646 @@
+[
+  {
+    "id": "Infeed_transport_to_position_1",
+    "line": 3,
+    "owner": "Infeed",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Infeed.receive",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1,
+        "activation": "fixed/Infeed_transport_to_position_1/2",
+        "request": "1",
+        "subject": "25"
+      }
+    ]
+  },
+  {
+    "id": "Lane1_transport_to_position_1",
+    "line": 4,
+    "owner": "Lane1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane1.load",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 184,
+        "activation": "fixed/Lane1_transport_to_position_1/3",
+        "request": "2",
+        "subject": "25"
+      }
+    ]
+  },
+  {
+    "id": "Infeed_transport_to_position_2",
+    "line": 5,
+    "owner": "Infeed",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Infeed.receive",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 583,
+        "activation": "fixed/Infeed_transport_to_position_2/4",
+        "request": "3",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "Transfer_move_to_location_1",
+    "line": 6,
+    "owner": "Transfer",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Transfer.far",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 766,
+        "activation": "fixed/Transfer_move_to_location_1/5",
+        "request": "4",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lane2_transport_to_position_1",
+    "line": 7,
+    "owner": "Lane2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane2.load",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1137,
+        "activation": "fixed/Lane2_transport_to_position_1/6",
+        "request": "5",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "Transfer_move_to_location_2",
+    "line": 8,
+    "owner": "Transfer",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Transfer.near",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 1541,
+        "activation": "fixed/Transfer_move_to_location_2/7",
+        "request": "6",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Belt_transport_to_position_1",
+    "line": 13,
+    "owner": "Belt",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Belt.near",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P01')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 1916,
+        "activation": "fixed/Belt_transport_to_position_1/15",
+        "request": "7",
+        "subject": "1"
+      },
+      {
+        "tick": 3269,
+        "activation": "fixed/Belt_transport_to_position_1/19",
+        "request": "10",
+        "subject": "2"
+      },
+      {
+        "tick": 4313,
+        "activation": "fixed/Belt_transport_to_position_1/25",
+        "request": "14",
+        "subject": "3"
+      },
+      {
+        "tick": 5524,
+        "activation": "fixed/Belt_transport_to_position_1/31",
+        "request": "18",
+        "subject": "4"
+      },
+      {
+        "tick": 6670,
+        "activation": "fixed/Belt_transport_to_position_1/37",
+        "request": "22",
+        "subject": "5"
+      },
+      {
+        "tick": 7979,
+        "activation": "fixed/Belt_transport_to_position_1/43",
+        "request": "26",
+        "subject": "6"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_1",
+    "line": 14,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Belt.near",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P01')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 2372,
+        "activation": "fixed/R1_pick_and_place_1/17",
+        "request": "9",
+        "subject": "M01_01"
+      },
+      {
+        "tick": 3383,
+        "activation": "fixed/R1_pick_and_place_1/21",
+        "request": "12",
+        "subject": "M01_02"
+      },
+      {
+        "tick": 4425,
+        "activation": "fixed/R1_pick_and_place_1/27",
+        "request": "16",
+        "subject": "M01_03"
+      },
+      {
+        "tick": 5636,
+        "activation": "fixed/R1_pick_and_place_1/33",
+        "request": "20",
+        "subject": "M01_04"
+      },
+      {
+        "tick": 6782,
+        "activation": "fixed/R1_pick_and_place_1/39",
+        "request": "24",
+        "subject": "M01_05"
+      },
+      {
+        "tick": 8091,
+        "activation": "fixed/R1_pick_and_place_1/45",
+        "request": "28",
+        "subject": "M01_06"
+      }
+    ]
+  },
+  {
+    "id": "Belt_transport_to_position_2",
+    "line": 18,
+    "owner": "Belt",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Belt.far",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P02')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 2680,
+        "activation": "fixed/Belt_transport_to_position_2/16",
+        "request": "8",
+        "subject": "7"
+      },
+      {
+        "tick": 3724,
+        "activation": "fixed/Belt_transport_to_position_2/23",
+        "request": "13",
+        "subject": "8"
+      },
+      {
+        "tick": 4924,
+        "activation": "fixed/Belt_transport_to_position_2/29",
+        "request": "17",
+        "subject": "9"
+      },
+      {
+        "tick": 6080,
+        "activation": "fixed/Belt_transport_to_position_2/35",
+        "request": "21",
+        "subject": "10"
+      },
+      {
+        "tick": 7380,
+        "activation": "fixed/Belt_transport_to_position_2/41",
+        "request": "25",
+        "subject": "11"
+      },
+      {
+        "tick": 8618,
+        "activation": "fixed/Belt_transport_to_position_2/47",
+        "request": "29",
+        "subject": "12"
+      }
+    ]
+  },
+  {
+    "id": "R2_pick_and_place_1",
+    "line": 19,
+    "owner": "R2",
+    "skill": "pick_and_place",
+    "binding": "R2.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Belt.far",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P02')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 3175,
+        "activation": "fixed/R2_pick_and_place_1/20",
+        "request": "11",
+        "subject": "M02_01"
+      },
+      {
+        "tick": 4218,
+        "activation": "fixed/R2_pick_and_place_1/26",
+        "request": "15",
+        "subject": "M02_02"
+      },
+      {
+        "tick": 5418,
+        "activation": "fixed/R2_pick_and_place_1/32",
+        "request": "19",
+        "subject": "M02_03"
+      },
+      {
+        "tick": 6574,
+        "activation": "fixed/R2_pick_and_place_1/38",
+        "request": "23",
+        "subject": "M02_04"
+      },
+      {
+        "tick": 7874,
+        "activation": "fixed/R2_pick_and_place_1/44",
+        "request": "27",
+        "subject": "M02_05"
+      },
+      {
+        "tick": 9112,
+        "activation": "fixed/R2_pick_and_place_1/48",
+        "request": "30",
+        "subject": "M02_06"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_1",
+    "line": 21,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9998,
+        "activation": "fixed/R1_move_to_pose_1/50",
+        "request": "31",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R2_move_to_pose_1",
+    "line": 22,
+    "owner": "R2",
+    "skill": "move_to_pose",
+    "binding": "R2.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R2.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 9998,
+        "activation": "fixed/R2_move_to_pose_1/51",
+        "request": "32",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_1",
+    "line": 23,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.near",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 10083,
+        "activation": "fixed/Return_move_to_location_1/52",
+        "request": "33",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lane1_transport_to_position_2",
+    "line": 24,
+    "owner": "Lane1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane1.merge",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 10308,
+        "activation": "fixed/Lane1_transport_to_position_2/53",
+        "request": "34",
+        "subject": "25"
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_2",
+    "line": 25,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.out",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 10910,
+        "activation": "fixed/Return_move_to_location_2/54",
+        "request": "35",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "End_transport_to_position_1",
+    "line": 26,
+    "owner": "End",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P01)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "End.park01",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 11135,
+        "activation": "fixed/End_transport_to_position_1/55",
+        "request": "36",
+        "subject": "25"
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_3",
+    "line": 27,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.far",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 13701,
+        "activation": "fixed/Return_move_to_location_3/56",
+        "request": "37",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lane2_transport_to_position_2",
+    "line": 28,
+    "owner": "Lane2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane2.merge",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 14075,
+        "activation": "fixed/Lane2_transport_to_position_2/57",
+        "request": "38",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_4",
+    "line": 29,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.out",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 14672,
+        "activation": "fixed/Return_move_to_location_4/58",
+        "request": "39",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "End_transport_to_position_2",
+    "line": 30,
+    "owner": "End",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P02)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "End.park02",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 15046,
+        "activation": "fixed/End_transport_to_position_2/59",
+        "request": "40",
+        "subject": "26"
+      }
+    ]
+  },
+  {
+    "id": "Infeed_transport_to_position_3",
+    "line": 31,
+    "owner": "Infeed",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Infeed.receive",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 17437,
+        "activation": "fixed/Infeed_transport_to_position_3/60",
+        "request": "41",
+        "subject": "27"
+      }
+    ]
+  },
+  {
+    "id": "Lane1_transport_to_position_3",
+    "line": 32,
+    "owner": "Lane1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane1.load",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 17620,
+        "activation": "fixed/Lane1_transport_to_position_3/61",
+        "request": "42",
+        "subject": "27"
+      }
+    ]
+  },
+  {
+    "id": "Infeed_transport_to_position_4",
+    "line": 33,
+    "owner": "Infeed",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Infeed.receive",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 18019,
+        "activation": "fixed/Infeed_transport_to_position_4/62",
+        "request": "43",
+        "subject": "28"
+      }
+    ]
+  },
+  {
+    "id": "Transfer_move_to_location_3",
+    "line": 34,
+    "owner": "Transfer",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Transfer.far",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 18202,
+        "activation": "fixed/Transfer_move_to_location_3/63",
+        "request": "44",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lane2_transport_to_position_3",
+    "line": 35,
+    "owner": "Lane2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane2.load",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 18573,
+        "activation": "fixed/Lane2_transport_to_position_3/64",
+        "request": "45",
+        "subject": "28"
+      }
+    ]
+  },
+  {
+    "id": "Transfer_move_to_location_4",
+    "line": 36,
+    "owner": "Transfer",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Transfer.near",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 18977,
+        "activation": "fixed/Transfer_move_to_location_4/65",
+        "request": "46",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Belt_transport_to_position_3",
+    "line": 41,
+    "owner": "Belt",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Belt.near",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P03')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 19352,
+        "activation": "fixed/Belt_transport_to_position_3/73",
+        "request": "47",
+        "subject": "13"
+      },
+      {
+        "tick": 20705,
+        "activation": "fixed/Belt_transport_to_position_3/77",
+        "request": "50",
+        "subject": "14"
+      },
+      {
+        "tick": 21749,
+        "activation": "fixed/Belt_transport_to_position_3/83",
+        "request": "54",
+        "subject": "15"
+      },
+      {
+        "tick": 22960,
+        "activation": "fixed/Belt_transport_to_position_3/89",
+        "request": "58",
+        "subject": "16"
+      },
+      {
+        "tick": 24106,
+        "activation": "fixed/Belt_transport_to_position_3/95",
+        "request": "62",
+        "subject": "17"
+      },
+      {
+        "tick": 25415,
+        "activation": "fixed/Belt_transport_to_position_3/101",
+        "request": "66",
+        "subject": "18"
+      }
+    ]
+  },
+  {
+    "id": "R1_pick_and_place_2",
+    "line": 42,
+    "owner": "R1",
+    "skill": "pick_and_place",
+    "binding": "R1.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Belt.near",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P03')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 19808,
+        "activation": "fixed/R1_pick_and_place_2/75",
+        "request": "49",
+        "subject": "M03_01"
+      },
+      {
+        "tick": 20819,
+        "activation": "fixed/R1_pick_and_place_2/79",
+        "request": "52",
+        "subject": "M03_02"
+      },
+      {
+        "tick": 21861,
+        "activation": "fixed/R1_pick_and_place_2/85",
+        "request": "56",
+        "subject": "M03_03"
+      },
+      {
+        "tick": 23072,
+        "activation": "fixed/R1_pick_and_place_2/91",
+        "request": "60",
+        "subject": "M03_04"
+      },
+      {
+        "tick": 24218,
+        "activation": "fixed/R1_pick_and_place_2/97",
+        "request": "64",
+        "subject": "M03_05"
+      },
+      {
+        "tick": 25527,
+        "activation": "fixed/R1_pick_and_place_2/103",
+        "request": "68",
+        "subject": "M03_06"
+      }
+    ]
+  },
+  {
+    "id": "Belt_transport_to_position_4",
+    "line": 46,
+    "owner": "Belt",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(item.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Belt.far",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P04')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 20116,
+        "activation": "fixed/Belt_transport_to_position_4/74",
+        "request": "48",
+        "subject": "19"
+      },
+      {
+        "tick": 21160,
+        "activation": "fixed/Belt_transport_to_position_4/81",
+        "request": "53",
+        "subject": "20"
+      },
+      {
+        "tick": 22360,
+        "activation": "fixed/Belt_transport_to_position_4/87",
+        "request": "57",
+        "subject": "21"
+      },
+      {
+        "tick": 23516,
+        "activation": "fixed/Belt_transport_to_position_4/93",
+        "request": "61",
+        "subject": "22"
+      },
+      {
+        "tick": 24816,
+        "activation": "fixed/Belt_transport_to_position_4/99",
+        "request": "65",
+        "subject": "23"
+      },
+      {
+        "tick": 26054,
+        "activation": "fixed/Belt_transport_to_position_4/105",
+        "request": "69",
+        "subject": "24"
+      }
+    ]
+  },
+  {
+    "id": "R2_pick_and_place_2",
+    "line": 47,
+    "owner": "R2",
+    "skill": "pick_and_place",
+    "binding": "R2.pick_and_place",
+    "arguments": {
+      "material": {
+        "expression": "item.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "Belt.far",
+        "from": "device",
+        "schema": "location_ref"
+      },
+      "target": {
+        "expression": "item.target",
+        "from": "task",
+        "schema": "location_ref"
+      },
+      "grasp": {
+        "expression": "'grip'",
+        "from": "interface",
+        "schema": "grasp_frame_ref"
+      }
+    },
+    "scope": [
+      "select(task.pallets, id='P04')",
+      "pallet.items"
+    ],
+    "requests": [
+      {
+        "tick": 20611,
+        "activation": "fixed/R2_pick_and_place_2/78",
+        "request": "51",
+        "subject": "M04_01"
+      },
+      {
+        "tick": 21654,
+        "activation": "fixed/R2_pick_and_place_2/84",
+        "request": "55",
+        "subject": "M04_02"
+      },
+      {
+        "tick": 22854,
+        "activation": "fixed/R2_pick_and_place_2/90",
+        "request": "59",
+        "subject": "M04_03"
+      },
+      {
+        "tick": 24010,
+        "activation": "fixed/R2_pick_and_place_2/96",
+        "request": "63",
+        "subject": "M04_04"
+      },
+      {
+        "tick": 25310,
+        "activation": "fixed/R2_pick_and_place_2/102",
+        "request": "67",
+        "subject": "M04_05"
+      },
+      {
+        "tick": 26548,
+        "activation": "fixed/R2_pick_and_place_2/106",
+        "request": "70",
+        "subject": "M04_06"
+      }
+    ]
+  },
+  {
+    "id": "R1_move_to_pose_2",
+    "line": 49,
+    "owner": "R1",
+    "skill": "move_to_pose",
+    "binding": "R1.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R1.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 27434,
+        "activation": "fixed/R1_move_to_pose_2/108",
+        "request": "71",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "R2_move_to_pose_2",
+    "line": 50,
+    "owner": "R2",
+    "skill": "move_to_pose",
+    "binding": "R2.move_to_pose",
+    "arguments": {
+      "target": {
+        "expression": "R2.home",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 27434,
+        "activation": "fixed/R2_move_to_pose_2/109",
+        "request": "72",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_5",
+    "line": 51,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.near",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 27519,
+        "activation": "fixed/Return_move_to_location_5/110",
+        "request": "73",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lane1_transport_to_position_4",
+    "line": 52,
+    "owner": "Lane1",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane1.merge",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 27744,
+        "activation": "fixed/Lane1_transport_to_position_4/111",
+        "request": "74",
+        "subject": "27"
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_6",
+    "line": 53,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.out",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 28346,
+        "activation": "fixed/Return_move_to_location_6/112",
+        "request": "75",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "End_transport_to_position_3",
+    "line": 54,
+    "owner": "End",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P03)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "End.park03",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 28571,
+        "activation": "fixed/End_transport_to_position_3/113",
+        "request": "76",
+        "subject": "27"
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_7",
+    "line": 55,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.far",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 30788,
+        "activation": "fixed/Return_move_to_location_7/114",
+        "request": "77",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "Lane2_transport_to_position_4",
+    "line": 56,
+    "owner": "Lane2",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "Lane2.merge",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 31162,
+        "activation": "fixed/Lane2_transport_to_position_4/115",
+        "request": "78",
+        "subject": "28"
+      }
+    ]
+  },
+  {
+    "id": "Return_move_to_location_8",
+    "line": 57,
+    "owner": "Return",
+    "skill": "move_to_location",
+    "binding": null,
+    "arguments": {
+      "target": {
+        "expression": "Return.out",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "semantic_type": "location_ref",
+          "description": "Named scene endpoint"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 31759,
+        "activation": "fixed/Return_move_to_location_8/116",
+        "request": "79",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "End_transport_to_position_4",
+    "line": 58,
+    "owner": "End",
+    "skill": "transport_to_position",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(P04)",
+        "from": "device",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "min": 1,
+          "max": 2147483647,
+          "description": "物料或载具的运行身份登记号"
+        }
+      },
+      "target": {
+        "expression": "End.park04",
+        "from": "device",
+        "schema": {
+          "type": "string",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景命名目标，例如scene.sorting或C2.exit；坐标来自场景/设备定义"
+        }
+      }
+    },
+    "scope": [],
+    "requests": [
+      {
+        "tick": 32133,
+        "activation": "fixed/End_transport_to_position_4/117",
+        "request": "80",
+        "subject": "28"
+      }
+    ]
+  }
+]

@@ -1,0 +1,794 @@
+[
+  {
+    "id": "C1_transport_to_exit_1",
+    "line": 5,
+    "owner": "C1",
+    "skill": "transport_to_exit",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 3,
+        "activation": "fixed/C1_transport_to_exit_1/4",
+        "request": "1",
+        "subject": "1"
+      },
+      {
+        "tick": 1658,
+        "activation": "fixed/C1_transport_to_exit_1/13",
+        "request": "9",
+        "subject": "2"
+      },
+      {
+        "tick": 3673,
+        "activation": "fixed/C1_transport_to_exit_1/22",
+        "request": "17",
+        "subject": "3"
+      },
+      {
+        "tick": 6048,
+        "activation": "fixed/C1_transport_to_exit_1/31",
+        "request": "25",
+        "subject": "4"
+      }
+    ]
+  },
+  {
+    "id": "C1_stop_conveying_1",
+    "line": 6,
+    "owner": "C1",
+    "skill": "stop_conveying",
+    "binding": null,
+    "arguments": {},
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 364,
+        "activation": "fixed/C1_stop_conveying_1/5",
+        "request": "2",
+        "subject": null
+      },
+      {
+        "tick": 2019,
+        "activation": "fixed/C1_stop_conveying_1/14",
+        "request": "10",
+        "subject": null
+      },
+      {
+        "tick": 4034,
+        "activation": "fixed/C1_stop_conveying_1/23",
+        "request": "18",
+        "subject": null
+      },
+      {
+        "tick": 6409,
+        "activation": "fixed/C1_stop_conveying_1/32",
+        "request": "26",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "T1_move_to_position_1",
+    "line": 7,
+    "owner": "T1",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(-0.017538393, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 370,
+        "activation": "fixed/T1_move_to_position_1/6",
+        "request": "3",
+        "subject": null
+      },
+      {
+        "tick": 2025,
+        "activation": "fixed/T1_move_to_position_1/15",
+        "request": "11",
+        "subject": null
+      },
+      {
+        "tick": 4040,
+        "activation": "fixed/T1_move_to_position_1/24",
+        "request": "19",
+        "subject": null
+      },
+      {
+        "tick": 6415,
+        "activation": "fixed/T1_move_to_position_1/33",
+        "request": "27",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L1_lift_to_level_1",
+    "line": 8,
+    "owner": "L1",
+    "skill": "lift_to_level",
+    "binding": null,
+    "arguments": {
+      "move_to_level": {
+        "expression": "quantity(0.539999988, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 452,
+        "activation": "fixed/L1_lift_to_level_1/7",
+        "request": "4",
+        "subject": null
+      },
+      {
+        "tick": 2231,
+        "activation": "fixed/L1_lift_to_level_1/16",
+        "request": "12",
+        "subject": null
+      },
+      {
+        "tick": 4246,
+        "activation": "fixed/L1_lift_to_level_1/25",
+        "request": "20",
+        "subject": null
+      },
+      {
+        "tick": 6621,
+        "activation": "fixed/L1_lift_to_level_1/34",
+        "request": "28",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L1_accept_material_1",
+    "line": 9,
+    "owner": "L1",
+    "skill": "accept_material",
+    "binding": "L1.accept_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "C1.exit",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 582,
+        "activation": "fixed/L1_accept_material_1/8",
+        "request": "5",
+        "subject": "M01"
+      },
+      {
+        "tick": 2417,
+        "activation": "fixed/L1_accept_material_1/17",
+        "request": "13",
+        "subject": "M02"
+      },
+      {
+        "tick": 4612,
+        "activation": "fixed/L1_accept_material_1/26",
+        "request": "21",
+        "subject": "M03"
+      },
+      {
+        "tick": 7167,
+        "activation": "fixed/L1_accept_material_1/35",
+        "request": "29",
+        "subject": "M04"
+      }
+    ]
+  },
+  {
+    "id": "T1_move_to_position_2",
+    "line": 10,
+    "owner": "T1",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(job.in_slot_position, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 914,
+        "activation": "fixed/T1_move_to_position_2/9",
+        "request": "6",
+        "subject": null
+      },
+      {
+        "tick": 2749,
+        "activation": "fixed/T1_move_to_position_2/18",
+        "request": "14",
+        "subject": null
+      },
+      {
+        "tick": 4944,
+        "activation": "fixed/T1_move_to_position_2/27",
+        "request": "22",
+        "subject": null
+      },
+      {
+        "tick": 7499,
+        "activation": "fixed/T1_move_to_position_2/36",
+        "request": "30",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L1_lift_to_level_2",
+    "line": 11,
+    "owner": "L1",
+    "skill": "lift_to_level",
+    "binding": null,
+    "arguments": {
+      "move_to_level": {
+        "expression": "quantity(job.in_slot_height, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 1120,
+        "activation": "fixed/L1_lift_to_level_2/10",
+        "request": "7",
+        "subject": null
+      },
+      {
+        "tick": 2955,
+        "activation": "fixed/L1_lift_to_level_2/19",
+        "request": "15",
+        "subject": null
+      },
+      {
+        "tick": 5150,
+        "activation": "fixed/L1_lift_to_level_2/28",
+        "request": "23",
+        "subject": null
+      },
+      {
+        "tick": 7705,
+        "activation": "fixed/L1_lift_to_level_2/37",
+        "request": "31",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L1_release_material_1",
+    "line": 12,
+    "owner": "L1",
+    "skill": "release_material",
+    "binding": "L1.release_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "target": {
+        "expression": "job.slot",
+        "from": "task",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 1306,
+        "activation": "fixed/L1_release_material_1/11",
+        "request": "8",
+        "subject": "M01"
+      },
+      {
+        "tick": 3321,
+        "activation": "fixed/L1_release_material_1/20",
+        "request": "16",
+        "subject": "M02"
+      },
+      {
+        "tick": 5696,
+        "activation": "fixed/L1_release_material_1/29",
+        "request": "24",
+        "subject": "M03"
+      },
+      {
+        "tick": 8431,
+        "activation": "fixed/L1_release_material_1/38",
+        "request": "32",
+        "subject": "M04"
+      }
+    ]
+  },
+  {
+    "id": "T2_move_to_position_1",
+    "line": 15,
+    "owner": "T2",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(job.out_slot_position, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 8784,
+        "activation": "fixed/T2_move_to_position_1/41",
+        "request": "33",
+        "subject": null
+      },
+      {
+        "tick": 10972,
+        "activation": "fixed/T2_move_to_position_1/51",
+        "request": "42",
+        "subject": null
+      },
+      {
+        "tick": 13928,
+        "activation": "fixed/T2_move_to_position_1/61",
+        "request": "51",
+        "subject": null
+      },
+      {
+        "tick": 17244,
+        "activation": "fixed/T2_move_to_position_1/71",
+        "request": "60",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L2_lift_to_level_1",
+    "line": 16,
+    "owner": "L2",
+    "skill": "lift_to_level",
+    "binding": null,
+    "arguments": {
+      "move_to_level": {
+        "expression": "quantity(job.out_slot_height, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 8995,
+        "activation": "fixed/L2_lift_to_level_1/42",
+        "request": "34",
+        "subject": null
+      },
+      {
+        "tick": 11558,
+        "activation": "fixed/L2_lift_to_level_1/52",
+        "request": "43",
+        "subject": null
+      },
+      {
+        "tick": 14514,
+        "activation": "fixed/L2_lift_to_level_1/62",
+        "request": "52",
+        "subject": null
+      },
+      {
+        "tick": 17830,
+        "activation": "fixed/L2_lift_to_level_1/72",
+        "request": "61",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L2_accept_material_1",
+    "line": 17,
+    "owner": "L2",
+    "skill": "accept_material",
+    "binding": "L2.accept_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "source": {
+        "expression": "job.slot",
+        "from": "task",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 9148,
+        "activation": "fixed/L2_accept_material_1/43",
+        "request": "35",
+        "subject": "M01"
+      },
+      {
+        "tick": 11924,
+        "activation": "fixed/L2_accept_material_1/53",
+        "request": "44",
+        "subject": "M02"
+      },
+      {
+        "tick": 15060,
+        "activation": "fixed/L2_accept_material_1/63",
+        "request": "53",
+        "subject": "M03"
+      },
+      {
+        "tick": 18556,
+        "activation": "fixed/L2_accept_material_1/73",
+        "request": "62",
+        "subject": "M04"
+      }
+    ]
+  },
+  {
+    "id": "T2_move_to_position_2",
+    "line": 18,
+    "owner": "T2",
+    "skill": "move_to_position",
+    "binding": null,
+    "arguments": {
+      "position_m": {
+        "expression": "quantity(-2.013683351, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 9524,
+        "activation": "fixed/T2_move_to_position_2/44",
+        "request": "36",
+        "subject": null
+      },
+      {
+        "tick": 12300,
+        "activation": "fixed/T2_move_to_position_2/54",
+        "request": "45",
+        "subject": null
+      },
+      {
+        "tick": 15436,
+        "activation": "fixed/T2_move_to_position_2/64",
+        "request": "54",
+        "subject": null
+      },
+      {
+        "tick": 18932,
+        "activation": "fixed/T2_move_to_position_2/74",
+        "request": "63",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L2_lift_to_level_2",
+    "line": 19,
+    "owner": "L2",
+    "skill": "lift_to_level",
+    "binding": null,
+    "arguments": {
+      "move_to_level": {
+        "expression": "quantity(0.539999988, 'm')",
+        "from": "setpoint",
+        "schema": {
+          "type": "number",
+          "unit": "m",
+          "required": true
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 10110,
+        "activation": "fixed/L2_lift_to_level_2/45",
+        "request": "37",
+        "subject": null
+      },
+      {
+        "tick": 12886,
+        "activation": "fixed/L2_lift_to_level_2/55",
+        "request": "46",
+        "subject": null
+      },
+      {
+        "tick": 16022,
+        "activation": "fixed/L2_lift_to_level_2/65",
+        "request": "55",
+        "subject": null
+      },
+      {
+        "tick": 19518,
+        "activation": "fixed/L2_lift_to_level_2/75",
+        "request": "64",
+        "subject": null
+      }
+    ]
+  },
+  {
+    "id": "L2_release_material_1",
+    "line": 20,
+    "owner": "L2",
+    "skill": "release_material",
+    "binding": "L2.release_material",
+    "arguments": {
+      "material": {
+        "expression": "job.material",
+        "from": "task",
+        "schema": "material_ref"
+      },
+      "target": {
+        "expression": "C2.entry",
+        "from": "device",
+        "schema": "location_ref"
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 10296,
+        "activation": "fixed/L2_release_material_1/46",
+        "request": "38",
+        "subject": "M01"
+      },
+      {
+        "tick": 13252,
+        "activation": "fixed/L2_release_material_1/56",
+        "request": "47",
+        "subject": "M02"
+      },
+      {
+        "tick": 16568,
+        "activation": "fixed/L2_release_material_1/66",
+        "request": "56",
+        "subject": "M03"
+      },
+      {
+        "tick": 20244,
+        "activation": "fixed/L2_release_material_1/76",
+        "request": "65",
+        "subject": "M04"
+      }
+    ]
+  },
+  {
+    "id": "C2_transport_to_exit_1",
+    "line": 21,
+    "owner": "C2",
+    "skill": "transport_to_exit",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 10597,
+        "activation": "fixed/C2_transport_to_exit_1/47",
+        "request": "39",
+        "subject": "1"
+      },
+      {
+        "tick": 13553,
+        "activation": "fixed/C2_transport_to_exit_1/57",
+        "request": "48",
+        "subject": "2"
+      },
+      {
+        "tick": 16869,
+        "activation": "fixed/C2_transport_to_exit_1/67",
+        "request": "57",
+        "subject": "3"
+      },
+      {
+        "tick": 20545,
+        "activation": "fixed/C2_transport_to_exit_1/77",
+        "request": "66",
+        "subject": "4"
+      }
+    ]
+  },
+  {
+    "id": "C2_release_material_1",
+    "line": 22,
+    "owner": "C2",
+    "skill": "release_material",
+    "binding": null,
+    "arguments": {
+      "subject_id": {
+        "expression": "subject_id(job.material)",
+        "from": "task",
+        "schema": {
+          "type": "integer",
+          "required": true,
+          "mutability": "stopped_only",
+          "description": "场景载荷登记表编号；与Conveyor_aankws现有契约一致。",
+          "min": 1,
+          "max": 2147483647
+        }
+      }
+    },
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 10958,
+        "activation": "fixed/C2_release_material_1/48",
+        "request": "40",
+        "subject": "1"
+      },
+      {
+        "tick": 13914,
+        "activation": "fixed/C2_release_material_1/58",
+        "request": "49",
+        "subject": "2"
+      },
+      {
+        "tick": 17230,
+        "activation": "fixed/C2_release_material_1/68",
+        "request": "58",
+        "subject": "3"
+      },
+      {
+        "tick": 20906,
+        "activation": "fixed/C2_release_material_1/78",
+        "request": "67",
+        "subject": "4"
+      }
+    ]
+  },
+  {
+    "id": "C2_stop_conveying_1",
+    "line": 23,
+    "owner": "C2",
+    "skill": "stop_conveying",
+    "binding": null,
+    "arguments": {},
+    "scope": [
+      "task.jobs"
+    ],
+    "requests": [
+      {
+        "tick": 10964,
+        "activation": "fixed/C2_stop_conveying_1/49",
+        "request": "41",
+        "subject": null
+      },
+      {
+        "tick": 13920,
+        "activation": "fixed/C2_stop_conveying_1/59",
+        "request": "50",
+        "subject": null
+      },
+      {
+        "tick": 17236,
+        "activation": "fixed/C2_stop_conveying_1/69",
+        "request": "59",
+        "subject": null
+      },
+      {
+        "tick": 20912,
+        "activation": "fixed/C2_stop_conveying_1/79",
+        "request": "68",
+        "subject": null
+      }
+    ]
+  }
+]

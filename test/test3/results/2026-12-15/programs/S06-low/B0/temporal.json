@@ -1,0 +1,2075 @@
+{
+  "expected": 68,
+  "submitted": 68,
+  "edges": 67,
+  "passed": true,
+  "violations": [],
+  "events": [
+    {
+      "index": 0,
+      "node": "C1_transport_to_exit_1",
+      "occurrence": 1,
+      "device": "C1",
+      "behavior": "transport_to_exit",
+      "material": "M01",
+      "args": {
+        "subject_id": 1
+      },
+      "fields": {},
+      "after": [],
+      "request": "1",
+      "activation": "fixed/C1_transport_to_exit_1/4",
+      "sent": [
+        3,
+        1
+      ],
+      "accepted": [
+        4,
+        2
+      ],
+      "completed": [
+        362,
+        3
+      ]
+    },
+    {
+      "index": 1,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 1,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        0
+      ],
+      "request": "2",
+      "activation": "fixed/C1_stop_conveying_1/5",
+      "sent": [
+        364,
+        4
+      ],
+      "accepted": [
+        365,
+        5
+      ],
+      "completed": [
+        368,
+        6
+      ]
+    },
+    {
+      "index": 2,
+      "node": "T1_move_to_position_1",
+      "occurrence": 1,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.017538393,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        1
+      ],
+      "request": "3",
+      "activation": "fixed/T1_move_to_position_1/6",
+      "sent": [
+        370,
+        7
+      ],
+      "accepted": [
+        371,
+        8
+      ],
+      "completed": [
+        450,
+        9
+      ]
+    },
+    {
+      "index": 3,
+      "node": "L1_lift_to_level_1",
+      "occurrence": 1,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        2
+      ],
+      "request": "4",
+      "activation": "fixed/L1_lift_to_level_1/7",
+      "sent": [
+        452,
+        10
+      ],
+      "accepted": [
+        453,
+        11
+      ],
+      "completed": [
+        580,
+        12
+      ]
+    },
+    {
+      "index": 4,
+      "node": "L1_accept_material_1",
+      "occurrence": 1,
+      "device": "L1",
+      "behavior": "accept_material",
+      "material": "M01",
+      "args": {},
+      "fields": {
+        "material": "M01",
+        "source": "C1.exit"
+      },
+      "after": [
+        3
+      ],
+      "request": "5",
+      "activation": "fixed/L1_accept_material_1/8",
+      "sent": [
+        582,
+        13
+      ],
+      "accepted": [
+        583,
+        14
+      ],
+      "completed": [
+        912,
+        15
+      ]
+    },
+    {
+      "index": 5,
+      "node": "T1_move_to_position_2",
+      "occurrence": 1,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        4
+      ],
+      "request": "6",
+      "activation": "fixed/T1_move_to_position_2/9",
+      "sent": [
+        914,
+        16
+      ],
+      "accepted": [
+        915,
+        17
+      ],
+      "completed": [
+        1118,
+        18
+      ]
+    },
+    {
+      "index": 6,
+      "node": "L1_lift_to_level_2",
+      "occurrence": 1,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.839999982,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        5
+      ],
+      "request": "7",
+      "activation": "fixed/L1_lift_to_level_2/10",
+      "sent": [
+        1120,
+        19
+      ],
+      "accepted": [
+        1121,
+        20
+      ],
+      "completed": [
+        1304,
+        21
+      ]
+    },
+    {
+      "index": 7,
+      "node": "L1_release_material_1",
+      "occurrence": 1,
+      "device": "L1",
+      "behavior": "release_material",
+      "material": "M01",
+      "args": {},
+      "fields": {
+        "material": "M01",
+        "target": "STORE.slot1"
+      },
+      "after": [
+        6
+      ],
+      "request": "8",
+      "activation": "fixed/L1_release_material_1/11",
+      "sent": [
+        1306,
+        22
+      ],
+      "accepted": [
+        1307,
+        23
+      ],
+      "completed": [
+        1654,
+        24
+      ]
+    },
+    {
+      "index": 8,
+      "node": "C1_transport_to_exit_1",
+      "occurrence": 2,
+      "device": "C1",
+      "behavior": "transport_to_exit",
+      "material": "M02",
+      "args": {
+        "subject_id": 2
+      },
+      "fields": {},
+      "after": [
+        7
+      ],
+      "request": "9",
+      "activation": "fixed/C1_transport_to_exit_1/13",
+      "sent": [
+        1658,
+        25
+      ],
+      "accepted": [
+        1659,
+        26
+      ],
+      "completed": [
+        2017,
+        27
+      ]
+    },
+    {
+      "index": 9,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 2,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        8
+      ],
+      "request": "10",
+      "activation": "fixed/C1_stop_conveying_1/14",
+      "sent": [
+        2019,
+        28
+      ],
+      "accepted": [
+        2020,
+        29
+      ],
+      "completed": [
+        2023,
+        30
+      ]
+    },
+    {
+      "index": 10,
+      "node": "T1_move_to_position_1",
+      "occurrence": 2,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.017538393,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        9
+      ],
+      "request": "11",
+      "activation": "fixed/T1_move_to_position_1/15",
+      "sent": [
+        2025,
+        31
+      ],
+      "accepted": [
+        2026,
+        32
+      ],
+      "completed": [
+        2229,
+        33
+      ]
+    },
+    {
+      "index": 11,
+      "node": "L1_lift_to_level_1",
+      "occurrence": 2,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        10
+      ],
+      "request": "12",
+      "activation": "fixed/L1_lift_to_level_1/16",
+      "sent": [
+        2231,
+        34
+      ],
+      "accepted": [
+        2232,
+        35
+      ],
+      "completed": [
+        2415,
+        36
+      ]
+    },
+    {
+      "index": 12,
+      "node": "L1_accept_material_1",
+      "occurrence": 2,
+      "device": "L1",
+      "behavior": "accept_material",
+      "material": "M02",
+      "args": {},
+      "fields": {
+        "material": "M02",
+        "source": "C1.exit"
+      },
+      "after": [
+        11
+      ],
+      "request": "13",
+      "activation": "fixed/L1_accept_material_1/17",
+      "sent": [
+        2417,
+        37
+      ],
+      "accepted": [
+        2418,
+        38
+      ],
+      "completed": [
+        2747,
+        39
+      ]
+    },
+    {
+      "index": 13,
+      "node": "T1_move_to_position_2",
+      "occurrence": 2,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        12
+      ],
+      "request": "14",
+      "activation": "fixed/T1_move_to_position_2/18",
+      "sent": [
+        2749,
+        40
+      ],
+      "accepted": [
+        2750,
+        41
+      ],
+      "completed": [
+        2953,
+        42
+      ]
+    },
+    {
+      "index": 14,
+      "node": "L1_lift_to_level_2",
+      "occurrence": 2,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 1.439999968,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        13
+      ],
+      "request": "15",
+      "activation": "fixed/L1_lift_to_level_2/19",
+      "sent": [
+        2955,
+        43
+      ],
+      "accepted": [
+        2956,
+        44
+      ],
+      "completed": [
+        3319,
+        45
+      ]
+    },
+    {
+      "index": 15,
+      "node": "L1_release_material_1",
+      "occurrence": 2,
+      "device": "L1",
+      "behavior": "release_material",
+      "material": "M02",
+      "args": {},
+      "fields": {
+        "material": "M02",
+        "target": "STORE.slot2"
+      },
+      "after": [
+        14
+      ],
+      "request": "16",
+      "activation": "fixed/L1_release_material_1/20",
+      "sent": [
+        3321,
+        46
+      ],
+      "accepted": [
+        3322,
+        47
+      ],
+      "completed": [
+        3669,
+        48
+      ]
+    },
+    {
+      "index": 16,
+      "node": "C1_transport_to_exit_1",
+      "occurrence": 3,
+      "device": "C1",
+      "behavior": "transport_to_exit",
+      "material": "M03",
+      "args": {
+        "subject_id": 3
+      },
+      "fields": {},
+      "after": [
+        15
+      ],
+      "request": "17",
+      "activation": "fixed/C1_transport_to_exit_1/22",
+      "sent": [
+        3673,
+        49
+      ],
+      "accepted": [
+        3674,
+        50
+      ],
+      "completed": [
+        4032,
+        51
+      ]
+    },
+    {
+      "index": 17,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 3,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        16
+      ],
+      "request": "18",
+      "activation": "fixed/C1_stop_conveying_1/23",
+      "sent": [
+        4034,
+        52
+      ],
+      "accepted": [
+        4035,
+        53
+      ],
+      "completed": [
+        4038,
+        54
+      ]
+    },
+    {
+      "index": 18,
+      "node": "T1_move_to_position_1",
+      "occurrence": 3,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.017538393,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        17
+      ],
+      "request": "19",
+      "activation": "fixed/T1_move_to_position_1/24",
+      "sent": [
+        4040,
+        55
+      ],
+      "accepted": [
+        4041,
+        56
+      ],
+      "completed": [
+        4244,
+        57
+      ]
+    },
+    {
+      "index": 19,
+      "node": "L1_lift_to_level_1",
+      "occurrence": 3,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        18
+      ],
+      "request": "20",
+      "activation": "fixed/L1_lift_to_level_1/25",
+      "sent": [
+        4246,
+        58
+      ],
+      "accepted": [
+        4247,
+        59
+      ],
+      "completed": [
+        4610,
+        60
+      ]
+    },
+    {
+      "index": 20,
+      "node": "L1_accept_material_1",
+      "occurrence": 3,
+      "device": "L1",
+      "behavior": "accept_material",
+      "material": "M03",
+      "args": {},
+      "fields": {
+        "material": "M03",
+        "source": "C1.exit"
+      },
+      "after": [
+        19
+      ],
+      "request": "21",
+      "activation": "fixed/L1_accept_material_1/26",
+      "sent": [
+        4612,
+        61
+      ],
+      "accepted": [
+        4613,
+        62
+      ],
+      "completed": [
+        4942,
+        63
+      ]
+    },
+    {
+      "index": 21,
+      "node": "T1_move_to_position_2",
+      "occurrence": 3,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        20
+      ],
+      "request": "22",
+      "activation": "fixed/T1_move_to_position_2/27",
+      "sent": [
+        4944,
+        64
+      ],
+      "accepted": [
+        4945,
+        65
+      ],
+      "completed": [
+        5148,
+        66
+      ]
+    },
+    {
+      "index": 22,
+      "node": "L1_lift_to_level_2",
+      "occurrence": 3,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 2.039999955,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        21
+      ],
+      "request": "23",
+      "activation": "fixed/L1_lift_to_level_2/28",
+      "sent": [
+        5150,
+        67
+      ],
+      "accepted": [
+        5151,
+        68
+      ],
+      "completed": [
+        5694,
+        69
+      ]
+    },
+    {
+      "index": 23,
+      "node": "L1_release_material_1",
+      "occurrence": 3,
+      "device": "L1",
+      "behavior": "release_material",
+      "material": "M03",
+      "args": {},
+      "fields": {
+        "material": "M03",
+        "target": "STORE.slot3"
+      },
+      "after": [
+        22
+      ],
+      "request": "24",
+      "activation": "fixed/L1_release_material_1/29",
+      "sent": [
+        5696,
+        70
+      ],
+      "accepted": [
+        5697,
+        71
+      ],
+      "completed": [
+        6044,
+        72
+      ]
+    },
+    {
+      "index": 24,
+      "node": "C1_transport_to_exit_1",
+      "occurrence": 4,
+      "device": "C1",
+      "behavior": "transport_to_exit",
+      "material": "M04",
+      "args": {
+        "subject_id": 4
+      },
+      "fields": {},
+      "after": [
+        23
+      ],
+      "request": "25",
+      "activation": "fixed/C1_transport_to_exit_1/31",
+      "sent": [
+        6048,
+        73
+      ],
+      "accepted": [
+        6049,
+        74
+      ],
+      "completed": [
+        6407,
+        75
+      ]
+    },
+    {
+      "index": 25,
+      "node": "C1_stop_conveying_1",
+      "occurrence": 4,
+      "device": "C1",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        24
+      ],
+      "request": "26",
+      "activation": "fixed/C1_stop_conveying_1/32",
+      "sent": [
+        6409,
+        76
+      ],
+      "accepted": [
+        6410,
+        77
+      ],
+      "completed": [
+        6413,
+        78
+      ]
+    },
+    {
+      "index": 26,
+      "node": "T1_move_to_position_1",
+      "occurrence": 4,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.017538393,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        25
+      ],
+      "request": "27",
+      "activation": "fixed/T1_move_to_position_1/33",
+      "sent": [
+        6415,
+        79
+      ],
+      "accepted": [
+        6416,
+        80
+      ],
+      "completed": [
+        6619,
+        81
+      ]
+    },
+    {
+      "index": 27,
+      "node": "L1_lift_to_level_1",
+      "occurrence": 4,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        26
+      ],
+      "request": "28",
+      "activation": "fixed/L1_lift_to_level_1/34",
+      "sent": [
+        6621,
+        82
+      ],
+      "accepted": [
+        6622,
+        83
+      ],
+      "completed": [
+        7165,
+        84
+      ]
+    },
+    {
+      "index": 28,
+      "node": "L1_accept_material_1",
+      "occurrence": 4,
+      "device": "L1",
+      "behavior": "accept_material",
+      "material": "M04",
+      "args": {},
+      "fields": {
+        "material": "M04",
+        "source": "C1.exit"
+      },
+      "after": [
+        27
+      ],
+      "request": "29",
+      "activation": "fixed/L1_accept_material_1/35",
+      "sent": [
+        7167,
+        85
+      ],
+      "accepted": [
+        7168,
+        86
+      ],
+      "completed": [
+        7497,
+        87
+      ]
+    },
+    {
+      "index": 29,
+      "node": "T1_move_to_position_2",
+      "occurrence": 4,
+      "device": "T1",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        28
+      ],
+      "request": "30",
+      "activation": "fixed/T1_move_to_position_2/36",
+      "sent": [
+        7499,
+        88
+      ],
+      "accepted": [
+        7500,
+        89
+      ],
+      "completed": [
+        7703,
+        90
+      ]
+    },
+    {
+      "index": 30,
+      "node": "L1_lift_to_level_2",
+      "occurrence": 4,
+      "device": "L1",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 2.639999941,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        29
+      ],
+      "request": "31",
+      "activation": "fixed/L1_lift_to_level_2/37",
+      "sent": [
+        7705,
+        91
+      ],
+      "accepted": [
+        7706,
+        92
+      ],
+      "completed": [
+        8429,
+        93
+      ]
+    },
+    {
+      "index": 31,
+      "node": "L1_release_material_1",
+      "occurrence": 4,
+      "device": "L1",
+      "behavior": "release_material",
+      "material": "M04",
+      "args": {},
+      "fields": {
+        "material": "M04",
+        "target": "STORE.slot4"
+      },
+      "after": [
+        30
+      ],
+      "request": "32",
+      "activation": "fixed/L1_release_material_1/38",
+      "sent": [
+        8431,
+        94
+      ],
+      "accepted": [
+        8432,
+        95
+      ],
+      "completed": [
+        8779,
+        96
+      ]
+    },
+    {
+      "index": 32,
+      "node": "T2_move_to_position_1",
+      "occurrence": 1,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        31
+      ],
+      "request": "33",
+      "activation": "fixed/T2_move_to_position_1/41",
+      "sent": [
+        8784,
+        97
+      ],
+      "accepted": [
+        8785,
+        98
+      ],
+      "completed": [
+        8993,
+        99
+      ]
+    },
+    {
+      "index": 33,
+      "node": "L2_lift_to_level_1",
+      "occurrence": 1,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.839999982,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        32
+      ],
+      "request": "34",
+      "activation": "fixed/L2_lift_to_level_1/42",
+      "sent": [
+        8995,
+        100
+      ],
+      "accepted": [
+        8996,
+        101
+      ],
+      "completed": [
+        9146,
+        102
+      ]
+    },
+    {
+      "index": 34,
+      "node": "L2_accept_material_1",
+      "occurrence": 1,
+      "device": "L2",
+      "behavior": "accept_material",
+      "material": "M01",
+      "args": {},
+      "fields": {
+        "material": "M01",
+        "source": "STORE.slot1"
+      },
+      "after": [
+        33
+      ],
+      "request": "35",
+      "activation": "fixed/L2_accept_material_1/43",
+      "sent": [
+        9148,
+        103
+      ],
+      "accepted": [
+        9149,
+        104
+      ],
+      "completed": [
+        9522,
+        105
+      ]
+    },
+    {
+      "index": 35,
+      "node": "T2_move_to_position_2",
+      "occurrence": 1,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -2.013683351,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        34
+      ],
+      "request": "36",
+      "activation": "fixed/T2_move_to_position_2/44",
+      "sent": [
+        9524,
+        106
+      ],
+      "accepted": [
+        9525,
+        107
+      ],
+      "completed": [
+        10108,
+        108
+      ]
+    },
+    {
+      "index": 36,
+      "node": "L2_lift_to_level_2",
+      "occurrence": 1,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        35
+      ],
+      "request": "37",
+      "activation": "fixed/L2_lift_to_level_2/45",
+      "sent": [
+        10110,
+        109
+      ],
+      "accepted": [
+        10111,
+        110
+      ],
+      "completed": [
+        10294,
+        111
+      ]
+    },
+    {
+      "index": 37,
+      "node": "L2_release_material_1",
+      "occurrence": 1,
+      "device": "L2",
+      "behavior": "release_material",
+      "material": "M01",
+      "args": {},
+      "fields": {
+        "material": "M01",
+        "target": "C2.entry"
+      },
+      "after": [
+        36
+      ],
+      "request": "38",
+      "activation": "fixed/L2_release_material_1/46",
+      "sent": [
+        10296,
+        112
+      ],
+      "accepted": [
+        10297,
+        113
+      ],
+      "completed": [
+        10595,
+        114
+      ]
+    },
+    {
+      "index": 38,
+      "node": "C2_transport_to_exit_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "transport_to_exit",
+      "material": "M01",
+      "args": {
+        "subject_id": 1
+      },
+      "fields": {},
+      "after": [
+        37
+      ],
+      "request": "39",
+      "activation": "fixed/C2_transport_to_exit_1/47",
+      "sent": [
+        10597,
+        115
+      ],
+      "accepted": [
+        10598,
+        116
+      ],
+      "completed": [
+        10956,
+        117
+      ]
+    },
+    {
+      "index": 39,
+      "node": "C2_release_material_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M01",
+      "args": {
+        "subject_id": 1
+      },
+      "fields": {},
+      "after": [
+        38
+      ],
+      "request": "40",
+      "activation": "fixed/C2_release_material_1/48",
+      "sent": [
+        10958,
+        118
+      ],
+      "accepted": [
+        10959,
+        119
+      ],
+      "completed": [
+        10962,
+        120
+      ]
+    },
+    {
+      "index": 40,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        39
+      ],
+      "request": "41",
+      "activation": "fixed/C2_stop_conveying_1/49",
+      "sent": [
+        10964,
+        121
+      ],
+      "accepted": [
+        10965,
+        122
+      ],
+      "completed": [
+        10968,
+        123
+      ]
+    },
+    {
+      "index": 41,
+      "node": "T2_move_to_position_1",
+      "occurrence": 2,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        40
+      ],
+      "request": "42",
+      "activation": "fixed/T2_move_to_position_1/51",
+      "sent": [
+        10972,
+        124
+      ],
+      "accepted": [
+        10973,
+        125
+      ],
+      "completed": [
+        11556,
+        126
+      ]
+    },
+    {
+      "index": 42,
+      "node": "L2_lift_to_level_1",
+      "occurrence": 2,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 1.439999968,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        41
+      ],
+      "request": "43",
+      "activation": "fixed/L2_lift_to_level_1/52",
+      "sent": [
+        11558,
+        127
+      ],
+      "accepted": [
+        11559,
+        128
+      ],
+      "completed": [
+        11922,
+        129
+      ]
+    },
+    {
+      "index": 43,
+      "node": "L2_accept_material_1",
+      "occurrence": 2,
+      "device": "L2",
+      "behavior": "accept_material",
+      "material": "M02",
+      "args": {},
+      "fields": {
+        "material": "M02",
+        "source": "STORE.slot2"
+      },
+      "after": [
+        42
+      ],
+      "request": "44",
+      "activation": "fixed/L2_accept_material_1/53",
+      "sent": [
+        11924,
+        130
+      ],
+      "accepted": [
+        11925,
+        131
+      ],
+      "completed": [
+        12298,
+        132
+      ]
+    },
+    {
+      "index": 44,
+      "node": "T2_move_to_position_2",
+      "occurrence": 2,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -2.013683351,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        43
+      ],
+      "request": "45",
+      "activation": "fixed/T2_move_to_position_2/54",
+      "sent": [
+        12300,
+        133
+      ],
+      "accepted": [
+        12301,
+        134
+      ],
+      "completed": [
+        12884,
+        135
+      ]
+    },
+    {
+      "index": 45,
+      "node": "L2_lift_to_level_2",
+      "occurrence": 2,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        44
+      ],
+      "request": "46",
+      "activation": "fixed/L2_lift_to_level_2/55",
+      "sent": [
+        12886,
+        136
+      ],
+      "accepted": [
+        12887,
+        137
+      ],
+      "completed": [
+        13250,
+        138
+      ]
+    },
+    {
+      "index": 46,
+      "node": "L2_release_material_1",
+      "occurrence": 2,
+      "device": "L2",
+      "behavior": "release_material",
+      "material": "M02",
+      "args": {},
+      "fields": {
+        "material": "M02",
+        "target": "C2.entry"
+      },
+      "after": [
+        45
+      ],
+      "request": "47",
+      "activation": "fixed/L2_release_material_1/56",
+      "sent": [
+        13252,
+        139
+      ],
+      "accepted": [
+        13253,
+        140
+      ],
+      "completed": [
+        13551,
+        141
+      ]
+    },
+    {
+      "index": 47,
+      "node": "C2_transport_to_exit_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "transport_to_exit",
+      "material": "M02",
+      "args": {
+        "subject_id": 2
+      },
+      "fields": {},
+      "after": [
+        46
+      ],
+      "request": "48",
+      "activation": "fixed/C2_transport_to_exit_1/57",
+      "sent": [
+        13553,
+        142
+      ],
+      "accepted": [
+        13554,
+        143
+      ],
+      "completed": [
+        13912,
+        144
+      ]
+    },
+    {
+      "index": 48,
+      "node": "C2_release_material_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M02",
+      "args": {
+        "subject_id": 2
+      },
+      "fields": {},
+      "after": [
+        47
+      ],
+      "request": "49",
+      "activation": "fixed/C2_release_material_1/58",
+      "sent": [
+        13914,
+        145
+      ],
+      "accepted": [
+        13915,
+        146
+      ],
+      "completed": [
+        13918,
+        147
+      ]
+    },
+    {
+      "index": 49,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        48
+      ],
+      "request": "50",
+      "activation": "fixed/C2_stop_conveying_1/59",
+      "sent": [
+        13920,
+        148
+      ],
+      "accepted": [
+        13921,
+        149
+      ],
+      "completed": [
+        13924,
+        150
+      ]
+    },
+    {
+      "index": 50,
+      "node": "T2_move_to_position_1",
+      "occurrence": 3,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        49
+      ],
+      "request": "51",
+      "activation": "fixed/T2_move_to_position_1/61",
+      "sent": [
+        13928,
+        151
+      ],
+      "accepted": [
+        13929,
+        152
+      ],
+      "completed": [
+        14512,
+        153
+      ]
+    },
+    {
+      "index": 51,
+      "node": "L2_lift_to_level_1",
+      "occurrence": 3,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 2.039999955,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        50
+      ],
+      "request": "52",
+      "activation": "fixed/L2_lift_to_level_1/62",
+      "sent": [
+        14514,
+        154
+      ],
+      "accepted": [
+        14515,
+        155
+      ],
+      "completed": [
+        15058,
+        156
+      ]
+    },
+    {
+      "index": 52,
+      "node": "L2_accept_material_1",
+      "occurrence": 3,
+      "device": "L2",
+      "behavior": "accept_material",
+      "material": "M03",
+      "args": {},
+      "fields": {
+        "material": "M03",
+        "source": "STORE.slot3"
+      },
+      "after": [
+        51
+      ],
+      "request": "53",
+      "activation": "fixed/L2_accept_material_1/63",
+      "sent": [
+        15060,
+        157
+      ],
+      "accepted": [
+        15061,
+        158
+      ],
+      "completed": [
+        15434,
+        159
+      ]
+    },
+    {
+      "index": 53,
+      "node": "T2_move_to_position_2",
+      "occurrence": 3,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -2.013683351,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        52
+      ],
+      "request": "54",
+      "activation": "fixed/T2_move_to_position_2/64",
+      "sent": [
+        15436,
+        160
+      ],
+      "accepted": [
+        15437,
+        161
+      ],
+      "completed": [
+        16020,
+        162
+      ]
+    },
+    {
+      "index": 54,
+      "node": "L2_lift_to_level_2",
+      "occurrence": 3,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        53
+      ],
+      "request": "55",
+      "activation": "fixed/L2_lift_to_level_2/65",
+      "sent": [
+        16022,
+        163
+      ],
+      "accepted": [
+        16023,
+        164
+      ],
+      "completed": [
+        16566,
+        165
+      ]
+    },
+    {
+      "index": 55,
+      "node": "L2_release_material_1",
+      "occurrence": 3,
+      "device": "L2",
+      "behavior": "release_material",
+      "material": "M03",
+      "args": {},
+      "fields": {
+        "material": "M03",
+        "target": "C2.entry"
+      },
+      "after": [
+        54
+      ],
+      "request": "56",
+      "activation": "fixed/L2_release_material_1/66",
+      "sent": [
+        16568,
+        166
+      ],
+      "accepted": [
+        16569,
+        167
+      ],
+      "completed": [
+        16867,
+        168
+      ]
+    },
+    {
+      "index": 56,
+      "node": "C2_transport_to_exit_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "transport_to_exit",
+      "material": "M03",
+      "args": {
+        "subject_id": 3
+      },
+      "fields": {},
+      "after": [
+        55
+      ],
+      "request": "57",
+      "activation": "fixed/C2_transport_to_exit_1/67",
+      "sent": [
+        16869,
+        169
+      ],
+      "accepted": [
+        16870,
+        170
+      ],
+      "completed": [
+        17228,
+        171
+      ]
+    },
+    {
+      "index": 57,
+      "node": "C2_release_material_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M03",
+      "args": {
+        "subject_id": 3
+      },
+      "fields": {},
+      "after": [
+        56
+      ],
+      "request": "58",
+      "activation": "fixed/C2_release_material_1/68",
+      "sent": [
+        17230,
+        172
+      ],
+      "accepted": [
+        17231,
+        173
+      ],
+      "completed": [
+        17234,
+        174
+      ]
+    },
+    {
+      "index": 58,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        57
+      ],
+      "request": "59",
+      "activation": "fixed/C2_stop_conveying_1/69",
+      "sent": [
+        17236,
+        175
+      ],
+      "accepted": [
+        17237,
+        176
+      ],
+      "completed": [
+        17240,
+        177
+      ]
+    },
+    {
+      "index": 59,
+      "node": "T2_move_to_position_1",
+      "occurrence": 4,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -0.383069326,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        58
+      ],
+      "request": "60",
+      "activation": "fixed/T2_move_to_position_1/71",
+      "sent": [
+        17244,
+        178
+      ],
+      "accepted": [
+        17245,
+        179
+      ],
+      "completed": [
+        17828,
+        180
+      ]
+    },
+    {
+      "index": 60,
+      "node": "L2_lift_to_level_1",
+      "occurrence": 4,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 2.639999941,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        59
+      ],
+      "request": "61",
+      "activation": "fixed/L2_lift_to_level_1/72",
+      "sent": [
+        17830,
+        181
+      ],
+      "accepted": [
+        17831,
+        182
+      ],
+      "completed": [
+        18554,
+        183
+      ]
+    },
+    {
+      "index": 61,
+      "node": "L2_accept_material_1",
+      "occurrence": 4,
+      "device": "L2",
+      "behavior": "accept_material",
+      "material": "M04",
+      "args": {},
+      "fields": {
+        "material": "M04",
+        "source": "STORE.slot4"
+      },
+      "after": [
+        60
+      ],
+      "request": "62",
+      "activation": "fixed/L2_accept_material_1/73",
+      "sent": [
+        18556,
+        184
+      ],
+      "accepted": [
+        18557,
+        185
+      ],
+      "completed": [
+        18930,
+        186
+      ]
+    },
+    {
+      "index": 62,
+      "node": "T2_move_to_position_2",
+      "occurrence": 4,
+      "device": "T2",
+      "behavior": "move_to_position",
+      "material": null,
+      "args": {
+        "position_m": {
+          "value": -2.013683351,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        61
+      ],
+      "request": "63",
+      "activation": "fixed/T2_move_to_position_2/74",
+      "sent": [
+        18932,
+        187
+      ],
+      "accepted": [
+        18933,
+        188
+      ],
+      "completed": [
+        19516,
+        189
+      ]
+    },
+    {
+      "index": 63,
+      "node": "L2_lift_to_level_2",
+      "occurrence": 4,
+      "device": "L2",
+      "behavior": "lift_to_level",
+      "material": null,
+      "args": {
+        "move_to_level": {
+          "value": 0.539999988,
+          "unit": "m"
+        }
+      },
+      "fields": {},
+      "after": [
+        62
+      ],
+      "request": "64",
+      "activation": "fixed/L2_lift_to_level_2/75",
+      "sent": [
+        19518,
+        190
+      ],
+      "accepted": [
+        19519,
+        191
+      ],
+      "completed": [
+        20242,
+        192
+      ]
+    },
+    {
+      "index": 64,
+      "node": "L2_release_material_1",
+      "occurrence": 4,
+      "device": "L2",
+      "behavior": "release_material",
+      "material": "M04",
+      "args": {},
+      "fields": {
+        "material": "M04",
+        "target": "C2.entry"
+      },
+      "after": [
+        63
+      ],
+      "request": "65",
+      "activation": "fixed/L2_release_material_1/76",
+      "sent": [
+        20244,
+        193
+      ],
+      "accepted": [
+        20245,
+        194
+      ],
+      "completed": [
+        20543,
+        195
+      ]
+    },
+    {
+      "index": 65,
+      "node": "C2_transport_to_exit_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "transport_to_exit",
+      "material": "M04",
+      "args": {
+        "subject_id": 4
+      },
+      "fields": {},
+      "after": [
+        64
+      ],
+      "request": "66",
+      "activation": "fixed/C2_transport_to_exit_1/77",
+      "sent": [
+        20545,
+        196
+      ],
+      "accepted": [
+        20546,
+        197
+      ],
+      "completed": [
+        20904,
+        198
+      ]
+    },
+    {
+      "index": 66,
+      "node": "C2_release_material_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "release_material",
+      "material": "M04",
+      "args": {
+        "subject_id": 4
+      },
+      "fields": {},
+      "after": [
+        65
+      ],
+      "request": "67",
+      "activation": "fixed/C2_release_material_1/78",
+      "sent": [
+        20906,
+        199
+      ],
+      "accepted": [
+        20907,
+        200
+      ],
+      "completed": [
+        20910,
+        201
+      ]
+    },
+    {
+      "index": 67,
+      "node": "C2_stop_conveying_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        66
+      ],
+      "request": "68",
+      "activation": "fixed/C2_stop_conveying_1/79",
+      "sent": [
+        20912,
+        202
+      ],
+      "accepted": [
+        20913,
+        203
+      ],
+      "completed": [
+        20916,
+        204
+      ]
+    }
+  ]
+}

@@ -1,0 +1,933 @@
+{
+  "expected": 31,
+  "submitted": 31,
+  "edges": 30,
+  "passed": true,
+  "violations": [],
+  "events": [
+    {
+      "index": 0,
+      "node": "C3_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "P01",
+      "args": {
+        "subject_id": 10,
+        "target": "C3.load"
+      },
+      "fields": {},
+      "after": [],
+      "request": "1",
+      "activation": "fixed/C3_transport_to_position_1/3",
+      "sent": [
+        2,
+        1
+      ],
+      "accepted": [
+        3,
+        2
+      ],
+      "completed": [
+        883,
+        3
+      ]
+    },
+    {
+      "index": 1,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_01",
+      "args": {
+        "subject_id": 1,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        0
+      ],
+      "request": "2",
+      "activation": "fixed/C2_transport_to_position_1/6",
+      "sent": [
+        886,
+        4
+      ],
+      "accepted": [
+        887,
+        5
+      ],
+      "completed": [
+        1535,
+        6
+      ]
+    },
+    {
+      "index": 2,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_01",
+      "args": {},
+      "fields": {
+        "material": "M01_01",
+        "source": "C2.pick",
+        "target": "P01.slot1"
+      },
+      "after": [
+        1
+      ],
+      "request": "3",
+      "activation": "fixed/R1_pick_and_place_1/7",
+      "sent": [
+        1536,
+        7
+      ],
+      "accepted": [
+        1537,
+        8
+      ],
+      "completed": [
+        2474,
+        9
+      ]
+    },
+    {
+      "index": 3,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        2
+      ],
+      "request": "4",
+      "activation": "fixed/R1_move_to_pose_1/8",
+      "sent": [
+        2475,
+        10
+      ],
+      "accepted": [
+        2476,
+        11
+      ],
+      "completed": [
+        2610,
+        12
+      ]
+    },
+    {
+      "index": 4,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 2,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_02",
+      "args": {
+        "subject_id": 2,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        3
+      ],
+      "request": "5",
+      "activation": "fixed/C2_transport_to_position_1/10",
+      "sent": [
+        2613,
+        13
+      ],
+      "accepted": [
+        2614,
+        14
+      ],
+      "completed": [
+        3262,
+        15
+      ]
+    },
+    {
+      "index": 5,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 2,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_02",
+      "args": {},
+      "fields": {
+        "material": "M01_02",
+        "source": "C2.pick",
+        "target": "P01.slot2"
+      },
+      "after": [
+        4
+      ],
+      "request": "6",
+      "activation": "fixed/R1_pick_and_place_1/11",
+      "sent": [
+        3263,
+        16
+      ],
+      "accepted": [
+        3264,
+        17
+      ],
+      "completed": [
+        4252,
+        18
+      ]
+    },
+    {
+      "index": 6,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 2,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        5
+      ],
+      "request": "7",
+      "activation": "fixed/R1_move_to_pose_1/12",
+      "sent": [
+        4253,
+        19
+      ],
+      "accepted": [
+        4254,
+        20
+      ],
+      "completed": [
+        4363,
+        21
+      ]
+    },
+    {
+      "index": 7,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 3,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_03",
+      "args": {
+        "subject_id": 3,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        6
+      ],
+      "request": "8",
+      "activation": "fixed/C2_transport_to_position_1/14",
+      "sent": [
+        4366,
+        22
+      ],
+      "accepted": [
+        4367,
+        23
+      ],
+      "completed": [
+        5015,
+        24
+      ]
+    },
+    {
+      "index": 8,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 3,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_03",
+      "args": {},
+      "fields": {
+        "material": "M01_03",
+        "source": "C2.pick",
+        "target": "P01.slot3"
+      },
+      "after": [
+        7
+      ],
+      "request": "9",
+      "activation": "fixed/R1_pick_and_place_1/15",
+      "sent": [
+        5016,
+        25
+      ],
+      "accepted": [
+        5017,
+        26
+      ],
+      "completed": [
+        6060,
+        27
+      ]
+    },
+    {
+      "index": 9,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 3,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        8
+      ],
+      "request": "10",
+      "activation": "fixed/R1_move_to_pose_1/16",
+      "sent": [
+        6061,
+        28
+      ],
+      "accepted": [
+        6062,
+        29
+      ],
+      "completed": [
+        6172,
+        30
+      ]
+    },
+    {
+      "index": 10,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 4,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_04",
+      "args": {
+        "subject_id": 4,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        9
+      ],
+      "request": "11",
+      "activation": "fixed/C2_transport_to_position_1/18",
+      "sent": [
+        6175,
+        31
+      ],
+      "accepted": [
+        6176,
+        32
+      ],
+      "completed": [
+        6824,
+        33
+      ]
+    },
+    {
+      "index": 11,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 4,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_04",
+      "args": {},
+      "fields": {
+        "material": "M01_04",
+        "source": "C2.pick",
+        "target": "P01.slot4"
+      },
+      "after": [
+        10
+      ],
+      "request": "12",
+      "activation": "fixed/R1_pick_and_place_1/19",
+      "sent": [
+        6825,
+        34
+      ],
+      "accepted": [
+        6826,
+        35
+      ],
+      "completed": [
+        7758,
+        36
+      ]
+    },
+    {
+      "index": 12,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 4,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        11
+      ],
+      "request": "13",
+      "activation": "fixed/R1_move_to_pose_1/20",
+      "sent": [
+        7759,
+        37
+      ],
+      "accepted": [
+        7760,
+        38
+      ],
+      "completed": [
+        7882,
+        39
+      ]
+    },
+    {
+      "index": 13,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 5,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_05",
+      "args": {
+        "subject_id": 5,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        12
+      ],
+      "request": "14",
+      "activation": "fixed/C2_transport_to_position_1/22",
+      "sent": [
+        7885,
+        40
+      ],
+      "accepted": [
+        7886,
+        41
+      ],
+      "completed": [
+        8534,
+        42
+      ]
+    },
+    {
+      "index": 14,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 5,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_05",
+      "args": {},
+      "fields": {
+        "material": "M01_05",
+        "source": "C2.pick",
+        "target": "P01.slot5"
+      },
+      "after": [
+        13
+      ],
+      "request": "15",
+      "activation": "fixed/R1_pick_and_place_1/23",
+      "sent": [
+        8535,
+        43
+      ],
+      "accepted": [
+        8536,
+        44
+      ],
+      "completed": [
+        9505,
+        45
+      ]
+    },
+    {
+      "index": 15,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 5,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        14
+      ],
+      "request": "16",
+      "activation": "fixed/R1_move_to_pose_1/24",
+      "sent": [
+        9506,
+        46
+      ],
+      "accepted": [
+        9507,
+        47
+      ],
+      "completed": [
+        9616,
+        48
+      ]
+    },
+    {
+      "index": 16,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 6,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_06",
+      "args": {
+        "subject_id": 6,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        15
+      ],
+      "request": "17",
+      "activation": "fixed/C2_transport_to_position_1/26",
+      "sent": [
+        9619,
+        49
+      ],
+      "accepted": [
+        9620,
+        50
+      ],
+      "completed": [
+        10268,
+        51
+      ]
+    },
+    {
+      "index": 17,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 6,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_06",
+      "args": {},
+      "fields": {
+        "material": "M01_06",
+        "source": "C2.pick",
+        "target": "P01.slot6"
+      },
+      "after": [
+        16
+      ],
+      "request": "18",
+      "activation": "fixed/R1_pick_and_place_1/27",
+      "sent": [
+        10269,
+        52
+      ],
+      "accepted": [
+        10270,
+        53
+      ],
+      "completed": [
+        11280,
+        54
+      ]
+    },
+    {
+      "index": 18,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 6,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        17
+      ],
+      "request": "19",
+      "activation": "fixed/R1_move_to_pose_1/28",
+      "sent": [
+        11281,
+        55
+      ],
+      "accepted": [
+        11282,
+        56
+      ],
+      "completed": [
+        11390,
+        57
+      ]
+    },
+    {
+      "index": 19,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 7,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_07",
+      "args": {
+        "subject_id": 7,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        18
+      ],
+      "request": "20",
+      "activation": "fixed/C2_transport_to_position_1/30",
+      "sent": [
+        11393,
+        58
+      ],
+      "accepted": [
+        11394,
+        59
+      ],
+      "completed": [
+        12042,
+        60
+      ]
+    },
+    {
+      "index": 20,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 7,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_07",
+      "args": {},
+      "fields": {
+        "material": "M01_07",
+        "source": "C2.pick",
+        "target": "P01.slot7"
+      },
+      "after": [
+        19
+      ],
+      "request": "21",
+      "activation": "fixed/R1_pick_and_place_1/31",
+      "sent": [
+        12043,
+        61
+      ],
+      "accepted": [
+        12044,
+        62
+      ],
+      "completed": [
+        12980,
+        63
+      ]
+    },
+    {
+      "index": 21,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 7,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        20
+      ],
+      "request": "22",
+      "activation": "fixed/R1_move_to_pose_1/32",
+      "sent": [
+        12981,
+        64
+      ],
+      "accepted": [
+        12982,
+        65
+      ],
+      "completed": [
+        13096,
+        66
+      ]
+    },
+    {
+      "index": 22,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 8,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_08",
+      "args": {
+        "subject_id": 8,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        21
+      ],
+      "request": "23",
+      "activation": "fixed/C2_transport_to_position_1/34",
+      "sent": [
+        13099,
+        67
+      ],
+      "accepted": [
+        13100,
+        68
+      ],
+      "completed": [
+        13748,
+        69
+      ]
+    },
+    {
+      "index": 23,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 8,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_08",
+      "args": {},
+      "fields": {
+        "material": "M01_08",
+        "source": "C2.pick",
+        "target": "P01.slot8"
+      },
+      "after": [
+        22
+      ],
+      "request": "24",
+      "activation": "fixed/R1_pick_and_place_1/35",
+      "sent": [
+        13749,
+        70
+      ],
+      "accepted": [
+        13750,
+        71
+      ],
+      "completed": [
+        14715,
+        72
+      ]
+    },
+    {
+      "index": 24,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 8,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        23
+      ],
+      "request": "25",
+      "activation": "fixed/R1_move_to_pose_1/36",
+      "sent": [
+        14716,
+        73
+      ],
+      "accepted": [
+        14717,
+        74
+      ],
+      "completed": [
+        14828,
+        75
+      ]
+    },
+    {
+      "index": 25,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 9,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "M01_09",
+      "args": {
+        "subject_id": 9,
+        "target": "C2.pick"
+      },
+      "fields": {},
+      "after": [
+        24
+      ],
+      "request": "26",
+      "activation": "fixed/C2_transport_to_position_1/38",
+      "sent": [
+        14831,
+        76
+      ],
+      "accepted": [
+        14832,
+        77
+      ],
+      "completed": [
+        15480,
+        78
+      ]
+    },
+    {
+      "index": 26,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 9,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "M01_09",
+      "args": {},
+      "fields": {
+        "material": "M01_09",
+        "source": "C2.pick",
+        "target": "P01.slot9"
+      },
+      "after": [
+        25
+      ],
+      "request": "27",
+      "activation": "fixed/R1_pick_and_place_1/39",
+      "sent": [
+        15481,
+        79
+      ],
+      "accepted": [
+        15482,
+        80
+      ],
+      "completed": [
+        16480,
+        81
+      ]
+    },
+    {
+      "index": 27,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 9,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        26
+      ],
+      "request": "28",
+      "activation": "fixed/R1_move_to_pose_1/40",
+      "sent": [
+        16481,
+        82
+      ],
+      "accepted": [
+        16482,
+        83
+      ],
+      "completed": [
+        16592,
+        84
+      ]
+    },
+    {
+      "index": 28,
+      "node": "C3_transport_to_position_2",
+      "occurrence": 1,
+      "device": "C3",
+      "behavior": "transport_to_position",
+      "material": "P01",
+      "args": {
+        "subject_id": 10,
+        "target": "C3.exit"
+      },
+      "fields": {},
+      "after": [
+        27
+      ],
+      "request": "29",
+      "activation": "fixed/C3_transport_to_position_2/41",
+      "sent": [
+        16594,
+        85
+      ],
+      "accepted": [
+        16595,
+        86
+      ],
+      "completed": [
+        16943,
+        87
+      ]
+    },
+    {
+      "index": 29,
+      "node": "C3_release_material_1",
+      "occurrence": 1,
+      "device": "C3",
+      "behavior": "release_material",
+      "material": "P01",
+      "args": {
+        "subject_id": 10
+      },
+      "fields": {},
+      "after": [
+        28
+      ],
+      "request": "30",
+      "activation": "fixed/C3_release_material_1/42",
+      "sent": [
+        16944,
+        88
+      ],
+      "accepted": [
+        16945,
+        89
+      ],
+      "completed": [
+        16947,
+        90
+      ]
+    },
+    {
+      "index": 30,
+      "node": "C3_stop_conveying_1",
+      "occurrence": 1,
+      "device": "C3",
+      "behavior": "stop_conveying",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        29
+      ],
+      "request": "31",
+      "activation": "fixed/C3_stop_conveying_1/43",
+      "sent": [
+        16948,
+        91
+      ],
+      "accepted": [
+        16949,
+        92
+      ],
+      "completed": [
+        16951,
+        93
+      ]
+    }
+  ]
+}

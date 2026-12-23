@@ -18,7 +18,7 @@
 
 ## 使用类型默认模板
 
-读取所选模型的 `deviceType`，即可从索引的 `defaultTemplates[deviceType]` 取得模板 URL。模板采用 DeviceSpec 1.1。`params_schema` 定义参数的类型、单位、默认值和修改时机。`signal_ports` 定义逻辑信号的方向、PLC 类型及保持方式。`transport_behaviors` 定义可选行为、请求参数、输入输出信号以及前置、持续和完成条件。条件引用的观测、授权及结构化请求载荷随模板提供。[设备契约](../../../test/test1/docs/设备契约.md) · [参数契约](../../../test/test1/docs/参数契约.md)
+读取所选模型的 `deviceType`，即可从索引的 `defaultTemplates[deviceType]` 取得模板 URL。模板采用 DeviceSpec 1.1。`params_schema` 定义参数的类型、单位、默认值和修改时机。`signal_ports` 定义逻辑信号的方向、PLC 类型及保持方式。`transport_behaviors` 定义可选行为、请求参数、输入输出信号以及前置、持续和完成条件。条件引用的观测、授权及结构化请求载荷随模板提供。[设备契约](../docs/设备契约.md) · [参数契约](../docs/参数契约.md)
 
 型号配置时选用适合的行为和信号，核实类型默认参数。默认模板的 `interfaces` 和 `type_specific_contract` 均留空。安装口、进出料端点、TCP、抓取点、关节轴和槽位等物理信息由型号作者在对应 GLB 局部坐标系中定义。
 

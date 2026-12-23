@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究点三 · 工艺程序生成与仿真验证</title>
+<style>
+:root{--ink:#182e40;--muted:#566b7a;--line:#d6e0e7;--bg:#f2f5f7;--blue:#1460ab;--teal:#107268;--bad:#a23828}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{width:min(1370px,94%);margin:auto}header{background:#102e44;color:white;padding:30px 0 20px;border-top:5px solid #38c4aa}header small{font-weight:600;color:#9bdccd;letter-spacing:1px}header h1{font-size:clamp(22px,3vw,35px);line-height:1.3;margin:8px 0}header p{color:#d6e5ef;margin:6px 0 18px}
+a{color:var(--blue);text-underline-offset:3px}header a{color:#cefbf1;margin-right:20px}nav{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}nav div{display:flex;gap:14px;overflow:auto}
+button,select,input{background:white;font:inherit;border:1px solid #c4d0dc;border-radius:6px;padding:6px 10px;color:var(--ink)}button,select{cursor:pointer}
+nav button{border:none;border-radius:0;border-bottom:3px solid transparent;white-space:nowrap;padding:13px 8px;font-weight:600}
+nav button[aria-current=true]{border-color:var(--blue);color:var(--blue)}button:hover{background:#e9f1f7}
+section{margin:23px 0}article,.card{background:white;border:1px solid var(--line);border-radius:11px;padding:18px 22px;min-width:0}
+.metrics,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.grid{grid-template-columns:1.13fr 1fr}.card span,.hint,.card small{display:block;color:var(--muted)}.card b{font-size:32px;line-height:1.6}.card:first-child{border-top:4px solid var(--teal)}.card:nth-child(2){border-top:4px solid var(--blue)}
+article h2{font-size:19px;margin:0 0 9px}h3{font-size:16px;margin-top:12px}.hint,small{font-size:13px}.note{background:#edf7f5;border-left:4px solid var(--teal);padding:11px 15px;margin-top:14px}.warn{border-color:#bf672e;background:#fff4e9}
+.chart{margin-top:13px}.chartrow{display:grid;grid-template-columns:100px 1fr 72px;gap:12px;align-items:center;padding:7px 0}.chartrow span{font-size:14px}.chartrow strong{text-align:right;font-weight:600}.track{background:#ebf0f4;border-radius:4px;display:flex;height:17px;overflow:hidden}.first{background:#126e71}.gain{background:#65bfc5}.second{background:#3265aa}.key{display:inline-block;width:11px;height:11px;margin:0 6px 0 12px}.key:first-child{margin-left:0}
+.table{overflow:auto;max-height:64vh}table{width:100%;border-collapse:collapse;font-size:14px}th{background:#ecf1f5;position:sticky;top:0;color:#284961;z-index:1}th,td{padding:9px 10px;border-bottom:1px solid #e0e7ed;text-align:left;white-space:nowrap}
+td.text{min-width:240px;max-width:520px;white-space:normal;overflow-wrap:anywhere}td.mono{font:13px Consolas,monospace}td a{margin-right:14px}
+.good{color:var(--teal);font-weight:600}.bad{color:var(--bad);font-weight:600}.muted{color:#6d7581}tr:hover{background:#f4f8fc}#tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
+#tools input{min-width:150px;flex:1}footer{margin:18px auto 40px;color:var(--muted);font-size:13px}li{margin-bottom:10px}code{font:13px Consolas,monospace}h2+ p{margin:2px 0}
+@media(max-width:840px){.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.card,article{padding:14px}.card b{font-size:25px}nav div{gap:2px}nav button{font-size:14px}.chartrow{grid-template-columns:83px 1fr 60px}input{max-width:100%}th,td{padding:8px}}
+</style></head><body>
+<header><div class="wrap"><small>AGENTIC COMPONENTS　/　研究点三　/　2026.12.15</small>
+<h1>工艺程序生成、修复与仿真验收</h1>
+<p>18 个父场景 · ac-declarative/0.4 · 工作台 validation 模式 · Jolt 60 Hz</p>
+<a href="README.md">阅读实验报告</a><a href="S01-offsets.svg">S01 停位图</a><a href="tables/generation.csv">生成明细 CSV</a><a href="tables/repairs.csv">修复明细 CSV</a><a href="tables/conditions.csv">工况明细 CSV</a><a href="evidence.zip">原始证据 ZIP</a></div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main>
+<div id="overview">
+<section class="metrics" id="metrics"></section>
+<section class="grid">
+<article><h2>首次生成与预算内修复</h2>
+<span class="hint"><i class="key first"></i>首稿验收通过<i class="key gain"></i>修复后新增　按各方法的全部可交付尝试计算</span>
+<div class="chart" id="genchart"></div>
+<div class="note">规则组覆盖了已有的工位和设备组合。模型分步生成的首稿通过率高于直接输出组，主要困难集中在长流程、工件身份和循环作用域。规则组每单运行一次，模型组每单独立生成三次。</div></article>
+<article><h2>同一批失败程序，七种修复策略</h2>
+<span class="hint"><i class="key first"></i>受控缺陷 24 份<i class="key second"></i>自然失败 18 份　右侧依次列出通过数</span>
+<div id="repairchart" class="chart"></div>
+<div class="note warn">单个已知缺陷上的表现不能代表真实初稿。自然错误常常同时涉及多个节点、时序与载荷，局部修复也可能无效。</div></article>
+</section>
+<section class="grid"><article><h2>逐场主方法 M</h2><div id="scenario" class="table"></div>
+<p class="hint">S06 原任务预先阻断，低箱配置用作另设正例。每行 3 次独立尝试。仅做名义复验的场景不代表接受了额外扰动。</p></article>
+<article><h2>固定程序跨工况</h2><div id="stress" class="table"></div>
+<p class="hint">表中按任务与源码哈希去重，包含参考程序、迁移和补充实验。目标偏移为探索性探测，交付数单列。</p>
+<h3>值得复核的现象</h3><ul>
+<li>S01 三份 M 首稿都在正负 25 mm 偏移下交付。原参考程序与 B0 在正向偏移时未完成。该结果只覆盖三个离散设定。</li>
+<li>S03 的错身份反馈可能被消费，即便最终交付计数正确，关联判据仍会失败。S01 重放旧反馈后未能确认停稳。</li>
+<li>不同工位版本的原参考程序保留原样。S11 的库存顺序、S16 的工位和 S17 的料箱映射会影响比较。</li></ul>
+</article></section>
+</div>
+<section id="detail" hidden><article>
+<h2 id="viewtitle"></h2><p id="desc" class="hint"></p>
+<div id="tools"></div><div id="records" class="table"></div>
+</article></section>
+<footer>全部数据随文件保存，可离线查看。程序链接位于“可回放程序”。实验样本包含同一场景的多次生成与同一程序的多个工况，统计单位见各表说明。</footer>
+</main>
+<script>
+'use strict';
+const D=__DATA__;
+const $=s=>document.getElementById(s);
+const el=(tag,txt,cl)=>{let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cl)n.className=cl;return n};
+const frac=(n,d)=>n+' / '+d;
+const M=D.summary.methods.find(r=>r.method==='M'&&r.series==='primary');
+const R=D.summary.repairs.find(r=>r.method==='R3'&&r.kind==='natural');
+for(const [k,n,h] of [['首稿通过 · M',frac(M.first,M.n),'可交付输入上的独立生成'],['修复后通过 · M',frac(M.final,M.n),'沿用首稿分母，最多两轮'],['自然失败修复 · R3',frac(R.passed,R.n),'每个可行配置抽取一份'],['固定程序与工况',D.summary.conditions,D.summary.programs+' 份任务与程序组合']]){
+ const p=el('div',undefined,'card');p.append(el('span',k),el('b',n),el('small',h));$('metrics').append(p)
+}
+function chart(id,label,values,right){
+ const row=el('div',undefined,'chartrow'),bars=el('div');row.append(el('span',label),bars,el('strong',right));
+ for(let lane of values){const t=el('div',undefined,'track');for(let [p,c] of lane){const x=el('div',undefined,c);x.style.width=(p*100)+'%';t.append(x)}bars.append(t)}
+ $(id).append(row)
+}
+const labels={B0:'规则',B1:'直接生成',B2:'编译反馈',B3:'整树',M:'分步合成',A1:'去绑定表',A2:'去控制树',R0:'重采样',R1:'编译反馈',R2:'整树重写',R3:'局部修复',A3:'末端诊断',A4:'整树修复',A5:'去跨步检查'};
+for(let r of D.summary.methods.filter(r=>r.series==='primary'))chart('genchart',r.method+' '+labels[r.method],[[[r.first/r.n,'first'],[(r.final-r.first)/r.n,'gain']]],frac(r.final,r.n));
+for(let r of D.summary.repairs.filter(r=>r.kind==='controlled')){
+ let x=D.summary.repairs.find(q=>q.kind==='natural'&&q.method===r.method);
+ chart('repairchart',r.method+' '+labels[r.method],[[[r.passed/r.n,'first']],[[x.passed/x.n,'second']]],r.passed+' · '+x.passed)
+}
+function table(box,columns,rows){
+ box.replaceChildren();const t=el('table'),head=el('thead'),h=el('tr');for(let title of columns)h.append(el('th',title));head.append(h);t.append(head);const body=el('tbody');
+ for(let record of rows){const row=el('tr');for(let cell of record){
+  const value=String(cell??'—'),col=el('td',value);if(value==='通过')col.className='good';if(value==='失败')col.className='bad';if(value.length>20)col.className='text';
+  if(value.startsWith('programs/')){col.replaceChildren();col.className='';for(const [key,f]of [['源码','process.py'],['控制树','tree.json'],['绑定','bindings.json'],['时序','temporal.json'],['验收','acceptance.json'],['工况','conditions.json']]){const a=el('a',key);a.href=value.replace('process.py',f);col.append(a)}}
+  row.append(col)
+ }body.append(row)}t.append(body);box.append(t);if(!rows.length)box.append(el('p','没有符合筛选条件的记录。'))
+}
+table($('scenario'),['场景','编译','首稿','修复后','全部必测','修复轮次'],D.summary.scenes.map(r=>[r.case,r.compiled,r.first,r.final,r.robust,r.rounds]));
+const kind={deliver:'名义及参数',retain:'持件待人工',stop:'确认停稳',probe:'目标偏移探测',reject_bad_feedback:'错误反馈'};
+table($('stress'),['预期','登记','触发','合规','交付'],D.summary.probes.map(r=>[kind[r.expected],r.n,r.triggered,r.passed,r.delivered]));
+const ok=v=>v?'通过':'失败',series={primary:'主实验',transfer:'迁移',supplement:'补充'};
+const views={
+ gen:['3.1 生成结果','同一行从初始提交追踪到预算终点。B2 复用 B1 的首稿。H 包含强制约束下无需模型的配置，单列分析。',['场景','方法','结论','组别','轮次','首稿','修复轮次','最终程序摘要','诊断或失败终点'],D.rows.map(r=>[r.case,r.method,r.initial_status==='blocked'?'已阻断':ok(r.final_pass),series[r.series],r.trial,r.initial_status==='blocked'?'—':ok(r.passed),r.rounds,(r.final||'').slice(0,12),r.error||r.terminal||r.initial_status])],
+ repair:['3.2 同稿修复','按匿名程序编号配对。每个程序接受七种方法处理。诊断可以包含多个下游现象。',['场景','方法','结论','来源','程序编号','诊断代码','轮次','修改策略'],D.repairs.map(r=>[r.case,r.method,ok(r.passed),r.kind==='natural'?'自然':'受控',r.id,r.diagnostic.join(' · '),r.rounds,r.edits.join(' → ')])],
+ condition:['3.3 固定程序','每行对应唯一任务、程序、工况。未触发保留在分母。探测工况只报告观察。来源列展示首次登记的来源，其他方法可能共享相同提交。',['场景','工况','结论','程序摘要','类型','终态','仿真步','来源','主要诊断'],D.conditions.map(t=>[t.case,t.condition,!t.triggered?'未触发':t.passed===null?(t.delivered?'探测交付':'探测未交付'):ok(t.passed),t.program.slice(0,12),kind[t.expected],t.terminal,t.ticks,t.origin,(t.failed_checks||[]).slice(0,3).join(' · ')||t.error])],
+ programs:['可回放程序','各方法各场按采样编号取首份名义通过的程序。B0 为规则程序，M 为分步生成，H 仅列模型参与的补充组。先看名义验收，再看工况结果。',['场景','方法','名义','轮次','修复轮次','仿真步','请求数','未通过的工况','文件'],D.programs.map(t=>[t.case,t.method,'通过',t.trial,t.rounds,t.ticks,t.requests,t.failures.join(' · ')||'—',t.code])]
+};
+const tabs=[['home','实验总览'],...Object.entries(views).map(([id,v])=>[id,v[0]])];
+function openView(id){
+ if(!views[id])id='home';$('overview').hidden=id!=='home';$('detail').hidden=id==='home';
+ for(const b of $('tabs').children)b.setAttribute('aria-current',b.dataset.page===id);
+ if(id==='home')return;
+ const [title,desc,cols,rows]=views[id];$('viewtitle').textContent=title;$('desc').textContent=desc;
+ const tools=$('tools');tools.replaceChildren();const filters=[0,1,2].map(i=>{const select=el('select');select.setAttribute('aria-label',cols[i]);select.add(new Option('全部'+cols[i],''));for(let x of [...new Set(rows.map(r=>r[i]))].sort())select.add(new Option(x,x));tools.append(select);return select});
+ const q=el('input');q.placeholder='搜索诊断、程序摘要或其他字段';q.setAttribute('aria-label','搜索表格');const count=el('small');const clear=el('button','清空');tools.append(q,clear,count);
+ function render(){const list=rows.filter(r=>filters.every((s,i)=>!s.value||r[i]===s.value)&&r.join(' ').toLowerCase().includes(q.value.toLowerCase()));count.textContent=list.length+' / '+rows.length+' 条';table($('records'),cols,list);$('records').scrollTop=0}
+ for(const s of filters)s.onchange=render;q.oninput=render;clear.onclick=()=>{q.value='';for(const s of filters)s.value='';render()};render()
+}
+for(const [id,title]of tabs){const b=el('button',title);b.dataset.page=id;b.onclick=()=>{location.hash=id;window.scrollTo(0,0)};$('tabs').append(b)}
+window.addEventListener('hashchange',()=>openView(location.hash.slice(1)));openView(location.hash.slice(1));
+</script></body></html>

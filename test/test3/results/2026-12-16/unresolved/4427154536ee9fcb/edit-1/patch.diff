@@ -1,0 +1,31 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -2,16 +2,14 @@
+     with seq('main'):
+         with repeat('batch_loop', over=inventory, bind='set_idx', limit=10):
+-            invoke('load_door', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material[set_idx*3], source=job.input[set_idx*3], target='T1.load'))
+-            invoke('load_left', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material[set_idx*3+1], source=job.input[set_idx*3+1], target='T1.load'))
+-            invoke('load_right', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material[set_idx*3+2], source=job.input[set_idx*3+2], target='T1.load'))
+-            invoke('index_1', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
+-            invoke('weld_r1', R1, 'process_material', payload=payload('R1.process_material', material=job.material[set_idx*3], station='T1.first', tool='torch', process='work'))
+-            invoke('index_2', T1, 'rotate_to_station', angleTag=quantity(180, '°'))
+-            invoke('weld_r2', R2, 'process_material', payload=payload('R2.process_material', material=job.material[set_idx*3+1], station='T1.second', tool='torch', process='work'))
+-            invoke('index_3', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
+-            invoke('unload_r3', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=job.material[set_idx*3], source='T1.unload', target='C1.place'))
+-            invoke('c1_exit', C1, 'transport_to_exit', subject_id=subject_id(job.material[set_idx*3]))
+-            invoke('c1_release', C1, 'release_material', subject_id=subject_id(job.material[set_idx*3]))
+-            invoke('c2_entry', C2, 'transport_to_position', subject_id=subject_id(job.material[set_idx*3]), target='C2.belt')
+-            invoke('c2_exit', C2, 'transport_to_exit', subject_id=subject_id(job.material[set_idx*3]))
+-            invoke('deliver', C2, 'release_material', subject_id=subject_id(job.material[set_idx*3]))
++            with seq('repair_sequence'):
++                invoke('load_door', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material[set_idx * 3], source=job.input[set_idx * 3], target='T1.load', grasp='grip'))
++                invoke('load_left', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material[set_idx * 3 + 1], source=job.input[set_idx * 3 + 1], target='T1.load', grasp='grip'))
++                invoke('load_right', H1, 'carry_material', payload=payload('H1.carry_material', material=job.material[set_idx * 3 + 2], source=job.input[set_idx * 3 + 2], target='T1.load', grasp='grip'))
++                invoke('index_1', T1, 'rotate_to_station', angleTag=quantity(90, '°'))
++                invoke('weld_r1', R1, 'process_material', payload=payload('R1.process_material', material=job.material[set_idx * 3], station='T1.first', tool='torch', process='work'))
++                invoke('index_2', T1, 'rotate_to_station', angleTag=quantity(180, '°'))
++                invoke('weld_r2', R2, 'process_material', payload=payload('R2.process_material', material=job.material[set_idx * 3 + 1], station='T1.second', tool='torch', process='work'))
++                invoke('index_3', T1, 'rotate_to_station', angleTag=quantity(270, '°'))
++                invoke('unload_r3', R3, 'pick_and_place', payload=payload('R3.pick_and_place', material=job.material[set_idx * 3], source='T1.unload', target='C1.place', grasp='grip'))
++                invoke('c2_exit', C2, 'transport_to_position', subject_id=subject_id(job.material[set_idx * 3]), target=C2.exit)
++                invoke('deliver', C2, 'release_material', subject_id=subject_id(job.material[set_idx * 3]))

@@ -1,0 +1,44 @@
+--- initial/process.py
++++ candidate/process.py
+@@ -2,21 +2,22 @@
+     with seq('seq_1'):
+         with repeat('repeat_1', over=task.jobs, bind='job', limit=task.job_count):
+-            with seq('seq_2'):
+-                with seq('seq_3'):
+-                    invoke('T1_move_to_position_1', T1, 'move_to_position', position_m=quantity(-0.017538393, 'm'))
+-                    invoke('L1_lift_to_level_1', L1, 'lift_to_level', move_to_level=quantity(job.in_slot_height, 'm'))
+-                    invoke('C1_stop_conveying_1', C1, 'stop_conveying')
+-                    invoke('L1_accept_material_1', L1, 'accept_material', payload=payload('L1.accept_material', material=job.material, source=C1.exit))
+-                    invoke('T1_move_to_position_2', T1, 'move_to_position', position_m=quantity(job.in_slot_position, 'm'))
+-                    invoke('L1_lift_to_level_2', L1, 'lift_to_level', move_to_level=quantity(0.539999988, 'm'))
+-                    invoke('L1_release_material_1', L1, 'release_material', payload=payload('L1.release_material', material=job.material, target=job.slot))
+-                with seq('seq_4'):
+-                    invoke('T2_move_to_position_1', T2, 'move_to_position', position_m=quantity(job.out_slot_position, 'm'))
+-                    invoke('L2_lift_to_level_1', L2, 'lift_to_level', move_to_level=quantity(0.539999988, 'm'))
+-                    invoke('L2_accept_material_1', L2, 'accept_material', payload=payload('L2.accept_material', material=job.material, source=job.slot))
+-                    invoke('T2_move_to_position_2', T2, 'move_to_position', position_m=quantity(-2.013683351, 'm'))
+-                    invoke('L2_lift_to_level_2', L2, 'lift_to_level', move_to_level=quantity(job.out_slot_height, 'm'))
+-                    invoke('L2_release_material_1', L2, 'release_material', payload=payload('L2.release_material', material=job.material, target=C2.entry))
+-                    invoke('C2_transport_to_exit_1', C2, 'transport_to_exit', subject_id=subject_id(job.material))
+-                    invoke('C2_release_material_1', C2, 'release_material', subject_id=subject_id(job.material))
+-                    invoke('C2_stop_conveying_1', C2, 'stop_conveying')
++            with seq('seq_3'):
++                invoke('repair_invoke', C1, 'transport_to_exit', subject_id=subject_id(job.material))
++                invoke('C1_stop_conveying_1', C1, 'stop_conveying')
++                invoke('T1_move_to_position_1', T1, 'move_to_position', position_m=quantity(-0.017538393, 'm'))
++                invoke('L1_lift_to_level_1', L1, 'lift_to_level', move_to_level=quantity(0.539999988, 'm'))
++                invoke('L1_accept_material_1', L1, 'accept_material', payload=payload('L1.accept_material', material=job.material, source=C1.exit))
++                invoke('T1_move_to_position_2', T1, 'move_to_position', position_m=quantity(job.in_slot_position, 'm'))
++                invoke('L1_lift_to_level_2', L1, 'lift_to_level', move_to_level=quantity(job.in_slot_height, 'm'))
++                invoke('L1_release_material_1', L1, 'release_material', payload=payload('L1.release_material', material=job.material, target=job.slot))
++        with repeat('repair_retrieval', over=task.jobs, bind='job', limit=task.job_count):
++            with seq('seq_4'):
++                invoke('T2_move_to_position_1', T2, 'move_to_position', position_m=quantity(job.out_slot_position, 'm'))
++                invoke('L2_lift_to_level_1', L2, 'lift_to_level', move_to_level=quantity(job.out_slot_height, 'm'))
++                invoke('L2_accept_material_1', L2, 'accept_material', payload=payload('L2.accept_material', material=job.material, source=job.slot))
++                invoke('T2_move_to_position_2', T2, 'move_to_position', position_m=quantity(-2.013683351, 'm'))
++                invoke('L2_lift_to_level_2', L2, 'lift_to_level', move_to_level=quantity(0.539999988, 'm'))
++                invoke('L2_release_material_1', L2, 'release_material', payload=payload('L2.release_material', material=job.material, target=C2.entry))
++                invoke('C2_transport_to_exit_1', C2, 'transport_to_exit', subject_id=subject_id(job.material))
++                invoke('C2_release_material_1', C2, 'release_material', subject_id=subject_id(job.material))
++                invoke('C2_stop_conveying_1', C2, 'stop_conveying')

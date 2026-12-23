@@ -1,0 +1,35 @@
+{
+  "schema": "ac-release-ir/1",
+  "scene_id": "S08",
+  "phase": "before_submit",
+  "unknown": "block",
+  "duplicate_transport": "deduplicate_by_event_id",
+  "template": "unload_after_operation/1",
+  "trigger": {
+    "behavior": "carry_material",
+    "source": "T1.slot1"
+  },
+  "subjects": [
+    "M01",
+    "M02"
+  ],
+  "state": {
+    "table": "T1",
+    "held_material": "$request.material"
+  },
+  "event": "operation_completed",
+  "count_filter": {
+    "run": "$run",
+    "material": "$request.material",
+    "recipe": "welding"
+  },
+  "count_exact": 1,
+  "verify_after_count": {
+    "robot": "R1",
+    "station": "T1.slot1",
+    "tool": "torch",
+    "process": "weld",
+    "positive_dwell": true,
+    "correlated_success": true
+  }
+}

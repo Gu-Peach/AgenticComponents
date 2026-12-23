@@ -1,0 +1,428 @@
+{
+  "expected": 14,
+  "submitted": 14,
+  "edges": 13,
+  "passed": true,
+  "violations": [],
+  "events": [
+    {
+      "index": 0,
+      "node": "H1_carry_material_1",
+      "occurrence": 1,
+      "device": "H1",
+      "behavior": "carry_material",
+      "material": "Spacer",
+      "args": {},
+      "fields": {
+        "material": "Spacer",
+        "source": "Bin1.stock",
+        "target": "Bench.spacer",
+        "grasp": "grip"
+      },
+      "after": [],
+      "request": "2",
+      "activation": "fixed/H1_carry_material_1/5",
+      "sent": [
+        3,
+        3
+      ],
+      "accepted": [
+        4,
+        4
+      ],
+      "completed": [
+        319,
+        5
+      ]
+    },
+    {
+      "index": 1,
+      "node": "H1_carry_material_2",
+      "occurrence": 1,
+      "device": "H1",
+      "behavior": "carry_material",
+      "material": "Disc",
+      "args": {},
+      "fields": {
+        "material": "Disc",
+        "source": "Bin2.stock",
+        "target": "Bench.disc",
+        "grasp": "grip"
+      },
+      "after": [
+        0
+      ],
+      "request": "3",
+      "activation": "fixed/H1_carry_material_2/6",
+      "sent": [
+        320,
+        6
+      ],
+      "accepted": [
+        321,
+        7
+      ],
+      "completed": [
+        683,
+        8
+      ]
+    },
+    {
+      "index": 2,
+      "node": "C1_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C1",
+      "behavior": "transport_to_position",
+      "material": "Wheel",
+      "args": {
+        "subject_id": 4,
+        "target": "C1.pick"
+      },
+      "fields": {},
+      "after": [],
+      "request": "1",
+      "activation": "fixed/C1_transport_to_position_1/4",
+      "sent": [
+        2,
+        1
+      ],
+      "accepted": [
+        3,
+        2
+      ],
+      "completed": [
+        854,
+        9
+      ]
+    },
+    {
+      "index": 3,
+      "node": "R1_pick_and_place_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "Wheel",
+      "args": {},
+      "fields": {
+        "material": "Wheel",
+        "source": "C1.pick",
+        "target": "Bench.wheel",
+        "grasp": "grip"
+      },
+      "after": [
+        1,
+        2
+      ],
+      "request": "4",
+      "activation": "fixed/R1_pick_and_place_1/7",
+      "sent": [
+        855,
+        10
+      ],
+      "accepted": [
+        856,
+        11
+      ],
+      "completed": [
+        2006,
+        12
+      ]
+    },
+    {
+      "index": 4,
+      "node": "R1_move_to_pose_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        3
+      ],
+      "request": "5",
+      "activation": "fixed/R1_move_to_pose_1/8",
+      "sent": [
+        2007,
+        13
+      ],
+      "accepted": [
+        2008,
+        14
+      ],
+      "completed": [
+        2113,
+        15
+      ]
+    },
+    {
+      "index": 5,
+      "node": "H1_carry_material_3",
+      "occurrence": 1,
+      "device": "H1",
+      "behavior": "carry_material",
+      "material": "Gear",
+      "args": {},
+      "fields": {
+        "material": "Gear",
+        "source": "Bin3.stock",
+        "target": "Bench.gear",
+        "grasp": "grip"
+      },
+      "after": [
+        4
+      ],
+      "request": "6",
+      "activation": "fixed/H1_carry_material_3/9",
+      "sent": [
+        2114,
+        16
+      ],
+      "accepted": [
+        2115,
+        17
+      ],
+      "completed": [
+        2560,
+        18
+      ]
+    },
+    {
+      "index": 6,
+      "node": "R1_move_to_pose_2",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "Stand.coupling"
+      },
+      "after": [
+        5
+      ],
+      "request": "7",
+      "activation": "fixed/R1_move_to_pose_2/10",
+      "sent": [
+        2561,
+        19
+      ],
+      "accepted": [
+        2562,
+        20
+      ],
+      "completed": [
+        2624,
+        21
+      ]
+    },
+    {
+      "index": 7,
+      "node": "R1_grip_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "grip",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        6
+      ],
+      "request": "8",
+      "activation": "fixed/R1_grip_1/11",
+      "sent": [
+        2625,
+        22
+      ],
+      "accepted": [
+        2626,
+        23
+      ],
+      "completed": [
+        2626,
+        23
+      ]
+    },
+    {
+      "index": 8,
+      "node": "R1_process_material_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "process_material",
+      "material": "Gear",
+      "args": {},
+      "fields": {
+        "material": "Gear",
+        "station": "Bench.gear",
+        "tool": "fastener",
+        "process": "grip"
+      },
+      "after": [
+        7
+      ],
+      "request": "9",
+      "activation": "fixed/R1_process_material_1/12",
+      "sent": [
+        2627,
+        24
+      ],
+      "accepted": [
+        2628,
+        25
+      ],
+      "completed": [
+        3126,
+        26
+      ]
+    },
+    {
+      "index": 9,
+      "node": "R1_move_to_pose_3",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "Stand.coupling"
+      },
+      "after": [
+        8
+      ],
+      "request": "10",
+      "activation": "fixed/R1_move_to_pose_3/13",
+      "sent": [
+        3127,
+        27
+      ],
+      "accepted": [
+        3128,
+        28
+      ],
+      "completed": [
+        3190,
+        29
+      ]
+    },
+    {
+      "index": 10,
+      "node": "R1_release_1",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "release",
+      "material": null,
+      "args": {},
+      "fields": {},
+      "after": [
+        9
+      ],
+      "request": "11",
+      "activation": "fixed/R1_release_1/14",
+      "sent": [
+        3191,
+        30
+      ],
+      "accepted": [
+        3192,
+        31
+      ],
+      "completed": [
+        3192,
+        31
+      ]
+    },
+    {
+      "index": 11,
+      "node": "R1_pick_and_place_2",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "pick_and_place",
+      "material": "Gear",
+      "args": {},
+      "fields": {
+        "material": "Gear",
+        "source": "Bench.gear",
+        "target": "C2.entry",
+        "grasp": "grip"
+      },
+      "after": [
+        10
+      ],
+      "request": "12",
+      "activation": "fixed/R1_pick_and_place_2/15",
+      "sent": [
+        3193,
+        32
+      ],
+      "accepted": [
+        3194,
+        33
+      ],
+      "completed": [
+        4229,
+        34
+      ]
+    },
+    {
+      "index": 12,
+      "node": "R1_move_to_pose_4",
+      "occurrence": 1,
+      "device": "R1",
+      "behavior": "move_to_pose",
+      "material": null,
+      "args": {},
+      "fields": {
+        "target": "R1.home"
+      },
+      "after": [
+        11
+      ],
+      "request": "13",
+      "activation": "fixed/R1_move_to_pose_4/16",
+      "sent": [
+        4230,
+        35
+      ],
+      "accepted": [
+        4231,
+        36
+      ],
+      "completed": [
+        4329,
+        37
+      ]
+    },
+    {
+      "index": 13,
+      "node": "C2_transport_to_position_1",
+      "occurrence": 1,
+      "device": "C2",
+      "behavior": "transport_to_position",
+      "material": "Wheel",
+      "args": {
+        "subject_id": 4,
+        "target": "C2.exit"
+      },
+      "fields": {},
+      "after": [
+        12
+      ],
+      "request": "14",
+      "activation": "fixed/C2_transport_to_position_1/17",
+      "sent": [
+        4330,
+        38
+      ],
+      "accepted": [
+        4331,
+        39
+      ],
+      "completed": [
+        4845,
+        40
+      ]
+    }
+  ]
+}

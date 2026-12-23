@@ -1,0 +1,59 @@
+{
+  "issues": [],
+  "edges": [
+    {
+      "producer": "R1_pick_and_place_1",
+      "consumer": "MC2_machine_material_1",
+      "state": "Same material must be loaded before processing",
+      "subject": "job.material",
+      "scope": [
+        "select(task.jobs, machine='MC2')"
+      ]
+    },
+    {
+      "producer": "MC2_machine_material_1",
+      "consumer": "R1_pick_and_place_2",
+      "state": "Same material must be processed before unload",
+      "subject": "job.material",
+      "scope": [
+        "select(task.jobs, machine='MC2')"
+      ]
+    },
+    {
+      "producer": "C2_transport_to_position_1",
+      "consumer": "C2_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "job.material",
+      "scope": [
+        "select(task.jobs, machine='MC2')"
+      ]
+    },
+    {
+      "producer": "R1_pick_and_place_3",
+      "consumer": "MC1_machine_material_1",
+      "state": "Same material must be loaded before processing",
+      "subject": "job.material",
+      "scope": [
+        "select(task.jobs, machine='MC1')"
+      ]
+    },
+    {
+      "producer": "MC1_machine_material_1",
+      "consumer": "R1_pick_and_place_4",
+      "state": "Same material must be processed before unload",
+      "subject": "job.material",
+      "scope": [
+        "select(task.jobs, machine='MC1')"
+      ]
+    },
+    {
+      "producer": "C2_transport_to_position_2",
+      "consumer": "C2_release_material_2",
+      "state": "Same subject must reach the exit first",
+      "subject": "job.material",
+      "scope": [
+        "select(task.jobs, machine='MC1')"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "proposal": {
+    "waves": [
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ],
+      [
+        "s3"
+      ]
+    ]
+  },
+  "execution": [
+    [
+      "s1"
+    ],
+    [
+      "s2"
+    ],
+    [
+      "s3"
+    ]
+  ],
+  "projected": false,
+  "constraints": [],
+  "graph": [
+    {
+      "id": "s1",
+      "purpose": "托盘进站停靠",
+      "scope": "carrier",
+      "after": [],
+      "join": null,
+      "owners": [
+        "C3"
+      ]
+    },
+    {
+      "id": "s2",
+      "purpose": "逐件入机、加工、回原槽 raw",
+      "scope": "pallet.items",
+      "after": [
+        "s1"
+      ],
+      "join": null,
+      "owners": [
+        "MC1",
+        "R1"
+      ]
+    },
+    {
+      "id": "s3",
+      "purpose": "满载具交付",
+      "scope": "carrier",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "join": null,
+      "owners": [
+        "C3"
+      ]
+    }
+  ],
+  "outer": [
+    "pallet",
+    "task.pallets"
+  ],
+  "decisions": {},
+  "source": "48e88afb7e639a8031857a158096d91602d889018ecfbb91d42886eeb7ce684f"
+}

@@ -1,0 +1,371 @@
+{
+  "id": "repeat_1",
+  "kind": "repeat",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "over": {
+    "kind": "field",
+    "base": {
+      "kind": "ref",
+      "name": "task"
+    },
+    "field": "jobs"
+  },
+  "bind": "job",
+  "limit": {
+    "kind": "field",
+    "base": {
+      "kind": "ref",
+      "name": "task"
+    },
+    "field": "job_count"
+  },
+  "body": {
+    "id": "seq_1",
+    "kind": "seq",
+    "source": {
+      "file": "process.py",
+      "line": 3,
+      "column": 9
+    },
+    "children": [
+      {
+        "id": "C1_transport_to_position_1",
+        "kind": "invoke",
+        "source": {
+          "file": "process.py",
+          "line": 4,
+          "column": 13
+        },
+        "device": {
+          "kind": "ref",
+          "name": "C1"
+        },
+        "behavior": "transport_to_position",
+        "arguments": {
+          "subject_id": {
+            "kind": "subject_id",
+            "args": [
+              {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "job"
+                },
+                "field": "material"
+              }
+            ],
+            "kwargs": {}
+          },
+          "target": {
+            "kind": "field",
+            "base": {
+              "kind": "ref",
+              "name": "C1"
+            },
+            "field": "exit"
+          }
+        }
+      },
+      {
+        "id": "seq_2",
+        "kind": "seq",
+        "source": {
+          "file": "process.py",
+          "line": 5,
+          "column": 13
+        },
+        "children": [
+          {
+            "id": "C1_stop_conveying_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 6,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C1"
+            },
+            "behavior": "stop_conveying",
+            "arguments": {}
+          },
+          {
+            "id": "R1_pick_and_handoff_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 7,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R1.pick_and_handoff"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "material"
+                },
+                "source": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C1"
+                  },
+                  "field": "exit"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "R1"
+                  },
+                  "field": "handoff"
+                },
+                "receiver": {
+                  "kind": "ref",
+                  "name": "R2"
+                },
+                "giver_grasp": {
+                  "kind": "literal",
+                  "value": "head"
+                },
+                "receiver_grasp": {
+                  "kind": "literal",
+                  "value": "tail"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "behavior": "pick_and_handoff",
+            "arguments": {}
+          },
+          {
+            "id": "R2_place_held_material_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 8,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R2.place_held_material"
+                }
+              ],
+              "kwargs": {
+                "material": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "job"
+                  },
+                  "field": "material"
+                },
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "C2"
+                  },
+                  "field": "entry"
+                },
+                "grasp": {
+                  "kind": "literal",
+                  "value": "tail"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R2"
+            },
+            "behavior": "place_held_material",
+            "arguments": {}
+          },
+          {
+            "id": "R1_move_to_pose_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 9,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R1.move_to_pose"
+                }
+              ],
+              "kwargs": {
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "R1"
+                  },
+                  "field": "home"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R1"
+            },
+            "behavior": "move_to_pose",
+            "arguments": {}
+          },
+          {
+            "id": "R2_move_to_pose_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 10,
+              "column": 17
+            },
+            "payload": {
+              "kind": "payload",
+              "args": [
+                {
+                  "kind": "literal",
+                  "value": "R2.move_to_pose"
+                }
+              ],
+              "kwargs": {
+                "target": {
+                  "kind": "field",
+                  "base": {
+                    "kind": "ref",
+                    "name": "R2"
+                  },
+                  "field": "home"
+                }
+              }
+            },
+            "device": {
+              "kind": "ref",
+              "name": "R2"
+            },
+            "behavior": "move_to_pose",
+            "arguments": {}
+          }
+        ]
+      },
+      {
+        "id": "seq_3",
+        "kind": "seq",
+        "source": {
+          "file": "process.py",
+          "line": 11,
+          "column": 13
+        },
+        "children": [
+          {
+            "id": "C2_transport_to_position_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 12,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "behavior": "transport_to_position",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              },
+              "target": {
+                "kind": "field",
+                "base": {
+                  "kind": "ref",
+                  "name": "C2"
+                },
+                "field": "exit"
+              }
+            }
+          },
+          {
+            "id": "C2_release_material_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 13,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "behavior": "release_material",
+            "arguments": {
+              "subject_id": {
+                "kind": "subject_id",
+                "args": [
+                  {
+                    "kind": "field",
+                    "base": {
+                      "kind": "ref",
+                      "name": "job"
+                    },
+                    "field": "material"
+                  }
+                ],
+                "kwargs": {}
+              }
+            }
+          },
+          {
+            "id": "C2_stop_conveying_1",
+            "kind": "invoke",
+            "source": {
+              "file": "process.py",
+              "line": 14,
+              "column": 17
+            },
+            "device": {
+              "kind": "ref",
+              "name": "C2"
+            },
+            "behavior": "stop_conveying",
+            "arguments": {}
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "phases": [
+    [
+      [
+        {
+          "name": "load_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M01",
+              "source": "F1.work",
+              "target": "T1.slot1",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.0",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_robot",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 180,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.1",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "weld_and_retreat",
+          "device": "R1",
+          "behavior": "process_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.process_material",
+            "fields": {
+              "material": "M01",
+              "station": "T1.slot1",
+              "tool": "torch",
+              "process": "weld"
+            }
+          },
+          "uid": "0.0.2",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_operator",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 0,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.3",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "unload_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M01",
+              "source": "T1.slot1",
+              "target": "F1.work",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.4",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M02",
+              "source": "F1.work",
+              "target": "T1.slot1",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.5",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_robot",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 180,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.6",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "weld_and_retreat",
+          "device": "R1",
+          "behavior": "process_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.process_material",
+            "fields": {
+              "material": "M02",
+              "station": "T1.slot1",
+              "tool": "torch",
+              "process": "weld"
+            }
+          },
+          "uid": "0.0.7",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_operator",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 0,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.8",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "unload_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M02",
+              "source": "T1.slot1",
+              "target": "F1.work",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.9",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M03",
+              "source": "F1.work",
+              "target": "T1.slot1",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.10",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_robot",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 180,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.11",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "weld_and_retreat",
+          "device": "R1",
+          "behavior": "process_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.process_material",
+            "fields": {
+              "material": "M03",
+              "station": "T1.slot1",
+              "tool": "torch",
+              "process": "weld"
+            }
+          },
+          "uid": "0.0.12",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_operator",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 0,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.13",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "unload_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M03",
+              "source": "T1.slot1",
+              "target": "F1.work",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.14",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M04",
+              "source": "F1.work",
+              "target": "T1.slot1",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.15",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_robot",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 180,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.16",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "weld_and_retreat",
+          "device": "R1",
+          "behavior": "process_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.process_material",
+            "fields": {
+              "material": "M04",
+              "station": "T1.slot1",
+              "tool": "torch",
+              "process": "weld"
+            }
+          },
+          "uid": "0.0.17",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_operator",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 0,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.18",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "unload_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M04",
+              "source": "T1.slot1",
+              "target": "F1.work",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.19",
+          "phase": 0,
+          "lane": 0
+        }
+      ]
+    ]
+  ],
+  "task_sha": "f7efc8250d5e4e83a7ba817d63bb33d4b5c4a36ef8a68b802438868032962815"
+}

@@ -1,0 +1,173 @@
+{
+  "phases": [
+    [
+      [
+        {
+          "name": "load_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M01",
+              "source": "F1.work",
+              "target": "T1.slot1",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.0",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_robot",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 180,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.1",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "weld_and_retreat",
+          "device": "R1",
+          "behavior": "process_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.process_material",
+            "fields": {
+              "material": "M01",
+              "station": "T1.slot1",
+              "tool": "torch",
+              "process": "weld"
+            }
+          },
+          "uid": "0.0.2",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_operator",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 0,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.3",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "unload_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M01",
+              "source": "T1.slot1",
+              "target": "F1.work",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.4",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "load_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M02",
+              "source": "F1.work",
+              "target": "T1.slot1",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.5",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_robot",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 180,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.6",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "weld_and_retreat",
+          "device": "R1",
+          "behavior": "process_material",
+          "arguments": {},
+          "payload": {
+            "binding": "R1.process_material",
+            "fields": {
+              "material": "M02",
+              "station": "T1.slot1",
+              "tool": "torch",
+              "process": "weld"
+            }
+          },
+          "uid": "0.0.7",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "index_to_operator",
+          "device": "T1",
+          "behavior": "rotate_to_station",
+          "arguments": {
+            "angleTag": {
+              "value": 0,
+              "unit": "°"
+            }
+          },
+          "uid": "0.0.8",
+          "phase": 0,
+          "lane": 0
+        },
+        {
+          "name": "unload_fixture",
+          "device": "H1",
+          "behavior": "carry_material",
+          "arguments": {},
+          "payload": {
+            "binding": "H1.carry_material",
+            "fields": {
+              "material": "M02",
+              "source": "T1.slot1",
+              "target": "F1.work",
+              "grasp": "handle"
+            }
+          },
+          "uid": "0.0.9",
+          "phase": 0,
+          "lane": 0
+        }
+      ]
+    ]
+  ],
+  "task_sha": "7c1753b3f3e55d700293da25cef4f088ca5608570a27696450234b338a9c4510"
+}

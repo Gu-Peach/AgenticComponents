@@ -1,0 +1,255 @@
+{
+  "id": "repeat_1",
+  "kind": "repeat",
+  "source": {
+    "file": "process.py",
+    "line": 2,
+    "column": 5
+  },
+  "over": {
+    "kind": "field",
+    "base": {
+      "kind": "ref",
+      "name": "task"
+    },
+    "field": "jobs"
+  },
+  "bind": "job",
+  "limit": {
+    "kind": "field",
+    "base": {
+      "kind": "ref",
+      "name": "task"
+    },
+    "field": "job_count"
+  },
+  "body": {
+    "id": "seq_1",
+    "kind": "seq",
+    "source": {
+      "file": "process.py",
+      "line": 3,
+      "column": 9
+    },
+    "children": [
+      {
+        "id": "H1_carry_material_1",
+        "kind": "invoke",
+        "source": {
+          "file": "process.py",
+          "line": 4,
+          "column": 13
+        },
+        "payload": {
+          "kind": "payload",
+          "args": [
+            {
+              "kind": "literal",
+              "value": "H1.carry_material"
+            }
+          ],
+          "kwargs": {
+            "material": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "job"
+              },
+              "field": "material"
+            },
+            "source": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "job"
+              },
+              "field": "input"
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "T1"
+              },
+              "field": "slot1"
+            },
+            "grasp": {
+              "kind": "literal",
+              "value": "handle"
+            }
+          }
+        },
+        "device": {
+          "kind": "ref",
+          "name": "H1"
+        },
+        "behavior": "carry_material",
+        "arguments": {}
+      },
+      {
+        "id": "T1_rotate_to_station_1",
+        "kind": "invoke",
+        "source": {
+          "file": "process.py",
+          "line": 5,
+          "column": 13
+        },
+        "device": {
+          "kind": "ref",
+          "name": "T1"
+        },
+        "behavior": "rotate_to_station",
+        "arguments": {
+          "angleTag": {
+            "kind": "quantity",
+            "args": [
+              {
+                "kind": "literal",
+                "value": 180
+              },
+              {
+                "kind": "literal",
+                "value": "°"
+              }
+            ],
+            "kwargs": {}
+          }
+        }
+      },
+      {
+        "id": "R1_process_material_1",
+        "kind": "invoke",
+        "source": {
+          "file": "process.py",
+          "line": 6,
+          "column": 13
+        },
+        "payload": {
+          "kind": "payload",
+          "args": [
+            {
+              "kind": "literal",
+              "value": "R1.process_material"
+            }
+          ],
+          "kwargs": {
+            "material": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "job"
+              },
+              "field": "material"
+            },
+            "station": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "T1"
+              },
+              "field": "slot1"
+            },
+            "tool": {
+              "kind": "literal",
+              "value": "torch"
+            },
+            "process": {
+              "kind": "literal",
+              "value": "weld"
+            }
+          }
+        },
+        "device": {
+          "kind": "ref",
+          "name": "R1"
+        },
+        "behavior": "process_material",
+        "arguments": {}
+      },
+      {
+        "id": "T1_rotate_to_station_2",
+        "kind": "invoke",
+        "source": {
+          "file": "process.py",
+          "line": 7,
+          "column": 13
+        },
+        "device": {
+          "kind": "ref",
+          "name": "T1"
+        },
+        "behavior": "rotate_to_station",
+        "arguments": {
+          "angleTag": {
+            "kind": "quantity",
+            "args": [
+              {
+                "kind": "literal",
+                "value": 0
+              },
+              {
+                "kind": "literal",
+                "value": "°"
+              }
+            ],
+            "kwargs": {}
+          }
+        }
+      },
+      {
+        "id": "H1_carry_material_2",
+        "kind": "invoke",
+        "source": {
+          "file": "process.py",
+          "line": 8,
+          "column": 13
+        },
+        "payload": {
+          "kind": "payload",
+          "args": [
+            {
+              "kind": "literal",
+              "value": "H1.carry_material"
+            }
+          ],
+          "kwargs": {
+            "material": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "job"
+              },
+              "field": "material"
+            },
+            "source": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "T1"
+              },
+              "field": "slot1"
+            },
+            "target": {
+              "kind": "field",
+              "base": {
+                "kind": "ref",
+                "name": "job"
+              },
+              "field": "target"
+            },
+            "grasp": {
+              "kind": "literal",
+              "value": "handle"
+            }
+          }
+        },
+        "device": {
+          "kind": "ref",
+          "name": "H1"
+        },
+        "behavior": "carry_material",
+        "arguments": {}
+      }
+    ]
+  }
+}

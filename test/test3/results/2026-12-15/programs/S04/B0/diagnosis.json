@@ -1,0 +1,62 @@
+{
+  "issues": [],
+  "edges": [
+    {
+      "producer": "S1B_transport_to_exit_1",
+      "consumer": "S1B_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "select(pallet.items, category='A')"
+      ]
+    },
+    {
+      "producer": "S2B_transport_to_exit_1",
+      "consumer": "S2B_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "select(pallet.items, category='cover')"
+      ]
+    },
+    {
+      "producer": "S3B_transport_to_exit_1",
+      "consumer": "S3B_release_material_1",
+      "state": "Same subject must reach the exit first",
+      "subject": "item.material",
+      "scope": [
+        "task.pallets",
+        "select(pallet.items, category='B')"
+      ]
+    },
+    {
+      "producer": "R1_move_to_pose_1",
+      "consumer": "C5_transport_to_position_4",
+      "state": "Clear robot R1 before moving the carrier",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    },
+    {
+      "producer": "R2_move_to_pose_1",
+      "consumer": "C5_transport_to_position_4",
+      "state": "Clear robot R2 before moving the carrier",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    },
+    {
+      "producer": "R3_move_to_pose_1",
+      "consumer": "C5_transport_to_position_4",
+      "state": "Clear robot R3 before moving the carrier",
+      "subject": "pallet.id",
+      "scope": [
+        "task.pallets"
+      ]
+    }
+  ]
+}
