@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="958" viewBox="0 0 1880 958" role="img" aria-labelledby="title desc">
+<title id="title">S08 工艺领域语言经工艺控制树映射至 OpenPLC 结构化文本</title>
+<desc id="desc">左侧为工艺源程序，中间为工作台直接执行的控制树，右侧为 OpenPLC 的节点数组及推进语句。首件的两个分度节点分别位于索引 4 和 6，目标角为 180° 和 0°。</desc>
+<defs><marker id="tip" markerUnits="userSpaceOnUse" viewBox="0 0 16 14" refX="15" refY="7" markerWidth="16" markerHeight="14" orient="auto"><path d="M0 0L16 7L0 14L3 7Z" fill="#111111"/></marker></defs>
+<rect x="0" y="0" width="1880" height="958" fill="white" stroke="none" stroke-width="0"/>
+<text x="26" y="42" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="34" font-weight="700" fill="#111111" textLength="37.40" lengthAdjust="spacingAndGlyphs">01</text>
+<path d="M80 24 L80 61" stroke="#111111" stroke-width="2" fill="none"/>
+<text x="99" y="42" text-anchor="start" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="35" font-weight="700" fill="#111111">工艺领域语言</text>
+<text x="631" y="43" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353">S08 · process.py</text>
+<path d="M26 82 L634 82" stroke="#111111" stroke-width="3" fill="none"/>
+<text x="701" y="42" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="34" font-weight="700" fill="#111111" textLength="37.40" lengthAdjust="spacingAndGlyphs">02</text>
+<path d="M755 24 L755 61" stroke="#111111" stroke-width="2" fill="none"/>
+<text x="774" y="42" text-anchor="start" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="35" font-weight="700" fill="#111111">工艺控制树</text>
+<text x="1137" y="43" text-anchor="end" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="400" fill="#535353">中间表示</text>
+<path d="M701 82 L1140 82" stroke="#111111" stroke-width="3" fill="none"/>
+<text x="1207" y="42" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="34" font-weight="700" fill="#111111" textLength="37.40" lengthAdjust="spacingAndGlyphs">03</text>
+<path d="M1261 24 L1261 61" stroke="#111111" stroke-width="2" fill="none"/>
+<text x="1280" y="42" text-anchor="start" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="35" font-weight="700" fill="#111111">OpenPLC 结构化文本</text>
+<text x="1849" y="43" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="132.00" lengthAdjust="spacingAndGlyphs">program.st</text>
+<path d="M1207 82 L1852 82" stroke="#111111" stroke-width="3" fill="none"/>
+<path d="M646 42 L689 42" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<path d="M667 104 L667 937" stroke="#b7b7b7" stroke-width="1.5" fill="none"/>
+<path d="M1152 42 L1195 42" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<path d="M1173 104 L1173 937" stroke="#b7b7b7" stroke-width="1.5" fill="none"/>
+<path d="M72 105 L72 927" stroke="#b7b7b7" stroke-width="1.5" fill="none"/>
+<text x="57" y="125" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="13.20" lengthAdjust="spacingAndGlyphs">8</text>
+<text x="91" y="125" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="357.50" lengthAdjust="spacingAndGlyphs">with repeat(&apos;workpieces&apos;,</text>
+<text x="166" y="161" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111">over=task.jobs, …):</text>
+<text x="57" y="197" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="13.20" lengthAdjust="spacingAndGlyphs">9</text>
+<text x="121" y="197" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="300.30" lengthAdjust="spacingAndGlyphs">with seq(&apos;weld_one&apos;):</text>
+<text x="920" y="129" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="27" font-weight="700" fill="#111111">工作台直接执行</text>
+<text x="920" y="174" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="25" font-weight="400" fill="#535353" textLength="302.50" lengthAdjust="spacingAndGlyphs">ac-coordination-ir/0.4</text>
+<g data-step="load_fixture" data-source="10" data-pos="3">
+<text x="57" y="252" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="26.40" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="151" y="252" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="314.60" lengthAdjust="spacingAndGlyphs">invoke(&apos;load_fixture&apos;,</text>
+<text x="183" y="286" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="300.30" lengthAdjust="spacingAndGlyphs">H1, &apos;carry_material&apos;,</text>
+<text x="183" y="320" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111">payload=…)</text>
+<rect x="709" y="236" width="372" height="100" fill="#ffcc00" stroke="#111111" stroke-width="2.5"/>
+<text x="895" y="269" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="252.45" lengthAdjust="spacingAndGlyphs">H1.carry_material</text>
+<text x="895" y="306" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="400" fill="#111111">上料</text>
+</g>
+<g data-step="index_to_robot" data-source="13" data-pos="4">
+<text x="57" y="400" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="26.40" lengthAdjust="spacingAndGlyphs">13</text>
+<text x="151" y="400" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="343.20" lengthAdjust="spacingAndGlyphs">invoke(&apos;index_to_robot&apos;,</text>
+<text x="183" y="434" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="343.20" lengthAdjust="spacingAndGlyphs">T1, &apos;rotate_to_station&apos;,</text>
+<rect x="438.40000000000003" y="451" width="47.900000000000006" height="34" fill="#ffcc00" stroke="none" stroke-width="0"/>
+<text x="183" y="468" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="400.40" lengthAdjust="spacingAndGlyphs">angleTag=quantity(180, &apos;°&apos;))</text>
+<path d="M895 336 L895 382" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<rect x="709" y="384" width="372" height="100" fill="#ffcc00" stroke="#111111" stroke-width="2.5"/>
+<text x="895" y="417" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="297.00" lengthAdjust="spacingAndGlyphs">T1.rotate_to_station</text>
+<text x="895" y="454" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="400" fill="#111111">转至加工位  180°</text>
+</g>
+<g data-step="weld_and_retreat" data-source="14" data-pos="5">
+<text x="57" y="548" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="26.40" lengthAdjust="spacingAndGlyphs">14</text>
+<text x="151" y="548" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="371.80" lengthAdjust="spacingAndGlyphs">invoke(&apos;weld_and_retreat&apos;,</text>
+<text x="183" y="582" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="328.90" lengthAdjust="spacingAndGlyphs">R1, &apos;process_material&apos;,</text>
+<text x="183" y="616" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111">payload=…)</text>
+<path d="M895 484 L895 530" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<rect x="709" y="532" width="372" height="100" fill="#ffcc00" stroke="#111111" stroke-width="2.5"/>
+<text x="895" y="565" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="282.15" lengthAdjust="spacingAndGlyphs">R1.process_material</text>
+<text x="895" y="602" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="400" fill="#111111">焊接并退位</text>
+</g>
+<g data-step="index_to_operator" data-source="17" data-pos="6">
+<text x="57" y="696" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="26.40" lengthAdjust="spacingAndGlyphs">17</text>
+<text x="151" y="696" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="386.10" lengthAdjust="spacingAndGlyphs">invoke(&apos;index_to_operator&apos;,</text>
+<text x="183" y="730" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="343.20" lengthAdjust="spacingAndGlyphs">T1, &apos;rotate_to_station&apos;,</text>
+<rect x="438.40000000000003" y="747" width="19.3" height="34" fill="#ffcc00" stroke="none" stroke-width="0"/>
+<text x="183" y="764" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="371.80" lengthAdjust="spacingAndGlyphs">angleTag=quantity(0, &apos;°&apos;))</text>
+<path d="M895 632 L895 678" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<rect x="709" y="680" width="372" height="100" fill="#ffcc00" stroke="#111111" stroke-width="2.5"/>
+<text x="895" y="713" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="297.00" lengthAdjust="spacingAndGlyphs">T1.rotate_to_station</text>
+<text x="895" y="750" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="400" fill="#111111">返回装卸位  0°</text>
+</g>
+<g data-step="unload_fixture" data-source="18" data-pos="7">
+<text x="57" y="844" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="24" font-weight="400" fill="#535353" textLength="26.40" lengthAdjust="spacingAndGlyphs">18</text>
+<text x="151" y="844" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="343.20" lengthAdjust="spacingAndGlyphs">invoke(&apos;unload_fixture&apos;,</text>
+<text x="183" y="878" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="300.30" lengthAdjust="spacingAndGlyphs">H1, &apos;carry_material&apos;,</text>
+<text x="183" y="912" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111">payload=…)</text>
+<path d="M895 780 L895 826" stroke="#111111" stroke-width="3" fill="none" marker-end="url(#tip)"/>
+<rect x="709" y="828" width="372" height="100" fill="#ffcc00" stroke="#111111" stroke-width="2.5"/>
+<text x="895" y="861" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="252.45" lengthAdjust="spacingAndGlyphs">H1.carry_material</text>
+<text x="895" y="898" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="400" fill="#111111">卸料</text>
+</g>
+<path d="M1081 286 C1151 410 1151 754 1083 878" fill="none" stroke="#111111" stroke-width="2.7" marker-end="url(#tip)"/>
+<rect x="1104" y="559" width="61" height="46" fill="white" stroke="none" stroke-width="0"/>
+<text x="1134" y="582" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="31" font-weight="700" fill="#111111">×4</text>
+<text x="1207" y="125" text-anchor="start" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="28" font-weight="700" fill="#111111">首件 M01 的节点数组</text>
+<text x="1852" y="125" text-anchor="end" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="25" font-weight="400" fill="#535353" textLength="82.50" lengthAdjust="spacingAndGlyphs">ACMain</text>
+<path d="M1207 163 L1852 163" stroke="#111111" stroke-width="2.5" fill="none"/>
+<text x="1249" y="198" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="700" fill="#111111">索引</text>
+<text x="1249" y="234" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="23" font-weight="400" fill="#111111" textLength="37.95" lengthAdjust="spacingAndGlyphs">pos</text>
+<text x="1356" y="198" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="700" fill="#111111">设备</text>
+<text x="1356" y="234" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="23" font-weight="400" fill="#111111" textLength="63.25" lengthAdjust="spacingAndGlyphs">actor</text>
+<text x="1496" y="198" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="700" fill="#111111">行为</text>
+<text x="1496" y="234" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="23" font-weight="400" fill="#111111" textLength="126.50" lengthAdjust="spacingAndGlyphs">behaviorId</text>
+<text x="1652" y="198" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="700" fill="#111111">目标角</text>
+<text x="1652" y="234" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="23" font-weight="400" fill="#111111" textLength="101.20" lengthAdjust="spacingAndGlyphs">angleDeg</text>
+<text x="1790" y="198" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="24" font-weight="700" fill="#111111">后继</text>
+<text x="1790" y="234" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="23" font-weight="400" fill="#111111" textLength="113.85" lengthAdjust="spacingAndGlyphs">nextChild</text>
+<path d="M1207 262 L1852 262" stroke="#111111" stroke-width="1.7" fill="none"/>
+<g data-index="3">
+<text x="1249" y="293" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">3</text>
+<text x="1356" y="293" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="1496" y="293" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="1652" y="293" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">-1</text>
+<text x="1790" y="293" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">4</text>
+</g>
+<g data-index="4">
+<rect x="1615" y="319" width="74" height="34" fill="#ffcc00" stroke="none" stroke-width="0"/>
+<text x="1249" y="336" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="1356" y="336" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="1496" y="336" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">11</text>
+<text x="1652" y="336" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="44.55" lengthAdjust="spacingAndGlyphs">180</text>
+<text x="1790" y="336" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">5</text>
+</g>
+<g data-index="5">
+<text x="1249" y="379" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="1356" y="379" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">13</text>
+<text x="1496" y="379" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">14</text>
+<text x="1652" y="379" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">-1</text>
+<text x="1790" y="379" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">6</text>
+</g>
+<g data-index="6">
+<rect x="1615" y="405" width="74" height="34" fill="#ffcc00" stroke="none" stroke-width="0"/>
+<text x="1249" y="422" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">6</text>
+<text x="1356" y="422" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">10</text>
+<text x="1496" y="422" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">11</text>
+<text x="1652" y="422" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="700" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="1790" y="422" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">7</text>
+</g>
+<g data-index="7">
+<text x="1249" y="465" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">7</text>
+<text x="1356" y="465" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">4</text>
+<text x="1496" y="465" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">5</text>
+<text x="1652" y="465" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="29.70" lengthAdjust="spacingAndGlyphs">-1</text>
+<text x="1790" y="465" text-anchor="middle" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="27" font-weight="400" fill="#111111" textLength="14.85" lengthAdjust="spacingAndGlyphs">0</text>
+</g>
+<path d="M1207 495 L1852 495" stroke="#111111" stroke-width="2.5" fill="none"/>
+<text x="1207" y="542" text-anchor="start" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="28" font-weight="700" fill="#111111">子节点完成后的推进逻辑</text>
+<text x="1852" y="542" text-anchor="end" dominant-baseline="central" font-family="'Microsoft YaHei', 'Noto Sans CJK SC', SimHei, sans-serif" font-size="23" font-weight="400" fill="#535353">658–663 行</text>
+<path d="M1207 576 L1207 926" stroke="#b7b7b7" stroke-width="2" fill="none"/>
+<text x="1230" y="593" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="429.00" lengthAdjust="spacingAndGlyphs">ELSIF finished[childNode] THEN</text>
+<text x="1260" y="624" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="328.90" lengthAdjust="spacingAndGlyphs">IF opcode[pos] = 2 THEN</text>
+<text x="1290" y="655" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="314.60" lengthAdjust="spacingAndGlyphs">deferred[pos] := TRUE;</text>
+<text x="1260" y="686" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="57.20" lengthAdjust="spacingAndGlyphs">ELSE</text>
+<text x="1290" y="717" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="700" fill="#111111" textLength="257.40" lengthAdjust="spacingAndGlyphs">cursorNode[pos] :=</text>
+<text x="1320" y="748" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="700" fill="#111111" textLength="300.30" lengthAdjust="spacingAndGlyphs">nextChild[childNode];</text>
+<text x="1290" y="779" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="371.80" lengthAdjust="spacingAndGlyphs">spawnA := cursorNode[pos];</text>
+<text x="1290" y="810" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="257.40" lengthAdjust="spacingAndGlyphs">IF spawnA = 0 THEN</text>
+<text x="1320" y="841" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="314.60" lengthAdjust="spacingAndGlyphs">finished[pos] := TRUE;</text>
+<text x="1290" y="872" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="100.10" lengthAdjust="spacingAndGlyphs">END_IF;</text>
+<text x="1260" y="903" text-anchor="start" dominant-baseline="central" font-family="Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="26" font-weight="400" fill="#111111" textLength="100.10" lengthAdjust="spacingAndGlyphs">END_IF;</text>
+</svg>

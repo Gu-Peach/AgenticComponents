@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 0 1896 2480" width="1896" height="2480" font-family="Microsoft YaHei, Noto Sans CJK SC, SimHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">S01 工艺领域语言、工艺控制树与信号逻辑的映射</title>
+<desc id="desc">从第 12 行的行为调用定位到并行分拣支路中的 C4.transport_to_exit。下方以梯形图形式表示设备端口、请求记录及物理观测构成的前置、持续及完成条件。</desc>
+<defs><marker id="arrow" markerWidth="21" markerHeight="19" markerUnits="userSpaceOnUse" refX="18" refY="9.5" orient="auto" viewBox="0 0 21 19"><path d="M0 1L20 9.5L0 18L4.5 9.5Z" fill="#111"/></marker></defs>
+<rect x="-36" y="0" width="1896" height="2480" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<g id="source">
+<text x="24" y="56.94" text-anchor="start" font-size="41" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">01</text>
+<path d="M96 22L96 64" fill="none" stroke="#111111" stroke-width="3" />
+<text x="126" y="57.96" text-anchor="start" font-size="44" font-weight="700" fill="#111111">工艺领域语言</text>
+<text x="1836" y="53.54" text-anchor="end" font-size="31" font-weight="400" fill="#484848">S01 双臂分拣　 /　 process.py 节选</text>
+<path d="M24 83L1836 83" fill="none" stroke="#111111" stroke-width="3.6" />
+<text x="126" y="131.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">4</text>
+<text x="171" y="132.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">with repeat(&apos;pallet_cycles&apos;, over=task.pallets, …):</text>
+<text x="1452" y="132.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">每批 3 盘</text>
+<text x="126" y="171.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">5</text>
+<text x="214" y="172.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">with seq(&apos;pallet_cycle&apos;):</text>
+<text x="126" y="211.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">6</text>
+<text x="257" y="212.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;mainline_to_work&apos;, C2, &apos;transport_to_position&apos;, …)</text>
+<text x="1452" y="212.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">满盘进站</text>
+<text x="126" y="251.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">7</text>
+<text x="257" y="252.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">with par(&apos;sort_pallet&apos;, join=&apos;all&apos;):</text>
+<text x="1452" y="252.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">双臂并行，全部汇合</text>
+<text x="126" y="291.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">8</text>
+<text x="300" y="292.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">with repeat(&apos;gray_items&apos;, …):</text>
+<text x="1452" y="292.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">A 类 · 每盘 6 件</text>
+<text x="126" y="331.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">9</text>
+<text x="343" y="332.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">with seq(&apos;gray_item&apos;):</text>
+<text x="126" y="371.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">10</text>
+<text x="386" y="372.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;R1_pick_place&apos;, R1, &apos;pick_and_place&apos;, …)</text>
+<text x="1452" y="372.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">抓放至 C4 入口</text>
+<text x="126" y="411.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">11</text>
+<text x="386" y="412.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;R1_retreat&apos;, R1, &apos;move_to_pose&apos;, …)</text>
+<text x="1452" y="412.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">机械臂退位</text>
+<rect x="78" y="424" width="57" height="36" fill="#FFCC00" stroke="none" stroke-width="0"/>
+<path d="M75 442 H -7 V 1166 H 88" stroke="#111" stroke-dasharray="12 9" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="126" y="451.52" text-anchor="end" font-size="28" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">12</text>
+<text x="386" y="452.54" text-anchor="start" font-size="31" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;C4_transport&apos;, C4, &apos;transport_to_exit&apos;,</text>
+<text x="1452" y="452.2" text-anchor="start" font-size="30" font-weight="700" fill="#484848">输送至出口</text>
+<text x="126" y="491.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace"></text>
+<text x="515" y="492.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">subject_id=subject_id(gray.material))</text>
+<text x="126" y="531.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">13</text>
+<text x="386" y="532.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;C4_release&apos;, C4, &apos;release_material&apos;, …)</text>
+<text x="1452" y="532.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">确认交接</text>
+<text x="126" y="571.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">14</text>
+<text x="386" y="572.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;C4_stop&apos;, C4, &apos;stop_conveying&apos;)</text>
+<text x="1452" y="572.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">停止输送</text>
+<text x="126" y="611.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">15–21</text>
+<text x="300" y="612.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">with repeat(&apos;brown_items&apos;, …): …</text>
+<text x="1452" y="612.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">B 类 · 每盘 6 件</text>
+<text x="126" y="651.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">22</text>
+<text x="257" y="652.54" text-anchor="start" font-size="31" font-weight="400" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">invoke(&apos;mainline_to_exit&apos;, C2, &apos;transport_to_position&apos;, …)</text>
+<text x="1452" y="652.2" text-anchor="start" font-size="30" font-weight="400" fill="#484848">空盘出线</text>
+<path d="M150 99L150 660" fill="none" stroke="#B0B0B0" stroke-width="1.8" />
+<path d="M1419 99L1419 660" fill="none" stroke="#B0B0B0" stroke-width="1.8" />
+</g>
+<g transform="translate(0 85)">
+<g id="tree">
+<text x="24" y="649.94" text-anchor="start" font-size="41" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">02</text>
+<path d="M96 615L96 657" fill="none" stroke="#111111" stroke-width="3" />
+<text x="126" y="650.96" text-anchor="start" font-size="44" font-weight="700" fill="#111111">工艺控制树</text>
+<text x="1836" y="646.54" text-anchor="end" font-size="31" font-weight="400" fill="#484848">框左数字为源码行号　 /　 ×n 表示循环 n 次</text>
+<path d="M24 676L1836 676" fill="none" stroke="#111111" stroke-width="3.6" />
+<path d="M402.5 910.88L402.5 939.02" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M402.5 1014.6L402.5 1042.74" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M402.5 1118.32L402.5 1146.46" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M402.5 1222.03L402.5 1250.17" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1141.7 910.88L1141.7 939.02" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1141.7 1014.6L1141.7 1042.74" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1141.7 1118.32L1141.7 1146.46" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M1141.7 1222.03L1141.7 1250.17" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M402.5 815.21L1141.7 815.21" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M402.5 1345.85L1141.7 1345.85" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M402.5 815.21L402.5 835.31" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M402.5 1325.75L402.5 1345.85" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1141.7 815.21L1141.7 835.31" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1141.7 1325.75L1141.7 1345.85" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M772.1 787.07L772.1 815.21" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M772.1 1345.85L772.1 1373.99" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 636.58 873.1 C 708.04 893.2 759.78 976.81 759.78 1080.53 C 759.78 1184.24 708.04 1267.86 638.12 1287.96" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="773.64" y="1092.43" text-anchor="start" font-size="35" font-weight="600" fill="#111111">×6</text>
+<path d="M 1375.78 873.1 C 1447.24 893.2 1498.98 976.81 1498.98 1080.53 C 1498.98 1184.24 1447.24 1267.86 1377.32 1287.96" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1512.84" y="1092.43" text-anchor="start" font-size="35" font-weight="600" fill="#111111">×6</text>
+<path d="M 1006.18 749.28 C 1644.6 769.38 1697.64 914.9 1697.64 1080.53 C 1697.64 1246.15 1644.6 1391.68 1007.72 1411.78" fill="none" stroke="#111" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="1711.5" y="1092.43" text-anchor="start" font-size="35" font-weight="600" fill="#111111">×3</text>
+<text x="402.5" y="791.75" text-anchor="middle" font-size="31" font-weight="500" fill="#111111">A 类</text>
+<text x="1141.7" y="791.75" text-anchor="middle" font-size="31" font-weight="500" fill="#111111">B 类</text>
+<g id="step-mainline_to_work" data-source-line="6"><title>mainline_to_work · 第 6 行</title>
+<rect x="538.02" y="711.49" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="772.1" y="759.48" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C2.transport_to_position</text>
+<text x="522.02" y="758.8" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">6</text>
+</g>
+<g id="step-R1_pick_place" data-source-line="10"><title>R1_pick_place · 第 10 行</title>
+<rect x="168.42" y="835.31" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="402.5" y="883.3" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">R1.pick_and_place</text>
+<text x="152.42" y="882.62" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">10</text>
+</g>
+<g id="step-R1_retreat" data-source-line="11"><title>R1_retreat · 第 11 行</title>
+<rect x="168.42" y="939.02" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="402.5" y="987.01" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">R1.move_to_pose</text>
+<text x="152.42" y="986.33" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">11</text>
+</g>
+<g id="step-C4_transport" data-source-line="12"><title>C4_transport · 第 12 行</title>
+<rect x="168.42" y="1042.74" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="6"/>
+<text x="402.5" y="1090.73" text-anchor="middle" font-size="30" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C4.transport_to_exit</text>
+<rect x="110.42" y="1062.53" width="54" height="36" fill="#FFCC00" stroke="none" stroke-width="0"/>
+<text x="152.42" y="1090.05" text-anchor="end" font-size="28" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">12</text>
+</g>
+<g id="step-C4_release" data-source-line="13"><title>C4_release · 第 13 行</title>
+<rect x="168.42" y="1146.45" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="402.5" y="1194.44" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C4.release_material</text>
+<text x="152.42" y="1193.76" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">13</text>
+</g>
+<g id="step-C4_stop" data-source-line="14"><title>C4_stop · 第 14 行</title>
+<rect x="168.42" y="1250.17" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="402.5" y="1298.16" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C4.stop_conveying</text>
+<text x="152.42" y="1297.48" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">14</text>
+</g>
+<g id="step-R2_pick_place" data-source-line="17"><title>R2_pick_place · 第 17 行</title>
+<rect x="907.62" y="835.31" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="1141.7" y="883.3" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">R2.pick_and_place</text>
+<text x="891.62" y="882.62" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">17</text>
+</g>
+<g id="step-R2_retreat" data-source-line="18"><title>R2_retreat · 第 18 行</title>
+<rect x="907.62" y="939.02" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="1141.7" y="987.01" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">R2.move_to_pose</text>
+<text x="891.62" y="986.33" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">18</text>
+</g>
+<g id="step-C3_transport" data-source-line="19"><title>C3_transport · 第 19 行</title>
+<rect x="907.62" y="1042.74" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="1141.7" y="1090.73" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C3.transport_to_exit</text>
+<text x="891.62" y="1090.05" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">19</text>
+</g>
+<g id="step-C3_release" data-source-line="20"><title>C3_release · 第 20 行</title>
+<rect x="907.62" y="1146.45" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="1141.7" y="1194.44" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C3.release_material</text>
+<text x="891.62" y="1193.76" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">20</text>
+</g>
+<g id="step-C3_stop" data-source-line="21"><title>C3_stop · 第 21 行</title>
+<rect x="907.62" y="1250.17" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="1141.7" y="1298.16" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C3.stop_conveying</text>
+<text x="891.62" y="1297.48" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">21</text>
+</g>
+<g id="step-mainline_to_exit" data-source-line="22"><title>mainline_to_exit · 第 22 行</title>
+<rect x="538.02" y="1373.99" width="468.16" height="75.58" fill="#FFCC00" stroke="#111111" stroke-width="3"/>
+<text x="772.1" y="1421.98" text-anchor="middle" font-size="30" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C2.transport_to_position</text>
+<text x="522.02" y="1421.3" text-anchor="end" font-size="28" font-weight="400" fill="#484848" font-family="Consolas, 'Liberation Mono', monospace">22</text>
+</g>
+<path d="M 136 1101.53 V 1120.53 H 54 V 1477" stroke="#111" stroke-dasharray="11 8" fill="none" stroke-width="3" marker-end="url(#arrow)"/>
+</g>
+<g id="device-binding">
+<text x="24" y="1530.94" text-anchor="start" font-size="41" font-weight="700" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">03</text>
+<path d="M96 1496L96 1538" fill="none" stroke="#111111" stroke-width="3" />
+<text x="126" y="1531.96" text-anchor="start" font-size="44" font-weight="700" fill="#111111">行为契约与信号逻辑</text>
+<text x="1836" y="1527.54" text-anchor="end" font-size="31" font-weight="400" fill="#484848">C4.transport_to_exit　 /　M01_01　 /　subject_id = 1</text>
+<path d="M24 1557L1836 1557" fill="none" stroke="#111111" stroke-width="3.6" />
+<rect x="683" y="1584" width="494" height="185" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+<text x="930" y="1642.92" text-anchor="middle" font-size="38" font-weight="700" fill="#111111">输送带 C4</text>
+<path d="M710 1670L1150 1670" fill="none" stroke="#777" stroke-width="1.7" />
+<text x="930" y="1729.56" text-anchor="middle" font-size="34" font-weight="600" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">transport_to_exit</text>
+<text x="39" y="1619.86" text-anchor="start" font-size="29" font-weight="400" fill="#484848">触发执行</text>
+<text x="556" y="1620.54" text-anchor="end" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">execute = 1</text>
+<path d="M572 1610L681 1610" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1178 1610L1289 1610" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1304" y="1620.54" text-anchor="start" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">accepted</text>
+<text x="1820" y="1619.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848">接单状态</text>
+<text x="39" y="1663.86" text-anchor="start" font-size="29" font-weight="400" fill="#484848">请求标识</text>
+<text x="556" y="1664.54" text-anchor="end" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">request_id = 6</text>
+<path d="M572 1654L681 1654" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1178 1654L1289 1654" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1304" y="1664.54" text-anchor="start" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">result_id</text>
+<text x="1820" y="1663.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848">结果所属请求</text>
+<text x="39" y="1707.86" text-anchor="start" font-size="29" font-weight="400" fill="#484848">允许运行</text>
+<text x="556" y="1708.54" text-anchor="end" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">runTag = 1</text>
+<path d="M572 1698L681 1698" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1178 1698L1289 1698" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1304" y="1708.54" text-anchor="start" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">done</text>
+<text x="1820" y="1707.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848">动作完成</text>
+<text x="39" y="1751.86" text-anchor="start" font-size="29" font-weight="400" fill="#484848">目标带速</text>
+<text x="556" y="1752.54" text-anchor="end" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">speedTag = 0.20 m/s</text>
+<path d="M572 1742L681 1742" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1178 1742L1289 1742" fill="none" stroke="#111111" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1304" y="1752.54" text-anchor="start" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">error</text>
+<text x="1820" y="1751.52" text-anchor="end" font-size="28" font-weight="400" fill="#484848">故障状态</text>
+</g>
+<g id="logic">
+<path d="M40 1800L40 2372" fill="none" stroke="#111111" stroke-width="5" />
+<path d="M1820 1800L1820 2372" fill="none" stroke="#111111" stroke-width="5" />
+<g id="before">
+<title>subject_admitted</title>
+<path d="M40 1895L253 1895" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M253 1871L253 1919" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M281 1871L281 1919" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="267" y="1851.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">物料已接纳</text>
+<text x="267" y="1955" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">A<tspan font-size="28" dy="9" font-style="normal">in</tspan></text>
+<title>exit_path_valid</title>
+<path d="M281 1895L759 1895" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M759 1871L759 1919" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M787 1871L787 1919" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="773" y="1851.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">出口路径有效</text>
+<text x="773" y="1955" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">V<tspan font-size="28" dy="9" font-style="normal">path</tspan></text>
+<title>path_unblocked</title>
+<path d="M787 1895L1247 1895" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1247 1871L1247 1919" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M1275 1871L1275 1919" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="1261" y="1851.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">路径无阻塞</text>
+<text x="1261" y="1955" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">U<tspan font-size="28" dy="9" font-style="normal">path</tspan></text>
+<path d="M1275 1895L1636 1895" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1656 1866q-37 29 0 58 M1680 1866q37 29 0 58" fill="none" stroke="#111" stroke-width="3.7"/>
+<path d="M1700 1895L1820 1895" fill="none" stroke="#111111" stroke-width="3" />
+<text x="1668" y="1851.56" text-anchor="middle" font-size="34" font-weight="700" fill="#111111">前置条件</text>
+<text x="1668" y="1956" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="38">Φ<tspan font-style="italic" font-size="28" dy="8">P<tspan font-size="21" dy="6">b</tspan></tspan></text>
+</g>
+<g id="during">
+<title>matching_accepted</title>
+<path d="M40 2080L253 2080" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M253 2056L253 2104" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M281 2056L281 2104" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="267" y="2036.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">本请求已接单</text>
+<text x="267" y="2140" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">R<tspan font-size="28" dy="9" font-style="normal">acc</tspan></text>
+<title>!error_run</title>
+<path d="M281 2080L759 2080" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M759 2056L759 2104" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M787 2056L787 2104" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M746 2106L800 2054" fill="none" stroke="#111111" stroke-width="3.5" />
+<text x="773" y="2036.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">设备故障</text>
+<text x="773" y="2142.54" text-anchor="middle" font-size="31" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">C4/error</text>
+<title>transport_integrity</title>
+<path d="M787 2080L1247 2080" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1247 2056L1247 2104" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M1275 2056L1275 2104" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="1261" y="2036.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">输送状态有效</text>
+<text x="1261" y="2140" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">I<tspan font-size="28" dy="9" font-style="normal">tr</tspan></text>
+<path d="M1275 2080L1636 2080" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1656 2051q-37 29 0 58 M1680 2051q37 29 0 58" fill="none" stroke="#111" stroke-width="3.7"/>
+<path d="M1700 2080L1820 2080" fill="none" stroke="#111111" stroke-width="3" />
+<text x="1668" y="2036.56" text-anchor="middle" font-size="34" font-weight="700" fill="#111111">持续条件</text>
+<text x="1668" y="2141" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="38">Φ<tspan font-style="italic" font-size="28" dy="8">H<tspan font-size="21" dy="6">b</tspan></tspan></text>
+</g>
+<g id="finished">
+<title>matching_success</title>
+<path d="M40 2265L194 2265" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M194 2241L194 2289" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M222 2241L222 2289" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="208" y="2221.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">本请求成功</text>
+<text x="208" y="2325" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">R<tspan font-size="28" dy="9" font-style="normal">ok</tspan></text>
+<path d="M222 2265L448 2265" fill="none" stroke="#111111" stroke-width="3" />
+<rect x="448" y="2233" width="300" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+<text x="598" y="2213.54" text-anchor="middle" font-size="31" font-weight="500" fill="#111111">出口位置误差</text>
+<text x="598" y="2276.56" text-anchor="middle" font-size="34" font-weight="500" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">≤ 0.025 m</text>
+<text x="598" y="2333" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">e<tspan font-size="28" dy="9" font-style="normal">pos</tspan></text>
+<title>target_supported</title>
+<path d="M748 2265L986 2265" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M986 2241L986 2289" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M1014 2241L1014 2289" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="1000" y="2221.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">出口支承有效</text>
+<text x="1000" y="2325" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">S<tspan font-size="28" dy="9" font-style="normal">out</tspan></text>
+<title>subject_and_drives_stationary</title>
+<path d="M1014 2265L1324 2265" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1324 2241L1324 2289" fill="none" stroke="#111111" stroke-width="3.8" />
+<path d="M1352 2241L1352 2289" fill="none" stroke="#111111" stroke-width="3.8" />
+<text x="1338" y="2221.88" text-anchor="middle" font-size="32" font-weight="500" fill="#111111">物料与驱动停稳</text>
+<text x="1338" y="2325" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="39" font-style="italic">Z<tspan font-size="28" dy="9" font-style="normal">stop</tspan></text>
+<path d="M1352 2265L1636 2265" fill="none" stroke="#111111" stroke-width="3" />
+<path d="M1656 2236q-37 29 0 58 M1680 2236q37 29 0 58" fill="none" stroke="#111" stroke-width="3.7"/>
+<path d="M1700 2265L1820 2265" fill="none" stroke="#111111" stroke-width="3" />
+<text x="1668" y="2221.56" text-anchor="middle" font-size="34" font-weight="700" fill="#111111">完成条件</text>
+<text x="1668" y="2326" text-anchor="middle" font-family="'Times New Roman', 'Liberation Serif', serif" font-size="38">Φ<tspan font-style="italic" font-size="28" dy="8">F<tspan font-size="21" dy="6">b</tspan></tspan></text>
+</g>
+</g>
+</g>
+</svg>

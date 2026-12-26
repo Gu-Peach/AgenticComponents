@@ -178,8 +178,8 @@ def pallet():
 
 
 def build(check=False):
-    assets={'图2-17-双臂并行与漏焊放行的双端对照.svg':platform(),
-            '图2-18-漏加工时的发盘决策与交付结果.svg':pallet()}
+    assets={'补充-双臂并行与漏焊放行的双端对照.svg':platform(),
+            '图2-16-漏加工时的发盘决策与交付结果.svg':pallet()}
     for name,body in assets.items():
         if check:
             if (FIG/name).read_bytes()!=body:raise ValueError('Figure data changed: '+name)

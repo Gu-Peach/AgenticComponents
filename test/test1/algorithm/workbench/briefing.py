@@ -186,7 +186,7 @@ def create(folder):
     groups = (*METHODS, "M-A1", "M-A2", "M-A3")
     key = json.loads((folder / "case-evidence.json").read_text(encoding="utf8"))
     p = Paper(folder / "实验结果册.pdf")
-    p.start("设备行为契约与工艺 DSL", "2.3.1　实验场景与实验设置")
+    p.start("设备行为契约与工艺 DSL", "2.3.1　实验数据集构建")
     p.paragraph(
         107,
         "18 个生产场景各有一份参考工艺、一份订单和独立任务书。先核验每场的原任务，再选取六场构造配对输入，用物理回执核对工序、交付和停止状态。",
@@ -226,9 +226,9 @@ def create(folder):
     p.paragraph(628, "共 456 个方法与输入组合。76 组静态拒绝，2 组在运行准备时被拒绝。其余 378 组各做三轮物理回放，每组的三轮结果一致。重复回放只检验稳定性，每组只计一次。")
     p.box(M, 697, WIDTH, 69, "#eaf5f2", 4)
     p.text(M + 12, 718, "本册的证据范围", 10.5, ACCENT, True)
-    p.paragraph(738, "本册收录第 2.3.2 节的整单仿真与第 2.3.4、2.3.5 节的方法比较和消融。第 2.3.3 节的自动 ST 生成和双端执行可在相邻的 OpenPLC 结果目录中复核。", 9.4, SUB, 15, M + 12, WIDTH - 24)
+    p.paragraph(738, "第 2.3.2 节介绍四项实验的设计。本册收录第 2.3.3 节的编译与仿真结果、方法对比和消融结果。第（2）项跨平台结果见 OpenPLC 结果册。", 9.4, SUB, 15, M + 12, WIDTH - 24)
     orders = order_table(folder, d)
-    p.start("工艺领域语言的编译与仿真执行验证", "2.3.2　自研平台", plain=True)
+    p.start("工艺领域语言的编译与仿真执行验证", "2.3.3（1）　自研平台", plain=True)
     p.paragraph(111, orders["summary"], 10.8, BLACK)
     p.paragraph(134, orders["method"], 10.2, BLACK)
     p.text(W / 2, 184, orders["caption"], 11.5, BLACK, True, "center")
@@ -240,7 +240,7 @@ def create(folder):
                 f"{inv['calls']} 个静态调用点使用 {inv['typed']} 个设备行为声明，涉及 {inv['signatures']} 种调用签名，"
                 f"其中 {inv['reused']} 种跨场景复用。", 10.2, BLACK)
 
-    p.start("六种方法的缺陷检出与错误交付", "2.3.4　方法比较")
+    p.start("六种方法的缺陷检出与错误交付", "2.3.3（3）　方法比较")
     p.paragraph(108, "B1 使用 SMACH 状态机，B2 使用 py_trees 行为树。B1+ 和 B2+ 分别手写了同等要求的放行检查。M0 为原工作台，M 加强请求身份核对和跨工步放行检查。")
     p.sub(164, "表 2-12　相同 24 个程序缺陷的检出结果")
     p.table(181, ["方法", "直接检出的缺陷", "直接检出率", "错交件数"],
@@ -263,7 +263,7 @@ def create(folder):
     p.text(M + 12, 708, "手写检查同样避免错交", 10.5, ACCENT, True)
     p.paragraph(730, "B1+、B2+ 与 M 均避免了 13 件错交。该结果支持在放行前核对逐件加工凭证，尚不足以推断控制结构本身具有普遍优势。", 9.8, SUB, 16, M + 12, WIDTH - 24)
 
-    p.start("三项机制的配对消融", "2.3.5　逐项移除")
+    p.start("三项机制的配对消融", "2.3.3（4）　逐项移除")
     p.paragraph(108, "每次只弱化或关闭一项机制，保留其他行为和独立任务书。按场景、输入逐一匹配各自的完整方法 M，分母只包含受测的缺陷或故障。")
     p.sub(164, "表 2-13　三项机制在共同输入上的结果")
     rows = []

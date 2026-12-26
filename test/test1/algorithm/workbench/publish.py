@@ -87,7 +87,7 @@ def provenance(study, archive_info, freeze):
         "seeds": [41, 73],
         "candidate_edits": digest(WORK / "cases/cards.json"),
         "original_builds": freeze["builds"],
-        "scope": "§2.3.1, §2.3.2, §2.3.4, §2.3.5",
+        "scope": "§2.3.1, §2.3.2, §2.3.3(1), §2.3.3(3), §2.3.3(4)",
         "candidate_executions": len(study["primary"]),
         "expected_families": list(GROUPS),
         "main_design": list(METHODS),

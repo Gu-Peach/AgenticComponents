@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>工艺控制树</title>
+  <style><!--STYLE--></style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="2" y="9" width="7" height="6" rx="1.4"/><path d="M9 12h3V5h4M12 12v7h4"/><rect x="16" y="2" width="6" height="6" rx="1.4"/><rect x="16" y="16" width="6" height="6" rx="1.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-vert" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="5" rx="1"/><path d="M12 7v5H5v4m7-4h7v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.8"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/><rect x="8" y="9" width="8" height="6" rx="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+</svg>
+<div id="app">
+  <aside id="nav">
+    <div class="brand"><span class="logo"><svg><use href="#i-logo"/></svg></span><strong>工艺控制树</strong><button id="navClose" aria-label="收起场景列表"><svg><use href="#i-menu"/></svg></button></div>
+    <label class="search navSearch"><svg><use href="#i-search"/></svg><input id="sceneFilter" type="search" aria-label="按场景名或编号筛选" placeholder="查找场景或编号"></label>
+    <div class="navHeading">工艺场景<span id="totalScenes"></span><small>静态调用</small></div>
+    <nav id="scenes" aria-label="工艺场景"></nav>
+    <div class="navFoot"><i></i><span id="irVersion"></span></div>
+  </aside>
+  <main>
+    <header>
+      <button id="navOpen" title="显示场景列表" aria-label="显示场景列表"><svg><use href="#i-menu"/></svg></button>
+      <div class="heading">
+        <div class="titleRow"><span id="sceneTag"></span><h1 id="sceneTitle"></h1></div>
+        <div id="totals"></div>
+      </div>
+      <label class="search nodesearch">
+        <svg><use href="#i-search"/></svg>
+        <input id="query" type="search" autocomplete="off" placeholder="查找设备、行为或工步" aria-label="搜索当前场景内的节点">
+        <kbd>/</kbd>
+      </label>
+      <div class="export">
+        <button id="export" class="primary" aria-expanded="false"><svg><use href="#i-download"/></svg>导出<svg class="tiny"><use href="#i-more"/></svg></button>
+        <div id="menu" hidden>
+          <button id="saveAll">完整控制树 <small>SVG</small></button>
+          <button id="saveView">当前子树 <small>SVG</small></button>
+          <button id="saveJson">编译结果 <small>JSON</small></button>
+          <button id="print">打印当前图 <small>PDF</small></button>
+          <button id="printAll">打印全部场景 <small>PDF</small></button>
+        </div>
+      </div>
+    </header>
+    <div class="toolbar">
+      <select id="jump" aria-label="按源码位置定位动作" title="按源文件顺序定位，编号不代表实际调度时刻"></select>
+      <button id="prev" title="上一处调用" aria-label="上一处调用"><svg><use href="#i-left"/></svg></button>
+      <button id="next" title="下一处调用" aria-label="下一处调用"><svg><use href="#i-right"/></svg></button>
+      <div class="zoom">
+        <button id="less" title="缩小" aria-label="缩小"><svg><use href="#i-minus"/></svg></button>
+        <button id="scale" title="还原为 100%">100%</button>
+        <button id="more" title="放大" aria-label="放大"><svg><use href="#i-plus"/></svg></button>
+        <span class="divider"></span>
+        <button id="width" title="按可用宽度显示">适宽</button>
+        <button id="fit" title="适应当前画布 (F)" aria-label="适应画布"><svg><use href="#i-fit"/></svg>全图</button>
+      </div>
+    </div>
+    <section id="work">
+      <div id="viewport">
+        <div id="canvas" tabindex="0" aria-label="控制树画布，可拖动或使用滚动条查看"><div id="paper"></div></div>
+        <div id="trail" hidden><button id="back">返回整树</button><span id="trailText"></span></div>
+        <div id="matches" hidden>
+          <span id="matchInfo" role="status"></span>
+          <button id="lastMatch" title="上一个匹配" aria-label="上一个匹配"><svg><use href="#i-left"/></svg></button>
+          <button id="nextMatch" title="下一个匹配" aria-label="下一个匹配"><svg><use href="#i-right"/></svg></button>
+          <button id="stopSearch" title="结束查找" aria-label="结束查找"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <aside id="detail" hidden>
+        <div class="detailBar"><strong>节点详情</strong><button id="close" title="关闭详情" aria-label="关闭详情"><svg><use href="#i-close"/></svg></button></div>
+        <div id="info"></div>
+      </aside>
+    </section>
+    <footer>
+      <div class="legend"><span>↓ 顺序</span><span>┬ 并行分叉</span><span>┴ 全部汇合</span><span>×n 循环总次数</span></div>
+      <span id="viewStatus" aria-live="polite"></span>
+    </footer>
+  </main>
+</div>
+<div id="prints"></div>
+<script id="source" type="application/json"><!--DATA--></script>
+<script type="module"><!--SCRIPT--></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ python -B -X utf8 test/test1/algorithm/workbench/paper.py
 
 - [audit_release.py](audit_release.py) 核对文件清单和 ZIP 成员，校验三个批次的源码锁、1,288 条运行记录与 480 份去重轨迹。按独立任务书重新评分，逐场比较 M0 与 M 的原始回执。
 - [paper.py](paper.py) 核对表 2-10 的编译产物与 18 场原任务明细、配对输入差异和 456 个方法与输入组合，再从逐例判定重算表 2-12 和表 2-13。`--export` 只重写后两张表的 CSV。
-- [claims.py](claims.py) 从轨迹提取放行、交付和故障时刻，核验 S05、S08 删除加工后的物理结果。图 2-18 的时序可追溯到 [case-evidence.json](../../results/workbench/case-evidence.json)。
+- [claims.py](claims.py) 从轨迹提取放行、交付和故障时刻，核验 S05、S08 删除加工后的物理结果。图 2-16 的时序可追溯到 [case-evidence.json](../../results/workbench/case-evidence.json)。
 
 ## 重新运行仿真
 

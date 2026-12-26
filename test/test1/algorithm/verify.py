@@ -64,9 +64,12 @@ def verify():
                                  for r in off for b in ("N", "P")), "Missing negative control")
     require(read(out / "checks/replication.json")["native_skip_counter"] == 5, "Timing replication")
     # Each of the three panels of the scene overview is a separate SVG.
-    for n in ("14a", "14b", "14c", "15", "16", "17", "18"):
+    for n in ("14a", "14b", "14c", "15", "16"):
         svg, = (RESULTS / "figures").glob(f"图2-{n}-*.svg")
         require(ElementTree.parse(svg).getroot().tag.endswith("svg"), svg.name)
+    call(".", "step_coverage.py", "--check")
+    call(".", "platform_metrics.py", "--check")
+    call(".", "study_tables.py", "--check")
     call(".", "chapter_table.py", "--check")
     call(".", "chapter_figures.py", "--check")
     verify_chapter()
@@ -74,14 +77,6 @@ def verify():
 
 
 def verify_chapter():
-    # The grouping uses registered instances before order expansion.
-    registry = [read(f) for f in sorted((DATA / "scenes").glob("S??/scene.json"))]
-    counts = sorted(len(s["devices"]) for s in registry)
-    require(len(counts) == 18 and sum(counts) == 291, "Scene population")
-    gaps = sorted(((b-a, a, b) for a,b in zip(counts, counts[1:])), reverse=True)
-    require(gaps[:2] == [(14,25,39),(6,10,16)], "Complexity boundaries")
-    require([sum(lo<=n<=hi for n in counts) for lo,hi in [(5,10),(16,25),(39,41)]] == [9,7,2],
-            "Scene groups")
     study = read(RESULTS / "workbench/summary.json")
     require(study["compiled"] == 18, "Compilation")
     nominal = [r for r in study["primary"] if r["case"] in ("O","V1","V2","V3")]

@@ -172,7 +172,7 @@ function overview() {
     card("配对输入", Object.keys(D.design).length + " <small>个</small>", "六个场景各有十个输入"),
     card("方法与输入组合", fmt(primary.length), "六方法 360 组，三项消融 96 组"),
   ]) +
-    box("2.3.1　实验场景与实验设置",
+    box("2.3.1　实验数据集构建",
       "<p>18 个场景各自绑定设备契约、参考工艺与独立任务书。按任务书核对实际交付、加工回执和停止状态，按 1/60 秒固定步长推进物理世界。</p>" +
       note("这些工艺共有 " + inv.calls + " 个静态调用点，使用 " + inv.typed +
         " 个设备行为声明，涉及 " + inv.signatures + " 种调用签名，其中 " + inv.reused + " 种跨场景复用。") +
@@ -182,7 +182,7 @@ function overview() {
       hint("76 组在静态检查时被拒绝，2 组在运行准备时被拒绝。其余 378 组进入仿真，三次回放结果逐组一致。每组只计一次。")) +
     box("对照方法与复核入口",
       "<p>B1 使用 SMACH 状态机，B2 使用 py_trees 行为树。B1+ 和 B2+ 分别手写了同等要求的放行检查。M0 为原工作台，M 加强请求身份核对与跨工步放行检查。</p>" +
-      '<div class="tabletools"><button data-page="orders">查看 18 场原任务</button><a class="link" href="../openplc/index.html">2.3.3　自动生成 ST 与 OpenPLC 双端验证 ↗</a><button data-page="matrix">查询配对记录</button></div>' +
+      '<div class="tabletools"><button data-page="orders">查看 18 场原任务</button><a class="link" href="../openplc/index.html">2.3.3（2）　自动生成 ST 与 OpenPLC 双端验证 ↗</a><button data-page="matrix">查询配对记录</button></div>' +
       note("记录路径与摘要见每个用例的复核入口。按批次、用例、方法和轮次查找运行索引，可核对原始 gzip 回执。") +
       '<div class="tabletools">' +
       [["scenes.csv", "逐场明细"], ["matrix.csv", "配对矩阵"], ["runs.csv", "运行索引"],
@@ -216,7 +216,7 @@ function diagnoses() {
   const before = find("S08", "D4", "M0"),
     after = find("S08", "D4", "M");
   const comparison = box(
-    "2.3.4　六种方法的缺陷检出与错误交付",
+    "2.3.3（3）　六种方法的缺陷检出与错误交付",
     note("表 2-12　每种方法均运行 60 个输入。24 个合法输入中，22 个完成交付，S06 原任务及其改名版本均按预期停止。") +
     table(["方法", "直接检出的缺陷", "直接检出率", "错交件数"], D.findings.map((r) =>
       tr([r.method, ratio(r.direct, r.defects), r.direct_percent + "%",
@@ -269,7 +269,7 @@ function diagnoses() {
       note("S05 按整盘出线记录交付时刻，S08 逐件记录卸料和交付。表中按工件数统计错交。") +
       table(["输入", "M0 原始回执", "M 放行判定"], ["S05","S08"].map((s) =>
         tr([s + "-D4", cell(find(s, "D4", "M0")), cell(find(s, "D4", "M"))]))) +
-      '<a href="case-evidence.json">查看图 2-18 的交付时序 ↗</a>')
+      '<a href="case-evidence.json">查看图 2-16 的交付时序 ↗</a>')
   );
 }
 function orders() {
@@ -290,7 +290,7 @@ function orders() {
     ]);
   });
   return (
-    '<section class="orders"><h2>2.3.2　工艺领域语言的编译与仿真执行验证</h2>' +
+    '<section class="orders"><h2>2.3.3（1）　工艺程序的编译与仿真执行结果</h2>' +
     "<p>" + text(result.summary) + "</p>" +
     "<p>" + text(result.method) + "</p>" +
     '<div class="order-table"><table><caption>' + text(result.caption) + "</caption><thead><tr>" +
@@ -403,7 +403,7 @@ function ablations() {
   const paired = (m, variants) => table(["共同输入", "M", label(m)],
     mainOrder.flatMap((s) => variants.map((v) =>
       tr([s + "-" + v, cell(find(s, v, "M")), cell(find(s, v, m))]))));
-  return box("2.3.5　三项机制消融",
+  return box("2.3.3（4）　三项机制消融",
       note("表 2-13　每次只改动一项机制。各消融都保留 24 个合法输入，表内只对相同场景、相同缺陷或故障做比较。") +
       table(["机制", "受测输入", "判据", "M", "移除机制后"], rows) +
       '<a href="ablations.csv">下载表 2-13 数据 ↗</a>') +
