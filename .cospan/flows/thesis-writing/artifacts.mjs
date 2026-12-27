@@ -9,6 +9,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const stem = path => path.slice(0, -posix.extname(path).length);
 const raster = /\.(png|jpe?g)$/iu;
 const empty = hash('');
+const dataMarker = 'AgenticComponents:thesis-figures/1:data';
 
 function requireThat(condition, message) {
   if (!condition) throw new Error(message);
@@ -82,6 +83,37 @@ function checkManifest(root, folder, files, path) {
   requireThat(path.endsWith('.png'), '数据图应使用绘图脚本原始 PNG 预览 ' + path);
 }
 
+// Do not trust the declared kind alone. All three plot_export formats carry the
+// marker, including when a preview is copied or renamed without its manifest.
+function isDataExport(folder, files, path, source) {
+  const base = stem(path);
+  const svg = base + '.svg';
+  for (const file of new Set([path, source, svg, base + '.pdf', base + '.png'])) {
+    if (!files[file]) continue;
+    const bytes = readFileSync(join(folder, file));
+    if (bytes.includes(dataMarker)) return true;
+    // Older Matplotlib exports have no kind tag. Check actual plotting elements
+    // or the numeric three-line table, not merely a filename or a creator label.
+    if (/\.svg$/iu.test(file)) {
+      const xml = bytes.toString('utf8');
+      if (!xml.includes('<dc:title>Matplotlib ')) continue;
+      const ticks = xml.includes('id="matplotlib.axis_') && /id="[xy]tick_\d+"/u.test(xml);
+      const table = xml.includes('id="LineCollection_3"') && xml.includes('id="text_10"');
+      if ((ticks || table) && /<!--\s*\d/u.test(xml)) return true;
+    }
+    if (!files[svg] && /\.png$/iu.test(file) && bytes.length >= 24 &&
+        bytes.includes('tEXtSoftware\0Matplotlib version')) {
+      // A standalone legacy raster matches the project's 156 mm, 300 dpi preset.
+      const phys = bytes.indexOf('pHYs');
+      const ppm = Math.round(300 / 0.0254);
+      if (bytes.readUInt32BE(16) === Math.floor(0.156 * ppm) && phys > 0 && phys + 13 <= bytes.length &&
+          bytes.readUInt32BE(phys + 4) === ppm && bytes.readUInt32BE(phys + 8) === ppm &&
+          bytes[phys + 12] === 1) return true;
+    }
+  }
+  return false;
+}
+
 function checkFigures(folder, root, draft, files, figures) {
   const references = new Map();
   // Restrict the staging format to inline, local Markdown. Do not silently skip embeds.
@@ -105,6 +137,8 @@ function checkFigures(folder, root, draft, files, figures) {
     references.delete(stem(path));
     if (kind === 'data') checkManifest(root, folder, files, path);
     else {
+      requireThat(!isDataExport(folder, files, path, source),
+        '检测到实验数据图导出特征，请按 data 送审并提供生成清单 ' + path);
       const manifest = posix.dirname(path) + '/manifest.json';
       if (files[manifest]) {
         const m = JSON.parse(readFileSync(join(folder, manifest), 'utf8'));

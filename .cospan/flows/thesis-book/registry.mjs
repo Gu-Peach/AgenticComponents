@@ -4,7 +4,8 @@ import { visibleLines } from './outline.mjs';
 
 const numbered = new Set(['equation', 'figure', 'table']);
 const text = value => typeof value === 'string' && value.trim();
-const canonical = key => key.replace(/[.\uFF0E\uFF0D‐‑–—−]/gu, '-');
+const canonical = key => key.replace(/\s*[-.\uFF0E\uFF0D‐‑–—−]\s*/gu, '-');
+const chapterOf = key => /^(\d+)-/u.exec(key)?.[1];
 
 function parseEntry(raw, unitId) {
   const { kind, key, role, meaning, unit, scope } = raw ?? {};
@@ -27,7 +28,7 @@ function checkLabels(draft, entries, issue) {
   const kinds = { 图: 'figure', 表: 'table', 式: 'equation' };
   const tags = new Set();
   const body = visibleLines(draft).join('\n').replace(/\x60[^\x60\n]*\x60/gu, '');
-  const labels = /(?:([图表式])[ \t]*[（(]?(\d+(?:[-.．－‐‑–—−]\d+)+[a-z]?)|\\tag\{\s*(\d+(?:[-.．－‐‑–—−]\d+)*[a-z]?)\s*\})/giu;
+  const labels = /(?:([图表式])[^\S\n]*[（(]?[^\S\n]*(\d+(?:[^\S\n]*[-.．－‐‑–—−][^\S\n]*\d+)+[a-z]?)|\\tag\{\s*(\d+(?:[-.．－‐‑–—−]\d+)*[a-z]?)\s*\})/giu;
   for (const [, prefix, number, tag] of body.matchAll(labels)) {
     const key = canonical(number || tag);
     const kind = tag ? 'equation' : kinds[prefix];
@@ -64,6 +65,16 @@ export function buildRegistry(units) {
     const definitions = group.filter(e => e.role === 'define');
     const unitIds = [...new Set(group.map(e => e.unitId))];
     const label = kind + '「' + key + '」' + (scope ? '（' + scope + '）' : '');
+    if (numbered.has(kind) && chapterOf(key)) {
+      const local = unitIds.filter(id => id.split('.')[0] === chapterOf(key));
+      const misplaced = definitions.filter(e => !local.includes(e.unitId));
+      if (misplaced.length) {
+        issues.push({ unitIds: [...new Set(misplaced.map(e => e.unitId))], message: label + ' 定义位置与章号不符。' });
+      }
+      if (local.length && definitions.length === misplaced.length) {
+        issues.push({ unitIds: local, message: label + ' 在本章找不到定义，请核实编号和出处。' });
+      }
+    }
     if (!definitions.length) unresolved.push({ unitIds, kind, key, scope });
     if (numbered.has(kind) && definitions.length > 1) {
       issues.push({ unitIds: [...new Set(definitions.map(e => e.unitId))], message: label + ' 重复定义。' });

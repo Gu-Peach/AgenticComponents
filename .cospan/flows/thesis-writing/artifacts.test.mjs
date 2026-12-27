@@ -91,6 +91,36 @@ test('missing and incomplete manifests cannot qualify as data plots', t => {
   assert.throws(method, /误标/);
 });
 
+test('a renamed data export with no manifest cannot pass as a method or scene', t => {
+  for (const extension of ['svg', 'pdf', 'png']) {
+    const { dir, put } = setup(t);
+    put('draft.md', '![布局](figures/layout.png)');
+    put('figures/layout.png', png);
+    const marker = 'AgenticComponents:thesis-figures/1:data';
+    const samples = {
+      svg: '<svg><metadata><dc:description>' + marker + '</dc:description></metadata></svg>',
+      pdf: '%PDF-1.4\n/Subject (' + marker + ')',
+      png: Buffer.concat([png, Buffer.from(marker)]),
+    };
+    put('figures/layout.' + extension, samples[extension]);
+    for (const kind of ['method', 'scene']) {
+      assert.throws(() => snapshot(dir, [{ path: 'figures/layout.png', kind }]), /按 data 送审/);
+    }
+  }
+});
+
+test('legacy plots and numeric tables are distinguished from editable diagrams', t => {
+  const { method, put } = setup(t);
+  const svg = content => put('figures/图表/results.svg',
+    '<svg><dc:title>Matplotlib v3.10</dc:title>' + content + '</svg>');
+  svg('<g id="matplotlib.axis_1"><g id="xtick_1"><!-- 10 --></g></g>');
+  assert.throws(method, /按 data 送审/);
+  svg('<g id="LineCollection_3"/><g id="text_10"><!-- 145 --></g>');
+  assert.throws(method, /按 data 送审/);
+  svg('<g id="axes_1"><text>3.2 问题建模</text><path d="M0 0L1 1"/></g>');
+  assert.ok(method().digest);
+});
+
 test('data plot checks the input, generator, source and preview against the manifest', t => {
   const { root, data, put, manifest } = setup(t);
   manifest();

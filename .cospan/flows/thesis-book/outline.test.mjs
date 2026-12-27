@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseOutline } from './outline.mjs';
+import { headingIssues, parseOutline } from './outline.mjs';
 
 test('groups modeling, splits full modules and experiments, and keeps each title once', () => {
   const source = [
@@ -28,8 +28,34 @@ test('ignores YAML, comments, code and display math without creating accidental 
     '## 第十一章 讨论', '### 11.1说明',
   ];
   const [first, last] = parseOutline(source.join('\n'));
-  assert.deepEqual(first.units, [{ id: '3.4', title: '3．4　实验', headings: ['3．4　实验', '细节'] }]);
+  assert.equal(first.level, 2);
+  assert.deepEqual(first.units, [{ id: '3.4', title: '3．4　实验', headings: ['3．4　实验', '细节'],
+    headingMetadata: [{ id: '3.4', title: '3．4　实验', level: 3 }, { id: null, title: '细节', level: 4 }] }]);
   assert.equal(last.id, '11');
+});
+
+test('checks levels against the source, even under an extra vault title', () => {
+  const body = '### 3.2 问题建模\n#### 3.2.1 订单\n##### （1）原料\n#### 3.2.2 路线';
+  const [chapter] = parseOutline('# 论文\n## 第三章 方法\n' + body + '\n## 参考文献\n### 文献列表\n## 附录 A');
+  const unit = chapter.units[0];
+  assert.deepEqual(unit.headingMetadata.map(h => h.level), [3, 4, 5, 4]);
+  assert.deepEqual(headingIssues(body + '\n$$\n# 3.99 测试\n$$\n~~~\n## 不算标题\n~~~', unit), []);
+  const flat = headingIssues(body.replace(/^#{4,}/gmu, '###'), unit);
+  assert.equal(flat.length, 3);
+  assert.deepEqual(flat[0].unitIds, ['3.2']);
+  assert.match(flat[0].message, /#### 3\.2\.1 订单/);
+  for (const draft of [body.replace('路线', '算法'), body.replace('3.2.1', '3.2.3'), body + '\n### 3.2.3 新增',
+    body.slice(0, body.lastIndexOf('\n')), body + '\n~~~']) {
+    assert.ok(headingIssues(draft, unit).length);
+  }
+});
+
+test('a split module retains its parent levels only in the first writing unit', () => {
+  const [chapter] = parseOutline('# 第三章\n## 3.3 方法\n### 3.3.1 A\n#### （1）步骤\n### 3.3.2 B');
+  const [first, next] = chapter.units;
+  assert.deepEqual(first.headingMetadata.map(h => h.level), [2, 3, 4]);
+  assert.deepEqual(headingIssues('### 3.3.2 B', next), []);
+  assert.equal(headingIssues('## 3.3.2 B', next).length, 1);
 });
 
 test('refuses ambiguous or truncated numbered outlines', () => {

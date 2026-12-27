@@ -42,7 +42,9 @@ class ChapterTests(unittest.TestCase):
         self.assertEqual((g["old_first"], g["raw_pass"], g["passed"]), (19, 48, 54))
         r = stats["repair"]["natural"]
         self.assertEqual((r["local"], r["reflow"], r["large"]), (10, 2, 6))
-        self.assertEqual(stats["repair"]["extension"]["passed"], 55)
+        extension = stats["repair"]["extension"]
+        self.assertEqual((extension["n"], extension["baseline"], extension["old_final"], extension["passed"]),
+                         (145, "v1-offline", 2, 55))
 
     def test_reject_inconsistent_rule_or_duplicate_trial(self):
         tables = read_tables(PROGRAMS, chapter4.FILES)[0]
@@ -74,6 +76,7 @@ class ChapterTests(unittest.TestCase):
             self.assertEqual((manifest["schema"], manifest["kind"]), ("thesis-figures/1", "data"))
             self.assertEqual(len(outputs[0]), 6)
             for file, data in outputs[0].items():
+                self.assertIn(b"AgenticComponents:thesis-figures/1:data", data)
                 self.assertEqual(manifest["sha256"][file], hashlib.sha256(data).hexdigest())
             self.assertEqual(len(manifest["inputs"]), 3)
             for path, digest in (manifest["inputs"] | manifest["sources"]).items():

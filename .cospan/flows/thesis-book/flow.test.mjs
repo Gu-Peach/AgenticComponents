@@ -20,7 +20,7 @@ const outline = [
 const payload = prompt => JSON.parse(prompt.split('\n').at(-1));
 const revisions = id => ({ verdict: 'revise', targets: [id], requiredChanges: ['复核 ' + id] });
 
-function fixture(t, decide = () => {}, terms = () => []) {
+function fixture(t, decide = () => {}, terms = () => [], author = () => {}) {
   const cwd = mkdtempSync(join(tmpdir(), 'thesis-book-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   for (const name of ['thesis-collab', 'thesis-figures', 'thesis-review']) {
@@ -47,13 +47,18 @@ function fixture(t, decide = () => {}, terms = () => []) {
     writes.push(unit.id);
     const dir = join(cwd, output, 'v' + version);
     mkdirSync(dir, { recursive: true });
-    const headings = unit.headings.map(h => '#'.repeat(h.split(' ')[0].split('.').length) + ' ' + h);
+    const headings = unit.headingMetadata.map(h => '#'.repeat(h.level) + ' ' + h.title);
     const draft = join(dir, 'draft.md');
     writeFileSync(draft, headings.join('\n') + '\n正文 ' + writes.length);
     drafts.set(unit.id, draft);
     writeFileSync(join(dir, 'changes.md'), '本节修订');
     writeFileSync(join(dir, 'evidence.md'), '计分依据');
     writeFileSync(join(dir, 'registry.json'), JSON.stringify({ entries: terms(unit.id, writes) }));
+    const responses = unit.issues.map(item => ({
+      id: item.id, action: 'changed', explanation: '补充对应定义', evidence: '本节首段',
+    }));
+    author({ unit, draft, dir, responses, writes });
+    if (unit.issues.length) writeFileSync(join(dir, 'responses.json'), JSON.stringify({ responses }));
     return session({ status: 'ready', version, summary: '本地样例', figures: [] },
       () => write(unit, output, version + 1));
   }
@@ -74,9 +79,11 @@ function fixture(t, decide = () => {}, terms = () => []) {
       const result = {
         scope, version, digest, figures, verdict: 'pass', checksCompleted: true,
         logic: '核对完成', experiments: '核对完成', missingEvidence: [], requiredChanges: [], targets: [],
+        resolutions: (subject.issues || []).map(issue => ({ id: issue.id, status: 'resolved', reason: '已对照新旧稿' })),
         ...decide(key, subject, drafts),
       };
-      return session(result, prompt => review(prompt, 'continue'));
+      return { ...session(result, prompt => review(prompt, 'continue')),
+        text: '<cospan-json>' + JSON.stringify(result) + '</cospan-json>' };
     }
     return { run: prompt => review(prompt, 'run') };
   }
@@ -181,4 +188,85 @@ test('changing a prior chapter during final review prevents approval', async t =
   assert.equal((await f.run()).blocked, true);
   assert.equal(f.keys().at(-1), 'final');
   assert.throws(f.verify);
+});
+
+const returnModeling = (key, subject) =>
+  key === 'chapter-3' && !subject.version ? revisions('3.2') : undefined;
+
+test('a fresh reviewer must see and adjudicate each original issue', async t => {
+  const f = fixture(t, (key, subject) => {
+    if (key === 'chapter-3' && subject.version === 1) {
+      assert.equal(subject.issues[0].original, '复核 3.2');
+      assert.equal(subject.issues[0].response.action, 'changed');
+      assert.equal(subject.issues[0].source, 'chapter-3-review-v0.json');
+      return { resolutions: [] };
+    }
+    return returnModeling(key, subject);
+  });
+  assert.equal((await f.run('write', ['3'])).blocked, true);
+  assert.throws(f.verify);
+});
+
+test('a checkmark or an edited change log cannot close an unchanged draft', async t => {
+  const f = fixture(t, returnModeling, undefined, ({ unit, draft, dir }) => {
+    if (!unit.issues.length) return;
+    writeFileSync(draft, readFileSync(join(dir, '../../unit-3.2-0/v0/draft.md')));
+    writeFileSync(join(dir, 'changes.md'), '已修改');
+  });
+  const result = await f.run('write', ['3']);
+  assert.equal(result.blocked, true);
+  assert.match(result.text, /相同/);
+  assert.throws(f.verify);
+});
+
+test('an unchanged section needs an evidence-backed rebuttal and explicit acceptance', async t => {
+  const f = fixture(t, (key, subject) => {
+    if (key === 'chapter-3' && subject.version) {
+      const [issue] = subject.issues;
+      assert.equal(issue.response.action, 'rebuttal');
+      return { resolutions: [{ id: issue.id, status: 'rebuttalAccepted', reason: '按原始输入复算，原文分母正确' }] };
+    }
+    return returnModeling(key, subject);
+  }, undefined, ({ unit, draft, dir, responses }) => {
+    if (!unit.issues.length) return;
+    writeFileSync(draft, readFileSync(join(dir, '../../unit-3.2-0/v0/draft.md')));
+    Object.assign(responses[0], { action: 'rebuttal', explanation: '每个配置只计一次', evidence: '归档逐例清单' });
+  });
+  assert.match(await f.run('write', ['3']), /通过/);
+  f.verify();
+  const file = join(f.folder, 'chapter-3-review-v0.json');
+  const old = JSON.parse(readFileSync(file));
+  old.review.requiredChanges[0] = '更改旧意见';
+  writeFileSync(file, JSON.stringify(old));
+  assert.throws(f.verify);
+});
+
+test('an unresolved cross-chapter issue keeps its ID until the reviewer resolves it', async t => {
+  const observed = [];
+  const f = fixture(t, (key, subject) => {
+    if (key !== 'cross') return;
+    const [issue] = subject.issues;
+    if (!issue) return revisions('3.2');
+    observed.push(issue.id);
+    const responses = [{ id: issue.id, status: 'unresolved', reason: '仍需依据' }];
+    return subject.version === 1 ? { ...revisions('3.2'), resolutions: responses } : { resolutions: responses };
+  });
+  assert.equal((await f.run()).blocked, true);
+  assert.deepEqual(observed, ['cross-v0-R1', 'cross-v0-R1']);
+  assert.ok(!f.keys().includes('final'));
+});
+
+test('only selecting chapter 3 still detects a missing figure in that chapter', async t => {
+  const f = fixture(t, undefined, id => id === '3.2'
+    ? [{ kind: 'figure', key: '3-99', role: 'reference' }] : []);
+  assert.equal((await f.run('write', ['3'])).blocked, true);
+  assert.ok(!f.keys().includes('chapter-3'));
+});
+
+test('flattened subheadings cannot pass chapter inspection', async t => {
+  const f = fixture(t, undefined, undefined, ({ unit, draft }) => {
+    if (unit.id === '3.2') writeFileSync(draft, readFileSync(draft, 'utf8').replaceAll('### ', '## '));
+  });
+  assert.equal((await f.run('write', ['3'])).blocked, true);
+  assert.ok(!f.keys().includes('chapter-3'));
 });

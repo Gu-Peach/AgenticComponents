@@ -23,13 +23,16 @@
 
 ## 与 Cospan 交换意见
 
-只输出一个 `<cospan-json>` 包裹的 JSON 对象。所有判断、限制与意见写在对象内。按[流程协议](../../../../.cospan/flows/thesis-writing/review.mjs)保留以下字段，不另加旧的 summary、feedback 或输入中的 units。
+首次响应直接入档。除宿主要求的状态行外只输出一个 `<cospan-json>` 包裹的 JSON 对象。禁止在标签外另写保留意见，不得通过移除不合规字段消除实质性问题。没有自动格式修复。明确区分上版缺陷和本版实际检查，打开失败、仅读图注或只检查旧稿时不得放行。所有判断、限制与意见写在对象内。按[流程协议](../../../../.cospan/flows/thesis-writing/review.mjs)保留以下字段，不另加旧的 summary、feedback 或输入中的 units。
 
 - `scope`、`version`、`digest` 精确对应本次核实的单元或索引，版次用整数。发现内容或范围不符时阻塞，不能套用上次裁决。
 - `logic`、`experiments` 为非空字符串。逐项说明实查位置与证据。不涉及的核查明确写出原因。每条必要意见包含编号、位置、影响、依据与可复验改法。
 - `figures` 逐一保留请求中预览图的原始 `path` 和 `kind`，分别报告打开和核查状态，给出可辨识的观察。多图不能合并，未能打开时两个布尔值均为 false 并说明原因。无图时用空数组。
 - `checksCompleted` 表示必要核查是否均已完成。`missingEvidence` 逐条列缺少的材料、能力或作者决策，`requiredChanges` 逐条列必要修订。`targets` 仅在上层退修时填写当前索引允许的单元编号字符串，单节审稿始终为空。传入的 units 仅用于选择目标。
 - `pass` 要求检查完成、逐图打开并核对、三个列表均为空。`revise` 必须有具体修改项，计划或上层退修还必须定位单元。`blocked` 必须有缺证或外部阻碍。缺少权限时禁止把不可检查写成不适用。
+
+- 上层退修时，若所有修改指向一个单元，可只填一个目标。多个目标时让 `targets` 与 `requiredChanges` 逐项对应，重复单元不省略。
+- 每项历史问题都要独立裁决。按索引中的 `history` 阅读原报告，按 `issues` 核对原意见、当前稿件与 `responses.json` 中的证据，禁止把作者的自述当成解决依据。返回 `resolutions` 数组，每项如 `{"id":"chapter-3-v0-R1","status":"resolved","reason":"指出本版具体修改位置与核实依据"}`。已核实的修改标为 `resolved`，充分且核实通过的反驳标为 `rebuttalAccepted`。未解决或未采信的反驳标为 `unresolved`，写明原因并在修改要求中沿用原问题编号。原编号不得遗漏或重复。没有问题时用空数组，不回传输入的 issues。
 
 以下示例用演示标识，运行时采用本次实际核对的值。
 

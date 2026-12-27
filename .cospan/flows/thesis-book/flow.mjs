@@ -1,10 +1,11 @@
 import { lstatSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
-import { parseOutline, visibleLines } from './outline.mjs';
+import { parseOutline, headingIssues } from './outline.mjs';
+import { historyOf, nextIssues, withResponses } from './followup.mjs';
 import { buildRegistry } from './registry.mjs';
 import { local, stop, verifyUnit, writeUnit } from '../thesis-writing/flow.mjs';
 import {
-  assertApproval, audit, directory, hash, list, object, read, restrictedRuntime,
+  assertApproval, assertReview, audit, directory, hash, list, object, read, restrictedRuntime,
   reviewer, save, start, string,
 } from '../thesis-writing/review.mjs';
 
@@ -51,7 +52,8 @@ function assessment(folder, name, version, index) {
   const figures = name === 'plan' ? [] : index.units.flatMap(unit => unit.figures.map(f => ({
     ...f, path: unit.path + '/' + f.path,
   })));
-  const subject = { scope, version, digest: digest(index), figures, units: index.units.map(u => u.id) };
+  const subject = { scope, version, digest: digest(index), figures, units: index.units.map(u => u.id),
+    issues: index.issues || [] };
   return { subject, file: join(folder, name + '-v' + version + '.json'),
     reportPath: join(folder, name + '-review-v' + version + '.json') };
 }
@@ -64,10 +66,12 @@ async function reviewIndex({ cwd, folder, agent, name, version, index, goal, rec
     prompt: [
       goal, '打开 ' + local(cwd, file) + '，按索引顺序阅读所列材料及实际证据。路径从仓库根目录起算。',
       '核查原提纲 ' + local(cwd, join(folder, 'outline.json')) + ' 中的目标与标题，不遗漏任何单元。',
-      '需修改时 requiredChanges 写明依据和改法，targets 只填有问题的单元 ID。不得改文件。',
+      '需修改时 requiredChanges 写明依据和改法。所有问题针对一个单元可填一个 targets，否则每条意见按同一顺序对应一个单元编号。不得改文件。',
+      '按索引 history 读取本阶段旧报告，路径相对于索引目录。针对 issues 中每个原始编号复核作者答复与证据，逐条返回 resolutions。修改解决用 resolved，有充分依据的反驳经核实才用 rebuttalAccepted，尚未解决用 unresolved。不得遗漏。',
     ].join('\n'),
     recheck(review) {
       if (!isSame(read(file), index)) throw new Error('受审索引发生变化');
+      if (name !== 'plan') nextIssues(index, review, name, version);
       recheck(review);
     },
   });
@@ -110,27 +114,35 @@ function unitRecord(cwd, folder, entry) {
   if (receipt.scope !== basename(folder) + ':' + name || version !== receipt.version || expected !== receipt.digest) {
     throw new Error('单元版本或内容发生变化 ' + id);
   }
-  return { id, attempt, version, digest: expected, path: local(cwd, receipt.dir), figures: receipt.figures };
+  return { id, attempt, version, digest: expected, path: local(cwd, receipt.dir),
+    figures: receipt.figures, contentDigest: receipt.contentDigest };
 }
 
 function indexOf(cwd, folder, outline, plan, entries) {
   const units = entries.map(entry => unitRecord(cwd, folder, entry));
   const registry = buildRegistry(units.map(u => ({ id: u.id, dir: join(cwd, u.path) })));
   for (const unit of units) {
-    const expected = flatten(outline.chapters).find(u => u.id === unit.id).headings;
+    const expected = flatten(outline.chapters).find(u => u.id === unit.id);
     const draft = readFileSync(join(cwd, unit.path, 'draft.md'), 'utf8');
-    const actual = visibleLines(draft).map(line => /^ {0,3}#{1,6}\s+(.+?)\s*$/u.exec(line)?.[1])
-      .filter(Boolean).map(h => h.replace(/\s+#+$/u, '').trim());
-    if (!isSame(actual, expected)) registry.issues.push({ unitIds: [unit.id], message: '标题与提纲不一致，应为 ' + expected.join('、') });
+    registry.issues.push(...headingIssues(draft, expected));
   }
   return { plan: 'plan-v' + plan.version + '.json', planDigest: digest(plan.index), units, registry };
+}
+
+function followupIndex(cwd, folder, name, version, index) {
+  const history = historyOf(folder, name, version, (v, oldIndex, report) => {
+    assertReview(report, assessment(folder, name, v, oldIndex).subject);
+  });
+  return withResponses(cwd, index, history);
 }
 
 function verifyIndex(folder, name, version, index) {
   if (!Number.isSafeInteger(version) || version < 0) throw new Error('索引版本异常');
   const { file, reportPath, subject } = assessment(folder, name, version, index);
   if (!isSame(read(file), index)) throw new Error('索引已过期 ' + name);
-  assertApproval(read(reportPath), subject);
+  const report = read(reportPath);
+  assertApproval(report, subject);
+  if (name !== 'plan') nextIssues(index, report.review, name, version);
 }
 
 export function verifyBook(folder, cwd, receipt = read(join(folder, 'approved.json'))) {
@@ -148,7 +160,9 @@ export function verifyBook(folder, cwd, receipt = read(join(folder, 'approved.js
     if (index.registry.issues.length || (stage.name === 'final' && index.registry.unresolved.length)) {
       throw new Error('存在未解决的登记问题');
     }
-    verifyIndex(folder, stage.name, receipt.reviews[stage.name], index);
+    const version = receipt.reviews[stage.name];
+    if (!Number.isSafeInteger(version) || version < 0 || version > 3) throw new Error('审批轮次异常');
+    verifyIndex(folder, stage.name, version, followupIndex(cwd, folder, stage.name, version, index));
   }
   return receipt.units;
 }
@@ -170,6 +184,7 @@ export async function runBook(context, services) {
   const reviews = {};
   const counts = new Map();
   const units = flatten(outline.chapters);
+  const pending = new Map();
 
   async function write(id, feedback = '') {
     const prior = current.get(id);
@@ -178,11 +193,13 @@ export async function runBook(context, services) {
     const before = [...current.values()];
     const contextPath = join(folder, name + '-context.json');
     save(contextPath, indexOf(cwd, folder, outline, plan, before));
-    const task = { ...units.find(u => u.id === id), ...plan.index.units.find(u => u.id === id) };
+    const issues = [...pending.values()].flat().filter(issue => issue.unit === id);
+    const task = { ...units.find(u => u.id === id), ...plan.index.units.find(u => u.id === id), issues };
     const result = await writeUnit({
       cwd, folder: directory(folder, name), scope: flowId + ':' + name, registry: true,
       prompt: [
-        outline.task, '只写指定单元。将 headings 中的标题逐个原样写成 Markdown 井号标题，不得增删。不要另加章标题。',
+        outline.task, '只写指定单元。按 headingMetadata 中的 level 写相同数量的 #，逐字保留标题、编号和顺序。不要另加章标题。',
+        issues.length ? '逐项处理 issues。每版根目录交付 responses.json，格式 {"responses":[{"id":"原编号","action":"changed 或 rebuttal","explanation":"具体改动或反驳理由","evidence":"证据位置"}]}。只改记录不算修改。' : '',
         '按 .cospan/flows/thesis-book/registry.md 在每版提交 registry.json。阅读已完成稿件与登记表 ' + local(cwd, contextPath),
         '全章计划见 ' + local(cwd, join(folder, 'plan-v' + plan.version + '.json')),
         feedback && '对照上下文中本单元旧稿和审查意见修订。' + feedback,
@@ -220,19 +237,29 @@ export async function runBook(context, services) {
       targets = [...new Set(issues.flatMap(issue => issue.unitIds))];
       feedback = JSON.stringify(issues);
     } else {
-      const record = await reviewIndex({ cwd, folder, agent: services.agent, name: stage.name, version, index,
+      const bind = data => followupIndex(cwd, folder, stage.name, version, data);
+      let bound;
+      try {
+        bound = bind(index);
+      } catch (error) {
+        return stop(stage.name + ' 复审材料未通过检查。' + error.message);
+      }
+      const record = await reviewIndex({ cwd, folder, agent: services.agent, name: stage.name, version, index: bound,
         goal: stage.goal,
         recheck() {
-          if (!isSame(refresh(), index)) throw new Error('审稿期间章节内容变化');
+          if (!isSame(bind(refresh()), bound)) throw new Error('审稿期间章节内容变化');
         },
       });
       if (record.approved) {
+        pending.delete(stage.name);
         reviews[stage.name] = version;
         continue;
       }
       feedback = record.validationError || JSON.stringify(record.review);
       if (record.verdict !== 'revise') return stop(feedback);
-      targets = [...new Set(record.review.targets)];
+      const open = nextIssues(bound, record.review, stage.name, version);
+      pending.set(stage.name, open);
+      targets = [...new Set(open.map(item => item.unit))];
     }
     if (version >= 3) return stop(stage.name + ' 复核达到上限。' + feedback);
     for (const id of targets) {

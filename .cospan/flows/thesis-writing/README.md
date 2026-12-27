@@ -48,7 +48,9 @@ cospan flow thesis-writing --restricted --prompt "试写第三章 3.4 的方法�
 每次正式任务生成独立的 `thesis-runs/<flowId>/`，该目录自带 Git 忽略规则。初稿用 `v0/`，最多自动修订三次。各版包含正文 `draft.md`、逐项依据 `evidence.md`、范围或修改说明 `changes.md`，有图时附 `figures/`。正文用 `![图题](figures/stage2/first-pass.svg)` 形式和同名 PNG 或 JPEG 预览，路径使用正斜杠。绘图程序的 `--out` 应为本版未创建的子目录。实验图保留 SVG、PDF、PNG 和 `thesis-figures/1` 生成清单。旧图请用[新版脚本](../../../.agents/skills/thesis-figures/SKILL.md)重新导出。
 
 - 每次送审前的 `author-vN.json` 记录作者任务、版次、图像类型和版本目录全部文件的 SHA-256。预览由 Python Pillow 实际解码。实验图另外核对生成时的输入、脚本、样式和成图哈希。结合材料决定图像分类、统计与标注是否正确仍属审稿职责。
-- 每轮审稿完成后立即保存 `review-vN.json`，再修订。它记录独立审稿任务、裁决、逐图观察、缺证、必改项与校验失败原因。当前版与送审前的文件或类型不一致时停止。旧的五行反馈不能替代[结构化结果](../../../.agents/skills/thesis-review/references/decision.md)。核验可以发现记录矛盾，不能代替读图或证明审稿人确实看到了图片。
+- 每轮审稿完成后立即保存 `review-vN.json`，再修订。它记录首次原文及哈希、任务身份和续接关系、逐图观察、缺证、必改项与校验失败原因。审稿人的输出契约直接写进提示，控制器在本地解析原文。首次与续接调用均关闭 Cospan 的自动格式修复，额外字段、矛盾裁决和非预期续接会阻断审批。旧版缺少原始响应的记录必须重新送审。详见[结构化结果](../../../.agents/skills/thesis-review/references/decision.md)。
+- 非交互受限环境下，审稿人使用 `read_file` 查看正文、图片、源码和明细，文件摘要与预览解码交由控制器核对。若 Antigravity 退出码为零但未返回正文，查看该审稿任务日志中的权限拒绝信息。保留失败记录，排除原因后重新独立审查。不得放宽权限、补写原始响应或把空回复算作通过。
+- 写回前重新核实原文、身份、裁决和对应文件。核验可发现记录冲突，但不能代替审稿人读图或证明其确实看到了图片。实验图的内嵌标记与已知旧版输出特征用于发现误分类，外部图和去除元数据后的截图仍须独立核实。
 - 缺少关键材料或无权查阅时暂停。作者在任一轮报告缺证或未提交完整材料时，该版不会送审，需补齐材料后重新启动。审稿人要求修订时，作者按编号处理意见并提交下一版。达到上限仍有必要修改时保留 `revise` 和未决项。
 - 执行失败先查任务日志。单元内 `refine` 审稿受阻或修订用尽时，可在确认新证据或作者决策后续跑。若作者未能交付、审稿报告与文件校验冲突、记录与检查点不一致或已修改流程源码，请另开任务。不得把调用失败、未阅图或超时当作通过。
 - 主会话取得作者授权后，在仓库根目录运行 `node .cospan/flows/thesis-writing/verify.mjs thesis-runs/<flowId>`，传入实际顶层任务目录。只使用退出码为 0 时列出的已核验版本。该命令重查 `approved.json`、审稿意见、内容和图表来源。再按[局部写回步骤](../../../.agents/skills/thesis-collab/references/obsidian.md)复查原文差异、复制新图并更新链接。审稿完成不自动覆盖笔记。
@@ -67,7 +69,7 @@ cospan flow continue $flowId --prompt "以已补充的本版回执复核争议�
 ```powershell
 $package = "$(npm root -g)/cospan"
 python -B -X utf8 -m unittest discover -s .agents/skills/thesis-figures/scripts
-node --test .cospan/flows/thesis-writing/artifacts.test.mjs .cospan/flows/thesis-book/outline.test.mjs .cospan/flows/thesis-book/registry.test.mjs
+node --test .cospan/flows/thesis-writing/review.test.mjs .cospan/flows/thesis-writing/artifacts.test.mjs .cospan/flows/thesis-book/outline.test.mjs .cospan/flows/thesis-book/registry.test.mjs
 node .cospan/flows/thesis-writing/flow.test.mjs $package
 node .cospan/flows/thesis-book/flow.test.mjs $package
 ```

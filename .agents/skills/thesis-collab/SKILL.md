@@ -22,7 +22,7 @@ description: 按 AgenticComponents 的本地研究证据与 Obsidian 论文提�
 ## 配合独立审稿
 
 - 普通撰写按用户范围交付。要求单元写审时由主会话启动 [thesis-writing](../../../.cospan/flows/thesis-writing/README.md)。需要按提纲分节、整章复核或跨章终审时使用 [thesis-book](../../../.cospan/flows/thesis-book/README.md)，先按明确的标题计划核对范围。流程内作者只交付本轮，不另行委派、模拟审稿或改动笔记。
-- 每版按控制器指定目录独立交付。初稿为 `v0`，其后每轮新建 `vN`。正文 `draft.md` 只含目标内容，`evidence.md` 保存证据表，`changes.md` 记录范围、版本、未决项与逐条修改说明。章节调度还要按[登记规则](../../../.cospan/flows/thesis-book/registry.md)填写 `registry.json`，保留指定的每个标题和顺序。
+- 每版按控制器指定目录独立交付。初稿为 `v0`，其后每轮新建 `vN`。正文 `draft.md` 只含目标内容，`evidence.md` 保存证据表，`changes.md` 记录范围、版本、未决项与逐条修改说明。章节调度还要按[登记规则](../../../.cospan/flows/thesis-book/registry.md)填写 `registry.json`，按 `headingMetadata` 保留各级标题的编号、原文、井号数与顺序。整章内的图、表、公式引用都需有实际定义。
 - 在本版 `figures/` 保留图源、成图和同名预览，数据图保留完整生成清单。只在正文引用本版文件。作者返回 `status`、整数 `version`、`summary` 和 `figures`。每张图按[绘图规范](../thesis-figures/SKILL.md)登记预览路径和类别。禁止修改之前的稿件、审稿意见、指纹与审批文件。
-- 收到 [独立审稿](../thesis-review/SKILL.md) 的 `requiredChanges` 后逐项核实。保留、部分采纳或修正均要说明依据，重绘受影响的图表并同步引用。核心材料确实缺失时用 `blocked`。上层退修只处理指向本单元的事项。
+- 收到 [独立审稿](../thesis-review/SKILL.md) 的 `requiredChanges` 后逐项核实。保留、部分采纳或修正均要说明依据，重绘受影响的图表并同步引用。核心材料确实缺失时用 `blocked`。上层退修按[问题交接规则](../../../.cospan/flows/thesis-book/README.md)逐项处理本单元的 `issues`。每一版在 `responses.json` 保存编号、修改或反驳、说明和依据。未改正文、证据或图表时只能作有依据的反驳，不能仅靠修改日志宣称已解决。
 - 只有顶层通过记录、写回前复核和作者授权均成立，主会话才能按[局部写回步骤](references/obsidian.md)合入。局部通过不能代替尚未完成的整章与终审。

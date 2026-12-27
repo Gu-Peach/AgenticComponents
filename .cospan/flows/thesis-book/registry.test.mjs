@@ -52,3 +52,27 @@ test('separates external references from missing declarations and invalid local 
   assert.equal(unresolved.length, 1);
   assert.equal(unresolved[0].key, '2-8');
 });
+
+test('chapter-local references require a definition even when registered as references', t => {
+  const items = ['figure', 'table', 'equation'].map(kind => ({ kind, key: '3-99', role: 'reference' }));
+  const chapter = unit(t, '3.2', items, '图 3-99、表 3．99、式（3 – 99）。');
+  const issues = buildRegistry([chapter]).issues;
+  assert.equal(issues.length, 3);
+  for (const issue of issues) {
+    assert.deepEqual(issue.unitIds, ['3.2']);
+    assert.match(issue.message, /本章找不到定义/);
+  }
+  const definitions = items.map(r => ({ ...r, role: 'define', meaning: '约束核验' }));
+  assert.deepEqual(buildRegistry([chapter, unit(t, '3.4.1', definitions, '图 3-99、表 3-99、\\tag{3-99}')]).issues, []);
+  assert.ok(buildRegistry([chapter, unit(t, '4.1', definitions)]).issues.some(i => i.message.includes('章号不符')));
+});
+
+test('external labels and global symbol references can be deferred until wider review', t => {
+  const { issues, unresolved } = buildRegistry([unit(t, '3.2', [
+    { kind: 'figure', key: '13-1', role: 'reference' },
+    { kind: 'symbol', key: 's', role: 'reference' },
+    { kind: 'equation', key: '4-5', role: 'reference' },
+  ], '图 13-1、式（4-5）。')]);
+  assert.deepEqual(issues, []);
+  assert.equal(unresolved.length, 3);
+});

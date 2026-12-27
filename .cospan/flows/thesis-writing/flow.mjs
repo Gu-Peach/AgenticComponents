@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { snapshot } from './artifacts.mjs';
 import {
-  assertApproval, audit, figureFields, list, object, read, restrictedRuntime,
+  assertApproval, audit, figureFields, hash, list, object, read, restrictedRuntime,
   reviewer, save, start, string,
 } from './review.mjs';
 
@@ -52,7 +52,12 @@ export function verifyUnit(folder, cwd, receipt = read(join(folder, 'approved.js
   }
   checkFiles(folder, author, cwd);
   assertApproval(report, subjectOf(author));
-  return { ...receipt, dir: join(folder, 'v' + version), figures: author.author.figures };
+  // An upper-level request for a changed manuscript cannot be closed merely by
+  // modifying the reply, adding a log or renaming the attempt directory.
+  const content = Object.entries(author.files).filter(([path]) =>
+    ['draft.md', 'evidence.md', 'registry.json'].includes(path) || path.startsWith('figures/'));
+  return { ...receipt, dir: join(folder, 'v' + version), figures: author.author.figures,
+    contentDigest: hash(JSON.stringify(content)) };
 }
 
 function freeze(folder, scope, round, session, cwd, registry) {

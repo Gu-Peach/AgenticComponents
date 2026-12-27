@@ -11,6 +11,13 @@ from matplotlib import font_manager, style
 REPOSITORY = Path(__file__).resolve().parents[4]
 STYLE = Path(__file__).resolve().parents[1] / "styles/thesis.mplstyle"
 WIDTH = 156 / 25.4  # mm → inch
+# Preserve the data-plot designation when a file is copied out of its export directory.
+DATA_MARKER = "AgenticComponents:thesis-figures/1:data"
+EXPORT_METADATA = {
+    "svg": {"Date": None, "Description": DATA_MARKER},
+    "pdf": {"CreationDate": None, "Subject": DATA_MARKER},
+    "png": {"Description": DATA_MARKER},
+}
 
 
 def source_path(path):
@@ -43,9 +50,9 @@ def export(out, stats, scripts, build_figures, *, inputs):
         mpl.rcParams["font.family"] = [latin, cjk]
         warnings.filterwarnings("error", message=r"Glyph .* missing from font")
         for name, figure in build_figures().items():
-            for kind, metadata in (("svg", {"Date": None}), ("pdf", {"CreationDate": None}), ("png", {})):
+            for kind, metadata in EXPORT_METADATA.items():
                 target = out / f"{name}.{kind}"
-                figure.savefig(target, metadata=metadata)
+                figure.savefig(target, metadata=metadata.copy())
                 stats["sha256"][target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
     (out / "manifest.json").write_text(json.dumps(stats, ensure_ascii=False, allow_nan=False, indent=2) + "\n",
                                        encoding="utf-8")
