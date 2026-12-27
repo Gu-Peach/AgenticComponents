@@ -8,11 +8,18 @@ from pathlib import Path
 import matplotlib as mpl
 from matplotlib import font_manager, style
 
+REPOSITORY = Path(__file__).resolve().parents[4]
 STYLE = Path(__file__).resolve().parents[1] / "styles/thesis.mplstyle"
 WIDTH = 156 / 25.4  # mm → inch
 
 
-def export(out, stats, scripts, build_figures):
+def source_path(path):
+    """项目内文件使用可迁移路径，独立运行时允许仓库外输入。"""
+    path = path.resolve()
+    return (path.relative_to(REPOSITORY) if path.is_relative_to(REPOSITORY) else path).as_posix()
+
+
+def export(out, stats, scripts, build_figures, *, inputs):
     """在统一样式中调用 build_figures，全部导出成功后才写清单。"""
     fonts = {font.name for font in font_manager.fontManager.ttflist}
     cjk = next((s for s in ("SimSun", "Source Han Serif SC", "Noto Serif CJK SC") if s in fonts), None)
@@ -20,8 +27,17 @@ def export(out, stats, scripts, build_figures):
         raise ValueError("需要宋体 SimSun、Source Han Serif SC 或 Noto Serif CJK SC")
     latin = "Times New Roman" if "Times New Roman" in fonts else "STIXGeneral"
     stats["renderer"] = {"matplotlib": mpl.__version__, "fonts": [latin, cjk], "width_mm": 156}
+    # 输入摘要取自复算时解析的那一份字节。若读入后源数据已变，更换目录重跑。
+    stats.update(schema="thesis-figures/1", kind="data", inputs={}, sources={})
+    for name, path in inputs.items():
+        digest = stats["sha256"][name]
+        if digest != hashlib.sha256(path.read_bytes()).hexdigest():
+            raise ValueError(f"复算期间输入已变更，请重试。{path}")
+        stats["inputs"][source_path(path)] = digest
     for path in (STYLE, Path(__file__), *scripts):
-        stats["sha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        stats["sources"][source_path(path)] = digest
+        stats["sha256"][path.name] = digest
     out.mkdir(parents=True, exist_ok=False)
     with style.context(STYLE, after_reset=True), warnings.catch_warnings():
         mpl.rcParams["font.family"] = [latin, cjk]

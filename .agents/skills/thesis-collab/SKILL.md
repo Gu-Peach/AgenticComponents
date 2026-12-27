@@ -21,6 +21,8 @@ description: 按 AgenticComponents 的本地研究证据与 Obsidian 论文提�
 
 ## 配合独立审稿
 
-- 普通撰写按用户要求交付。用户要求完整协作时，参照[项目工作流](../../../.cospan/flows/thesis-writing/README.md)从主会话发起。已在 Flow 作者角色中时，只完成本轮写作或修订，禁止自行再启动流程、派审、模拟审稿或写回笔记。
-- Flow 每轮按控制器指定的 `thesis-runs/<flowId>/vN/` 交付独立版本。`draft.md` 只放目标节正文，`evidence.md` 放证据表，`changes.md` 在初稿说明范围、材料版本和未决项，修订时按意见记录位置、处理、依据和复核结果。需要时将图源、成图放在本轮 `figures/` 并用相对链接引用，保留前轮文件。
-- [审稿人](../thesis-review/SKILL.md)独立检查逻辑、实验与图表。收到 `revise` 后逐条处理，有证据冲突时写明保留或部分采纳的理由。更新受影响的证据、图表和交叉引用，交回控制器复审。遇到 `blocked`、调用失败或修订用尽仍有问题时保留未决项和当前稿。只有本版真实获评 `pass` 才标记为已通过该范围审稿，定稿与写回遵循作者授权。
+- 普通撰写按用户范围交付。要求单元写审时由主会话启动 [thesis-writing](../../../.cospan/flows/thesis-writing/README.md)。需要按提纲分节、整章复核或跨章终审时使用 [thesis-book](../../../.cospan/flows/thesis-book/README.md)，先按明确的标题计划核对范围。流程内作者只交付本轮，不另行委派、模拟审稿或改动笔记。
+- 每版按控制器指定目录独立交付。初稿为 `v0`，其后每轮新建 `vN`。正文 `draft.md` 只含目标内容，`evidence.md` 保存证据表，`changes.md` 记录范围、版本、未决项与逐条修改说明。章节调度还要按[登记规则](../../../.cospan/flows/thesis-book/registry.md)填写 `registry.json`，保留指定的每个标题和顺序。
+- 在本版 `figures/` 保留图源、成图和同名预览，数据图保留完整生成清单。只在正文引用本版文件。作者返回 `status`、整数 `version`、`summary` 和 `figures`。每张图按[绘图规范](../thesis-figures/SKILL.md)登记预览路径和类别。禁止修改之前的稿件、审稿意见、指纹与审批文件。
+- 收到 [独立审稿](../thesis-review/SKILL.md) 的 `requiredChanges` 后逐项核实。保留、部分采纳或修正均要说明依据，重绘受影响的图表并同步引用。核心材料确实缺失时用 `blocked`。上层退修只处理指向本单元的事项。
+- 只有顶层通过记录、写回前复核和作者授权均成立，主会话才能按[局部写回步骤](references/obsidian.md)合入。局部通过不能代替尚未完成的整章与终审。

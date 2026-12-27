@@ -94,7 +94,7 @@ def generate(folder, out):
     def plots():
         return {"search-costs": cost_table(stats["search"]), "first-pass": paired_plot(stats["first_pass"])}
 
-    export(out, stats, sources, plots)
+    export(out, stats, sources, plots, inputs={key: folder / key for key in stats["sha256"]})
 
 
 if __name__ == "__main__":

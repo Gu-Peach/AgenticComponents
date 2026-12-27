@@ -10,6 +10,7 @@
 | 画方法图、标注真实场景或复算实验图表 | [`$thesis-figures`](../../../.agents/skills/thesis-figures/SKILL.md) |
 | 只读审查已有稿件 | [`$thesis-review`](../../../.agents/skills/thesis-review/SKILL.md) |
 | 作者起草、真实独立审稿、修订和复审 | [`thesis-writing`](flow.mjs) |
+| 自动拆分提纲、审核计划、分节写审、整章及全文终审 | [`thesis-book`](../thesis-book/README.md) |
 
 单独加载技能不会启动其他模型。完整流程会调用两个本地 CLI 对应的模型服务。只在用户要求跨智能体写审时启动，任务中仅包含获准送审的范围与材料。先提供目标小节、写作要求和材料版本。需要衔接已有论文时，再指定学位论文笔记与父子标题，或提供目标节和相邻段的摘录。使用本机存档前检查文件是否存在，部分实验记录未纳入 Git。
 
@@ -44,13 +45,13 @@ cospan flow thesis-writing --restricted --prompt "试写第三章 3.4 的方法�
 
 ## 阅读结果与继续修订
 
-每次正式任务生成独立的 `thesis-runs/<flowId>/`，该目录自带 Git 忽略规则。初稿用 `v0/`，最多自动修订三次。各版包含正文 `draft.md`、逐项依据 `evidence.md`、范围或修改说明 `changes.md`，有图时附 `figures/`。正文用 `![图题](figures/stage2/first-pass.svg)` 形式和同名 PNG 或 JPEG 预览，路径使用正斜杠。绘图程序的 `--out` 应为本版未创建的子目录。
+每次正式任务生成独立的 `thesis-runs/<flowId>/`，该目录自带 Git 忽略规则。初稿用 `v0/`，最多自动修订三次。各版包含正文 `draft.md`、逐项依据 `evidence.md`、范围或修改说明 `changes.md`，有图时附 `figures/`。正文用 `![图题](figures/stage2/first-pass.svg)` 形式和同名 PNG 或 JPEG 预览，路径使用正斜杠。绘图程序的 `--out` 应为本版未创建的子目录。实验图保留 SVG、PDF、PNG 和 `thesis-figures/1` 生成清单。旧图请用[新版脚本](../../../.agents/skills/thesis-figures/SKILL.md)重新导出。
 
-- 每次送审前，流程将作者任务编号、稿件版本、预览图清单与交付检查结果保存在 `author-vN.json`。在临时分节稿中使用本版图片的标准 Markdown 链接，写回时再按原库习惯转为 Obsidian 嵌入语法。
-- 审稿结束后查看 `review-vN.json`。它记录作者任务、审稿任务编号、每轮裁决和意见。只有最后一版 `approved` 为真才可进入写回。文件校验能发现缺件、版本错配、缺少预览和缺失目检记录，实际图像内容仍须由审稿人核查。
+- 每次送审前的 `author-vN.json` 记录作者任务、版次、图像类型和版本目录全部文件的 SHA-256。预览由 Python Pillow 实际解码。实验图另外核对生成时的输入、脚本、样式和成图哈希。结合材料决定图像分类、统计与标注是否正确仍属审稿职责。
+- 每轮审稿完成后立即保存 `review-vN.json`，再修订。它记录独立审稿任务、裁决、逐图观察、缺证、必改项与校验失败原因。当前版与送审前的文件或类型不一致时停止。旧的五行反馈不能替代[结构化结果](../../../.agents/skills/thesis-review/references/decision.md)。核验可以发现记录矛盾，不能代替读图或证明审稿人确实看到了图片。
 - 缺少关键材料或无权查阅时暂停。作者在任一轮报告缺证或未提交完整材料时，该版不会送审，需补齐材料后重新启动。审稿人要求修订时，作者按编号处理意见并提交下一版。达到上限仍有必要修改时保留 `revise` 和未决项。
-- 执行失败先查任务日志。上次审稿受阻或修订用尽时，可在确认新证据或作者决策后续跑。若终审报告与文件校验冲突，或已修改流程源码，请另开一次任务。不得把调用失败、未阅图或超时当作通过。
-- Flow 只产出项目内分节稿。主会话依据用户的写回要求，按[局部写回步骤](../../../.agents/skills/thesis-collab/references/obsidian.md)复查原文差异、复制新图并更新链接。审稿完成不自动覆盖笔记。
+- 执行失败先查任务日志。单元内 `refine` 审稿受阻或修订用尽时，可在确认新证据或作者决策后续跑。若作者未能交付、审稿报告与文件校验冲突、记录与检查点不一致或已修改流程源码，请另开任务。不得把调用失败、未阅图或超时当作通过。
+- 主会话取得作者授权后，在仓库根目录运行 `node .cospan/flows/thesis-writing/verify.mjs thesis-runs/<flowId>`，传入实际顶层任务目录。只使用退出码为 0 时列出的已核验版本。该命令重查 `approved.json`、审稿意见、内容和图表来源。再按[局部写回步骤](../../../.agents/skills/thesis-collab/references/obsidian.md)复查原文差异、复制新图并更新链接。审稿完成不自动覆盖笔记。
 
 ```powershell
 $flowId = Read-Host "输入要查看的 flow ID"
@@ -61,11 +62,14 @@ cospan flow continue $flowId --prompt "以已补充的本版回执复核争议�
 
 ## 本地验证
 
-绘图依赖 Matplotlib 和可用中文字体，见[绘图技能](../../../.agents/skills/thesis-figures/SKILL.md)。流程测试使用安装包的真实 `refine` 和临时测试稿，作者与审稿人均为本地测试函数。最后一条命令的参数为含 `src/runtime/flow/index.mjs` 的 Cospan 包目录，按安装位置调整。
+绘图依赖 Matplotlib 和可用中文字体。预览校验使用带 Pillow 的 Python，可通过环境变量 `THESIS_PYTHON` 指定解释器。流程测试使用安装包的真实 `refine` 和临时测试稿，作者与审稿人均为本地测试函数。下列包路径应含 `src/runtime/flow/index.mjs`，按所用 Node 安装位置调整。
 
 ```powershell
-python -B -X utf8 .agents/skills/thesis-figures/scripts/test_stage2.py
-node .cospan/flows/thesis-writing/flow.test.mjs "$(npm root -g)/cospan"
+$package = "$(npm root -g)/cospan"
+python -B -X utf8 -m unittest discover -s .agents/skills/thesis-figures/scripts
+node --test .cospan/flows/thesis-writing/artifacts.test.mjs .cospan/flows/thesis-book/outline.test.mjs .cospan/flows/thesis-book/registry.test.mjs
+node .cospan/flows/thesis-writing/flow.test.mjs $package
+node .cospan/flows/thesis-book/flow.test.mjs $package
 ```
 
 ## 设计参考

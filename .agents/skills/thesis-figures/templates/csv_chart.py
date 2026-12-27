@@ -11,7 +11,7 @@ from pathlib import Path
 from matplotlib.figure import Figure
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from plot_export import WIDTH, export
+from plot_export import WIDTH, export, source_path
 
 
 def series(data, kind, x, y):
@@ -79,10 +79,11 @@ if __name__ == "__main__":
         xs, ys = series(data, args.kind, args.x, args.y)
         xlabel, ylabel = args.xlabel or args.x, args.ylabel or args.y
         stats = {
-            "input": args.input.as_posix(), "sha256": {"input": hashlib.sha256(data).hexdigest()},
-            "kind": args.kind, "rows": len(xs), "x": args.x, "y": args.y, "xlabel": xlabel, "ylabel": ylabel,
+            "input": source_path(args.input), "sha256": {"input": hashlib.sha256(data).hexdigest()},
+            "chart": args.kind, "rows": len(xs), "x": args.x, "y": args.y, "xlabel": xlabel, "ylabel": ylabel,
         }
-        export(args.out, stats, [Path(__file__)], lambda: {args.kind: draw(args.kind, xs, ys, xlabel, ylabel)})
+        export(args.out, stats, [Path(__file__)], lambda: {args.kind: draw(args.kind, xs, ys, xlabel, ylabel)},
+               inputs={"input": args.input})
     except (csv.Error, OSError, ValueError, UserWarning) as exc:
         parser.error(str(exc))
     print(args.out / "manifest.json")
