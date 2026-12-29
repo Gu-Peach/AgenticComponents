@@ -4,6 +4,7 @@ import type { Camera, Mesh, Object3D, Scene, WebGLRenderer } from "three";
 type ProbeWindow = Window & {
   __THREE_DEVTOOLS__?: EventTarget;
   measurePackage?: () => { fraction: number; calls: number };
+  sceneLighting?: () => { shadows: boolean; reflections: boolean };
   visibleMeshTypes?: () => string[] | undefined;
   worldToScreen?: (
     point: [number, number, number],
@@ -38,6 +39,11 @@ export async function installViewportProbe(page: Page) {
         }
       };
       w.drawCount = () => draws;
+      w.sceneLighting = () => ({
+        shadows: renderer.shadowMap.enabled,
+        reflections:
+          !!main?.scene.environment && main.scene.environmentIntensity > 0,
+      });
       w.worldToScreen = (point) => {
         if (!main) return;
         const projected = main.camera.position
@@ -156,6 +162,12 @@ export async function expectOnlyFloor(page: Page) {
       page.evaluate(() => (window as ProbeWindow).visibleMeshTypes?.()),
     )
     .toEqual(["PlaneGeometry"]);
+}
+
+export async function expectWorkshopLighting(page: Page) {
+  await expect
+    .poll(() => page.evaluate(() => (window as ProbeWindow).sceneLighting?.()))
+    .toEqual({ shadows: false, reflections: true });
 }
 
 export async function expectVisiblePackage(page: Page) {

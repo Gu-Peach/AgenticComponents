@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { importSceneFromLibrary, openProjectFolder } from "./scene-library";
 import { assetModel } from "./asset-library";
-import { installViewportProbe } from "./viewport-probe";
+import { expectWorkshopLighting, installViewportProbe } from "./viewport-probe";
 const widths = [
   { width: 1440, height: 900 },
   { width: 1280, height: 720 },
@@ -70,6 +70,7 @@ for (const size of widths)
       await expect(page.getByLabel("项目名称")).toBeVisible();
       await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
       await importSceneFromLibrary(page, "S01");
+      await expectWorkshopLighting(page);
       const bom = await openProjectFolder(page);
       await expect(bom.locator(".bom-member")).toHaveCount(9);
       const c1 = bom.getByRole("button", { name: "选择 C1", exact: true });
@@ -132,6 +133,7 @@ for (const size of widths)
         .click();
       const run = page.getByRole("region", { name: "场景运行" });
       await expect(run).toContainText(/tick [1-9]/, { timeout: 45000 });
+      await expectWorkshopLighting(page);
       const session = /run (\S+) · tick/.exec(await run.innerText())![1];
       await page.getByRole("tab", { name: /终端/ }).click();
       const index = page
@@ -194,6 +196,7 @@ for (const size of widths)
       await full(page);
       await page.mouse.move(160, 180);
       await screen(page, "s08-full-" + size.width);
+      await expectWorkshopLighting(page);
       const exit = page.getByRole("button", {
         name: "退出全局模式",
         exact: true,

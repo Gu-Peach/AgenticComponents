@@ -1,7 +1,7 @@
 import { Color } from "three";
 import { usePalette } from "@/styles/appearance";
 
-/** Derivative-antialiased world grid on the receiving surface, so there is no second depth plane. */
+/** Draw the antialiased world grid on the floor to avoid a second depth plane. */
 export function WorkshopFloor() {
   const colors = usePalette();
   return (
@@ -9,13 +9,12 @@ export function WorkshopFloor() {
       name="workbench-floor"
       rotation={[-Math.PI / 2, 0, 0]}
       position={[0, -0.025, 0]}
-      receiveShadow
     >
       <planeGeometry args={[200, 200]} />
-      <meshStandardMaterial
+      <meshBasicMaterial
         key={colors.mode}
         color={colors.ground}
-        roughness={0.9}
+        toneMapped={false}
         onBeforeCompile={(shader) => {
           shader.uniforms.gridColor = { value: new Color(colors.minor) };
           shader.uniforms.mainColor = { value: new Color(colors.major) };

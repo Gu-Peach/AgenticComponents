@@ -10,8 +10,6 @@ export function RuntimeMaterialView({
       name="runtime-experiment-box"
       position={s.pose.position}
       quaternion={s.pose.rotation}
-      castShadow
-      receiveShadow
     >
       <boxGeometry args={s.size} />
       <meshStandardMaterial color="#e9b95e" roughness={0.7} />

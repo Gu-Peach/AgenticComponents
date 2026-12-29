@@ -18,6 +18,7 @@ import { useInteraction } from "@/stores/interaction";
 import {
   Component,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -25,7 +26,15 @@ import {
 } from "react";
 import { Canvas, useThree, useFrame } from "@react-three/fiber";
 import { OrbitControls, GizmoHelper, GizmoViewport } from "@react-three/drei";
-import { Box3, Fog, Group, PerspectiveCamera, Vector3 } from "three";
+import {
+  Box3,
+  Fog,
+  Group,
+  PerspectiveCamera,
+  PMREMGenerator,
+  Vector3,
+} from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { ComponentRef } from "react";
 type OrbitControlsImpl = ComponentRef<typeof OrbitControls>;
 import { InterfaceMarkers } from "./InterfaceMarkers";
@@ -328,7 +337,6 @@ export default function SceneCanvas() {
       <Canvas
         data-scene-ready={ready ? "true" : "false"}
         frameloop={!ready || animating || manipulating ? "always" : "demand"}
-        shadows
         dpr={[1, 1.5]}
         camera={{ position: [9, 7.5, 10], fov: 43 }}
         gl={{ antialias: true }}
@@ -342,9 +350,7 @@ export default function SceneCanvas() {
       >
         <color attach="background" args={[colors.bg]} />
         <fog attach="fog" args={["#171e26", 20, 55]} color={colors.bg} />
-        <ambientLight intensity={1.1} />
-        <hemisphereLight args={["#b2d9ee", "#394452", 1.4]} />
-        <WorkshopLight active={animating} />
+        <WorkshopLight />
         <WorkshopFloor />
         {project?.instances.map((i) => {
           const d = project.definitions.find((d) => d.specId === i.specId);
@@ -389,47 +395,32 @@ export default function SceneCanvas() {
   );
 }
 
-/** Avoid spending every frame on a 2048² shadow pass while the controls are lagging.
- * Camera, meshes, physics and the planner's calibrated observation images are unchanged. */
-function WorkshopLight({ active }: { active: boolean }) {
-  const [quality, setQuality] = useState<"full" | "reduced" | "unshadowed">(
-    "full",
-  );
-  const slow = useRef(0),
-    fast = useRef(0);
-  useFrame((_, dt) => {
-    if (!active || document.hidden) {
-      slow.current = 0;
-      fast.current = 0;
-      return;
-    }
-    slow.current =
-      dt > 0.085 ? slow.current + 1 : Math.max(0, slow.current - 2);
-    fast.current = dt < 0.025 ? fast.current + 1 : 0;
-    if (slow.current >= 10 && quality !== "unshadowed") {
-      setQuality(quality === "full" ? "reduced" : "unshadowed");
-      slow.current = 0;
-    }
-    if (fast.current >= 150 && quality !== "full") {
-      setQuality(quality === "reduced" ? "full" : "reduced");
-      fast.current = 0;
-    }
-  });
-  const mode = active ? quality : "full";
-  const size = mode === "full" ? 2048 : 768;
+function WorkshopLight() {
+  const getSceneState = useThree((s) => s.get);
+  useLayoutEffect(() => {
+    // Metallic GLBs need reflections on faces turned away from the key light.
+    // Bake the room once per viewport and keep the theme's background visible.
+    const { gl, scene } = getSceneState();
+    const room = new RoomEnvironment();
+    const generator = new PMREMGenerator(gl);
+    const reflection = generator.fromScene(room, 0.04, 0.1, 100, { size: 64 });
+    room.dispose();
+    generator.dispose();
+    const previous = scene.environment;
+    const intensity = scene.environmentIntensity;
+    scene.environment = reflection.texture;
+    scene.environmentIntensity = 0.32;
+    return () => {
+      scene.environment = previous;
+      scene.environmentIntensity = intensity;
+      reflection.dispose();
+    };
+  }, [getSceneState]);
   return (
-    <directionalLight
-      key={mode}
-      position={[5, 10, 5]}
-      intensity={3}
-      castShadow={mode !== "unshadowed"}
-      shadow-mapSize={[size, size]}
-      shadow-camera-left={-12}
-      shadow-camera-right={12}
-      shadow-camera-top={12}
-      shadow-camera-bottom={-12}
-      shadow-bias={-0.0005}
-    />
+    <>
+      <hemisphereLight args={["#deeaff", "#a6afbf", 0.65]} />
+      <directionalLight position={[5, 10, 5]} intensity={2.2} />
+    </>
   );
 }
 function FrameReady({ onReady }: { onReady: () => void }) {

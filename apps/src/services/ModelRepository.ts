@@ -59,8 +59,6 @@ export async function acquireModel(id: string, fallback?: () => Promise<Blob>) {
       o.material = Array.isArray(o.material)
         ? o.material.map((m) => m.clone())
         : o.material.clone();
-      o.castShadow = true;
-      o.receiveShadow = true;
     }
   });
   let released = false;
