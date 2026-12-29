@@ -4,8 +4,8 @@
   overflow: auto;
   padding: 14px;
   box-sizing: border-box;
-  background: #111b22;
-  color: #c4d5df;
+  background: var(--workspace);
+  color: var(--text);
   font-size: 12px;
 }
 .toolbar {
@@ -19,20 +19,20 @@
 }
 .toolbar button {
   padding: 6px 10px;
-  border: 1px solid #456;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background: #1b303e;
-  color: #d6e5ee;
+  background: var(--accent-soft);
+  color: var(--text);
   cursor: pointer;
 }
 .legend,
 .meta {
-  color: #9bb1c2;
+  color: var(--muted);
   line-height: 1.7;
   margin: 8px 0;
 }
 .rung {
-  border-top: 1px solid #34434d;
+  border-top: 1px solid var(--border);
   padding: 12px 0;
   min-height: 85px;
   contain: layout style;
@@ -46,43 +46,43 @@
 }
 .kind {
   font-family: monospace;
-  color: #8ac8e8;
-  background: #183242;
+  color: var(--accent);
+  background: var(--accent-soft);
   padding: 3px 6px;
   border-radius: 3px;
 }
 .state {
   margin-left: auto;
   padding: 3px 8px;
-  border: 1px solid #536778;
+  border: 1px solid var(--border);
   border-radius: 4px;
 }
 .state[data-state="running"] {
-  color: #53d394;
-  border-color: #53d394;
+  color: var(--success);
+  border-color: var(--success);
 }
 .state[data-state="failed"] {
-  color: #ff8888;
-  border-color: #ff8888;
+  color: var(--error);
+  border-color: var(--error);
 }
 .state[data-state="succeeded"] {
-  color: #83bba2;
+  color: var(--success);
 }
 .condition {
   margin: 10px 0;
-  border-left: 3px solid #354c5d;
+  border-left: 3px solid var(--border);
   padding: 6px 9px;
-  background: #15212a;
+  background: var(--panel);
 }
 .conditionHeader {
   display: flex;
   gap: 15px;
   flex-wrap: wrap;
-  color: #92aabb;
+  color: var(--muted);
   align-items: center;
 }
 .conditionHeader code {
-  color: #c8dce8;
+  color: var(--text);
 }
 .conditionHeader span:last-child {
   margin-left: auto;
@@ -93,13 +93,13 @@
   overflow-y: hidden;
 }
 .operand {
-  fill: #d3e2ec;
+  fill: var(--text);
   font:
     11px ui-monospace,
     monospace;
 }
 .value {
-  fill: #99b5c6;
+  fill: var(--muted);
   font:
     10px ui-monospace,
     monospace;
@@ -108,18 +108,18 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  color: #8da5b4;
+  color: var(--muted);
   font:
     11px ui-monospace,
     monospace;
   padding: 8px;
-  background: #10202a;
+  background: var(--workspace);
 }
 .ports span {
   min-width: 105px;
 }
 .ports b {
-  color: #afdcc5;
+  color: var(--success);
   font-variant-numeric: tabular-nums;
 }
 .control {
@@ -131,29 +131,29 @@
 }
 .rail {
   width: 3px;
-  background: #526b7a;
+  background: var(--line);
 }
 .controlBody {
-  border: 1px solid #456172;
-  background: #152732;
+  border: 1px solid var(--border);
+  background: var(--raised);
   padding: 10px;
   flex: 1;
 }
 .controlBody small {
   display: block;
-  color: #8ca8b9;
+  color: var(--muted);
   margin-top: 8px;
 }
 .token {
   display: inline-block;
-  border: 1px solid #435c6b;
+  border: 1px solid var(--border);
   padding: 5px 8px;
   margin: 8px 10px 0 0;
   font-family: monospace;
 }
 .token[data-state="succeeded"] {
-  border-color: #53d394;
-  color: #53d394;
+  border-color: var(--success);
+  color: var(--success);
 }
 .trace {
   border-collapse: collapse;
@@ -167,7 +167,7 @@
 .trace td {
   padding: 6px;
   text-align: left;
-  border-bottom: 1px solid #30434f;
+  border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
 .panel details {
@@ -175,5 +175,10 @@
 }
 .panel summary {
   cursor: pointer;
-  color: #8bc0dc;
+  color: var(--accent);
+}
+
+.blocked {
+  color: var(--warning);
+  overflow-wrap: anywhere;
 }

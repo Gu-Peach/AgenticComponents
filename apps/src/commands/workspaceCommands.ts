@@ -10,7 +10,10 @@ import {
   fetchPublicModel,
   fetchSceneModelCatalog,
 } from "@/services/PublicModelCatalog";
-import { validateGlb } from "@/domain/validateGlb";
+import { sha256, validateGlb } from "@/domain/validateGlb";
+import { reconcileConnections } from "@/domain/spatial/connections";
+import { placeOnFloor } from "@/editor/catalogPlacement";
+import { useInteraction } from "@/stores/interaction";
 import { instantiate } from "@/domain/catalog";
 import { useWorkspace } from "@/stores/workspace";
 import { preview } from "@/runtime/services";
@@ -19,7 +22,10 @@ import {
   download,
 } from "@/services/BrowserProjectRepository";
 import { normalizeDeviceSpec } from "@/domain/normalizeDeviceSpec";
-import { restoreProject } from "@/domain/restoreProject";
+import {
+  saveActive,
+  importSceneFiles,
+} from "@/services/SceneLibraryRepository";
 import { ZodError } from "zod";
 
 function requireSceneReleased() {
@@ -28,20 +34,7 @@ function requireSceneReleased() {
   }
 }
 export async function saveProject() {
-  const { project } = useWorkspace.getState();
-  if (!project) return;
-  useWorkspace.setState({ saving: true });
-  try {
-    await projectRepository.save(project);
-    useWorkspace.setState((s) => ({
-      dirty:
-        s.project?.revision !== project.revision ||
-        s.project?.id !== project.id,
-    }));
-    useWorkspace.getState().log("项目已保存到此浏览器（含已导入模型）");
-  } finally {
-    useWorkspace.setState({ saving: false });
-  }
+  await saveActive();
 }
 export async function exportProject() {
   const { project, log } = useWorkspace.getState();
@@ -64,21 +57,7 @@ export async function newProject() {
   useWorkspace.setState({ dirty: true });
 }
 export async function importProject(file: File) {
-  const project = await restoreProject(JSON.parse(await file.text()));
-  requireSceneReleased();
-  if (
-    useWorkspace.getState().dirty &&
-    !window.confirm("导入将替换当前未保存项目，继续吗？")
-  )
-    return;
-  runtimeController.reset();
-  await preview.reset();
-  requireSceneReleased();
-  useWorkspace.getState().initialize(project);
-  useWorkspace.setState({ dirty: true });
-  useWorkspace
-    .getState()
-    .log("项目数据已导入；模型文件按本地资源 ID 恢复，缺失时请重新关联");
+  await importSceneFiles([file]);
 }
 export async function importDefinition(raw: unknown) {
   const def = normalizeDeviceSpec(raw);
@@ -112,7 +91,8 @@ export async function associateGlb(file: File) {
   await preview.reset();
   if (useWorkspace.getState().project !== p)
     throw new Error("场景已改变，请重新关联");
-  const id = crypto.randomUUID();
+  const hash = await sha256(bytes);
+  const id = "sha256-" + hash;
   await projectRepository.putAsset(
     id,
     new Blob([bytes], { type: "model/gltf-binary" }),
@@ -123,7 +103,15 @@ export async function associateGlb(file: File) {
     ...p,
     definitions: p.definitions.map((d) =>
       d.specId === instance.specId
-        ? { ...measured, asset: { ...d.asset, assetId: id } }
+        ? {
+            ...measured,
+            asset: {
+              ...measured.asset,
+              assetId: id,
+              sha256: hash,
+              sourceUrl: undefined,
+            },
+          }
         : d,
     ),
     connections: p.connections?.filter(
@@ -135,10 +123,9 @@ export async function associateGlb(file: File) {
           ),
         ),
     ),
-    assets: [
-      ...p.assets,
-      { id, name: file.name, kind: "glb", size: file.size },
-    ],
+    assets: p.assets.some((a) => a.id === id)
+      ? p.assets
+      : [...p.assets, { id, name: file.name, kind: "glb", size: file.size }],
   }));
   state.log(
     `已为 ${instance.name} 的定义关联 ${file.name}；同定义实例共享此模型`,
@@ -279,9 +266,18 @@ export async function addPublicAsset(e: CatalogEntry, position?: Vec3) {
       ...def,
       asset: { ...def.asset, assetId: id },
     };
-    const instance = instantiate(definition, initial.instances.length);
-    if (position) instance.transform.position = position;
-    state.updateProject((p) => ({
+    const created = instantiate(definition, initial.instances.length);
+    const { instance, candidate } = position
+      ? placeOnFloor(
+          initial,
+          definition,
+          created,
+          position,
+          useInteraction.getState().snapEnabled,
+        )
+      : { instance: created, candidate: null };
+    const p = initial;
+    const inserted = {
       ...p,
       definitions: existing ? p.definitions : [...p.definitions, definition],
       assets: p.assets.some((a) => a.id === id)
@@ -291,12 +287,14 @@ export async function addPublicAsset(e: CatalogEntry, position?: Vec3) {
             {
               id,
               name: e.modelUrl.split("/").pop()!,
-              kind: "glb",
+              kind: "glb" as const,
               size: blob.size,
             },
           ],
       instances: [...p.instances, instance],
-    }));
+    };
+    const change = reconcileConnections(inserted, instance, candidate);
+    state.updateProject(() => change.project);
     const current = useWorkspace.getState();
     if (
       current.selectedAsset === selection.selectedAsset &&

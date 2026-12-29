@@ -1,9 +1,15 @@
 "use client";
+import {
+  FaultToast,
+  JournalStatus,
+  JournalErrorCount,
+} from "@/features/agent/RunFeedback";
 import { runtimeController } from "@/services/RuntimeController";
 import { sceneRuntimeController } from "@/services/SceneRuntimeController";
 import { TransformToolbar } from "./TransformToolbar";
 import dynamic from "next/dynamic";
 import {
+  useRef,
   useEffect,
   useState,
   useSyncExternalStore,
@@ -33,6 +39,7 @@ import { Inspector } from "@/features/inspector/Inspector";
 import { PlcPanel } from "@/features/plc/PlcPanel";
 import { TerminalPanel } from "@/features/terminal/TerminalPanel";
 import { useWorkspace } from "@/stores/workspace";
+import { sceneBundleAssets } from "@/contracts/scene-package";
 import { projectDisplayName } from "@/domain/catalog";
 import { useActiveScene } from "@/hooks/useActiveScene";
 import { usePreview } from "@/hooks/usePreview";
@@ -45,6 +52,15 @@ import {
   refreshPublicCatalog,
 } from "@/commands/workspaceCommands";
 import styles from "./Workspace.module.css";
+import { metadataOf } from "@/contracts/scene-document";
+import { FullscreenTools, useSceneFullscreen } from "./SceneFullscreen";
+import { useDisplay } from "@/stores/display";
+import { AgentPanel } from "@/features/agent/AgentPanel";
+import { ProgramPane, ProgramTabs } from "@/features/program/ProgramPane";
+import { useActiveResult } from "@/stores/jobs";
+import { ProcessLegend } from "@/renderer/ProcessOverlay";
+import { ScriptViewer } from "./ScriptViewer";
+import { SwitchDialog } from "./SwitchDialog";
 const SceneCanvas = dynamic(() => import("@/renderer/SceneCanvas"), {
   ssr: false,
   loading: () => (
@@ -142,9 +158,21 @@ function Splitter({
   );
 }
 export default function WorkspaceClient() {
-  const { project, selectedId, dock, dockOpen, dirty, notice, logs } =
-    useWorkspace();
+  const {
+    project,
+    selectedId,
+    selectedSceneDeviceId,
+    dock,
+    dockOpen,
+    dirty,
+    notice,
+    logs,
+  } = useWorkspace();
   const activeScene = useActiveScene();
+  const rightPane = useDisplay((s) => s.right);
+  const view = useDisplay((s) => s.view);
+  const cameraPreset = useDisplay((s) => s.camera);
+  const hasPlan = !!useActiveResult()?.points;
   const viewportTitle =
     projectDisplayName(project?.name) || activeScene?.bundle.name;
   const state = usePreview();
@@ -153,21 +181,40 @@ export default function WorkspaceClient() {
     runtimeController.snapshot,
     runtimeController.snapshot,
   );
+  const viewport = useRef<HTMLElement>(null);
+  const { enter, leave, full, fallback } = useSceneFullscreen(viewport);
   const [ready, setReady] = useState(false);
   const [left, setLeft] = useState(242);
   const [right, setRight] = useState(320);
-  const [bottom, setBottom] = useState(232);
+  const [bottom, setBottom] = useState<number>();
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const measure = () => setCompact(window.innerHeight < 800);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  const height = bottom ?? (compact ? 154 : 200);
   const [showLeft, setShowLeft] = useState(true);
   const [showRight, setShowRight] = useState(true);
   const [maximized, setMaximized] = useState(false);
+  useEffect(
+    () =>
+      useDisplay.subscribe((s, prev) => {
+        if (s.right === "agent" && s.right !== prev.right) setShowRight(true);
+      }),
+    [],
+  );
   useEffect(() => {
     let alive = true;
     void refreshPublicCatalog();
     projectRepository
-      .load()
+      .loadScene()
       .then((p) => {
         if (alive) {
-          useWorkspace.getState().initialize(p ?? undefined);
+          useWorkspace
+            .getState()
+            .initialize(p?.project, p ? metadataOf(p) : undefined);
           useWorkspace
             .getState()
             .log(
@@ -231,6 +278,7 @@ export default function WorkspaceClient() {
   return (
     <div
       className={styles.workspace}
+      data-scene-only={full}
       style={
         {
           "--left-width": `${left}px`,
@@ -238,7 +286,15 @@ export default function WorkspaceClient() {
         } as CSSProperties
       }
     >
-      <TopBar />
+      <SwitchDialog />
+      <FaultToast />
+      <TopBar
+        onFull={enter}
+        openOrder={() => {
+          setShowRight(true);
+          useDisplay.setState({ right: "agent" });
+        }}
+      />
       <div className={styles.main}>
         {showLeft && (
           <>
@@ -255,9 +311,19 @@ export default function WorkspaceClient() {
             />
           </>
         )}
-        <main className={styles.viewport} aria-label="三维工作区">
+        <main
+          ref={viewport}
+          tabIndex={-1}
+          className={styles.viewport}
+          aria-label="三维工作区"
+        >
           <SceneCanvas />
-          <div className="viewport-top">
+          <ProgramPane />
+          <ScriptViewer />
+          <ProcessLegend />
+          {full && <FullscreenTools leave={leave} fallback={fallback} />}
+          <div className="viewport-top" data-view={view}>
+            <ProgramTabs />
             <div className="viewport-toolstrip">
               <button
                 className="icon-button"
@@ -293,6 +359,7 @@ export default function WorkspaceClient() {
                 title="复位视角"
                 aria-label="复位视角"
                 onClick={() => {
+                  useDisplay.setState({ camera: "oblique" });
                   useWorkspace.getState().select(null);
                   useWorkspace.setState((s) => ({
                     focusToken: s.focusToken + 1,
@@ -302,6 +369,23 @@ export default function WorkspaceClient() {
                 <RotateCcw size={15} />
               </button>
               <span className="divider" />
+              <select
+                aria-label="标准视角"
+                value={cameraPreset}
+                onChange={(e) => {
+                  useDisplay.setState({
+                    camera: e.target.value as typeof cameraPreset,
+                    fitAllToken: useWorkspace.getState().focusToken + 1,
+                  });
+                  useWorkspace.setState((s) => ({
+                    focusToken: s.focusToken + 1,
+                  }));
+                }}
+              >
+                <option value="oblique">斜视</option>
+                <option value="top">俯视</option>
+                <option value="side">侧视</option>
+              </select>
               <Grid2X2 size={15} />
               <span className="viewport-scale">0.5 m</span>
             </div>
@@ -318,7 +402,7 @@ export default function WorkspaceClient() {
               )}
             </button>
           </div>
-          {viewportTitle && (
+          {viewportTitle && !hasPlan && (
             <div className="viewport-title">
               <span>{viewportTitle}</span>
               <small>
@@ -347,7 +431,32 @@ export default function WorkspaceClient() {
               onChange={setRight}
             />
             <div className={styles.right}>
-              <Inspector key={selectedId} />
+              <div
+                role="tablist"
+                aria-label="任务与设备"
+                className="panel-switch"
+              >
+                <button
+                  role="tab"
+                  aria-selected={rightPane === "device"}
+                  onClick={() => useDisplay.setState({ right: "device" })}
+                >
+                  设备明细
+                </button>
+                <button
+                  role="tab"
+                  aria-selected={rightPane === "agent"}
+                  onClick={() => useDisplay.setState({ right: "agent" })}
+                >
+                  订单与 Agent
+                </button>
+              </div>
+              <div hidden={rightPane !== "device"} className="pane-fill">
+                <Inspector key={selectedId} />
+              </div>
+              <div hidden={rightPane !== "agent"} className="pane-fill">
+                <AgentPanel />
+              </div>
             </div>
           </>
         )}
@@ -357,7 +466,7 @@ export default function WorkspaceClient() {
           label="调整底部面板高度"
           axis="y"
           reverse
-          value={bottom}
+          value={height}
           min={140}
           max={450}
           onChange={(v) => {
@@ -410,7 +519,7 @@ export default function WorkspaceClient() {
         </div>
         <div
           className="dock-content"
-          style={{ height: dockOpen ? (maximized ? "55vh" : bottom) : 0 }}
+          style={{ height: dockOpen ? (maximized ? "55vh" : height) : 0 }}
         >
           {tabs.map((t) => (
             <div
@@ -431,23 +540,32 @@ export default function WorkspaceClient() {
           <span className={`led ${dirty ? "amber" : "green"}`} />
           {dirty ? "有未保存修改" : "本地项目"}
         </span>
-        <span>{selected?.name ?? "未选择设备"}</span>
+        <span>{selectedSceneDeviceId ?? selected?.name ?? "未选择设备"}</span>
         <span className="status-spacer" />
+        <JournalStatus />
         <span>
-          {runtime.status !== "idle"
-            ? `仿真 ${runtime.status}`
-            : `预览 ${state.status}`}
+          {activeScene
+            ? ""
+            : runtime.status !== "idle"
+              ? `仿真 ${runtime.status}`
+              : `预览 ${state.status}`}
         </span>
-        <span>{project?.instances.length} 个实例</span>
+        <span>
+          {(project?.instances.length ?? 0) +
+            (project?.scenePackages ?? []).reduce(
+              (n, s) => n + sceneBundleAssets(s.bundle).length,
+              0,
+            )}{" "}
+          个实例
+        </span>
         <button
           onClick={() =>
             useWorkspace.setState({ dock: "terminal", dockOpen: true })
           }
         >
           <CircleAlert size={12} />
-          {logs.filter((l) => l.level === "error").length} 条错误
+          <JournalErrorCount />
         </button>
-        <span className="version">v0.1 · WORKBENCH</span>
       </footer>
       {notice && (
         <div className="toast" role="alert">

@@ -47,13 +47,16 @@ export function applyDeviceVisibility(
   };
 }
 
-export function highlightDevice(materials: Set<Material> | undefined) {
+export function highlightDevice(
+  materials: Set<Material> | undefined,
+  highlight = "#b49aff",
+) {
   const restore: (() => void)[] = [];
   for (const material of materials ?? []) {
     if (!(material instanceof MeshStandardMaterial)) continue;
     const color = material.emissive.clone(),
       intensity = material.emissiveIntensity;
-    material.emissive.set("#e68c39");
+    material.emissive.set(highlight);
     material.emissiveIntensity = 0.22;
     restore.push(() => {
       material.emissive.copy(color);

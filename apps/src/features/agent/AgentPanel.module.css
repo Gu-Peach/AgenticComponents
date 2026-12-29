@@ -1,0 +1,220 @@
+.panel {
+  background: var(--panel);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+}
+.stages {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 0 12px 10px;
+}
+.stages span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 5px;
+  background: var(--raised);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.stages span[data-status="running"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.stages span[data-status="done"] {
+  color: var(--success);
+}
+.stages span[data-status="failed"] {
+  color: var(--error);
+}
+.stages i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.history {
+  border-top: 1px solid var(--border);
+  overflow: auto;
+  flex: 1;
+  min-height: 60px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.history p {
+  line-height: 1.65;
+  margin: 4px 0 12px;
+  color: var(--muted);
+}
+.history h4 {
+  font-size: 13px;
+  margin: 14px 0 2px;
+}
+.history .user {
+  margin: 0 0 12px 14px;
+  padding: 9px 12px;
+  border-radius: 7px 7px 0 7px;
+  color: var(--text);
+  background: var(--accent-soft);
+  max-height: 100px;
+  overflow: auto;
+}
+.event {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  line-height: 1.55;
+}
+.event small {
+  flex: none;
+  color: var(--accent);
+}
+.event[data-level="error"] {
+  color: var(--error);
+}
+.event[data-level="warning"] {
+  color: var(--warning);
+}
+.problem {
+  margin: 10px 0;
+  padding: 10px;
+  border-left: 3px solid var(--error);
+  background: var(--error-soft);
+}
+.problem b {
+  color: var(--error);
+}
+.problem p {
+  color: var(--text);
+}
+.step {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 6px;
+  justify-content: flex-start;
+  gap: 6px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+.step[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.step code {
+  margin-left: auto;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  max-width: 41%;
+  overflow: hidden;
+}
+.history details {
+  margin-top: 10px;
+}
+.history summary {
+  color: var(--muted);
+  padding: 4px;
+}
+.history summary:before {
+  content: "› ";
+  color: var(--accent);
+}
+.artifacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+}
+.history a {
+  color: var(--accent);
+}
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid var(--border);
+  padding: 10px;
+}
+.composer textarea {
+  width: 100%;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 55px;
+  max-height: 130px;
+}
+.composer button {
+  min-height: 28px;
+}
+.composer select,
+.composer button:global(.primary) {
+  flex: 1;
+}
+@media (max-height: 760px) {
+  .head {
+    padding-block: 5px;
+  }
+  .composer {
+    padding: 6px;
+  }
+  .composer textarea {
+    height: 56px;
+  }
+}
+
+.feedback {
+  font-size: 11px;
+  padding: 6px 11px;
+  display: grid;
+  gap: 5px;
+  background: var(--raised);
+  border-top: 1px solid var(--border);
+  max-height: 45%;
+  overflow: auto;
+}
+.feedback progress {
+  max-width: 90px;
+  height: 7px;
+  accent-color: var(--success);
+}
+.ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--success);
+}
+.feedback .problem p {
+  margin: 6px 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.feedback button {
+  padding: 4px;
+  font-size: 11px;
+}
+
+.faultLinks {
+  position: sticky;
+  bottom: -6px;
+  background: var(--raised);
+  padding: 5px 0;
+  flex-wrap: wrap;
+}
+.feedback a {
+  color: var(--accent);
+}
+.feedback:has([role="alert"]) {
+  max-height: 56%;
+}

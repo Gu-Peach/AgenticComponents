@@ -1,3 +1,5 @@
+import { useActiveResult, runGenerated } from "@/stores/jobs";
+import { useDisplay } from "@/stores/display";
 import { useState, useSyncExternalStore } from "react";
 import { Pause, Play, Square } from "lucide-react";
 import type { ScenePackageInstance } from "@/contracts/scene-package";
@@ -85,6 +87,14 @@ export function ScenePlaybackControls({
       : replayable.has(status)
         ? "重新播放场景"
         : "播放场景";
+  const job = useActiveResult();
+  const selected = useDisplay((s) => s.version);
+  if (!scene.bundle.source_hashes["process.py"] && !job?.compiled)
+    return (
+      <div className="transport-controls">
+        <span className="muted">{scene.bundle.id} · 先规划订单以生成工艺</span>
+      </div>
+    );
   const play = async () => {
     const id = scene.id;
     const current = controller.snapshot(id)?.status;
@@ -93,6 +103,7 @@ export function ScenePlaybackControls({
     if (controller.readiness(id)?.status === "preparing") return;
     if (current && !replayable.has(current)) return;
     if (current) controller.detach(id);
+    if (job?.compiled && selected === "generated") return runGenerated(job);
     const runId = await controller.prepare(scene, "validation");
     const prepared = controller.snapshot(id);
     if (runId && prepared?.runId === runId && prepared.status === "ready")
@@ -111,11 +122,14 @@ export function ScenePlaybackControls({
       reportError(error);
     }
   };
+  const terminal = !!runtime && replayable.has(status);
   const detail = runtime?.error ?? preparation?.error;
   return (
     <div className="transport-controls" role="group" aria-label="场景播放控制">
       <span className="preview-indicator" title={detail ?? scene.bundle.name}>
-        {scene.bundle.id} · {labels[status] ?? status}
+        {scene.bundle.id} ·{" "}
+        {job?.compiled && selected === "generated" ? "生成版 · " : ""}
+        {labels[status] ?? status}
         <span className={status === "running" ? "led green" : "led"} />
       </span>
       <button
@@ -155,6 +169,15 @@ export function ScenePlaybackControls({
         {((runtime?.tick ?? 0) / 60).toFixed(2)} s
       </span>
       <PlaybackRate id={scene.id} />
+      {terminal && (
+        <button
+          aria-label="重置整场仿真"
+          title="恢复设计初态"
+          onClick={() => controller.detach(scene.id)}
+        >
+          重置
+        </button>
+      )}
     </div>
   );
 }

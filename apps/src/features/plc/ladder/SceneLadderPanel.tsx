@@ -152,10 +152,7 @@ const Rung = memo(function Rung({
             </small>
           </div>
           {!!activation?.blockedBy.length && (
-            <p
-              aria-label="工步阻塞原因"
-              style={{ color: "#d9bb77", overflowWrap: "anywhere" }}
-            >
+            <p aria-label="工步阻塞原因" className={styles.blocked}>
               等待：{activation.blockedBy.join("；")}
             </p>
           )}

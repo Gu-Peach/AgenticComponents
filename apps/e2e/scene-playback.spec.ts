@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { importSceneFromLibrary } from "./scene-library";
+import { importSceneFromLibrary, openProjectFolder } from "./scene-library";
 
 test("the loading line keeps its PLC and responds to toolbar playback and speed controls", async ({
   page,
@@ -18,13 +18,8 @@ test("the loading line keeps its PLC and responds to toolbar playback and speed 
   await expect(toolbar).toContainText("S02");
 
   const scenes = page.getByRole("region", { name: "场景库" });
-  await scenes
-    .getByRole("button", {
-      name: "S02：六托盘三工位分层装载 · 场景",
-      exact: true,
-    })
-    .click();
-  await scenes.getByRole("button", { name: "选择 C1", exact: true }).click();
+  const bom = await openProjectFolder(page);
+  await bom.getByRole("button", { name: "选择 C1", exact: true }).click();
   await expect(panel).toBeVisible();
   const canvas = page.locator("canvas").first();
   await expect(canvas).toBeVisible();

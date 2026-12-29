@@ -1,3 +1,4 @@
+import styles from "./Runtime.module.css";
 import {
   mountedPairs,
   extractMountedDevices,
@@ -29,13 +30,10 @@ export function SceneRunPanel({ scene }: { scene: ScenePackageInstance }) {
   const locked = useWorkspace((s) => s.documentLocked);
   const [extracting, setExtracting] = useState(false);
   return (
-    <section
-      aria-label="场景运行"
-      style={{ padding: 12, border: "1px solid #345", marginBottom: 16 }}
-    >
+    <section aria-label="场景运行" className={styles.panel}>
       <strong>场景运行 · {status ?? preparation?.status ?? "未准备"}</strong>
       <p>候选仿真使用真实物理与契约反馈；通过准入不代表整场工艺已验收。</p>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+      <div className={styles.controls}>
         {mountedPairs(scene.bundle).map(({ rail, child }) => (
           <button
             key={rail.instanceId}
@@ -56,7 +54,17 @@ export function SceneRunPanel({ scene }: { scene: ScenePackageInstance }) {
         ))}
         {!runtime && preparation?.status !== "preparing" && (
           <button
-            onClick={() => act(() => controller.prepare(scene, "validation"))}
+            onClick={() =>
+              act(() =>
+                controller.prepare(
+                  useWorkspace
+                    .getState()
+                    .project?.scenePackages?.find((p) => p.id === scene.id) ??
+                    scene,
+                  "validation",
+                ),
+              )
+            }
           >
             准备候选仿真
           </button>

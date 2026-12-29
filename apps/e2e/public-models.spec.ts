@@ -1,7 +1,7 @@
 import { openProjectFolder } from "./scene-library";
 import { assetModel } from "./asset-library";
 import { test, expect } from "@playwright/test";
-test("public model, inspector, orange interfaces and local persistence", async ({
+test("public model, inspector, hollow teal interfaces and local persistence", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -64,6 +64,7 @@ test("public model, inspector, orange interfaces and local persistence", async (
   await dots.nth(1).click();
   await expect(page.locator("#interface-end_positive_x")).toBeVisible();
   await expect(dots.nth(1)).toHaveClass(/active/);
+  await expect(dots.nth(1)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await page.screenshot({ path: "test-results/public-conveyor-selected.png" });
   await page.getByText("文件", { exact: true }).click();
   await page.getByRole("button", { name: /保存到浏览器/ }).click();

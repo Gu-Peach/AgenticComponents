@@ -1,4 +1,4 @@
-import { projectMountParents } from "@/domain/spatial/mounts";
+import { validateConnections } from "@/domain/spatial/connections";
 import { spatialConnectionSchema } from "@/contracts/spatial";
 import { normalizeWorkpieceDefinition } from "@/devices/workpiece/behavior";
 import { spatialInterfaceSchema } from "@/contracts/spatial";
@@ -370,6 +370,6 @@ export function parseProject(raw: unknown) {
       used.add(key);
     }
   }
-  projectMountParents(project);
+  validateConnections(project);
   return project;
 }

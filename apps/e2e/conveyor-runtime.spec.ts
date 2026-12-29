@@ -1,3 +1,4 @@
+import { openProjectFolder } from "./scene-library";
 import { assetModel } from "./asset-library";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -16,8 +17,9 @@ test("physical conveyor experiment, pause, arrival and reset", async ({
   await cargoCard.click();
   await page.getByRole("button", { name: "添加到现场", exact: true }).click();
   await expect(page.getByLabel("设备名称")).toHaveValue(/Engine block/);
-  await page
-    .getByRole("region", { name: "场景库" })
+  await (
+    await openProjectFolder(page)
+  )
     .locator(".tree-select")
     .filter({ hasText: "Conveyor_aankws" })
     .click();

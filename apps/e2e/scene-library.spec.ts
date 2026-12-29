@@ -50,7 +50,10 @@ test("keeps the asset and scene trees in separate panes and exposes the categori
   await bottle.dblclick();
   await expect(page.getByLabel("设备名称")).toHaveValue("带瓶盖的套标瓶 01");
   await expect(
-    scenes.getByRole("button", { name: "带瓶盖的套标瓶 01", exact: true }),
+    (await openProjectFolder(page)).getByRole("button", {
+      name: "带瓶盖的套标瓶 01",
+      exact: true,
+    }),
   ).toBeVisible();
 });
 
@@ -115,7 +118,7 @@ test("drags a catalog GLB onto the floor and restores the model after saving", a
   expect(models).toHaveLength(1);
 });
 
-test("browses and searches scene folders in the asset tree before importing a scene", async ({
+test("searches a flat catalog and inspects the loaded scene in the independent BOM", async ({
   page,
 }) => {
   const sceneModels: string[] = [];
@@ -140,57 +143,42 @@ test("browses and searches scene folders in the asset tree before importing a sc
     exact: true,
   });
 
-  await expect(page.getByRole("tab")).toHaveCount(2);
   await expect(
     page.getByRole("tab", { name: "资产", exact: true }),
-  ).toHaveCount(0);
+  ).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab", { name: /终端/ })).toBeVisible();
-  await expect(warehouse).toHaveAttribute("aria-expanded", "false");
-  await expect(importWarehouse).toBeHidden();
-  await warehouse.click();
-  await expect(library).toContainText("STORE");
-  await welding.click();
-  await expect(welding).toHaveAttribute("aria-expanded", "true");
-  await expect(warehouse).toHaveAttribute("aria-expanded", "true");
-  await warehouse.click();
-  await expect(welding).toHaveAttribute("aria-expanded", "true");
-
+  await expect(warehouse).not.toHaveAttribute("aria-expanded", "false");
+  await expect(importWarehouse).toHaveCount(0);
   const search = library.getByRole("textbox", { name: "搜索场景" });
   await search.fill("STORE");
-  await expect(welding).toBeHidden();
+  await expect(warehouse).toBeHidden();
+  await search.fill("S06");
   await expect(warehouse).toBeVisible();
-  await expect(library).toContainText("STORE");
+  await expect(welding).toBeHidden();
   await search.clear();
-  await expect(welding).toHaveAttribute("aria-expanded", "true");
-  await expect(warehouse).toHaveAttribute("aria-expanded", "false");
-
-  await warehouse.click();
   expect(sceneModels).toEqual([]);
+  await warehouse.click();
+  await expect(warehouse).toHaveAttribute("aria-current", "true", {
+    timeout: 30000,
+  });
+  await expect(library).not.toContainText("STORE");
   await expect(
     page.getByRole("tab", { name: "PLC", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
-  await importWarehouse.click();
-  await expect(
-    page.getByRole("tab", { name: "PLC", exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
-  const projectScene = page.getByRole("button", {
+  const bom = await openProjectFolder(page);
+  const projectScene = bom.getByRole("button", {
     name: warehouseName + " · 场景",
     exact: true,
   });
-  await expect(projectScene).toHaveAttribute("aria-expanded", "false");
-  await library
-    .getByRole("button", { name: "可导入场景", exact: true })
-    .click();
-  await projectScene.click();
   await expect(projectScene).toHaveAttribute("aria-expanded", "true");
-  const rack = library.getByRole("button", { name: "选择 STORE", exact: true });
+  await bom.getByLabel("搜索当前设备").fill("STORE");
+  await expect(bom.locator("[data-member]")).toHaveCount(1);
+  const rack = bom.getByRole("button", { name: "选择 STORE", exact: true });
   await rack.click();
   await expect(rack).toHaveAttribute("aria-pressed", "true");
-  await library
-    .getByRole("button", { name: "隐藏 STORE", exact: true })
-    .click();
+  await bom.getByRole("button", { name: "隐藏 STORE", exact: true }).click();
   await expect(
-    library.getByRole("button", { name: "显示 STORE", exact: true }),
+    bom.getByRole("button", { name: "显示 STORE", exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("region", { name: "场景运行" })).toContainText(
     "场景运行",
@@ -202,9 +190,8 @@ test("browses and searches scene folders in the asset tree before importing a sc
     await readFile(await (await download).path(), "utf8"),
   );
   expect(saved.scenePackages[0].hiddenDeviceIds).toContain("STORE");
-  await library
-    .getByRole("button", { name: "显示 STORE", exact: true })
-    .click();
+  await bom.getByRole("button", { name: "显示 STORE", exact: true }).click();
+  await bom.getByLabel("搜索当前设备").clear();
   await projectScene.click();
   await expect(rack).toBeHidden();
 });

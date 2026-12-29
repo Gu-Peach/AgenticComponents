@@ -121,6 +121,35 @@ describe("spatial interface snapping", () => {
     useWorkspace.getState().updateInstance("a", { transform: a.transform });
     expect(useWorkspace.getState().project!.connections).toHaveLength(0);
   });
+  it("keeps both conveyor seams through speed edits, detaches just the moved end and checks occupancy", () => {
+    const { a, b, p } = setup();
+    const c = structuredClone(b);
+    c.instanceId = "c";
+    c.transform.position = [3.1, 0, 0];
+    p.instances.push(c);
+    const state = useWorkspace.getState;
+    state().initialize(p);
+    const one = findSnap(p, a)!;
+    expect(commitTransform(p, "a", one.transform, one)).toBe(true);
+    const next = state().project!;
+    const two = findSnap(next, b)!;
+    expect(two.targetInstance).toBe("c");
+    const back = findSnap(next, c)!;
+    expect(commitTransform(next, "c", back.transform, back)).toBe(true);
+    const both = state().project!.connections!;
+    expect(both).toHaveLength(2);
+    state().updateInstance("b", { paramOverrides: { speed_mps: 0.2 } });
+    expect(state().project!.connections).toEqual(both);
+    const bad = structuredClone(state().project!);
+    bad.connections![1].a.interfaceId = "mount_base";
+    expect(() => parseProject(bad)).toThrow();
+    state().updateInstance("c", { transform: c.transform });
+    expect(state().project!.connections).toEqual([both[0]]);
+    const restored = state().project!,
+      again = findSnap(restored, c)!;
+    expect(commitTransform(restored, "c", again.transform, again)).toBe(true);
+    expect(state().project!.connections).toHaveLength(2);
+  });
   it("refuses edits during preview lock", () => {
     const { a, p } = setup();
     useWorkspace.getState().initialize(p);

@@ -34,6 +34,7 @@ function prepared() {
     program: {
       sceneInstanceId: "scene",
       snapshot: () => snapshot,
+      observe: vi.fn(() => () => {}),
       dispose: vi.fn(),
       needsStep: () => true,
       step: vi.fn(() => snapshot),
@@ -79,6 +80,7 @@ it("keeps the document locked when physical disposal is refused and continues co
   vi.mocked(prepareScenePackage).mockResolvedValueOnce(result);
   await controller.prepare(scene, "validation");
   expect(controller.snapshot(scene.id)?.status).toBe("ready");
+  expect(result.program.observe).toHaveBeenCalledOnce();
   expect(vi.mocked(startRuntimeClock).mock.calls[0][1]()).toBe(true);
   vi.mocked(result.program.dispose).mockImplementationOnce(() => {
     throw new Error("held load");

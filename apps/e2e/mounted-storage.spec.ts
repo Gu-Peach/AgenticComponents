@@ -10,21 +10,30 @@ async function stored(page: Page) {
     () =>
       new Promise<{ revision: number; keys: string[]; refs: string[] }>(
         (resolve, reject) => {
-          const open = indexedDB.open("agentic-workbench", 1);
+          const open = indexedDB.open("agentic-workbench");
           open.onerror = () => reject(open.error);
           open.onsuccess = () => {
             const db = open.result,
-              tx = db.transaction(["assets", "project"]);
+              tx = db.transaction(["assets", "project", "versions"]);
             const assets = tx.objectStore("assets").getAllKeys(),
-              document = tx.objectStore("project").get("current");
+              pointer = tx.objectStore("project").get("currentVersion");
+            let doc: { revision: number; assets: { id: string }[] } | undefined;
+            pointer.onsuccess = () => {
+              const info = pointer.result;
+              if (!info) return;
+              const version = tx
+                .objectStore("versions")
+                .get([info.sceneId, info.revision]);
+              version.onsuccess = () => {
+                doc = version.result.project;
+              };
+            };
             tx.oncomplete = () => {
               db.close();
               resolve({
-                revision: document.result?.revision ?? -1,
+                revision: doc?.revision ?? -1,
                 keys: assets.result.map(String),
-                refs: (document.result?.assets ?? []).map(
-                  (r: { id: string }) => r.id,
-                ),
+                refs: (doc?.assets ?? []).map((r: { id: string }) => r.id),
               });
             };
             tx.onabort = () => {
@@ -77,7 +86,7 @@ test("saving extracted GLBs and the document rolls back on a failed write and sk
           window.addEventListener(
             "publish-shared",
             () => {
-              const open = indexedDB.open("agentic-workbench", 1);
+              const open = indexedDB.open("agentic-workbench");
               open.onsuccess = () => {
                 const db = open.result,
                   tx = db.transaction("assets", "readwrite");

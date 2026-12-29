@@ -1,3 +1,4 @@
+import { openProjectFolder } from "./scene-library";
 import { assetModel } from "./asset-library";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -45,8 +46,9 @@ test("composes transport and pick/place from separately imported model instances
   const mass = page.getByLabel("mass_kg", { exact: true });
   await mass.fill("1");
   await mass.press("Tab");
-  await page
-    .getByRole("region", { name: "场景库" })
+  await (
+    await openProjectFolder(page)
+  )
     .locator(".tree-select")
     .filter({ hasText: "Conveyor_aankws" })
     .click();

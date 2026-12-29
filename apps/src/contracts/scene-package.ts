@@ -15,8 +15,21 @@ export function isSceneUrl(value: string) {
     return false;
   }
 }
+export function packageBase(id: string) {
+  return /^W[0-9]{2}$/.test(id) ? "/workcells/" + id : "/scene/" + id;
+}
+export function isWorkcellUrl(url: string) {
+  if (!/^\/workcells\/W\d{2}\//.test(url)) return false;
+  return isSceneUrl(url.replace(/^\/workcells\/W/, "/scene/S"));
+}
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
 const sceneUrl = z.string().refine(isSceneUrl, "Invalid scene URL");
+const modelUrl = z
+  .string()
+  .refine(
+    (v) => isSceneUrl(v) || /^\/workcells\/W\d\d\/assembly\.glb$/.test(v),
+    "Invalid model URL",
+  );
 export const sortingStationSchema = z.object({
   id: z.string().min(1),
   frame: z.literal("scene_world_m"),
@@ -64,10 +77,10 @@ export const sceneIndexSchema = z
 export const sceneBundleSchema = z
   .object({
     schema_version: z.literal("scene-bundle/0.1"),
-    id: z.string().regex(/^S\d{2}$/),
+    id: z.string().regex(/^[SW]\d{2}$/),
     name: z.string(),
     model_sha256: hash,
-    model_url: sceneUrl,
+    model_url: modelUrl,
     source_hashes: z.record(z.string(), hash),
     runtime_profile: z
       .enum([
@@ -161,7 +174,7 @@ export const sceneBundleSchema = z
     if (
       ids.size !== v.devices.length ||
       v.process.scene_id !== v.id ||
-      !v.model_url.startsWith(`/scene/${v.id}/`)
+      !v.model_url.startsWith(packageBase(v.id) + "/")
     )
       c.addIssue({ code: "custom", message: "Scene identities differ" });
     for (const call of v.calls)

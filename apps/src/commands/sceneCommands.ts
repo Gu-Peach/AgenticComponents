@@ -1,4 +1,6 @@
+import { useDisplay } from "@/stores/display";
 /** 清理当前放置内容，或在新场景资源就绪后一次性替换场景。 */
+import { sceneMeta } from "@/contracts/scene-document";
 import type { AssetRecord, ProjectDocument } from "@/contracts/device";
 import type { ScenePackageInstance } from "@/contracts/scene-package";
 import { isActive } from "@/contracts/preview";
@@ -24,9 +26,11 @@ export function requireEditableScene(project: ProjectDocument) {
 export async function replaceSceneContents(
   project: ProjectDocument,
   replacement?: { scene: ScenePackageInstance; asset: AssetRecord },
+  current: () => boolean = () => true,
 ) {
   requireEditableScene(project);
   await preview.reset();
+  if (!current()) return;
   requireEditableScene(project);
   runtimeController.reset();
   sceneRuntimeController.forgetInactiveScenes(
@@ -37,29 +41,36 @@ export async function replaceSceneContents(
     candidate: null,
     suppressClickUntil: 0,
   });
+  useDisplay.setState({ view: "scene", script: null, version: "existing" });
   const next = replacement?.scene;
+  const changed: ProjectDocument = {
+    ...project,
+    revision: project.revision + 1,
+    instances: [],
+    scenePackages: next ? [next] : [],
+    connections: [],
+    plc: "",
+    assets:
+      replacement &&
+      !project.assets.some((asset) => asset.id === replacement.asset.id)
+        ? [...project.assets, replacement.asset]
+        : project.assets,
+  };
   useWorkspace.setState({
-    project: {
-      ...project,
-      revision: project.revision + 1,
-      instances: [],
-      scenePackages: next ? [next] : [],
-      connections: [],
-      plc: "",
-      assets:
-        replacement &&
-        !project.assets.some((asset) => asset.id === replacement.asset.id)
-          ? [...project.assets, replacement.asset]
-          : project.assets,
-    },
+    project: changed,
+    sceneMeta: next
+      ? sceneMeta(changed, "builtin")
+      : { ...sceneMeta(changed), sceneId: crypto.randomUUID() },
     selectedId: next?.id ?? null,
     selectedSceneDeviceId: null,
     activeSceneId: next?.id ?? null,
     selectedInterface: null,
     inspectorTarget: "scene",
+    sizes: {},
+    history: [],
     modelNodes: {},
     modelErrors: {},
-    dirty: true,
+    dirty: !next,
     dock: "plc",
     dockOpen: true,
     notice: "",

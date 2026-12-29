@@ -22,11 +22,11 @@ async function reopenLegacySave(page: Page, armOnly = false) {
   await page.evaluate(
     (old) =>
       new Promise<void>((resolve, reject) => {
-        const request = indexedDB.open("agentic-workbench", 1);
+        const request = indexedDB.open("agentic-workbench");
         request.onerror = () => reject(request.error);
         request.onsuccess = () => {
           const db = request.result;
-          const tx = db.transaction("project", "readwrite");
+          const tx = db.transaction(["project", "versions"], "readwrite");
           tx.oncomplete = () => {
             db.close();
             resolve();
@@ -36,24 +36,31 @@ async function reopenLegacySave(page: Page, armOnly = false) {
             reject(tx.error);
           };
           const store = tx.objectStore("project");
-          const current = store.get("current");
-          current.onsuccess = () => {
-            const saved = current.result;
-            store.put(
-              {
-                ...old,
-                ...saved,
-                id: old.id,
-                name: old.name,
-                plc: old.plc,
-                definitions: [
-                  ...old.definitions,
-                  ...(saved?.definitions ?? []),
-                ],
-                instances: [...old.instances, ...(saved?.instances ?? [])],
-              },
-              "current",
-            );
+          const pointer = store.get("currentVersion");
+          pointer.onsuccess = () => {
+            const ptr = pointer.result;
+            const current = ptr
+              ? tx.objectStore("versions").get([ptr.sceneId, ptr.revision])
+              : store.get("current");
+            current.onsuccess = () => {
+              store.delete("currentVersion");
+              const saved = ptr ? current.result?.project : current.result;
+              store.put(
+                {
+                  ...old,
+                  ...saved,
+                  id: old.id,
+                  name: old.name,
+                  plc: old.plc,
+                  definitions: [
+                    ...old.definitions,
+                    ...(saved?.definitions ?? []),
+                  ],
+                  instances: [...old.instances, ...(saved?.instances ?? [])],
+                },
+                "current",
+              );
+            };
           };
         };
       }),
@@ -72,13 +79,9 @@ test("an old arm-only draft opens with just the grid and available scenes", asyn
   await reopenLegacySave(page, true);
   await expect(page.locator(".statusbar")).toContainText("0 个实例");
   await expect(page.getByLabel("项目名称")).toHaveValue("");
-  await expect(
-    page.getByRole("region", { name: "当前项目", exact: true }),
-  ).toHaveCount(0);
+  await expect(page.locator(".active-bom .bom-member")).toHaveCount(0);
   await expect(page.locator(".viewport-title")).toHaveCount(0);
-  await expect(
-    page.getByRole("button", { name: "可导入场景", exact: true }),
-  ).toBeVisible();
+  await expect(page.getByText("可导入场景", { exact: true })).toBeVisible();
   await expectOnlyFloor(page);
   await page.screenshot({ path: "test-results/legacy-arm-cleaned.png" });
 });
@@ -97,7 +100,8 @@ test("restores a saved forklift from the retired workstation and starts the next
   await expect(page.locator(".statusbar")).toContainText("本地项目");
   await reopenLegacySave(page);
   await expect(page.locator(".statusbar")).toContainText("1 个实例");
-  await expect(page.locator(".project-folder-toggle")).toHaveCount(0);
+  await page.getByRole("tab", { name: "场景 BOM" }).click();
+  await expect(page.locator(".bom-member")).toHaveCount(1);
   await expect(
     page
       .getByRole("region", { name: "当前项目", exact: true })
@@ -118,9 +122,7 @@ test("restores a saved forklift from the retired workstation and starts the next
   await page.getByRole("button", { name: "新建项目", exact: true }).click();
   await expect(page.locator(".statusbar")).toContainText("0 个实例");
   await expect(page.getByLabel("设备名称")).toHaveCount(0);
-  await expect(
-    page.getByRole("region", { name: "当前项目", exact: true }),
-  ).toHaveCount(0);
+  await expect(page.locator(".active-bom .bom-member")).toHaveCount(0);
   await expect(page.locator(".viewport-title")).toHaveCount(0);
 });
 test("selection, parameters, preview, docking and persistence", async ({
@@ -198,9 +200,11 @@ test("asset insertion, old spec import, project export and responsive shell", as
   await expect(page.getByLabel("设备名称")).toHaveValue("通用六轴机械臂 V4 01");
   await page.getByLabel("项目名称").fill("装配验证线");
   await expect(page.locator(".viewport-title")).toContainText("装配验证线");
+  await page.getByRole("tab", { name: "场景 BOM" }).click();
   await expect(
     page.getByRole("button", { name: "装配验证线", exact: true }),
   ).toBeVisible();
+  await page.getByRole("tab", { name: "资产", exact: true }).click();
   await page.getByLabel("导入已有样例").selectOption("robot_arm_1");
   const definitions = await openAssetFolder(page, "项目定义");
   await expect(definitions.locator("button[aria-pressed]")).toHaveCount(1);

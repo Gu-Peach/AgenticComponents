@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 个工业场景 · 工艺规划与 DSL 双模型评测</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f42;--dim:#486072;--line:#d7e2e9;--bg:#eff4f7;--a:#006e65;--b:#2853ac;--rust:#9a420c;--teal:#00786b;--mono:Consolas,"SFMono-Regular",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+a{color:var(--b);text-underline-offset:4px}
+button,a,input,select{font:inherit}
+button,input,select{border-radius:6px;border:1px solid #bdcfd9;background:white;padding:6px 10px;color:var(--ink)}
+button{cursor:pointer}
+button:hover{border-color:#2a759d;background:#eef6fa}
+:focus-visible{outline:3px solid #4093c1;outline-offset:2px}
+header{background:#102a3c;color:white;padding:26px 0 24px;border-bottom:4px solid #1d9e94}
+main,header>div{width:min(1280px,94%);margin:auto}
+p{margin:4px 0 9px}
+h1,h2,h3{margin:0;line-height:1.36}
+h1{font-weight:640;font-size:clamp(23px,3vw,32px);margin:15px 0 7px}
+h2{font-size:20px}h3{font-size:16px}
+small,.sub{color:var(--dim);font-size:13px}
+header p{color:#d5e7ef}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+header a{color:#d2f7f1;font-size:13px}
+.brand{color:#85ddd4;font:600 12px var(--mono);letter-spacing:.11em}
+.top,.line,.tools,.labels,.barcaption,.chips{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.line,.barcaption{justify-content:space-between}
+.line{margin:25px 0 12px}
+.labels b{font:600 13px var(--mono)}
+.a{color:var(--a)}.b{color:var(--b)}
+.labels b:before{display:inline-block;vertical-align:middle;background:currentColor;width:9px;height:9px;margin-right:6px;border-radius:2px;content:""}
+.pills{display:inline-flex;align-items:center;border:1px solid var(--line);padding:3px;background:white;border-radius:8px;flex-wrap:wrap}
+.pills button{border:0;font-size:13px;background:transparent;padding:6px 12px}
+.pills button:hover{background:#eaf0f5}
+.pills button[aria-pressed=true]{background:#163d55;color:white;font-weight:600}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{border:1px solid var(--line);background:white;border-radius:10px;min-width:0;overflow:hidden;padding:18px 20px}
+.fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:15px}
+.fact article{padding:15px 19px}
+.fact h3{color:var(--dim);font-size:13px;font-weight:520}
+.fact strong{display:flex;align-items:center;gap:17px;margin:7px 0 4px;font-size:21px}.fact strong small{color:inherit;display:inline;font-size:12px;font-weight:600}.fact strong span{white-space:nowrap}
+.fact small{display:block;line-height:1.5}
+.note{padding:13px 17px;border-left:3px solid #288b82;background:#deefed;color:#194b45;margin:14px 0 0}
+.bars{margin-top:14px;display:grid;gap:13px}
+.barcaption{margin-bottom:5px;gap:4px;font-size:13px}
+.barcaption b{font-family:var(--mono);font-size:14px;min-width:85px;text-align:right}
+.track{height:7px;border-radius:3px;background:#ecf1f5;overflow:hidden;margin-bottom:3px}
+.track i{display:block;height:100%;background:currentColor;border-radius:3px}
+.chips{gap:6px}
+.pill{font-size:12px;border-radius:4px;padding:3px 7px;white-space:nowrap;font-weight:550}
+.ok{color:#096245;background:#dff4e9}.fail{color:#923b19;background:#ffecd9}.stop{color:#654d8b;background:#eeeafa}.muted{color:#4d6373;background:#e9eff3}
+.scroll{padding:0;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}
+td,th{padding:9px 12px;border-bottom:1px solid #e1e9ee}
+th{color:var(--dim);background:#f7fafc;font-weight:600}
+thead tr:first-child th{background:#e7eff4}
+thead tr:first-child th.a{background:#e1f1ee;color:var(--a);text-align:center}
+thead tr:first-child th.b{background:#e7eefc;color:var(--b);text-align:center}
+td.code{font-family:var(--mono);font-size:13px}
+#matrix tr{cursor:pointer}
+#matrix tr:hover{background:#eef7fb}
+#matrix td:nth-child(5),#matrix td:nth-child(7){border-left:1px solid var(--line)}
+#matrix td:nth-child(2){white-space:normal;min-width:165px;max-width:250px}
+#matrix button{font-size:12px;padding:3px 9px}
+caption{text-align:left;padding:10px 14px;color:var(--dim)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:9px 0}
+details[open] summary{margin-bottom:12px}
+ul,ol{padding-left:19px;margin:10px 0}
+li+li{margin-top:6px}
+footer{padding:24px 0 35px;color:var(--dim)}
+dialog{border:none;border-radius:12px;padding:0;color:var(--ink);background:var(--bg);width:min(1430px,96vw);height:94vh;max-width:96vw;max-height:95vh}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#071f30b8}
+.dhead{background:white;position:sticky;z-index:4;top:0;padding:15px 20px;border-bottom:1px solid var(--line)}
+#close{font-size:18px;padding:0 10px}
+.inside{padding:18px}
+.meta{display:grid;grid-template-columns:minmax(270px,1fr) minmax(220px,.55fr) minmax(220px,.55fr);align-items:center;gap:14px;margin-bottom:12px}
+.meta div{overflow-wrap:anywhere}
+.meta img{width:100%;border-radius:6px;display:block}
+.metrics{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.metrics span{background:#edf3f7;color:var(--dim);padding:3px 7px;border-radius:4px;font-size:12px}
+.sources{display:flex;align-items:center;gap:12px;margin:12px 0 4px}.sources button{font-size:12px}.sources label{font-size:12px}.codebox.wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{font:12px/1.65 var(--mono);overflow:auto;background:#112939;color:#daeeff;padding:14px;border-radius:6px;max-height:54vh;margin:12px 0;tab-size:3}
+.reason{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:#853b1c;background:#fff0df;padding:10px 13px;border-radius:6px;margin:9px 0}
+.codebox{margin-top:14px;overflow-wrap:anywhere}
+.codebox h3{margin-bottom:8px}
+.wave{display:grid;grid-template-columns:32px 1fr;gap:7px;align-items:start;margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.wave small{font-family:var(--mono)}
+.wave i{font-style:normal;font-size:12px;display:inline-block;border:1px solid var(--line);border-radius:4px;padding:2px 6px;margin:1px 4px 1px 0}
+@media(max-width:850px){.layout,.fact{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}.meta>div{grid-column:1/-1}.inside,.card{padding:13px}.scroll{padding:0}.tools{gap:7px}.pills button{padding:6px 8px}.dhead{padding:10px 14px}header nav{gap:10px}.barcaption b{min-width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><header><div>
+<div class="top"><span class="brand">AGENTIC COMPONENTS &nbsp; / &nbsp; 2026.12.29</span><nav><a href="#overview">结果</a><a href="#cases">逐场对照</a><a href="#diagnostics">排错实验</a><a href="#method">方法</a><a href="scenes.csv">场景 CSV</a><a href="requests.csv">请求 CSV</a><a href="evidence.zip">证据包</a></nav></div>
+<h1>工艺规划与模型直写 DSL 的全场景对比</h1>
+<p>18 个内置场景、1 个自搭单元、5 个工业改编场景。两组首轮各 47 次同输入实测，失败项最多修复一次。</p>
+</div></header>
+<main>
+<div class="fact" id="summary"></div>
+<div class="line" id="overview">
+<div class="pills" id="sets"><button data-val="all">全部 24</button><button data-val="builtins">内置 18</button><button data-val="custom">自搭 1</button><button data-val="new">工业改编 5</button></div>
+<div class="pills" id="attempt"><button data-val="0">首稿</button><button data-val="1">一次修复后</button></div>
+</div>
+<div class="line"><h2 id="heading"></h2><div class="labels"><b class="a">qwen3.8-flash</b><b class="b">qwen4-35b-a3b</b></div></div>
+<div class="layout"><section class="card"><h3>工艺规划</h3><div id="routeBars" class="bars"></div></section><section class="card"><h3>模型直接生成程序</h3><div class="bars" id="codeBars"></div></section></div>
+<p id="context" class="note"></p>
+<div class="line" id="cases"><h2>逐场对照</h2><div class="tools"><input type="search" aria-label="按编号或名称搜索" id="filter" placeholder="搜索编号或场景名称"><select aria-label="过滤结果" id="focus"><option value="all">全部结果</option><option value="diff">两组结果不同</option><option value="failed">模型程序均未交付</option><option value="passed">至少一组直接交付</option></select><span id="number"></span></div></div>
+<section class="card scroll"><table><caption>点击任一行检查顺序、两份源码、编译诊断和执行回执。工步与点数来自公共工艺图。</caption>
+<thead><tr><th colspan="4">场景与规模</th><th colspan="2" class="a">qwen3.8-flash</th><th colspan="2" class="b">qwen4-35b-a3b</th><th>平台对照</th><th></th></tr>
+<tr><th>ID</th><th>场景</th><th>工步</th><th>落点</th><th>规划</th><th>模型 DSL</th><th>规划</th><th>模型 DSL</th><th>实测交付</th><th>详情</th></tr></thead>
+<tbody id="matrix"></tbody></table></section>
+<div class="line"><h2>接口耗时与请求量</h2><small>覆盖全量样本 · 仅首轮逐条输入一致</small></div>
+<section class="card scroll"><table><thead><tr><th>阶段</th><th>模型</th><th>次数</th><th>耗时中位数</th><th>P95</th><th>累计秒数</th><th>输入词元</th><th>输出词元</th><th>总词元</th></tr></thead><tbody id="cost"></tbody></table></section>
+<p class="sub">两端使用相同的流式参数。耗时从发出请求计至接收完成，包含网络和服务排队。修复输入随错误而异，合计词元和秒数不用于推算单价或实际费用。</p>
+<div class="line"><h2>复杂度对结果的影响</h2><small>按公共工步图分组 · 每格为通过数 / 有效样本数</small></div>
+<section class="card scroll"><table><thead><tr><th>模板工步数</th><th>模型</th><th>首稿规划</th><th>修复后规划</th><th>修复后编译</th><th>修复后交付</th></tr></thead><tbody id="difficulty"></tbody></table></section>
+<p class="sub">10 个工步及以上的 8 个场景，两模型的首稿规划均未通过；修复后仅 Flash 通过 S17。所有模型直接交付都集中在 2–5 步场景。模板工步数与物料展开后的动作数不同。</p>
+<div class="line" id="diagnostics"><h2>为什么程序编译了却没交付</h2><small>以下是独立本地排错，均不计入模型得分</small></div>
+<section class="card scroll"><table><thead><tr><th>场景</th><th>来源</th><th>改动</th><th>复验</th><th>仿真步</th></tr></thead><tbody id="probes"></tbody></table></section>
+<div class="line" id="method"><h2>口径和适用范围</h2></div>
+<section class="card"><details open><summary>三项测试分开判定</summary>
+<ol><li><b>规划。</b>给模型订单、两幅标注视图、能力库提供的无序候选工步、设备、支路和任务约束。候选工步打乱并改名，不发送前置依赖。模型需给出整单数量、可选的机械臂分配与并行层。所有工步恰好出现一次，数量与分配合法，每条依赖严格先于后继才算整场通过。该任务考查候选工步编排，未要求从零发现设备或直接预测坐标。</li>
+<li><b>模型直接写 DSL。</b>两组都收到同一份已校验工步图、冻结点表、有限工单字段与设备签名，独立输出完整 process.py。没有发送参考程序。只移除完整代码围栏，禁止执行任意 Python，先用 AST 和工艺语法解析，核对工单字面值、签名及编译包，随后由 Jolt 仿真和独立任务书验收。仅通过语法或编译不能算交付。</li>
+<li><b>平台对照。</b>使用本轮模型规划首稿。规划未通过时用本地约束工具重排，随后由平台绑定参数并确定性生成 DSL。该组独立执行，未代替模型失败的原稿。S06/M04 只有约 0.31 m 净空，需求约 0.40 m，未调用代码模型，也没有启动仿真。</li></ol></details>
+<details><summary>修复和可比性</summary><p>每个模型先完成 24 次规划和 23 次程序编写，再仅对未通过的阶段各给一次修复机会。规划反馈包含违反的前置边、遗漏和重复项。程序反馈包含原稿、编译或运行诊断、固定的订单声明与契约提示，模型重写控制树。界面“修复后”采用该阶段最后一稿，首稿直接通过的项保持不变。首稿已编译但交付失败时，修复稿可能再次编译失败。</p><p>每个阶段按相同输入独立测试。规划失败不连带扣除 DSL 分数。样本中仅有五个工业改编场景，而且每个条件只测一次；小幅领先不足以推断模型在所有任务上的强弱。本轮全部采用虚拟设备和仿真回执。该轮与给出前置关系的上轮使用不同题目和响应方式。</p></details>
+</section>
+<footer><a href="results.json">结构化结果</a>　·　<a href="evidence.zip">原始请求、双图、源码、回执及排错差异</a>　·　<a href="README.md">复核说明</a></footer>
+</main>
+<dialog id="drawer" aria-labelledby="title"><div class="dhead"><div class="top"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+<div class="line" style="margin:10px 0 0"><div class="pills" id="detailTab"><button data-val="plan">工步与依赖</button><button data-val="dsl">模型源码</button><button data-val="platform">平台生成</button></div><div class="pills" id="detailAttempt"><button data-val="0">首稿</button><button data-val="1">一次修复后</button></div></div></div>
+<div class="inside"><div id="info" class="card meta"></div><div class="layout" id="panes"></div></div></dialog>
+<script>
+const report=%%REPORT%%;
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??"—").replace(/[&<>"']/g,k=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[k]));
+const names=["dashscope","llm"], colors=["a","b"],models=names.map(k=>report.providers[k]);
+const badge=(label,type="muted")=>'<span class="pill '+type+'">'+esc(label)+'</span>';
+let group="all",round=1,current,tab="plan",detail=1;
+const groups={all:"全部场景",builtins:"内置场景",custom:"自搭缸体",new:"工业改编场景"};
+const pick=(list,i)=>list[Math.min(list.length-1,i)];
+const dec=s=>Number(s).toFixed(2);
+function pair(group,i,field){return models.map((m,j)=>{const g=m.groups[group][i];return '<span class="'+colors[j]+'"><small>'+["Flash","Qwen4"][j]+'</small> '+g[field]+'/'+(field==="plan"?g.n:g.eligible)+'</span>'}).join("")}
+$("summary").innerHTML=[
+ ['修复后 · 工艺规划通过',pair('all',1,'plan'),'首稿通过 13 场和 14 场，Flash 通过修复增加 3 场。'],
+ ['修复后 · 模型程序交付',pair('all',1,'delivered'),'Qwen4 多交付 W02。两组都完成了 W01。'],
+ ['工具生成 · 平台交付',pair('all',0,'assisted'),'分别使用各自的规划首稿并校验。S06 正确阻断。']
+].map(([t,v,n])=>'<article class="card"><h3>'+t+'</h3><strong>'+v+'</strong><small>'+n+'</small></article>').join('');
+function toggle(id,value){
+ for(const button of $(id).querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.val===String(value)));
+}
+function wire(id,fn){$(id).addEventListener("click",e=>{const button=e.target.closest("button");if(button)fn(button.dataset.val)})}
+function bar(data,key,total,label){
+ const denominator=data[0][total];
+ return '<div><div class="barcaption"><span>'+label+'</span><span>'+data.map((m,j)=>'<b class="'+colors[j]+'">'+m[key]+'/'+denominator+'</b>').join('　')+'</span></div>'+
+ data.map((m,j)=>'<div class="track '+colors[j]+'" title="'+esc(models[j].model)+'"><i style="width:'+(denominator?m[key]*100/denominator:0)+'%"></i></div>').join('')+'</div>';
+}
+function overview(){
+ toggle("sets",group);toggle("attempt",round);
+ const data=models.map(m=>m.groups[group][round]);
+ $("heading").textContent=groups[group]+" · "+(round?"一次修复后":"首稿");
+ $("routeBars").innerHTML=bar(data,"quantity","n","整单数量正确")+bar(data,"coverage","n","工步完整且无重复")+bar(data,"correctEdges","edges","满足的前置关系")+bar(data,"plan","n","整场规划通过");
+ $("codeBars").innerHTML=bar(data,"parsed","eligible","工艺语法通过")+bar(data,"order","eligible","工单字段一致")+bar(data,"compiled","eligible","完整编译通过")+bar(data,"delivered","eligible","仿真交付通过");
+ $("context").textContent="规划与直写程序均通过的场景，Flash 有 "+data[0].joint+" 个，Qwen4 有 "+data[1].joint+" 个。写码时两组使用同一份已核验的工步图。平台工具生成对照组各交付 "+data[0].assisted+" 和 "+data[1].assisted+" 场。";
+ matrix();
+}
+function programBadge(d){
+ if(!d)return badge("净空阻断","stop");
+ return d.delivered?badge("已交付","ok"):badge(({api:"接口失败",syntax:"源码语法",dsl:"DSL 语法",order:"工单不符",compile:"编译拒绝",error:"绑定失败",attention_required:"待处置",failed:"受控停止",audit_failed:"核查未过"})[d.stage]||d.reason,"fail");
+}
+const planBadge=p=>p.valid?badge("通过","ok"):badge("未通过","fail");
+function matrix(){
+ const q=$("filter").value.toLowerCase().trim(),f=$("focus").value;
+ const selected=report.cases.filter(row=>{
+   if(group!=="all"&&group!==(row.key.startsWith("W")?"new":row.key.startsWith("S")?"builtins":"custom"))return false;
+   if(!(row.key+row.name+row.order).toLowerCase().includes(q))return false;
+   const [a,b]=names.map(k=>pick(row[k].programs,round));
+   if(f==="failed")return a&&!a.delivered&&!b.delivered;
+   if(f==="passed")return a?.delivered||b?.delivered;
+   if(f==="diff")return pick(row.dashscope.plans,round).valid!==pick(row.llm.plans,round).valid||a?.stage!==b?.stage;
+   return true
+ });
+ $("number").textContent=selected.length+" 场";
+ $("matrix").innerHTML=selected.map(row=>{
+   const out=row.dashscope.assisted;
+   const both=names.every(p=>row[p].assisted.delivered&&row[p].assisted.amount===out.amount&&row[p].assisted.unit===out.unit);
+   const receipt=out.status==="blocked"?badge("阻断","stop"):both?badge(out.amount+" "+out.unit+" / 组","ok"):badge("查看差异","fail");
+   return '<tr data-id="'+row.key+'"><td class="code">'+row.key+'</td><td>'+esc(row.name)+'</td><td>'+Object.keys(row.steps).length+'</td><td>'+row.points+'</td>'+
+    names.map(k=>'<td>'+planBadge(pick(row[k].plans,round))+'</td><td>'+programBadge(pick(row[k].programs,round))+'</td>').join('')+
+    '<td>'+receipt+'</td><td><button aria-label="查看 '+row.key+'">对照 ↗</button></td></tr>';
+ }).join('')||'<tr><td colspan="10">没有匹配的场景</td></tr>';
+}
+function inspect(row){
+ current=row;detail=round;tab="plan";
+ $("title").textContent=row.key+" · "+row.name;
+ $("info").innerHTML='<div><h3>生产订单</h3><p>'+esc(row.order)+'</p><small>'+Object.keys(row.steps).length+' 个候选工步　'+row.points+' 个逻辑落点　'+row.segments+' 条路径段</small></div>'+
+ Object.entries(row.views).map(([key,value])=>'<img alt="标注'+(key==="top"?"俯视":"斜视")+'" src="data:image/png;base64,'+value+'">').join('');
+ fill();$("drawer").showModal();$("drawer").scrollTop=0;
+}
+function fill(){
+ const row=current;toggle("detailAttempt",detail);toggle("detailTab",tab);
+ $("detailAttempt").hidden=tab==="platform";
+ $("detailAttempt").style.display=tab==="platform"?"none":"inline-flex";
+ const idToStep=Object.fromEntries(Object.entries(row.aliases).map(([k,v])=>[v,k]));
+ const pretty=key=>esc(idToStep[key]||key)+" "+esc(row.steps[idToStep[key]||key]||"");
+ $("panes").innerHTML=names.map((name,j)=>{
+   const t=row[name];let html='<section class="card codebox"><h3 class="'+colors[j]+'">'+esc(models[j].model)+'</h3>';
+   const plan=pick(t.plans,detail);
+   if(tab==="plan"){
+     const req=t.calls.find(c=>c.stage==="plan"&&c.attempt===Math.min(detail,t.plans.length-1));
+     html+=planBadge(plan)+' '+(detail?(t.plans.length>1?"修复稿":"沿用首稿"):"首稿")+
+       '<div class="metrics"><span>批量 '+esc(plan.submitted)+' / '+plan.requested+' '+esc(plan.unit)+'</span><span>依赖 '+plan.correctEdges+'/'+plan.edges+'</span><span>'+plan.waveCount+' 层</span><span>'+dec(req.seconds)+' 秒</span></div>';
+     const issues=[];
+     if(!plan.quantity)issues.push('数量与订单不符');
+     if(!plan.assignment)issues.push('设备分配不符合行程约束');
+     if(plan.missing.length)issues.push("遗漏 "+plan.missing.map(pretty).join("、"));
+     if(plan.duplicates.length)issues.push("重复 "+plan.duplicates.map(pretty).join("、"));
+     if(plan.unknown.length)issues.push("未知编号 "+plan.unknown.map(esc).join("、"));
+     for(const [a,b] of plan.violations)issues.push(pretty(a)+" 应先于 "+pretty(b));
+     if(issues.length)html+='<div class="reason">'+issues.join('<br>')+'</div>';
+     html+='<p class="sub">同一行是模型提出的同一调度层，按从上到下的顺序执行。</p>';
+     html+=plan.waves.map((layer,n)=>'<div class="wave"><small>'+String(n+1).padStart(2,"0")+'</small><div>'+layer.map(k=>'<i>'+pretty(k)+'</i>').join("")+'</div></div>').join("");
+   }else if(!t.programs.length){
+     html+=badge("求点阻断","stop")+'<p>'+esc(t.assisted.error.message)+'</p><p>可用 0.310 m，要求 0.400 m。未请求 DSL，未启动仿真。</p>';
+   }else{
+     const tool=tab==="platform",d=tool?t.assisted:pick(t.programs,detail);
+     html+=programBadge(d)+' '+(tool?(t.plans[0].valid?"首稿配合工具绑定":"首稿被拒，平台重新编排"):(detail?(t.programs.length>1?"模型修复稿":"沿用首稿"):"模型首稿"));
+     html+='<div class="metrics">';
+     if(!tool)html+='<span>语法 '+(d.parsed?"通过":"未过")+'</span><span>编译 '+(d.compiled?"通过":"未过")+'</span>';
+     if(d.delivered)html+='<span>交付 '+d.amount+" "+d.unit+'</span>';
+     if(d.ticks||d.tick)html+='<span>'+(d.ticks||d.tick).toLocaleString()+" 步</span>";
+     html+='</div>';
+     if(!d.delivered)html+='<div class="reason">'+esc(d.reason)+' · '+esc(d.message||d.error)+'</div>';
+     if(d.runId)html+='<small>运行 '+esc(d.runId)+'</small>';
+     html+='<div class="sources"><button data-export="'+name+'">下载源码文本</button><label><input type="checkbox" data-wrap> 自动换行</label></div><pre tabindex="0">'+esc(d.text)+'</pre><small>源码 SHA-256　'+esc(d.sourceHash)+'</small>';
+   }
+   return html+'</section>';
+ }).join("");
+}
+$("panes").onchange=e=>{if(e.target.hasAttribute("data-wrap"))e.target.closest(".codebox").classList.toggle("wrap",e.target.checked)};
+$("panes").onclick=e=>{
+  const provider=e.target.dataset.export;
+  if(!provider)return;
+  const d=current[provider],model=report.providers[provider].model;
+  const source=tab==="platform"?d.assisted:pick(d.programs,detail);
+  const suffix=tab==="platform"?"platform":detail&&d.programs.length>1?"revised":"first";
+  const href=URL.createObjectURL(new Blob([source.text],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=href;a.download=current.key+"-"+model+"-"+suffix+".py.txt";a.click();
+  setTimeout(()=>URL.revokeObjectURL(href),1000);
+};
+wire("sets",v=>{group=v;overview()});
+wire("attempt",v=>{round=Number(v);overview()});
+wire("detailTab",v=>{tab=v;fill()});
+wire("detailAttempt",v=>{detail=Number(v);fill()});
+$("matrix").onclick=e=>{const tr=e.target.closest("[data-id]");if(tr)inspect(report.cases.find(c=>c.key===tr.dataset.id))};
+$("filter").oninput=matrix;$("focus").onchange=matrix;
+$("close").onclick=()=>$("drawer").close();
+for(const [min,max,label] of [[2,5,"2–5"],[6,9,"6–9"],[10,Infinity,"≥ 10"]]){
+ const cohort=report.cases.filter(r=>Object.keys(r.steps).length>=min&&Object.keys(r.steps).length<=max);
+ for(const [j,key] of names.entries()){
+  const eligible=cohort.filter(c=>c[key].programs.length);
+  const passed=(rows,fn)=>rows.filter(r=>fn(r[key])).length+"/"+rows.length;
+  $("difficulty").innerHTML+='<tr><td>'+label+'</td><td class="code '+colors[j]+'">'+esc(models[j].model)+'</td><td>'+passed(cohort,r=>r.plans[0].valid)+'</td><td>'+passed(cohort,r=>r.plans.at(-1).valid)+'</td><td>'+passed(eligible,r=>r.programs.at(-1).compiled)+'</td><td>'+passed(eligible,r=>r.programs.at(-1).delivered)+'</td></tr>';
+ }
+}
+for(const [id,label] of Object.entries({planRequests:"规划首稿",dslRequests:"DSL 首稿",firstRequests:"首轮合计",repairs:"失败修复",usage:"全部请求"})){
+  $("cost").innerHTML+=models.map((m,j)=>{
+    const stats=m[id];
+    return '<tr><td>'+label+'</td><td class="code '+colors[j]+'">'+esc(m.model)+'</td><td>'+stats.n+'</td><td>'+stats.medianSeconds+' s</td><td>'+stats.p95Seconds+' s</td><td>'+stats.totalSeconds+'</td><td>'+stats.prompt.toLocaleString()+'</td><td>'+stats.completion.toLocaleString()+'</td><td>'+stats.tokens.toLocaleString()+'</td></tr>'
+  }).join("");
+}
+$("probes").innerHTML=[...report.probes].sort((a,b)=>a.scene.localeCompare(b.scene)).map(r=>'<tr><td>'+r.scene+'</td><td>'+esc(report.providers[r.provider].model)+'</td><td style="white-space:normal;min-width:260px">'+esc(r.description)+'</td><td>'+(r.result.delivered?badge(r.result.amount+" "+r.result.unit,"ok"):badge("未交付","fail"))+'</td><td>'+r.result.tick+'</td></tr>').join("");
+overview();
+</script></body></html>

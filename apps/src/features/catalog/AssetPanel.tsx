@@ -4,6 +4,8 @@ import {
   ChevronRight,
   Folder,
   FolderOpen,
+  LayoutGrid,
+  List,
   Plus,
   RefreshCw,
   Search,
@@ -16,6 +18,8 @@ import {
   type DeviceType,
 } from "@/contracts/device";
 import { DeviceIcon } from "@/components/ui/DeviceIcon";
+import { AssetThumbnail } from "./AssetThumbnail";
+import { useInteraction } from "@/stores/interaction";
 import { useWorkspace } from "@/stores/workspace";
 import {
   addPublicAsset,
@@ -77,6 +81,7 @@ function AssetFolder({
   name,
   assets,
   query,
+  grid,
   selected,
   select,
   add,
@@ -84,6 +89,7 @@ function AssetFolder({
   name: string;
   assets: Asset[];
   query: string;
+  grid: boolean;
   selected: string | null;
   select(asset: Asset): void;
   add(asset: Asset): void;
@@ -111,7 +117,7 @@ function AssetFolder({
       </button>
       {expanded && (
         <div
-          className="asset-type-items"
+          className={grid ? "asset-type-items model-grid" : "asset-type-items"}
           id={listId}
           role="group"
           aria-label={name + "列表"}
@@ -134,13 +140,24 @@ function AssetFolder({
                     event.preventDefault();
                     return;
                   }
+                  useInteraction.setState({ catalogDrag: asset.entry });
+                  const thumb = event.currentTarget.querySelector(".thumb");
+                  if (thumb) event.dataTransfer.setDragImage(thumb, 32, 32);
                   event.dataTransfer.setData(catalogDragType, asset.specId);
                   event.dataTransfer.effectAllowed = "copy";
                 }}
+                onDragEnd={() => useInteraction.setState({ catalogDrag: null })}
                 onClick={() => select(asset)}
                 onDoubleClick={() => add(asset)}
               >
-                <DeviceIcon type={asset.deviceType} size={15} />
+                {grid && asset.entry ? (
+                  <AssetThumbnail
+                    key={asset.entry.modelSha256}
+                    entry={asset.entry}
+                  />
+                ) : (
+                  <DeviceIcon type={asset.deviceType} size={grid ? 28 : 15} />
+                )}
                 <span>{asset.name}</span>
                 <small className="asset-kind">{asset.status}</small>
               </button>
@@ -164,6 +181,7 @@ export function AssetPanel() {
     documentLocked,
     addingAsset,
   } = useWorkspace();
+  const [grid, setGrid] = useState(false);
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const assets = catalogAssets(project?.definitions ?? [], publicEntries);
@@ -209,6 +227,7 @@ export function AssetPanel() {
     else if (asset.definition) useWorkspace.getState().add(asset.definition);
   }
   const folderProps = {
+    grid,
     query,
     selected: selected?.specId ?? null,
     select,
@@ -222,6 +241,16 @@ export function AssetPanel() {
     >
       <div className="panel-heading">
         <span>资产</span>
+        <button
+          className="icon-button"
+          style={{ marginLeft: "auto" }}
+          title={grid ? "切换列表" : "切换缩略图"}
+          aria-label={grid ? "切换列表" : "切换缩略图"}
+          aria-pressed={grid}
+          onClick={() => setGrid(!grid)}
+        >
+          {grid ? <List size={15} /> : <LayoutGrid size={15} />}
+        </button>
         <button
           className="icon-button"
           aria-label="刷新资产目录"

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { importSceneFromLibrary } from "./scene-library";
+import { importSceneFromLibrary, openProjectFolder } from "./scene-library";
 import { openAssetFolder } from "./asset-library";
 
 interface ExportedProject {
@@ -43,7 +43,8 @@ test("replaces a scene only after a valid import and clears placed content while
   expect(initial.instances.length).toBeGreaterThan(0);
 
   await importSceneFromLibrary(page, "S08");
-  const welding = scenes.getByRole("button", {
+  const bom = await openProjectFolder(page);
+  const welding = bom.getByRole("button", {
     name: "S08：人工搬运与转台分度焊接 · 场景",
     exact: true,
   });
@@ -68,7 +69,7 @@ test("replaces a scene only after a valid import and clears placed content while
   await page.unroute(brokenModel);
 
   await importSceneFromLibrary(page, "S06");
-  const warehouse = scenes.getByRole("button", {
+  const warehouse = bom.getByRole("button", {
     name: "S06：四件分层入库后按订单出库 · 场景",
     exact: true,
   });
@@ -80,8 +81,7 @@ test("replaces a scene only after a valid import and clears placed content while
     "S06",
   ]);
 
-  await warehouse.click();
-  await scenes.getByRole("button", { name: "选择 STORE", exact: true }).click();
+  await bom.getByRole("button", { name: "选择 STORE", exact: true }).click();
   await clear.click();
   await expect(warehouse).toBeHidden();
   await expect(page.getByRole("region", { name: "场景运行" })).toBeHidden();

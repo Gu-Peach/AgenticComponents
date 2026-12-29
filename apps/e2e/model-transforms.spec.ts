@@ -75,11 +75,11 @@ test("axis dragging commits on release and Escape cancels the next drag", async 
   const before = await input.inputValue();
   const box = (await page.locator("canvas").boundingBox())!;
   const drag = async (distance: number) => {
-    await page.mouse.move(box.x + box.width * 0.54, box.y + box.height * 0.63);
+    await page.mouse.move(box.x + box.width * 0.54, box.y + box.height * 0.69);
     await page.mouse.down();
     await page.mouse.move(
       box.x + box.width * 0.54 + distance,
-      box.y + box.height * 0.63 + distance * 0.34,
+      box.y + box.height * 0.69 + distance * 0.34,
       { steps: 10 },
     );
   };

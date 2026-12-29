@@ -5,6 +5,10 @@ type ProbeWindow = Window & {
   __THREE_DEVTOOLS__?: EventTarget;
   measurePackage?: () => { fraction: number; calls: number };
   visibleMeshTypes?: () => string[] | undefined;
+  worldToScreen?: (
+    point: [number, number, number],
+  ) => { x: number; y: number } | undefined;
+  drawCount?: () => number;
 };
 
 /** Test-only. Compare the same camera frame with and without the package.
@@ -20,13 +24,31 @@ export async function installViewportProbe(page: Page) {
       if (!renderer?.isWebGLRenderer) return;
       const render = renderer.render.bind(renderer);
       let main: { scene: Scene; camera: Camera } | undefined;
+      let draws = 0;
       renderer.render = (scene, camera) => {
         render(scene, camera);
         if (
-          scene.children.some((c) => c.type === "GridHelper") &&
+          scene.children.some(
+            (c) => c.name === "workbench-floor" || c.type === "GridHelper",
+          ) &&
           !renderer.getRenderTarget()
-        )
+        ) {
           main = { scene: scene as Scene, camera };
+          draws++;
+        }
+      };
+      w.drawCount = () => draws;
+      w.worldToScreen = (point) => {
+        if (!main) return;
+        const projected = main.camera.position
+          .clone()
+          .set(...point)
+          .project(main.camera);
+        const rect = renderer.domElement.getBoundingClientRect();
+        return {
+          x: rect.left + (projected.x + 1) * 0.5 * rect.width,
+          y: rect.top + (1 - projected.y) * 0.5 * rect.height,
+        };
       };
       w.visibleMeshTypes = () => {
         if (!main || renderer.getContext().isContextLost()) return;
@@ -48,7 +70,16 @@ export async function installViewportProbe(page: Page) {
           return none;
         let model: Object3D | null = null;
         main.scene.traverse((o) => {
-          if (o.userData.sceneNodeIndex === 0) model = o.parent;
+          if (model || !Number.isInteger(o.userData.sceneNodeIndex)) return;
+          // Node zero can be an arbitrary leaf (e.g. a rack bolt). Hide the
+          // complete imported graph, not just that node's immediate parent.
+          let root = o;
+          while (
+            root.parent &&
+            Number.isInteger(root.parent.userData.sceneNodeIndex)
+          )
+            root = root.parent;
+          model = root.parent;
         });
         const root = model as Object3D | null;
         if (!root?.visible) return none;
@@ -98,6 +129,27 @@ export async function installViewportProbe(page: Page) {
   });
 }
 
+export async function worldPosition(
+  page: Page,
+  point: [number, number, number],
+) {
+  const result = await page.evaluate(
+    (xyz) => (window as ProbeWindow).worldToScreen?.(xyz),
+    point,
+  );
+  if (!result) throw Error("未找到当前三维相机");
+  return result;
+}
+export async function idleDraws(page: Page) {
+  return page.evaluate(async () => {
+    const frame = () =>
+      new Promise((resolve) => requestAnimationFrame(resolve));
+    for (let i = 0; i < 10; i++) await frame();
+    const before = (window as ProbeWindow).drawCount!();
+    for (let i = 0; i < 24; i++) await frame();
+    return (window as ProbeWindow).drawCount!() - before;
+  });
+}
 export async function expectOnlyFloor(page: Page) {
   await expect
     .poll(() =>

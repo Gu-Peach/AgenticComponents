@@ -1,10 +1,16 @@
+import {
+  SceneDetails,
+  SceneSummary,
+  SizeDiagram,
+  Sections,
+} from "./SceneDetails";
 import { MountedAxisPanel } from "@/features/runtime/MountedAxisPanel";
 import { RobotSimulationPanel } from "@/features/runtime/RobotSimulationPanel";
 import { SimulationPanel } from "@/features/runtime/SimulationPanel";
 import { RuntimeSignalsPanel } from "@/features/runtime/RuntimeSignalsPanel";
 import { resolveInterfaceFrame } from "@/domain/resolveInterfaceFrame";
 import { useState, type ReactNode } from "react";
-import { SlidersHorizontal, ChevronDown, Cuboid, Info } from "lucide-react";
+import { SlidersHorizontal, ChevronDown, Info } from "lucide-react";
 import { useWorkspace } from "@/stores/workspace";
 import { DeviceIcon } from "@/components/ui/DeviceIcon";
 import { ParameterField } from "@/components/ui/ParameterField";
@@ -44,6 +50,7 @@ export function Inspector() {
     selectedSceneDeviceId,
     modelErrors,
     modelNodes,
+    sizes,
     inspectorTarget,
     selectedAsset,
     catalogDefinitions,
@@ -104,58 +111,11 @@ export function Inspector() {
   const member = scene?.bundle.devices.find(
     (item) => item.instance_id === selectedSceneDeviceId,
   );
-  if (member && scene) {
-    const meta = member.contract.definition as { label?: string } | undefined;
-    const entries = Object.entries(member.parameters ?? {});
+  if (member && scene)
     return (
-      <aside className="panel inspector">
-        <div className="panel-heading">
-          设备明细 <small>场景设备</small>
-        </div>
-        <div className="inspector-scroll">
-          <h3>
-            {String(
-              member.contract.display_name ?? meta?.label ?? member.instance_id,
-            )}
-          </h3>
-          <div className="id-line">
-            <span>实例 ID</span>
-            <code>{member.instance_id}</code>
-          </div>
-          <div className="id-line">
-            <span>所属场景</span>
-            <span>{scene.bundle.name}</span>
-          </div>
-          {entries.length > 0 && (
-            <Section title="设备参数" badge={String(entries.length)}>
-              {entries.map(([key, value]) => (
-                <div className="parameter-row" key={key}>
-                  <label>{key}</label>
-                  <code>{String(value)}</code>
-                </div>
-              ))}
-            </Section>
-          )}
-        </div>
-      </aside>
+      <SceneDetails key={member.instance_id} device={member} scene={scene} />
     );
-  }
-  if (!instance || !def)
-    return (
-      <aside className="panel inspector">
-        <div className="panel-heading">
-          设备明细 <SlidersHorizontal size={14} />
-        </div>
-        <div className="empty-state">
-          <Cuboid size={32} />
-          <p>
-            选择一个设备
-            <br />
-            查看参数、接口与行为
-          </p>
-        </div>
-      </aside>
-    );
+  if (!instance || !def) return <SceneSummary />;
   const values = resolveParameters(def, instance.paramOverrides);
   return (
     <aside className="panel inspector">
@@ -165,6 +125,7 @@ export function Inspector() {
         </span>
         <SlidersHorizontal size={14} />
       </div>
+      <Sections />
       <div className="inspector-scroll">
         <div className="device-heading">
           <div className={`device-heading-icon art-${def.deviceType}`}>
@@ -178,7 +139,9 @@ export function Inspector() {
           </div>
         </div>
         <div className="device-chips">
-          <span className="pill">{def.asset.assetId ? "GLB" : "待关联 GLB"}</span>
+          <span className="pill">
+            {def.asset.assetId ? "GLB" : "待关联 GLB"}
+          </span>
           <span className="pill warning">
             {def.template ? "待配置模板" : "定义已加载"}
           </span>
@@ -200,30 +163,7 @@ export function Inspector() {
               <RobotSimulationPanel />
             </Section>
           )}
-        <div className="inspector-shortcuts">
-          {[
-            ["inspector-params", "参数"],
-            ["inspector-behavior", "动作预览"],
-            ["inspector-interfaces", "I/O 接口"],
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              onClick={() => {
-                const section = document.getElementById(id);
-                if (section instanceof HTMLDetailsElement) {
-                  section.open = true;
-                  section.scrollIntoView({
-                    block: "start",
-                    behavior: "smooth",
-                  });
-                }
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <Section title="基本信息">
+        <Section sectionId="inspector-base" title="基本信息">
           <label className="field-row">
             <span>名称</span>
             <input
@@ -311,7 +251,24 @@ export function Inspector() {
           )}
           {Object.entries(def.paramsSchema).map(([key, spec]) => (
             <div className="parameter-row" key={key}>
-              <label title={spec.description}>
+              <label
+                title={
+                  instance.paramOverrides[key] !== undefined
+                    ? "默认 " +
+                      (spec.default ?? "未设置") +
+                      " → 实例 " +
+                      values[key] +
+                      " " +
+                      (spec.unit ?? "")
+                    : spec.description
+                }
+              >
+                {instance.paramOverrides[key] !== undefined && (
+                  <i
+                    className="led"
+                    style={{ background: "var(--accent)", marginRight: 5 }}
+                  />
+                )}
                 {key}
                 {spec.required && <span className="required">*</span>}
                 <small>
@@ -364,6 +321,7 @@ export function Inspector() {
           />
         </Section>
         <Section
+          sectionId="inspector-spatial"
           title="空间接口"
           badge={`${def.spatialInterfaces?.length ?? 0}`}
           open={Boolean(selectedInterface)}
@@ -377,6 +335,38 @@ export function Inspector() {
               <summary>
                 {port.name} · {port.capabilities.snap ? "吸附 " : ""}
               </summary>
+              {project?.connections
+                ?.filter((c) =>
+                  [c.a, c.b].some(
+                    (e) =>
+                      e.instanceId === instance.instanceId &&
+                      e.interfaceId === port.interface_id,
+                  ),
+                )
+                .map((c) => {
+                  const other =
+                    c.a.instanceId === instance.instanceId ? c.b : c.a;
+                  return (
+                    <div className="row space-between" key={c.id}>
+                      <code>
+                        {other.instanceId}.{other.interfaceId}
+                      </code>
+                      <button
+                        disabled={locked}
+                        onClick={() =>
+                          useWorkspace.getState().updateProject((p) => ({
+                            ...p,
+                            connections: p.connections?.filter(
+                              (v) => v.id !== c.id,
+                            ),
+                          }))
+                        }
+                      >
+                        断开
+                      </button>
+                    </div>
+                  );
+                })}
               <p className="muted-note">
                 {port.interface_id} ·{" "}
                 {port.local_frame
@@ -437,7 +427,16 @@ export function Inspector() {
           ))}
           {!def.interfaces.length && <small>未声明控制信号接口</small>}
         </Section>
-        <Section title="模型节点与类型结构" open={false}>
+        <Section
+          sectionId="inspector-geometry"
+          title="模型节点与类型结构"
+          open={false}
+        >
+          <SizeDiagram
+            size={sizes[instance.instanceId]?.map(
+              (n, i) => n * instance.transform.scale[i],
+            )}
+          />
           {modelErrors[instance.instanceId] && (
             <p className="error-text">{modelErrors[instance.instanceId]}</p>
           )}

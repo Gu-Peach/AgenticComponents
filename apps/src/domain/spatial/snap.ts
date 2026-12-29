@@ -104,6 +104,23 @@ export function findSnap(
           )
         )
           continue;
+        // An already mated pair should not mask a free second port.
+        if (
+          project.connections?.some(
+            (c) =>
+              [c.a, c.b].some(
+                (e) =>
+                  e.instanceId === moving.instanceId &&
+                  e.interfaceId === a.interface_id,
+              ) &&
+              [c.a, c.b].some(
+                (e) =>
+                  e.instanceId === target.instanceId &&
+                  e.interfaceId === b.interface_id,
+              ),
+          )
+        )
+          continue;
         const source = interfaceWorld(moving, def, a.interface_id),
           destination = interfaceWorld(target, other, b.interface_id);
         if (!source || !destination) continue;

@@ -9,7 +9,11 @@ type Power = boolean | null;
 const and = (a: Power, b: Power): Power =>
   a === false || b === false ? false : a === null || b === null ? null : true;
 const color = (v: Power) =>
-  v === true ? "#53d394" : v === false ? "#526271" : "#c7a65f";
+  v === true
+    ? "var(--success)"
+    : v === false
+      ? "var(--line)"
+      : "var(--warning)";
 const format = (value: unknown) =>
   value === null || value === undefined
     ? "?"
@@ -68,7 +72,7 @@ export function ConditionNetwork({
       key={key}
       d={`M ${x1} ${y1} L ${x2} ${y2}`}
       fill="none"
-      stroke={decision ? color(power) : "#526271"}
+      stroke={decision ? color(power) : "var(--line)"}
       strokeWidth={power === true ? 2.5 : 1.3}
       strokeDasharray={decision && power === null ? "4 3" : undefined}
     />
@@ -164,7 +168,7 @@ export function ConditionNetwork({
         width={w - 24}
         height={34}
         rx={3}
-        fill="#13232d"
+        fill="var(--panel)"
       />
     );
     return {
@@ -187,7 +191,10 @@ export function ConditionNetwork({
             incoming,
             "in",
           )}
-          <g stroke={decision ? color(value(path)) : "#526271"} strokeWidth={2}>
+          <g
+            stroke={decision ? color(value(path)) : "var(--line)"}
+            strokeWidth={2}
+          >
             {body}
           </g>
           {wire(
@@ -272,7 +279,7 @@ export function ConditionNetwork({
           y1={8}
           x2={12}
           y2={height + 4}
-          stroke={decision ? "#53d394" : "#526271"}
+          stroke={decision ? "var(--success)" : "var(--line)"}
           strokeWidth={3}
         />
         {wire(12, 43, 24, 43, decision ? true : null, "rail")}
@@ -283,7 +290,7 @@ export function ConditionNetwork({
           cy={43}
           r={11}
           fill="none"
-          stroke={decision ? color(coilPower) : "#526271"}
+          stroke={decision ? color(coilPower) : "var(--line)"}
           strokeWidth={2}
         />
         {!condition.expected && (
@@ -292,7 +299,7 @@ export function ConditionNetwork({
             y1={51}
             x2={width + 86}
             y2={35}
-            stroke={decision ? color(coilPower) : "#526271"}
+            stroke={decision ? color(coilPower) : "var(--line)"}
             strokeWidth={2}
           />
         )}
@@ -302,7 +309,7 @@ export function ConditionNetwork({
           y1={8}
           x2={width + 125}
           y2={height + 4}
-          stroke="#526271"
+          stroke="var(--line)"
         />
         <text
           x={width + 78}

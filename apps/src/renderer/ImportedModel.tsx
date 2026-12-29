@@ -1,6 +1,8 @@
+import { PackageMarkers } from "./InterfaceMarkers";
+import { usePalette } from "@/styles/appearance";
 import { MountedAxisBridge } from "./MountedAxisBridge";
 import { useEffect, useMemo, useState } from "react";
-import { Box3, type Object3D } from "three";
+import { Box3, Vector3, type Object3D } from "three";
 import { Html } from "@react-three/drei";
 import { acquireModel } from "@/services/ModelRepository";
 import { useWorkspace } from "@/stores/workspace";
@@ -28,6 +30,7 @@ export function ImportedModel({
   selected: boolean;
   scenePackage?: ScenePackageInstance;
 }) {
+  const selectionColor = usePalette().selected;
   const [failure, setFailure] = useState("");
   const [retry, setRetry] = useState(0);
   const [asset, setAsset] = useState<{ model: Object3D; bounds?: Box3 } | null>(
@@ -51,8 +54,8 @@ export function ImportedModel({
   }, [materials, hidden]);
   useEffect(() => {
     if (materials && selectedDevice)
-      return highlightDevice(materials.get(selectedDevice));
-  }, [materials, selectedDevice]);
+      return highlightDevice(materials.get(selectedDevice), selectionColor);
+  }, [materials, selectedDevice, selectionColor]);
   useEffect(() => {
     let disposed = false;
     let release: (() => void) | undefined;
@@ -74,6 +77,13 @@ export function ImportedModel({
       });
       useWorkspace.setState((s) => ({
         modelNodes: { ...s.modelNodes, [instanceId]: nodes },
+        sizes: {
+          ...s.sizes,
+          [instanceId]: new Box3()
+            .setFromObject(owned)
+            .getSize(new Vector3())
+            .toArray(),
+        },
       }));
       // The imported package is still detached. Its bounds are in parent-local
       // coordinates and remain the selection envelope while its children move.
@@ -96,7 +106,12 @@ export function ImportedModel({
     };
   }, [assetId, instanceId, retry, bundle]);
   useEffect(() => {
-    if (model && useWorkspace.getState().selectedId === instanceId)
+    if (
+      model &&
+      (useWorkspace.getState().selectedId === instanceId ||
+        (!useWorkspace.getState().selectedId &&
+          useWorkspace.getState().sceneMeta?.published))
+    )
       useWorkspace.setState((s) => ({ focusToken: s.focusToken + 1 }));
   }, [model, instanceId]);
   if (failure)
@@ -116,6 +131,13 @@ export function ImportedModel({
   return model ? (
     <>
       <primitive object={model} dispose={null} />
+      {scenePackage && selectedDevice && (
+        <PackageMarkers
+          scene={scenePackage}
+          deviceId={selectedDevice}
+          model={model}
+        />
+      )}
       {!scenePackage && (
         <MountedAxisBridge instanceId={instanceId} model={model} />
       )}

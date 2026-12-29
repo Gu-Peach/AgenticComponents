@@ -1,5 +1,11 @@
+import { useDisplay } from "./display";
 import type { CatalogEntry } from "@/contracts/catalog";
+import {
+  describeDetach,
+  reconcileConnections,
+} from "@/domain/spatial/connections";
 import { create } from "zustand";
+import { sceneMeta, type SceneMeta } from "@/contracts/scene-document";
 import { createEmptyProject, instantiate } from "@/domain/catalog";
 import type {
   DeviceDefinition,
@@ -13,6 +19,9 @@ export interface LogEntry {
   message: string;
 }
 interface WorkspaceState {
+  sceneMeta: SceneMeta | null;
+  libraryChange: number;
+  pendingSwitch: ((choice: "save" | "discard" | "cancel") => void) | null;
   addingAsset: string | null;
   publicEntries: CatalogEntry[];
   catalogDefinitions: Record<string, DeviceDefinition>;
@@ -35,9 +44,11 @@ interface WorkspaceState {
   documentLocked: boolean;
   logs: LogEntry[];
   focusToken: number;
+  history: { id: string; sceneId?: string }[];
+  sizes: Record<string, number[]>;
   modelNodes: Record<string, string[]>;
   modelErrors: Record<string, string>;
-  initialize(project?: ProjectDocument): void;
+  initialize(project?: ProjectDocument, meta?: SceneMeta): void;
   select(id: string | null, sceneDeviceId?: string): void;
   updateProject(fn: (p: ProjectDocument) => ProjectDocument): void;
   updateInstance(id: string, patch: Partial<DeviceInstance>): void;
@@ -46,6 +57,9 @@ interface WorkspaceState {
 }
 let logId = 0;
 export const useWorkspace = create<WorkspaceState>((set, get) => ({
+  sceneMeta: null,
+  libraryChange: 0,
+  pendingSwitch: null,
   addingAsset: null,
   publicEntries: [],
   catalogDefinitions: {},
@@ -54,6 +68,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   inspectorTarget: "scene",
   selectedInterface: null,
   selectAsset(id) {
+    useDisplay.setState({ right: "device", view: "scene" });
     set({
       selectedAsset: id,
       selectedId: null,
@@ -75,12 +90,16 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   documentLocked: false,
   logs: [],
   focusToken: 0,
+  history: [],
+  sizes: {},
   modelNodes: {},
   modelErrors: {},
-  initialize(project = createEmptyProject()) {
+  initialize(project = createEmptyProject(), meta = sceneMeta(project)) {
+    useDisplay.setState({ view: "scene", script: null, version: "existing" });
     const activeSceneId = project.scenePackages?.at(-1)?.id ?? null;
     set({
       project,
+      sceneMeta: meta,
       activeSceneId,
       dock: "plc",
       dockOpen: true,
@@ -91,13 +110,27 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
       selectedAsset: project.definitions[0]?.specId ?? null,
       dirty: false,
       modelErrors: {},
+      history: [],
+      sizes: {},
       modelNodes: {},
     });
   },
   select(id, sceneDeviceId) {
+    if (id) useDisplay.setState({ right: "device" });
     set((s) => ({
       selectedId: id,
       selectedSceneDeviceId: sceneDeviceId ?? null,
+      history:
+        id &&
+        (sceneDeviceId || s.project?.instances.some((i) => i.instanceId === id))
+          ? [
+              {
+                id: sceneDeviceId ?? id,
+                sceneId: sceneDeviceId ? id : undefined,
+              },
+              ...s.history.filter((h) => h.id !== (sceneDeviceId ?? id)),
+            ].slice(0, 4)
+          : s.history,
       inspectorTarget: "scene",
       selectedInterface: null,
       activeSceneId:
@@ -137,19 +170,17 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     }
   },
   updateInstance(id, patch) {
-    get().updateProject((p) => ({
-      ...p,
-      ...((patch.transform || patch.paramOverrides) && p.connections
-        ? {
-            connections: p.connections.filter(
-              (c) => c.a.instanceId !== id && c.b.instanceId !== id,
-            ),
-          }
-        : {}),
-      instances: p.instances.map((i) =>
-        i.instanceId === id ? { ...i, ...patch } : i,
-      ),
-    }));
+    const { project: p, documentLocked, log, updateProject } = get();
+    const current = p?.instances.find((i) => i.instanceId === id);
+    if (!p || !current || documentLocked) return;
+    try {
+      const change = reconcileConnections(p, { ...current, ...patch });
+      if (change.detached.length)
+        log("解除连接 · " + describeDetach(change.detached), "warning");
+      updateProject(() => change.project);
+    } catch (error) {
+      log(error instanceof Error ? error.message : String(error), "error");
+    }
   },
   add(def) {
     const p = get().project;

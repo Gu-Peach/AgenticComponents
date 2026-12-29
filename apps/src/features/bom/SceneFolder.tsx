@@ -1,225 +1,185 @@
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import {
-  Box,
   ChevronDown,
   ChevronRight,
-  Folder,
-  FolderOpen,
   Eye,
   EyeOff,
+  FileCode2,
+  Settings,
+  SlidersHorizontal,
+  Zap,
+  Cable,
+  Box,
 } from "lucide-react";
-import {
-  sceneMeshOwners,
-  type SceneAsset,
-  type ScenePackageInstance,
-} from "@/contracts/scene-package";
+import { DeviceIcon } from "@/components/ui/DeviceIcon";
 import { useWorkspace } from "@/stores/workspace";
-import { icons, DeviceIcon } from "@/components/ui/DeviceIcon";
-import { typeLabels, type DeviceType } from "@/contracts/device";
+import { jumpSection, useDisplay } from "@/stores/display";
+import { showDeviceSource } from "@/services/programSources";
+import { sceneRuntimeController as controller } from "@/services/SceneRuntimeController";
+import { toggleVisibility, type BomMember } from "./model";
 
-function assetType(type: string) {
-  return Object.hasOwn(icons, type) ? (type as DeviceType) : undefined;
-}
-
-function matchesAsset(asset: SceneAsset, query: string) {
-  const type = assetType(asset.type);
-  return [asset.id, asset.name, asset.type, type && typeLabels[type]].some(
-    (value) => value?.toLowerCase().includes(query),
+function StateDot({ member }: { member: BomMember }) {
+  const scene = member.scene!;
+  const run = useSyncExternalStore(
+    controller.subscribe,
+    () => controller.snapshot(scene.id),
+    () => undefined,
   );
-}
-
-export function matchesScene(
-  name: string,
-  assets: readonly SceneAsset[] | undefined,
-  query: string,
-) {
+  if (!run) return null;
+  const nodes = new Set(
+    scene.bundle.calls.filter((c) => c.device === member.id).map((c) => c.node),
+  );
+  const action = [...run.process.activations]
+    .reverse()
+    .find((a) => nodes.has(a.node));
+  const state = action?.state ?? "idle";
+  const status = /fail|error/.test(state)
+    ? "failed"
+    : /wait|blocked/.test(state)
+      ? "waiting"
+      : /succeed|complete/.test(state)
+        ? "succeeded"
+        : action
+          ? "running"
+          : "idle";
   return (
-    name.toLowerCase().includes(query) ||
-    !!assets?.some((asset) => matchesAsset(asset, query))
+    <i
+      className="led"
+      title={state}
+      role="img"
+      aria-label={state}
+      style={{
+        background: "var(--status-" + status + ")",
+        height: 6,
+        width: 6,
+      }}
+    />
   );
 }
-
-interface SceneFolderProps {
-  name: string;
-  query: string;
-  assets?: readonly SceneAsset[];
-  scene?: ScenePackageInstance;
-  loadAssets?: () => Promise<void>;
-  searchName?: string;
-  selected?: boolean;
-  onSelect?: () => void;
-  onFocusScene?: () => void;
-  children?: ReactNode;
-}
-
 export function SceneFolder({
-  name,
-  query,
-  assets,
-  scene,
-  loadAssets,
-  searchName = name,
-  selected,
-  onSelect,
-  onFocusScene,
+  member: m,
   children,
-}: SceneFolderProps) {
-  const [expanded, setExpanded] = useState(false);
-  const [searchToggle, setSearchToggle] = useState<{
-    query: string;
-    open: boolean;
-  }>();
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const contentId = useId();
-  const selectedDevice = useWorkspace((s) =>
-    scene && s.selectedId === scene.id ? s.selectedSceneDeviceId : null,
-  );
+}: {
+  member: BomMember;
+  children?: ReactNode;
+}) {
   const locked = useWorkspace((s) => s.documentLocked);
-  const bundle = scene?.bundle;
-  const boundDevices = useMemo(
-    () => bundle && new Set(sceneMeshOwners(bundle).values()),
-    [bundle],
+  const selected = useWorkspace((s) =>
+    m.scene
+      ? s.selectedId === m.scene.id && s.selectedSceneDeviceId === m.id
+      : s.selectedId === m.id,
   );
-
-  function toggleDevice(id: string) {
-    if (!scene || locked) return;
-    useWorkspace.getState().updateProject((p) => ({
-      ...p,
-      scenePackages: p.scenePackages?.map((item) => {
-        if (item.id !== scene.id) return item;
-        const hidden = item.hiddenDeviceIds ?? [];
-        return {
-          ...item,
-          hiddenDeviceIds: hidden.includes(id)
-            ? hidden.filter((key) => key !== id)
-            : [...hidden, id],
-        };
-      }),
-    }));
-  }
-  const childSearch = !!query && !searchName.toLowerCase().includes(query);
-  const visible = childSearch
-    ? assets?.filter((asset) => matchesAsset(asset, query))
-    : assets;
-  const open = childSearch
-    ? searchToggle?.query === query
-      ? searchToggle.open
-      : true
-    : expanded;
-
-  async function loadContents() {
-    if (!loadAssets || assets || loading) return;
-    setLoading(true);
-    setError("");
-    try {
-      await loadAssets();
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  if (!matchesScene(searchName, assets, query)) return null;
+  const [open, expand] = useState(false);
+  const choose = () => {
+    useWorkspace
+      .getState()
+      .select(m.scene?.id ?? m.id, m.scene ? m.id : undefined);
+    useDisplay.setState({ right: "device" });
+  };
+  const section = (id: string) => {
+    choose();
+    jumpSection("inspector-" + id);
+  };
+  const groups = [
+    { id: "behavior", label: "行为", Icon: Settings, items: m.behaviors },
+    { id: "spatial", label: "空间接口", Icon: Cable, items: m.ports },
+    { id: "interfaces", label: "信号接口", Icon: Zap, items: m.signals },
+  ];
   return (
-    <div className="scene-folder">
-      <button
-        className={`scene-folder-toggle${selected ? " selected" : ""}`}
-        aria-label={name}
-        aria-expanded={open}
-        aria-controls={open ? contentId : undefined}
-        title={name}
-        onClick={() => {
-          onSelect?.();
-          if (childSearch) setSearchToggle({ query, open: !open });
-          else setExpanded(!open);
-          if (!open) void loadContents();
-        }}
-        onDoubleClick={onFocusScene}
+    <div className="bom-member" data-member={m.id}>
+      <div
+        className={
+          "tree-row scene-device-row" +
+          (selected ? " selected" : "") +
+          (m.hidden ? " hidden-object" : "")
+        }
       >
-        {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
-        {open ? <FolderOpen size={15} /> : <Folder size={15} />}
-        <span>{scene?.bundle.name ?? name}</span>
-      </button>
-      {open && (
-        <div id={contentId} className="scene-folder-contents">
-          {error ? (
-            <div className="scene-tree-message" role="alert">
-              {error} <button onClick={() => void loadContents()}>重试</button>
-            </div>
-          ) : !assets ? (
-            <p className="scene-tree-message" role="status">
-              正在读取资产…
-            </p>
-          ) : (
-            <ul className="scene-assets" aria-label={`${name}的资产`}>
-              {visible?.map((asset) => {
-                const type = assetType(asset.type);
-                const hidden = !!scene?.hiddenDeviceIds?.includes(asset.id);
-                const content = (
-                  <>
-                    {type ? (
-                      <DeviceIcon type={type} size={16} />
-                    ) : (
-                      <Box size={16} />
-                    )}
-                    <span>
-                      {asset.name.split(/[：:]/, 1)[0] ||
-                        (type && typeLabels[type]) ||
-                        asset.type}
-                    </span>
-                    <small className="scene-device-id">{asset.id}</small>
-                  </>
-                );
-                return (
-                  <li
-                    key={asset.id}
-                    title={asset.id + " · " + asset.name}
-                    className={`tree-row scene-device-row${selectedDevice === asset.id ? " selected" : ""}${hidden ? " hidden-object" : ""}`}
-                  >
-                    {scene ? (
-                      <>
-                        <button
-                          className="tree-select"
-                          aria-label={`选择 ${asset.id}`}
-                          aria-pressed={selectedDevice === asset.id}
-                          onClick={() =>
-                            useWorkspace.getState().select(scene.id, asset.id)
-                          }
-                        >
-                          {content}
-                        </button>
-                        <button
-                          className="icon-button visibility"
-                          disabled={locked || !boundDevices?.has(asset.id)}
-                          title={
-                            !boundDevices?.has(asset.id)
-                              ? "尚未绑定模型网格"
-                              : undefined
-                          }
-                          aria-label={`${hidden ? "显示" : "隐藏"} ${asset.id}`}
-                          onClick={() => toggleDevice(asset.id)}
-                        >
-                          {hidden ? <EyeOff size={13} /> : <Eye size={13} />}
-                        </button>
-                      </>
-                    ) : (
-                      <div className="tree-select scene-device-preview">
-                        {content}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-              {assets.length === 0 && (
-                <li className="scene-tree-message">暂无资产</li>
-              )}
-            </ul>
-          )}
-          {children}
-        </div>
-      )}
+        <button
+          className="tree-select"
+          aria-label={m.scene ? "选择 " + m.id : m.name}
+          title={m.name + " · " + m.id}
+          aria-expanded={open}
+          aria-pressed={selected}
+          onClick={() => {
+            choose();
+            expand(!open);
+          }}
+          onDoubleClick={() =>
+            useWorkspace.setState((s) => ({ focusToken: s.focusToken + 1 }))
+          }
+        >
+          {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+          <DeviceIcon type={m.type} size={15} />
+          <span>{m.name}</span>
+          <small className="scene-device-id">{m.id}</small>
+          {m.scene && <StateDot member={m} />}
+        </button>
+        <button
+          className="icon-button visibility"
+          disabled={locked || (!!m.scene && !m.bound)}
+          title={
+            locked
+              ? "请先停止仿真"
+              : !m.bound
+                ? "未绑定场景网格"
+                : m.hidden
+                  ? "显示"
+                  : "隐藏"
+          }
+          aria-label={
+            (m.hidden ? "显示 " : "隐藏 ") + (m.scene ? m.id : m.name)
+          }
+          onClick={() => toggleVisibility(m)}
+        >
+          {m.hidden ? <EyeOff size={13} /> : <Eye size={13} />}
+        </button>
+      </div>
+      <div className="bom-branches" hidden={!open}>
+        <button onClick={() => section("params")}>
+          <SlidersHorizontal size={13} />
+          属性与参数
+        </button>
+        <button onClick={() => section("geometry")}>
+          <Box size={13} />
+          几何与节点
+        </button>
+        {m.type ? (
+          <button
+            onClick={() => {
+              choose();
+              void showDeviceSource(m.type!, m.version);
+            }}
+          >
+            <FileCode2 size={13} />
+            行为脚本 · behavior.ts
+          </button>
+        ) : (
+          <small>无已登记的行为脚本</small>
+        )}
+        {groups.map(({ id, label, Icon, items }) => (
+          <details key={id}>
+            <summary onClick={() => section(id)}>
+              <Icon size={13} />
+              {label}
+              <small>{items.length}</small>
+            </summary>
+            {items.map((name) => (
+              <button
+                key={name}
+                title={name}
+                onClick={() => {
+                  section(m.scene ? id + "-" + name : id);
+                  if (id === "spatial")
+                    useWorkspace.setState({ selectedInterface: name });
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </details>
+        ))}
+      </div>
+      {children}
     </div>
   );
 }

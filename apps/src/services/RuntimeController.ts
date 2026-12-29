@@ -1,3 +1,5 @@
+import { watchProgram, clearActiveRun } from "./runtimeJournal";
+import type { JobResult } from "@/contracts/jobs";
 import {
   compileTransferWorkcell,
   type TransferSelection,
@@ -31,6 +33,14 @@ export class RuntimeController {
   private transfer?: TransferSession | MountedSession;
   private clock?: () => void;
   private generation = 0;
+  playbackRate = 1;
+  setPlaybackRate(value: number) {
+    if (!Number.isFinite(value) || value < 0.1 || value > 4)
+      throw Error("倍率超出范围");
+    this.playbackRate = value;
+    this.publish({ ...this.value });
+  }
+  workcellProgram = () => this.transfer?.program;
   snapshot = () => this.value;
   subscribe = (fn: () => void) => {
     this.listeners.add(fn);
@@ -135,6 +145,7 @@ export class RuntimeController {
     project: ProjectDocument,
     selection: TransferSelection,
     ir?: unknown,
+    job?: JobResult,
   ) {
     if (useWorkspace.getState().documentLocked)
       throw new Error("请先停止当前仿真");
@@ -164,6 +175,7 @@ export class RuntimeController {
         project.id,
         crypto.randomUUID(),
       );
+      watchProgram(program, undefined, job);
       return new TransferSession(compiled, program);
     });
   }
@@ -232,6 +244,7 @@ export class RuntimeController {
         (dt) => this.step(dt),
         () => program.needsStep(),
         () => this.pause(),
+        { rate: () => this.playbackRate, onFrame: () => {} },
       );
     } catch (e) {
       if (generation === this.generation) {
@@ -313,7 +326,9 @@ export class RuntimeController {
   }
   reset() {
     if (this.transfer) {
+      const runId = this.transfer.program.runId;
       this.transfer.reset();
+      clearActiveRun(runId);
       this.transfer = undefined;
     }
     this.stop();

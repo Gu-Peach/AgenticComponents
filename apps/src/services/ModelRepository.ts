@@ -19,11 +19,12 @@ function dispose(root: Object3D) {
   });
   textures.forEach((t) => t.dispose());
 }
-export async function acquireModel(id: string) {
+export async function acquireModel(id: string, fallback?: () => Promise<Blob>) {
   let entry = cache.get(id);
   if (!entry) {
     const promise = (async () => {
-      const blob = await projectRepository.getAsset(id);
+      const blob =
+        (await projectRepository.getAsset(id)) ?? (await fallback?.());
       if (!blob) throw new Error("模型文件缺失，请重新关联 GLB");
       const loader = new GLTFLoader().register((parser) => ({
         name: "AC_collapsed_nodes",
@@ -32,10 +33,7 @@ export async function acquireModel(id: string) {
           return null;
         },
       }));
-      const gltf = await loader.parseAsync(
-        await blob.arrayBuffer(),
-        "",
-      );
+      const gltf = await loader.parseAsync(await blob.arrayBuffer(), "");
       gltf.scene.traverse((o) => {
         const index = gltf.parser.associations.get(o)?.nodes;
         if (index !== undefined) o.userData.sceneNodeIndex = index;

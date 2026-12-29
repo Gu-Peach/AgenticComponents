@@ -8,7 +8,24 @@ export function RuntimeTransport() {
   );
   return (
     <div className="transport-controls">
-      <span>仿真 · {s.time.toFixed(2)} s</span>
+      <span>
+        {s.workcell?.status ?? "仿真"} · {s.time.toFixed(2)} s
+      </span>
+      {s.workcell && (
+        <select
+          aria-label="组合播放速度"
+          value={runtimeController.playbackRate}
+          onChange={(e) =>
+            runtimeController.setPlaybackRate(Number(e.currentTarget.value))
+          }
+        >
+          {[0.25, 0.5, 1, 2, 4].map((n) => (
+            <option key={n} value={n}>
+              {n}×
+            </option>
+          ))}
+        </select>
+      )}
       <button
         aria-label="暂停场景"
         disabled={s.status !== "running"}

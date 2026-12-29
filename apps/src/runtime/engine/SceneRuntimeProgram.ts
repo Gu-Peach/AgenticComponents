@@ -3,6 +3,7 @@
 import type {
   BoundProcess,
   ActionFeedback,
+  ActionEffect,
   SchedulerSnapshot,
 } from "@/contracts/scheduler";
 import type { SceneSignalFrame } from "@/contracts/scene-signals";
@@ -34,6 +35,29 @@ export type SceneVisualSnapshot = Pick<
 /** Scene composition root. A step consumes the last complete feedback frame. */
 export class SceneRuntimeProgram {
   readonly scheduler: ProcessScheduler;
+  private observer?: (
+    s: SceneRuntimeSnapshot,
+    effects: readonly ActionEffect[],
+    feedback: readonly ActionFeedback[],
+  ) => void;
+  observe(listener: NonNullable<SceneRuntimeProgram["observer"]>) {
+    this.observer = listener;
+    return () => {
+      if (this.observer === listener) this.observer = undefined;
+    };
+  }
+  private report(
+    effects: readonly ActionEffect[] = [],
+    feedback: readonly ActionFeedback[] = [],
+  ) {
+    // Monitoring must never be able to veto a safety transition or dispatch another command.
+    if (this.observer)
+      try {
+        this.observer(this.snapshot(), effects, feedback);
+      } catch {
+        this.observer = undefined;
+      }
+  }
   private stepper: SceneWorldStepper;
   private drivers: ReadonlyMap<string, DeviceActionPort>;
   private feedback: ActionFeedback[] = [];
@@ -72,15 +96,18 @@ export class SceneRuntimeProgram {
   }
   start() {
     this.stepper.start();
+    this.report();
   }
   needsStep() {
     return ["running", "stopping"].includes(this.stepper.snapshot().status);
   }
   pause() {
     this.stepper.pause();
+    this.report();
   }
   resume() {
     this.stepper.resume();
+    this.report();
   }
   stop() {
     this.scheduler.cancel();
@@ -94,6 +121,7 @@ export class SceneRuntimeProgram {
       this.error ??= e instanceof Error ? e.message : String(e);
     }
     this.stepper.stop();
+    this.report();
   }
   step(dt: number): SceneRuntimeSnapshot {
     this.advance(dt);
@@ -196,6 +224,7 @@ export class SceneRuntimeProgram {
           next.tick,
         );
       }
+      const published = this.feedback;
       if (
         next.status === "stopped" &&
         this.scheduler.currentStatus === "stopping"
@@ -216,6 +245,15 @@ export class SceneRuntimeProgram {
             "World stopped without correlated request stop confirmation",
           );
       }
+      if (
+        this.observer &&
+        (effects.length ||
+          published.length ||
+          next.tick % 12 === 0 ||
+          next.status !== current.status ||
+          this.scheduler.currentStatus !== "running")
+      )
+        this.report(effects, published);
     } catch (e) {
       this.error ??= e instanceof Error ? e.message : String(e);
       this.stop();

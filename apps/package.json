@@ -9,13 +9,14 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "node scripts/test-workbench.mjs",
     "catalog:sync": "node scripts/sync-catalog.mjs",
     "format": "prettier --write src tests e2e scripts README.md docs/动画接入指南.md *.json *.ts *.mjs",
     "format:check": "prettier --check src tests e2e scripts README.md docs/动画接入指南.md *.json *.ts *.mjs",
     "catalog:models": "node scripts/build-model-catalog.mjs",
-    "predev": "npm run catalog:models && npm run catalog:scenes",
-    "prebuild": "npm run catalog:models && npm run catalog:scenes",
+    "predev": "npm run catalog:models && npm run catalog:scenes && npm run catalog:workcells",
+    "prebuild": "npm run catalog:models && npm run catalog:scenes && npm run catalog:workcells",
+    "catalog:workcells": "python -B scripts/build-workcells.py",
     "catalog:scenes": "python -B scripts/build-scene-catalog.py"
   },
   "dependencies": {

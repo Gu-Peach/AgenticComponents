@@ -135,9 +135,11 @@ def scene_asset_summary(device):
     }
 
 
-def build(root, scene=None, output=None):
+def build(root, scene=None, output=None, *, workcell=False):
+    prefix = "W" if workcell else "S"
+    if workcell and root.resolve()==(PUBLIC/"scene").resolve():raise ValueError("Independent workcell requires an isolated output")
     output=Path(output) if output is not None else root
-    if scene is not None and (len(scene)!=3 or not scene.startswith('S') or not scene[1:].isdigit()):raise ValueError('Invalid scene selection')
+    if scene is not None and (len(scene)!=3 or not scene.startswith(prefix) or not scene[1:].isdigit()):raise ValueError('Invalid scene selection')
     # A standalone copy can always compile from its own published DeviceSpecs.
     # Authoritative source packages resolve their explicit library profiles.
     snapshots = {}
@@ -147,7 +149,7 @@ def build(root, scene=None, output=None):
         if output.resolve() == root.resolve():
             library.publish_dispatch_index()
     entries=[]
-    for folder in sorted(root.glob('S[0-9][0-9]')):
+    for folder in sorted(root.glob(prefix+'[0-9][0-9]')):
         if scene is not None and folder.name!=scene:continue
         manifest=read(folder/'scene.json');model=confined(folder,manifest['model'])
         if digest(model)!=manifest['model_sha256']:raise ValueError('Scene model hash changed: '+folder.name)
@@ -160,7 +162,7 @@ def build(root, scene=None, output=None):
                 nodes=json.loads(stream.read(struct.unpack_from('<I',header,12)[0]))['nodes']
             inventory=[{'index':i,'name':n.get('name',''),'children':n.get('children',[]),'mesh':n.get('mesh')} for i,n in enumerate(nodes)]
             bundle={'schema_version':'scene-bundle/0.1','id':folder.name,'name':manifest['name'],
-                    'model_url':'/scene/'+folder.name+'/'+quote(manifest['model'],safe='/'),'model_sha256':manifest['model_sha256'],
+                    'model_url':('/workcells/' if workcell else '/scene/')+folder.name+'/'+quote(manifest['model'],safe='/'),'model_sha256':manifest['model_sha256'],
                     'source_hashes':{'scene.json':digest(folder/'scene.json')},'runtime_profile':'model-preview',
                     'process':{'language':'ac-declarative/0.4','scene_id':folder.name,'task':{},
                                'body':{'id':'preview','kind':'fail','code':'PROCESS_NOT_CONFIGURED'}},
@@ -235,7 +237,7 @@ def build(root, scene=None, output=None):
             if experimental:blockers.append({'code':'EXPERIMENTAL_CONTRACT_NOT_ADMITTED','device':id})
         validate_inputs(ir,devices,goal,manifest.get("runtime_profile"))
         bundle={'schema_version':'scene-bundle/0.1','id':manifest['id'],'name':manifest['name'],'model_sha256':manifest['model_sha256'],
-                'model_url':'/scene/'+folder.name+'/'+quote(manifest['model'],safe='/'),'source_hashes':inputs,
+                'model_url':('/workcells/' if workcell else '/scene/')+folder.name+'/'+quote(manifest['model'],safe='/'),'source_hashes':inputs,
                 'process':ir,'devices':list(devices.values()),'calls':calls,'nodes':inventory,'blockers':blockers,'executable':False,
                 'authored_device_count':len(assets),'runtime_instance_count':sum(d.get('asset_kind')not in ('carrier_prefab','material_prefab') for d in devices.values())}
         if sorting_station:

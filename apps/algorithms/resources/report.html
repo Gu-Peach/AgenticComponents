@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>017 · 工作台验收记录</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f1f5f7;--ink:#152e3c;--muted:#4b6576;--edge:#d3dfe6;--accent:#135a82;--success:#0d6a50;--warn:#84470c}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{width:min(1230px,94%);margin:auto}
+header{background:#132e40;color:#fff;padding:33px 0 31px}
+header span{font:600 12px monospace;color:#84d7ec;letter-spacing:.15em}
+h1{font-size:clamp(22px,3vw,31px);margin:8px 0 4px}
+h2{font-size:21px;letter-spacing:.03em;margin:0}
+h3{font-size:17px;margin:0}
+p{margin:7px 0;color:var(--muted)}
+header p{color:#ccdeea}
+nav,.toolbar,.metrics,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar{justify-content:space-between;margin:32px 0 15px}
+nav a{font-size:13px;color:#bae3ec}
+a{color:var(--accent);text-underline-offset:4px}
+section{background:white;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.columns section{padding:18px 20px}
+.metrics{justify-content:space-between;align-items:flex-start;margin:15px 0}
+.metrics div{display:grid;gap:0;color:var(--muted);font-size:12px}
+.metrics b{color:var(--ink);font-size:22px;font-variant-numeric:tabular-nums}
+.note{padding:12px 18px;border-left:3px solid var(--accent);background:#e3eff6;color:var(--ink);margin:16px 0}
+.status{font-size:12px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.good{color:var(--success);background:#def6ec}
+.warn{color:var(--warn);background:#fff0d9}
+.bad{color:#a02831;background:#ffe8e9}
+button,input,select{font:inherit;background:#fff;border:1px solid #becfd9;padding:6px 11px;color:var(--ink);border-radius:5px}
+button{cursor:pointer}
+button:hover,button.active{background:#e2f0f9;border-color:#7cabca;color:#104d71}
+button:focus-visible,a:focus-visible{outline:2px solid #1474b2}
+.gallery{display:grid;grid-template-columns:260px minmax(0,1fr);overflow:hidden}
+.list{padding:12px 0;background:#f9fbfd;border-right:1px solid var(--edge)}
+.list button{width:100%;display:block;text-align:left;border:none;border-radius:0;padding:14px 15px;border-left:3px solid transparent}
+.list button.active{border-left-color:#127197}
+.list small{display:block;color:var(--muted);margin-top:4px}
+.details{padding:20px;min-width:0}
+figure{margin:14px 0 0}
+img{width:100%;display:block;border:1px solid var(--edge);border-radius:5px}
+.flex{justify-content:space-between}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:9px 13px;border-bottom:1px solid var(--edge)}
+th{font-weight:600;color:var(--muted);background:#f6f9fb}
+td:first-child,code{font:12px Consolas,monospace}
+td:nth-child(2){white-space:normal;min-width:188px}
+tbody tr:hover{background:#f4fafd}
+details{padding:2px 0}
+summary{cursor:pointer;color:var(--accent)}
+#description{padding:18px;line-height:1.75}
+#description h3{margin-top:12px}
+#description p{overflow-wrap:anywhere}
+#description code{white-space:normal}
+footer{padding:26px 0 40px;color:var(--muted)}
+#compare{position:relative;cursor:ew-resize;touch-action:pan-y;user-select:none;margin-top:16px;overflow:hidden;border-radius:5px;--cut:48%}
+#compare img{border:0;border-radius:0;pointer-events:none}
+#oldImage{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#compare:after{position:absolute;content:"";left:var(--cut);height:100%;top:0;width:2px;background:#4ccbef;box-shadow:0 0 6px #050d13;pointer-events:none}
+#slide{width:100%;cursor:ew-resize;margin:10px 0 2px;padding:0;accent-color:#126384}
+#clockReport{display:flex;gap:12px;flex-wrap:wrap}
+#clockReport>div{flex:1 1 270px;padding:14px 16px;background:#f3f8fb;border-radius:6px}
+#clockReport b{display:block;color:#1d5276}
+#views,#measures{margin-block:10px}
+@media(max-width:800px){.columns,.gallery{grid-template-columns:1fr}.list{display:flex;padding:0;overflow:auto}.list button{min-width:195px;padding:10px}header{padding:20px 0}}
+</style></head>
+<body>
+<header><div><span>AGENTIC COMPONENTS / 017</span>
+<h1>工艺规划、代码生成与仿真验收</h1><p>18 个内置场景 · 1 个自搭单元 · 5 个工业案例改编场景</p>
+<nav><a href="#models">模型结果</a><a href="#cells">五个工位</a><a href="#runs">逐场记录</a><a href="#checks">工作台对照</a><a href="#method">判定口径</a><a href="browser-evidence.zip">网页运行与故障记录</a><a href="report.json">原始索引</a><a href="reference-trees.zip">18 套参考程序与双树</a><a id="portable" href="workcells.zip" hidden>五个场景 JSON 与示例工艺</a></nav>
+</div></header>
+<main>
+<div id="models" class="toolbar"><h2>模型与平台结果</h2><span>一组一个独立预算 · 上限各 40 次</span></div>
+<div class="columns" id="overview"></div><div class="note" id="comparison"></div>
+<div class="toolbar" id="cells"><h2>工业场景全链回放</h2><span>网页截图来自本地规划器运行，模型回放另列</span></div>
+<section class="gallery"><div id="scenes" class="list"></div><div class="details">
+<div class="flex"><h3 id="name"></h3><a id="reference" target="_blank" rel="noreferrer"></a></div>
+<p id="layout"></p><p id="order"></p><p id="variant"></p><div class="flex"><div id="stage" class="flex"></div><strong id="observed"></strong></div>
+<figure><a href="#" id="full"><img id="shot" alt="仿真截图"></a></figure></div></section>
+<div class="toolbar" id="runs"><h2>逐场记录</h2><div class="flex">
+<select id="provider" aria-label="选择模型"></select>
+<select id="filter" aria-label="筛选结果"><option value="all">全部结果</option><option value="delivered">已交付</option><option value="blocked">规划阻断</option><option value="repair">首稿被拒</option><option value="missing">未完成</option></select><input id="find" placeholder="搜索场景" aria-label="搜索场景"></div></div>
+<section class="scroll"><table><thead><tr><th>场景</th><th>任务</th><th>规划提案</th><th>工步 / 点</th><th>结果</th><th>交付</th><th>仿真步</th><th>调用</th><th>接口用时</th><th>总词元</th><th>核查</th></tr></thead>
+<tbody id="rows"></tbody></table></section><section id="description" hidden></section>
+<div class="toolbar" id="checks"><h2>工作台复核</h2></div>
+<section class="details">
+ <div class="flex"><div><h3>终端、异常处置与界面</h3><p>点击查看原始界面和测量记录</p></div>
+ <div class="flex" id="measures"></div></div>
+ <div class="flex" id="views"></div>
+ <div id="clockReport"></div>
+ <div id="revision" hidden>
+  <div class="toolbar">
+    <h3>界面改造前后</h3>
+    <div class="flex">
+      <select id="compareState" aria-label="对照场景"><option value="s01">S01 分拣区</option><option value="s08">S08 分度中</option><option value="empty">空白现场</option></select>
+      <select id="compareTheme" aria-label="新版主题"><option value="dark">新版深色</option><option value="light">新版浅色</option></select>
+      <select id="compareSize" aria-label="比较尺寸"><option value="1440">1440 × 900</option><option value="1280">1280 × 720</option></select>
+    </div>
+  </div>
+  <p>左右拖动分隔线比较同尺寸的界面。旧版只支持深色。新旧版本的构图与活动视图有所变化，S01 工艺图层是新增功能。</p>
+  <div id="compare"><img id="newImage" alt="017 工作台实测"><img id="oldImage" alt="41b609f1 基线实测"></div>
+  <input id="slide" type="range" aria-label="比较分隔线" min="0" max="100" value="48">
+  <div class="flex"><a id="oldLink">左侧 · 改造前 41b609f1</a><a id="newLink">右侧 · 本次工作台</a></div>
+ </div>
+</section>
+<div class="toolbar" id="method"><h2>判定口径</h2></div>
+<section class="details">
+<h3>模型决策和工具校验分开记分</h3>
+<p>模型收到自然语言订单、两个固定视角、候选动作与依赖，提交数量、设备分配和并行组。首稿通过要求数量符合任务、工步 ID 完整且互斥，所有前置步骤严格在先。无效提案被拒后由本地约束调度器重新排程，保留原稿。S10 同时涉及 12 件和 1 箱，按清箱批次数核验。对照组的 S01 与 W05 复测时修正紧邻中文的观测编号，S10 复测时明确以清箱批次为单位，S16 复测时让两条缓存带按四箱一组交替供料。主表按相同输入逐项配对。对照组的 6 次旧测量和 DashScope 首次未通过鉴权的请求保存在各自证据包的 superseded 目录，均计入额度。</p>
+<p>每个场景发起一次路线提案。自搭缸体单元、S01、S08 和 W01–W05 在求点成功后再调用一次控制树调度提案。其余场景直接使用已校验的提案。设备技能、参数、循环和 DSL 源码由平台工具确定性绑定并独立编译。这里衡量受约束提案和端到端执行，不评估模型自由编写整份程序的能力。</p>
+<h3>执行追溯</h3>
+<p>工步可对应多次 DSL 调用，一次转台分度也可同时移动多个工件。索引复核从相同的有效提案重建位置、批次与工步的关联。只有工艺源码、编译树、任务书和点表摘要全部相同时才保留新索引。重新执行的回执保存为 acceptance.json，终端逐条事件保存为 runtime.jsonl，对照组重建前的索引与回执保存在 original 目录。</p>
+<p>对已完成的模型组逐条重建请求，核对真实请求摘要。request-review.json 收录脱敏后的订单、角色指令、操作候选及两幅图的摘要。dispatch-review.json 列出模型建议的分组与编译后的分支关系。</p>
+<h3>从工艺程序到交付</h3>
+<p>按每步 1/60 秒在 Jolt 中运行冻结程序。逐项校验任务书、装配、点表、程序哈希、物料与目标回执和资源收尾。原始 S06 第四层带载净空不足时应阻止生成。模型接口耗时来自本轮单次观测，受网络状态影响。没有使用实体 PLC 或生产设备，仿真并不代表可直接在现场投产。</p>
+</section><footer>点击逐场记录的「证据」查看摘要和核验项。可打开原图或下载模型证据包，离线页面不调用在线服务。</footer></main>
+<script>
+const data=%%DATA%%;
+const $=id=>document.getElementById(id);
+$("portable").hidden=!data.portable;
+const esc=x=>String(x??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function badge(value,tone){return '<span class="status '+tone+'">'+esc(value)+'</span>'}
+for(const [key,m] of Object.entries(data.models)){
+ const ready=m.verified===data.scope.length;
+ const metrics=[["规划首稿",m.proposals?m.firstAccepted+"/"+m.proposals:"—"],["控制提案",m.controls?m.controlAccepted+"/"+m.controls:"—"],["已交付场景",m.proposals?m.delivered:"—"],["预期阻断",m.proposals?m.stopped:"—"],["请求额度",m.used+"/40"]];
+ $("overview").innerHTML+='<section><div class="flex"><h3>'+esc(m.model)+'</h3>'+badge(ready?"整组完成":"结果不完整",ready?"good":"warn")+'</div><div class="metrics">'+metrics.map(([k,v])=>'<div><b>'+esc(v)+'</b>'+k+'</div>').join("")+'</div><p>'+(ready?'接口合计 '+m.seconds+' 秒，单次中位数 '+m.medianSeconds+' 秒，使用 '+m.tokens.toLocaleString()+' 个词元。':esc(m.rows.find(r=>r.note)?.note||"没有可比的完整回放"))+'</p><div class="flex"><a href="'+key+'-cases.csv">下载 CSV</a><a href="'+key+'-evidence.zip">下载证据包</a></div></section>';
+ $("provider").add(new Option(m.model,key));
+}
+for(const [id,title] of Object.entries({"alternate-orders":"改订单复算","generated-feedback":"生成版故障对照","s08-clock":"1× 前台延迟","s08-stress":"调整前并行负载","s08-concurrent-0":"并行复测 A","s08-concurrent-1":"并行复测 B","s01-rendering":"重绘与加载","adjustments":"装配复验","before":"改造前环境","contrast":"文字与图标对比度","s08-incidents":"分度超时与恢复","terminal-latency":"终端时延","st-coverage":"双树覆盖","isolation":"独立构建","suite":"测试清单"})){
+ if(!data.measurements.includes(id))continue;
+ const a=document.createElement("a");a.href=id+".json";a.textContent=title;$("measures").append(a);
+}
+for(const [id,title] of Object.entries({"empty-light-1280":"空白现场","s01-plan-light-1440-top":"俯视工艺点","s01-plan-dark-1440-side":"侧视分拣","tree-S08":"行为控制树","st-S08":"PLC ST 树","s08-source-1440":"脚本","s08-playing-dark-1440":"运行","s08-fault-workspace":"故障首报","s08-fault-full":"全局模式告警","s08-recovery":"恢复验收"})){
+ const a=document.createElement("a");a.href="screens/"+id+".png";a.textContent=title;$("views").append(a);
+}
+$("revision").hidden=!data.before;
+function revisions(){
+ const id=$("compareState").value;
+ const theme=$("compareTheme").value,width=$("compareSize").value;
+ const part={s01:"s01-plan",s08:"s08-playing",empty:"empty"}[id];
+ $("oldLink").href=$("oldImage").src="screens/before-"+id+"-dark-"+width+".png";
+ $("newLink").href=$("newImage").src="screens/"+part+"-"+theme+"-"+width+".png";
+}
+if(data.before){
+  for(const id of ["compareState","compareTheme","compareSize"])$(id).onchange=revisions;
+  const applyCut=()=>{ $("compare").style.setProperty("--cut",$("slide").value+"%") };
+  $("slide").oninput=applyCut;
+  const drag=event=>{
+    const box=$("compare").getBoundingClientRect();
+    $("slide").value=String(Math.round((event.clientX-box.left)*100/box.width));
+    applyCut();
+  };
+  $("compare").onpointerdown=event=>{
+    if(!event.isPrimary||event.button!==0)return;
+    $("compare").setPointerCapture(event.pointerId);
+    drag(event);
+  };
+  $("compare").onpointermove=event=>{if($("compare").hasPointerCapture(event.pointerId))drag(event)};
+  revisions();
+}
+for(const measure of data.timing){
+ const item=document.createElement("div");
+ const title=document.createElement("b");
+ title.textContent=measure.delay?"补充解释延迟 10 秒":"正常响应";
+ item.append(title,measure.count+" 条事件的 P95 为 "+measure.p95+" ms。"+measure.trials+" 次故障首报最长 "+measure.first+" ms。");
+ $("clockReport").append(item);
+}
+const same=data.pairs.filter(p=>p.inputMatch);
+const requests=data.pairedRequests??[];
+const matched=Object.values(data.models).length===2&&same.length===data.scope.length&&
+  Object.values(data.models).every(m=>m.calls===requests.length&&m.verified===same.length);
+if(matched){
+  const first=data.models.llm.model, second=data.models.dashscope.model;
+  const routes=requests.filter(r=>r.role==="routes");
+  const control=requests.filter(r=>r.role==="control");
+  const summary=document.createElement("strong");
+  const faster=requests.filter(r=>r.dashscopeSeconds<r.llmSeconds).length;
+  summary.textContent="已核对 "+requests.length+" 对同输入请求 · "+routes.length+" 份规划和 "+control.length+" 份控制提案";
+  const detail=document.createElement("p");
+  const only=(model,rows)=>rows.length?"仅 "+model+" 通过 "+rows.map(r=>r.scene).join("、")+"。":"";
+  detail.textContent="两组首稿均通过的场景有 "+routes.filter(r=>r.llm&&r.dashscope).length+" 个。"+only(second,routes.filter(r=>!r.llm&&r.dashscope))+only(first,routes.filter(r=>r.llm&&!r.dashscope));
+  const physics=document.createElement("p");
+  physics.textContent=second+" 在 "+faster+"/"+requests.length+" 对请求中响应更快。工具校验和修正后，"+same.filter(p=>p.sameTree).length+" 份可执行控制树相同，"+same.filter(p=>p.sameResult).length+" 个场景的交付或阻断结果相同。速度受服务和网络影响。";
+  const link=document.createElement("a");link.href="paired-requests.csv";link.textContent="下载逐次对照 CSV";
+  $("comparison").append(summary,detail,physics,link);
+}else{
+  $("comparison").textContent="可配对的同输入案例为 "+same.length+" 个。缺少两组完整实测，暂不判断哪个模型更优。";
+}
+const info=[
+ ["ABB · BMW Steyr","原案例在两条带之间转运连杆。本工位改用现有 UR10、两条直角布置的输送带和一个缸体，验证跨带转运。"],
+ ["KUKA · ENKO","原案例采用人工装夹和双机器人焊接。本工位移动供料小车，采用单臂与 90° 加工工位，核对往返分度和焊接回执。"],
+ ["Daifuku · MPM","参考零件周转箱由堆垛机存取、输送线接驳的流程。移动货架并选用三个不同列层的库位，核对完整存取顺序。"],
+ ["Universal Robots · RCM","借鉴单臂服务两台车床的布局。调整车床位置和加工周期，采用第二台优先的交替派工，不模拟清洗及双主轴细节。"],
+ ["FANUC · GNC","原案例使用两台拆垛机器人。本工位改为两个并行分拣支路，外移出料带并调整带速，逐件核对去向和空盘回收。"]];
+const steps={assembly:"装配",plan:"工艺路径",running:"运行",accepted:"验收"};
+let shown=0,phase="plan";
+function cell(){
+ const c=data.cases[shown];
+ $("name").textContent=c.name;$("reference").href=c.reference;$("reference").textContent=info[shown][0]+" ↗";
+ $("layout").textContent=info[shown][1];$("order").textContent=c.order;
+ const v=data.alternates.find(test=>test.scene===c.id);
+ $("variant").textContent=v?"复验 · "+(v.changedPositionM?"接收带移至 X = "+v.changedPositionM[0]+" m。":v.order)+" "+(v.audit?v.audit.ticks+" 步交付 "+v.audit.delivered+" "+v.audit.unit+"。":v.error.message):"";
+ $("observed").textContent=c.web?c.web.last.message+" · "+c.web.last.tick+" tick":"尚无网页回执";
+ $("scenes").innerHTML=data.cases.map((v,i)=>'<button data-index="'+i+'" class="'+(i===shown?'active':'')+'">'+esc(v.name)+'<small>'+esc(info[i][0])+'</small></button>').join("");
+ $("stage").innerHTML=Object.entries(steps).map(([key,label])=>'<button data-mode="'+key+'" class="'+(key===phase?'active':'')+'">'+label+'</button>').join("");
+ $("shot").src="screens/"+c.id+"-"+phase+".png";$("full").href=$("shot").src;$("shot").alt=c.name+" · "+steps[phase];
+}
+$("scenes").onclick=e=>{const b=e.target.closest('button');if(b){shown=Number(b.dataset.index);cell()}};
+$("stage").onclick=e=>{if(e.target.dataset.mode){phase=e.target.dataset.mode;cell()}};
+function table(){
+ const m=data.models[$("provider").value],find=$("find").value.toLowerCase(),f=$("filter").value;
+ $("description").hidden=true;
+ $("rows").innerHTML=m.rows.filter(r=>(r.scene+r.name).toLowerCase().includes(find)&&(f==="all"||f===r.outcome||(f==="repair"&&r.firstPass===false)||(f==="missing"&&!r.verified))).map(r=>'<tr><td>'+esc(r.scene)+'</td><td>'+esc(r.name.replace(/^[SW]\d+：/,""))+'</td><td>'+badge(r.firstPass===null?"未返回":r.firstPass?"通过":"被拒",r.firstPass?"good":"warn")+'</td><td>'+r.steps+' / '+r.points+'</td><td>'+badge(!r.verified?"未完成":r.outcome==="delivered"?"交付":"正确阻断",!r.verified?"bad":r.outcome==="delivered"?"good":"warn")+'</td><td>'+esc(r.delivered)+(r.unit||'')+'</td><td>'+esc(r.ticks)+'</td><td>'+r.requests+'</td><td>'+r.apiSeconds+' s</td><td>'+r.tokens+'</td><td><button data-case="'+r.scene+'">证据</button></td></tr>').join("")||'<tr><td colspan=11>无匹配记录</td></tr>';
+}
+$("rows").onclick=e=>{
+ const r=data.models[$("provider").value].rows.find(row=>row.scene===e.target.dataset.case);
+ if(!r)return;
+ $("description").hidden=false;
+ $("description").innerHTML='<h3>'+esc(r.name)+'</h3><p>运行组 '+esc(r.label)+' · '+esc(r.note||"提案校验通过")+'</p><p>'+(r.verified&&r.outcome==="delivered"?[r.steps+" 个工步",r.segments+" 条路径段",r.calls+" 处调用",r.stStates+" 个 ST 状态",r.terminalEvents+" 个终端事件"].join(" · "):"")+'</p><p>'+esc(r.audit?.join(" · ")||"未运行")+'</p><p>运行 <code>'+esc(r.runId)+'</code><br>程序 <code>'+esc(r.programHash)+'</code><br>点表 <code>'+esc(r.planHash)+'</code></p>';
+ $("description").scrollIntoView({block:"nearest"});
+};
+$("find").oninput=table;$("filter").onchange=table;$("provider").onchange=table;cell();table();
+</script></body></html>

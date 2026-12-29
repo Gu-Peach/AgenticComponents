@@ -1,3 +1,4 @@
+import { usePalette } from "@/styles/appearance";
 import { useEffect } from "react";
 import {
   Box3Helper,
@@ -19,6 +20,7 @@ export function SelectionHighlight({
   selected: boolean;
   packageBounds?: Box3;
 }) {
+  const color = usePalette().selected;
   const scene = useThree((s) => s.scene);
   const helper = useRef<BoxHelper | null>(null);
   useEffect(() => {
@@ -28,20 +30,20 @@ export function SelectionHighlight({
       { color: Color; intensity: number }
     >();
     model.traverse((o) => {
-      if (o instanceof Mesh)
+      if (!packageBounds && o instanceof Mesh)
         for (const m of Array.isArray(o.material) ? o.material : [o.material])
           if (m instanceof MeshStandardMaterial && !originals.has(m)) {
             originals.set(m, {
               color: m.emissive.clone(),
               intensity: m.emissiveIntensity,
             });
-            m.emissive.set("#e68c39");
+            m.emissive.set(color);
             m.emissiveIntensity = 0.22;
           }
     });
     const box = packageBounds
-      ? new Box3Helper(packageBounds, 0xf39a4b)
-      : new BoxHelper(model, 0xf39a4b);
+      ? new Box3Helper(packageBounds, color)
+      : new BoxHelper(model, color);
     box.raycast = () => {};
     helper.current = box instanceof BoxHelper ? box : null;
     (packageBounds ? (model.parent ?? scene) : scene).add(box);
@@ -54,7 +56,7 @@ export function SelectionHighlight({
       box.dispose();
       helper.current = null;
     };
-  }, [model, selected, scene, packageBounds]);
+  }, [model, selected, scene, packageBounds, color]);
   useFrame(() => helper.current?.update());
   return null;
 }

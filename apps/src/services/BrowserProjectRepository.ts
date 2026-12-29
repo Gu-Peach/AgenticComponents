@@ -1,14 +1,23 @@
 import { useWorkspace } from "@/stores/workspace";
 import type { AssetRecord, ProjectDocument } from "@/contracts/device";
-import { restoreProject } from "@/domain/restoreProject";
+import {
+  readSceneDocument,
+  type SceneDocument,
+  type LibraryRow,
+} from "@/contracts/scene-document";
 async function database() {
   return new Promise<IDBDatabase>((resolve, reject) => {
-    const request = indexedDB.open("agentic-workbench", 1);
+    const request = indexedDB.open("agentic-workbench", 2);
     request.onupgradeneeded = () => {
-      request.result.createObjectStore("project");
-      request.result.createObjectStore("assets");
+      for (const store of ["project", "assets", "library", "versions"]) {
+        if (!request.result.objectStoreNames.contains(store))
+          request.result.createObjectStore(store);
+      }
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      request.result.onversionchange = () => request.result.close();
+      resolve(request.result);
+    };
     request.onerror = () => reject(request.error);
   });
 }
@@ -38,12 +47,17 @@ type DraftAsset = { record: AssetRecord; blob: Blob };
 async function writeAssetsAtomic(
   entries: DraftAsset[],
   project?: ProjectDocument,
+  scene?: SceneDocument,
 ) {
   const db = await database();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(
-        project ? ["assets", "project"] : ["assets"],
+        scene
+          ? ["assets", "project", "library", "versions"]
+          : project
+            ? ["assets", "project"]
+            : ["assets"],
         "readwrite",
       );
       tx.oncomplete = () => resolve();
@@ -57,7 +71,18 @@ async function writeAssetsAtomic(
             if (!lookup.result) assets.add(blob, record.id);
           };
         }
-        if (project) tx.objectStore("project").put(project, "current");
+        if (scene) {
+          const { name, sceneId, revision, source } = scene;
+          const row: LibraryRow = { name, sceneId, revision, source };
+          // add, not put: a competing tab may have saved the same next revision.
+          tx.objectStore("versions").add(scene, [sceneId, revision]);
+          tx.objectStore("library").put(row, sceneId);
+          tx.objectStore("project").put(row, "currentVersion");
+          tx.objectStore("project").delete("current");
+        } else if (project) {
+          tx.objectStore("project").put(project, "current");
+          tx.objectStore("project").delete("currentVersion");
+        }
       } catch (error) {
         tx.abort();
         reject(error);
@@ -78,20 +103,51 @@ function pendingAssets(project: ProjectDocument): DraftAsset[] {
 }
 
 export const projectRepository = {
-  async load() {
-    const value = await transaction("project", "readonly", (s) =>
+  async loadScene() {
+    const row: LibraryRow | undefined = await transaction(
+      "project",
+      "readonly",
+      (s) => s.get("currentVersion"),
+    );
+    if (row) return this.version(row);
+    const old = await transaction("project", "readonly", (s) =>
       s.get("current"),
     );
-    return value ? restoreProject(value) : null;
+    if (!old) return null;
+    const doc = await readSceneDocument(old);
+    doc.source = "local";
+    return doc;
+  },
+  async load() {
+    return (await this.loadScene())?.project ?? null;
+  },
+  async list(): Promise<LibraryRow[]> {
+    return transaction("library", "readonly", (s) => s.getAll());
+  },
+  async version(row: LibraryRow) {
+    const doc = await transaction("versions", "readonly", (s) =>
+      s.get([row.sceneId, row.revision]),
+    );
+    if (!doc) throw new Error("场景修订不存在");
+    return readSceneDocument(doc);
+  },
+  async open(row: LibraryRow) {
+    await transaction("project", "readwrite", (s) =>
+      s.put(row, "currentVersion"),
+    );
+  },
+  async commit(doc: SceneDocument) {
+    await writeAssetsAtomic(pendingAssets(doc.project), doc.project, doc);
   },
   async save(project: ProjectDocument) {
-    const pending = pendingAssets(project);
-    if (pending.length) return writeAssetsAtomic(pending, project);
-    await transaction("project", "readwrite", (s) => s.put(project, "current"));
+    await writeAssetsAtomic(pendingAssets(project), project);
   },
   stageAssets(entries: DraftAsset[]) {
     for (const { record, blob } of entries)
-      if (!/^sha256-[a-f0-9]{64}$/.test(record.id) || blob.size !== record.size)
+      if (
+        !/^(?:scene-model|sha256)-[a-f0-9]{64}$/.test(record.id) ||
+        blob.size !== record.size
+      )
         throw new Error("提取的模型与项目资产记录不匹配");
     for (const { record, blob } of entries) draftBlobs.set(record, blob);
   },

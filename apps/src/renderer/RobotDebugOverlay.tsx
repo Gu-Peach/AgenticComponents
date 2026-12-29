@@ -12,8 +12,8 @@ export function RobotDebugOverlay() {
     <group position={s.robot.tcp.position} quaternion={s.robot.tcp.rotation}>
       <axesHelper args={[0.15]} />
       <mesh>
-        <sphereGeometry args={[0.014, 12, 8]} />
-        <meshBasicMaterial color="#ffad55" depthTest={false} />
+        <octahedronGeometry args={[0.017, 0]} />
+        <meshBasicMaterial color="#e879c5" depthTest={false} />
       </mesh>
     </group>
   );

@@ -1,0 +1,190 @@
+[hidden] {
+  display: none !important;
+}
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.pane-fill {
+  min-height: 0;
+  flex: 1;
+}
+.pane-fill > .sidebar-pane {
+  height: 100%;
+}
+.panel-switch {
+  display: flex;
+  flex: none;
+  gap: 3px;
+  padding: 5px 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.panel-switch button {
+  flex: 1;
+  padding: 7px 3px;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  border-radius: 5px 5px 0 0;
+}
+.panel-switch button[aria-selected="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.panel-switch small {
+  font: 11px var(--mono);
+  color: inherit;
+}
+.bom-member > .tree-row .tree-select {
+  padding-left: 8px;
+  gap: 5px;
+  font-size: 12px;
+}
+.bom-member .scene-device-id {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 35%;
+}
+.bom-branches,
+.bom-mounted {
+  margin: 0 0 0 14px;
+  padding-left: 6px;
+  border-left: 1px solid var(--border);
+}
+.bom-branches button,
+.bom-branches summary,
+.script-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 27px;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 7px;
+}
+.bom-branches summary:hover {
+  background: var(--raised);
+}
+.bom-branches summary small {
+  margin-left: auto;
+}
+.bom-branches details button {
+  font: 11px var(--mono);
+  color: var(--muted);
+  padding-left: 24px;
+}
+.bom-branches svg,
+.script-row {
+  color: var(--accent);
+}
+.script-row {
+  padding-left: 21px;
+}
+.bom-branches details[open] > summary {
+  color: var(--accent);
+}
+.panel.bom {
+  grid-template-rows: minmax(0, 57fr) minmax(0, 43fr);
+}
+
+.viewport-top {
+  z-index: 26;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.viewport-top .viewport-toolstrip {
+  margin-right: auto;
+}
+.viewport-top:not(:has([aria-label="中央视图"])) .viewport-toolstrip {
+  margin-right: 0;
+}
+.viewport-top:has([aria-label="中央视图"]):not([data-view="scene"])
+  .viewport-toolstrip {
+  display: none;
+}
+.viewport-top:has([aria-label="中央视图"]) .viewport-scale,
+.viewport-top:has([aria-label="中央视图"]) .viewport-toolstrip > svg {
+  display: none;
+}
+.viewport-top:has([aria-label="中央视图"]) .viewport-toolstrip {
+  order: -1;
+}
+@media (max-width: 1350px) {
+  .viewport-top:has([aria-label="中央视图"]) .viewport-toolstrip .divider,
+  .viewport-top:has([aria-label="中央视图"])
+    .viewport-toolstrip
+    > span.tool-active {
+    display: none;
+  }
+  .viewport-top:has([aria-label="中央视图"])
+    .viewport-toolstrip
+    button:not(.icon-button) {
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 1150px) {
+  .top-actions .save-hint {
+    display: none;
+  }
+  .viewport-top:has([aria-label="中央视图"]) .viewport-toolstrip {
+    padding: 2px;
+  }
+  .viewport-title {
+    top: 91px;
+  }
+}
+
+.viewport-toolstrip select {
+  max-width: 60px;
+  padding: 3px;
+  font-size: 11px;
+}
+.viewport-top:has([aria-label="中央视图"]) .viewport-toolstrip {
+  gap: 3px;
+}
+.viewport-top:has([aria-label="中央视图"])
+  .viewport-toolstrip
+  > span.tool-active {
+  display: none;
+}
+.viewport-footer > span:nth-child(2) {
+  background: var(--overlay);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+@media (max-width: 1400px) {
+  .viewport-top:has([aria-label="中央视图"]) .viewport-toolstrip .divider {
+    display: none;
+  }
+  .viewport-toolstrip button:not(.icon-button) {
+    padding-inline: 4px;
+  }
+  .viewport-toolstrip select {
+    max-width: 56px;
+  }
+}
+
+.detach-hint {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  max-width: 100%;
+  background: var(--panel);
+  color: var(--warning);
+  padding: 7px 9px;
+  overflow-wrap: anywhere;
+  border-radius: 5px;
+}

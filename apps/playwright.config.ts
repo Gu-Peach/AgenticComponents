@@ -10,10 +10,13 @@ export default defineConfig({
     channel: "msedge",
     trace: "retain-on-failure",
   },
-  webServer: {
-    command: "npm run start -- --port 3011",
-    url: "http://127.0.0.1:3011",
-    reuseExistingServer: !process.env.CI,
-    timeout: 60000,
-  },
+  webServer:
+    process.env.AC_MANAGED_TEST_SERVER === "1"
+      ? undefined
+      : {
+          command: "npm run start -- --port 3011",
+          url: "http://127.0.0.1:3011",
+          reuseExistingServer: !process.env.CI,
+          timeout: 60000,
+        },
 });

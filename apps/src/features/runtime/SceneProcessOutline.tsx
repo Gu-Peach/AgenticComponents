@@ -1,3 +1,4 @@
+import styles from "./Runtime.module.css";
 import { useMemo } from "react";
 import type { ProcessNode } from "@/contracts/process-ir";
 import { decodeProcessNode } from "@/contracts/process-ir";
@@ -31,28 +32,18 @@ export function SceneProcessOutline({
         ? ` · ${node.device.kind === "ref" ? node.device.name : "设备引用"}.${node.behavior}`
         : "";
     return (
-      <div
-        key={node.id}
-        style={{
-          borderLeft: "2px solid #456",
-          paddingLeft: 10,
-          margin: "6px 0",
-        }}
-      >
+      <div key={node.id} className={styles.node}>
         <code>
           {node.kind} · {node.id}
           {call}
         </code>
-        <small style={{ marginLeft: 12 }}>
-          {states.get(node.id) ?? "未激活"}
-        </small>
+        <small>{states.get(node.id) ?? "未激活"}</small>
         {children.length > 0 && (
           <div
-            style={{
-              display: node.kind === "par" ? "flex" : "block",
-              gap: 16,
-              flexWrap: "wrap",
-            }}
+            className={
+              styles.children +
+              (node.kind === "par" ? " " + styles.parallel : "")
+            }
           >
             {children.map(draw)}
           </div>

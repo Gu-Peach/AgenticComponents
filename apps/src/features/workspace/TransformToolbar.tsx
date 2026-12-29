@@ -1,3 +1,4 @@
+import { connectionIssue, describeDetach } from "@/domain/spatial/connections";
 import { useInteraction } from "@/stores/interaction";
 import { useWorkspace } from "@/stores/workspace";
 import { findSnap } from "@/domain/spatial/snap";
@@ -7,8 +8,26 @@ export function TransformToolbar() {
   const { project, selectedId, documentLocked } = useWorkspace();
   const selected = project?.instances.find((i) => i.instanceId === selectedId);
   const nearest = project && selected ? findSnap(project, selected) : null;
+  const preview =
+    project && drag
+      ? {
+          ...project,
+          instances: project.instances.map((i) =>
+            i.instanceId === drag.instanceId
+              ? { ...i, transform: candidate?.transform ?? drag.transform }
+              : i,
+          ),
+        }
+      : undefined;
+  const lost =
+    preview?.connections?.filter((c) => connectionIssue(preview, c)) ?? [];
   return (
     <>
+      {!!lost.length && (
+        <span role="status" className="detach-hint">
+          将断开 {describeDetach(lost)}
+        </span>
+      )}
       <button
         className={mode === "translate" ? "tool-active" : ""}
         aria-label="移动模型"
@@ -38,6 +57,16 @@ export function TransformToolbar() {
       </button>
       <button
         aria-label="吸附到邻近接口"
+        title={
+          documentLocked
+            ? "请先停止仿真"
+            : !nearest
+              ? "附近没有方向、距离和角色均兼容的空闲接口"
+              : "吸附到 " +
+                nearest.targetInstance +
+                "." +
+                nearest.targetInterface
+        }
         disabled={!nearest || documentLocked || Boolean(drag) || !snapEnabled}
         onClick={() => {
           if (project && selected && nearest)

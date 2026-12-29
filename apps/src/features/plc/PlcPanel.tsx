@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore, useMemo } from "react";
+import { sceneRuntimeController } from "@/services/SceneRuntimeController";
 import { SceneLadderPanel } from "./ladder/SceneLadderPanel";
 import { SceneModulePanel } from "./SceneModulePanel";
 import { FileCode2, Download, Upload, CircleOff } from "lucide-react";
@@ -7,7 +8,22 @@ import { useActiveScene } from "@/hooks/useActiveScene";
 import type { ScenePackageInstance } from "@/contracts/scene-package";
 import { download } from "@/services/BrowserProjectRepository";
 export function PlcPanel() {
-  const scene = useActiveScene();
+  const active = useActiveScene();
+  const program = useSyncExternalStore(
+    sceneRuntimeController.subscribe,
+    () => active && sceneRuntimeController.configuration(active.id)?.bundle,
+    () => undefined,
+  );
+  const scene = useMemo(
+    () => (active && program ? { ...active, bundle: program } : active),
+    [active, program],
+  );
+  if (scene && !scene.bundle.source_hashes["process.py"])
+    return (
+      <div className="empty-state">
+        当前装配尚无已编译程序，请在「订单与 Agent」面板中规划并运行。
+      </div>
+    );
   if (scene) return <ScenePlc key={scene.id} scene={scene} />;
   return <PlcEditor />;
 }

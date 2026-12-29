@@ -3,7 +3,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   ChevronDown,
   Maximize,
-  Minimize,
+  Moon,
+  Sun,
+  Workflow,
   Play,
   Pause,
   Square,
@@ -28,12 +30,24 @@ import { usePreview } from "@/hooks/usePreview";
 import { preview } from "@/runtime/services";
 import {
   commandRegistry,
-  importProject,
   importDefinition,
   associateGlb,
   reportError,
 } from "@/commands/workspaceCommands";
-export function TopBar() {
+import {
+  exportScene,
+  importSceneFiles,
+  saveActive,
+} from "@/services/SceneLibraryRepository";
+import { switchTheme, useTheme } from "@/styles/appearance";
+export function TopBar({
+  onFull,
+  openOrder,
+}: {
+  onFull: () => void;
+  openOrder: () => void;
+}) {
+  const theme = useTheme();
   const p = useWorkspace((s) => s.project);
   const dirty = useWorkspace((s) => s.dirty);
   const saving = useWorkspace((s) => s.saving);
@@ -45,17 +59,11 @@ export function TopBar() {
     runtimeController.snapshot,
     runtimeController.snapshot,
   );
-  const [full, setFull] = useState(false);
   const menu = useRef<HTMLDetailsElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   const [importKind, setImportKind] = useState<
     "project" | "definition" | "glb"
   >("project");
-  useEffect(() => {
-    const sync = () => setFull(Boolean(document.fullscreenElement));
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
   useEffect(() => {
     const close = (e: PointerEvent) => {
       if (!menu.current?.contains(e.target as Node))
@@ -67,7 +75,9 @@ export function TopBar() {
   const choose = (kind: typeof importKind) => {
     setImportKind(kind);
     if (picker.current) {
-      picker.current.accept = kind === "glb" ? ".glb" : ".json";
+      picker.current.multiple = kind === "project";
+      picker.current.accept =
+        kind === "glb" ? ".glb" : kind === "project" ? ".json,.glb" : ".json";
       picker.current.click();
     }
     menu.current?.removeAttribute("open");
@@ -128,9 +138,31 @@ export function TopBar() {
             <Save size={15} />
             保存到浏览器 <kbd>Ctrl S</kbd>
           </button>
-          <button onClick={() => choose("project")}>
+          <button
+            disabled={locked}
+            onClick={() => action(() => saveActive("local"))}
+          >
+            <Save size={15} />
+            另存场景
+          </button>
+          <button
+            disabled={locked}
+            onClick={() => action(() => saveActive("generated"))}
+          >
+            <Cuboid size={15} />
+            生成场景副本
+          </button>
+          <button onClick={() => action(exportScene)}>
+            <Download size={15} />
+            导出场景 JSON
+          </button>
+          <button
+            disabled={locked}
+            title="可选场景 JSON、项目 v1 和配套 GLB"
+            onClick={() => choose("project")}
+          >
             <FolderOpen size={15} />
-            导入项目 JSON
+            导入项目 JSON / 场景 JSON
           </button>
           <button onClick={() => action(commandRegistry.export.run)}>
             <Download size={15} />
@@ -153,11 +185,12 @@ export function TopBar() {
         hidden
         ref={picker}
         onChange={async (e) => {
-          const file = e.target.files?.[0];
+          const files = Array.from(e.target.files ?? []);
+          const file = files[0];
           e.target.value = "";
           if (!file) return;
           try {
-            if (importKind === "project") await importProject(file);
+            if (importKind === "project") await importSceneFiles(files);
             else if (importKind === "definition")
               await importDefinition(JSON.parse(await file.text()));
             else await associateGlb(file);
@@ -213,6 +246,10 @@ export function TopBar() {
         </div>
       )}
       <div className="top-actions">
+        <button className="primary" onClick={openOrder}>
+          <Workflow size={14} />
+          订单
+        </button>
         <span className="save-hint">
           {saving ? "保存中…" : dirty ? "未保存" : "本地工作区"}
         </span>
@@ -225,7 +262,7 @@ export function TopBar() {
             useWorkspace
               .getState()
               .log(
-                "选择设备查看明细；资产面板可添加实例；文件菜单导入 DeviceSpec / GLB。右侧勾选演示模式验证预览通路；真实动作接口待接入。",
+                "从左上拖入资产，或在左下加载 W01–W05 体验订单规划。点击「订单」查看工艺点、生成并运行。已有工艺可直接播放。在场景 BOM 打开脚本，按 Esc 退出全局模式。",
               );
           }}
         >
@@ -233,18 +270,19 @@ export function TopBar() {
         </button>
         <button
           className="icon-button"
-          aria-label={full ? "退出全屏" : "进入全屏"}
-          title="全屏"
-          onClick={async () => {
-            try {
-              if (document.fullscreenElement) await document.exitFullscreen();
-              else await document.documentElement.requestFullscreen();
-            } catch (e) {
-              reportError(e);
-            }
-          }}
+          aria-label={theme === "dark" ? "切换到浅色" : "切换到深色"}
+          title={theme === "dark" ? "切换到浅色" : "切换到深色"}
+          onClick={switchTheme}
         >
-          {full ? <Minimize size={17} /> : <Maximize size={17} />}
+          {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
+        <button
+          className="icon-button"
+          aria-label="进入全局模式"
+          title="全局模式 · 仅显示三维现场"
+          onClick={onFull}
+        >
+          <Maximize size={17} />
         </button>
       </div>
     </header>

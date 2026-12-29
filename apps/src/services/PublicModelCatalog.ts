@@ -107,8 +107,17 @@ export async function fetchPublicDefinition(e: CatalogEntry) {
     asset: { ...d.asset, sourceUrl: e.modelUrl, sha256: e.modelSha256 },
   };
 }
-export async function fetchPublicModel(e: CatalogEntry) {
-  const b = await bytes(e.modelUrl, e.modelSha256);
-  validateGlb(b);
-  return new Blob([b], { type: "model/gltf-binary" });
+// Concurrent drag-preview and drop requests should download a GLB only once.
+const inflight = new WeakMap<CatalogEntry, Promise<Blob>>();
+export function fetchPublicModel(e: CatalogEntry) {
+  let model = inflight.get(e);
+  if (!model) {
+    model = bytes(e.modelUrl, e.modelSha256).then((b) => {
+      validateGlb(b);
+      return new Blob([b], { type: "model/gltf-binary" });
+    });
+    inflight.set(e, model);
+    model.catch(() => inflight.delete(e));
+  }
+  return model;
 }

@@ -1,3 +1,4 @@
+import { openProjectFolder } from "./scene-library";
 import { assetModel } from "./asset-library";
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -95,8 +96,9 @@ test("real engine_block fixed-constraint grasp job releases onto selected belt",
   const mass = page.getByLabel("mass_kg", { exact: true });
   await mass.fill("1");
   await mass.press("Tab");
-  await page
-    .getByRole("region", { name: "场景库" })
+  await (
+    await openProjectFolder(page)
+  )
     .locator(".tree-select")
     .filter({ hasText: "robot_UR10" })
     .click();
@@ -139,8 +141,9 @@ test("distant support preflight names the stage and keeps the material unheld", 
   const mass = page.getByLabel("mass_kg", { exact: true });
   await mass.fill("1");
   await mass.press("Tab");
-  await page
-    .getByRole("region", { name: "场景库" })
+  await (
+    await openProjectFolder(page)
+  )
     .locator(".tree-select")
     .filter({ hasText: "robot_UR10" })
     .click();

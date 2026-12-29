@@ -1,3 +1,5 @@
+import { watchProgram, clearActiveRun } from "./runtimeJournal";
+import type { JobResult } from "@/contracts/jobs";
 import type {
   SceneRuntimeProgram,
   SceneRuntimeSnapshot,
@@ -69,6 +71,8 @@ export class SceneRuntimeController {
   async prepare(
     scene: ScenePackageInstance,
     mode: "run" | "validation" = "run",
+    generated?: JobResult,
+    existingJobId?: string,
   ) {
     if (
       this.pending ||
@@ -87,7 +91,12 @@ export class SceneRuntimeController {
     this.listeners.forEach((f) => f());
     let prepared: Awaited<ReturnType<typeof prepareScenePackage>> | undefined;
     try {
-      prepared = await prepareScenePackage(scene, mode, pending.abort.signal);
+      prepared = await prepareScenePackage(
+        scene,
+        mode,
+        pending.abort.signal,
+        generated,
+      );
       if (
         this.pending !== pending ||
         project !== useWorkspace.getState().project
@@ -99,6 +108,13 @@ export class SceneRuntimeController {
         status: "ready",
         warnings: prepared.compiled.readiness.warnings,
       });
+      watchProgram(
+        prepared.program,
+        prepared.compiled.bundle,
+        generated,
+        existingJobId,
+        prepared.compiled.subjectIds,
+      );
       this.attach(prepared.program);
       this.clocks.set(
         scene.id,
@@ -231,6 +247,7 @@ export class SceneRuntimeController {
   detach(id: string) {
     const p = this.get(id);
     p.dispose();
+    clearActiveRun(p.runId);
     this.clocks.get(id)?.();
     this.clocks.delete(id);
     this.compiled.delete(id);

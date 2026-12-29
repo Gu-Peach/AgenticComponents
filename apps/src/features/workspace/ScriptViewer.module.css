@@ -1,0 +1,117 @@
+.window {
+  position: absolute;
+  z-index: 35;
+  top: 14%;
+  left: 7%;
+  width: 86%;
+  height: 74%;
+  min-width: min(315px, 100%);
+  min-height: min(150px, 100%);
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.bar,
+.meta,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+.bar {
+  cursor: move;
+  user-select: none;
+  background: var(--raised);
+  touch-action: none;
+}
+.bar strong {
+  font: 600 13px var(--mono);
+  margin-right: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.meta {
+  color: var(--muted);
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.meta code {
+  color: var(--accent);
+  margin-left: auto;
+}
+.search {
+  border-top: 1px solid var(--border);
+  gap: 5px;
+}
+.search input {
+  padding: 3px 6px;
+}
+.search > input {
+  flex: 1;
+}
+.search label {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.search label input {
+  width: 56px;
+}
+.code {
+  background: var(--workspace);
+  font: 12px/1.7 var(--mono);
+  overflow: auto;
+  margin: 0;
+  flex: 1;
+  padding: 8px 0;
+  tab-size: 4;
+}
+.code > div {
+  min-width: 100%;
+  width: max-content;
+  padding-right: 12px;
+}
+.gutter {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  background: var(--panel);
+  color: var(--muted);
+  padding-inline: 6px 12px;
+  width: 48px;
+  text-align: right;
+  user-select: none;
+  margin-right: 10px;
+}
+.code > div[data-hit="true"] {
+  background: var(--warning-soft);
+}
+.code > div[aria-current="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.keyword {
+  color: var(--accent);
+  font-weight: 600;
+}
+.number {
+  color: var(--warning);
+}
+.string {
+  color: var(--success);
+}
+.comment {
+  color: var(--muted);
+}

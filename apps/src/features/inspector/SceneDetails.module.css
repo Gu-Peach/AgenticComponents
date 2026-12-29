@@ -1,0 +1,142 @@
+.summary,
+.details {
+  overflow-wrap: anywhere;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 16px;
+}
+.summary h3 {
+  font-size: 14px;
+}
+.counts {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+.counts span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  background: var(--raised);
+  border-radius: 5px;
+  padding: 11px 9px;
+}
+.counts b {
+  margin-left: auto;
+  color: var(--text);
+  font: 600 15px var(--mono);
+}
+.info {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0 10px;
+}
+.info span,
+.hint p {
+  color: var(--muted);
+}
+.info strong {
+  font-weight: 500;
+}
+.hint {
+  border: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 7px;
+  margin-top: 8px;
+}
+.hint svg {
+  color: var(--accent);
+}
+.anchors {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 4px 5px;
+}
+.anchors button {
+  font-size: 11px;
+  flex: 1;
+  border: 0;
+  padding: 6px 2px;
+  background: transparent;
+  color: var(--muted);
+}
+.anchors button[aria-current="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.details details details {
+  padding: 5px 0;
+  color: var(--muted);
+}
+.details details details summary {
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.details details details summary:before {
+  content: "›";
+  color: var(--accent);
+  padding-right: 6px;
+}
+.details details details[open] > summary:before {
+  content: "⌄";
+}
+.branch {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.parameter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(60px, 38%);
+  gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 7px 0;
+  scroll-margin-top: 38px;
+}
+.parameter small {
+  display: block;
+  margin-top: 3px;
+}
+.parameter code {
+  text-align: right;
+  color: var(--accent);
+}
+.parameter strong {
+  font-weight: 500;
+}
+.parameter i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.size {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  color: var(--muted);
+  font: 12px/1.9 var(--mono);
+}
+.size svg {
+  width: 38%;
+  color: var(--accent);
+}
+.size b {
+  color: var(--text);
+  margin-right: 4px;
+}
