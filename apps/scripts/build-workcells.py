@@ -28,6 +28,8 @@ def save(path, data):
 
 def build_assembly(layout):
     catalog = {d["specId"]: d for d in read(PUBLIC / "modles/index.json")["entries"]}
+    for model in read(PUBLIC / "modles/scene-models.json")["entries"]:
+        catalog[model["specId"]] = {**model, "modelSha256": model["sha256"]}
     definitions = {}
     instances = []
     for item in layout["devices"]:

@@ -27,7 +27,7 @@ export function placeMaterial(
   )
     .applyQuaternion(q)
     .add(new Vector3(...belt.body.position));
-  return bodyVisualPose(
+  const aligned = bodyVisualPose(
     {
       position: point.toArray() as Vec3,
       rotation: belt.body.rotation,
@@ -35,4 +35,7 @@ export function placeMaterial(
     },
     cargo.bodyLocal.toArray(),
   );
+  // Both source transforms were checked for unit scale by compileRigidBody.
+  // Matrix decomposition at non-cardinal angles can return 0.9999999999999999.
+  return { ...aligned, scale: m.transform.scale };
 }

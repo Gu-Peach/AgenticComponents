@@ -25,6 +25,7 @@ interface WorkspaceState {
   addingAsset: string | null;
   publicEntries: CatalogEntry[];
   catalogDefinitions: Record<string, DeviceDefinition>;
+  definitionError: string;
   catalogStatus: "idle" | "loading" | "ready" | "error";
   catalogError: string;
   inspectorTarget: "scene" | "catalog";
@@ -63,6 +64,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   addingAsset: null,
   publicEntries: [],
   catalogDefinitions: {},
+  definitionError: "",
   catalogStatus: "idle",
   catalogError: "",
   inspectorTarget: "scene",
@@ -71,6 +73,7 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     useDisplay.setState({ right: "device", view: "scene" });
     set({
       selectedAsset: id,
+      definitionError: "",
       selectedId: null,
       selectedSceneDeviceId: null,
       inspectorTarget: "catalog",

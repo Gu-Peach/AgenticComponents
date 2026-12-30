@@ -308,11 +308,9 @@ export function compileMountedWorkcell(
       if (named !== undefined) {
         const name = z.string().min(1).parse(named);
         const moving = subtreeNodes(raw.nodes, [motionNode(name)]);
-        body(
-          "fixed",
-          all.filter((j) => !moving.has(j)),
-          [],
-        );
+        // A separately exported pusher may contain only the moving blade.
+        const fixed = all.filter((j) => !moving.has(j));
+        if (fixed.length) body("fixed", fixed, []);
         body(
           "carriage",
           all.filter((j) => moving.has(j)),

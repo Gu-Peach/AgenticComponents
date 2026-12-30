@@ -863,6 +863,129 @@
       "version": "0.1.0",
       "contract_version": "1.4"
     },
+    "robot_arm/articulated-process": {
+      "type": "robot_arm",
+      "spec_id": "articulated.process_tool",
+      "version": "1.0.0",
+      "contract_version": "1.4",
+      "behaviors": [
+        "execute_job",
+        "move_to_pose",
+        "wait_time",
+        "wait_signal",
+        "set_output",
+        "hold_motion",
+        "resume_motion",
+        "publish_robot_state",
+        "process_material"
+      ],
+      "ports": [
+        "commandTag",
+        "start_pick",
+        "request_id",
+        "pause_pick",
+        "enableTag",
+        "in1Tag",
+        "in2Tag",
+        "in3Tag",
+        "in4Tag",
+        "reset",
+        "accepted",
+        "busy",
+        "done",
+        "error",
+        "result_id",
+        "error_code",
+        "out1Tag",
+        "out2Tag",
+        "out3Tag",
+        "out4Tag",
+        "holding_material",
+        "start_process"
+      ],
+      "overrides": {
+        "schema_id": "articulated.process_tool",
+        "device_spec_id": "articulated.process_tool",
+        "contract_version": "1.4",
+        "version": "1.0.0",
+        "transport_behaviors": {
+          "$list": "behavior_id",
+          "entries": {
+            "execute_job": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "move_to_pose": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "wait_time": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "wait_signal": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "set_output": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "hold_motion": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "resume_motion": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            },
+            "publish_robot_state": {
+              "executor_ref": "robot.articulated@1",
+              "implementation_status": "implemented"
+            }
+          }
+        },
+        "runtime_contract": {
+          "observation_definitions": {
+            "$remove": [
+              "pick_and_place.pre_1",
+              "pick_and_place.sustaining",
+              "pick_and_place.completion"
+            ]
+          },
+          "condition_model": {
+            "expressions": {
+              "$remove": [
+                "pick_and_place.pre_1",
+                "pick_and_place.sustaining",
+                "pick_and_place.completion"
+              ]
+            },
+            "bindings": {
+              "$remove": [
+                "pick_and_place.busy_run",
+                "pick_and_place.error_run",
+                "pick_and_place.holding_material_run",
+                "pick_and_place.source_pickable",
+                "pick_and_place.target_admissible",
+                "pick_and_place.matching_accepted",
+                "pick_and_place.phase_integrity",
+                "pick_and_place.matching_success",
+                "pick_and_place.holding_material_request_subject",
+                "pick_and_place.placement_confirmed"
+              ]
+            }
+          }
+        },
+        "runtime_execution_contract": {
+          "template_ref": "robot.articulated@1",
+          "payload_contract_ref": "robot-command@1",
+          "signal_management": {
+            "status": "implemented"
+          }
+        }
+      }
+    },
     "rotary_table/indexed-conveying": {
       "type": "rotary_table",
       "legacy_signature": "423e72232225a70966a3b504d6611538a151a427af3cdac5d441f286526d061e",

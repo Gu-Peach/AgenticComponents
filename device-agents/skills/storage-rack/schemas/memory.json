@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "货架的记忆",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/memory.schema.json",
+  "properties": {
+    "details": {
+      "type": "object",
+      "properties": {
+        "pendingReservation": {
+          "description": "未结的预留",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "lastTransaction": {
+          "description": "最近已确认的库存事务",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "pendingCustody": {
+          "description": "待查物料归属",
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "required": ["pendingReservation", "lastTransaction", "pendingCustody"],
+      "additionalProperties": false
+    }
+  }
+}

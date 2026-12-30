@@ -23,6 +23,12 @@ execFileSync(
   },
 );
 const root = fileURLToPath(new URL("../public/modles/", import.meta.url));
+// Model contracts are authored files. Only their index is generated.
+execFileSync(
+  "python",
+  ["-B", fileURLToPath(new URL("./lib/model_contracts.py", import.meta.url))],
+  { stdio: "inherit" },
+);
 const hash = (b) => createHash("sha256").update(b).digest("hex");
 const entries = [];
 const ids = new Set();

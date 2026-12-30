@@ -31,6 +31,10 @@ export function TransferWorkcellPanel({
             d.revision === i.specRevision &&
             d.deviceType === type &&
             !d.template &&
+            (type !== "robot_arm" ||
+              d.behaviors.some(
+                (b) => b.id === "pick_and_place" && b.schedulable,
+              )) &&
             d.source?.contract_version === version,
         ),
     );

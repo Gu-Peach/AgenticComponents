@@ -95,6 +95,14 @@ export function compileDeclarativeScene(
       throw new Error("观测区域缺少显式区间");
     return region.geometry.axis_range;
   };
+  // The region ranges use the device X coordinate, but the usable strip
+  // may be offset laterally from the center of the frame and guards.
+  const origin = new Vector3(...belt.transform.position);
+  const lateral = new Vector3(0, 0, 1).applyQuaternion(q);
+  origin.addScaledVector(
+    lateral,
+    new Vector3(...b.body.position).sub(origin).dot(lateral),
+  );
   const p = resolveParameters(bd, belt.paramOverrides),
     n = (k: string) => Number(p[k]);
   if (p.allow_reverse !== false || p.transport_mode !== "continuous")
@@ -147,7 +155,7 @@ export function compileDeclarativeScene(
     referenceSpeed: profile.referenceSpeed,
     accelTime: n("accel_time_s"),
     decelTime: n("decel_time_s"),
-    origin: belt.transform.position,
+    origin: origin.toArray(),
     yaw: belt.transform.rotation[1],
     entry: band("entry_availability"),
     regionHeight: [

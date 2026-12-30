@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "机械臂的记忆",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/memory.schema.json",
+  "properties": {
+    "details": {
+      "type": "object",
+      "properties": {
+        "openTransfer": {
+          "description": "已承诺但未结清的交接",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "lastGroup": {
+          "description": "最后一次确认的组号",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "lastProgressMs": {
+          "description": "最近新增有效成员时刻",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "pendingInquiry": {
+          "description": "尚未结清的询问",
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "required": ["openTransfer", "lastGroup", "lastProgressMs", "pendingInquiry"],
+      "additionalProperties": false
+    }
+  }
+}

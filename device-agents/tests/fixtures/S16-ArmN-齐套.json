@@ -1,0 +1,151 @@
+{
+  "task": {
+    "sceneInstanceId": "S16-demo",
+    "runId": "fixture-session",
+    "instanceId": "ArmN",
+    "planVersion": 1,
+    "taskId": "task-north",
+    "skill": "robot-arm",
+    "role": "北侧首盘第一组装载",
+    "subjects": [
+      "P01"
+    ],
+    "partners": [
+      "BufferN1",
+      "BayN1"
+    ],
+    "allowedActions": [
+      "pick_and_place"
+    ],
+    "preconditions": [
+      "成员唯一且齐套",
+      "第一层已开放",
+      "目标可用",
+      "本机空手"
+    ],
+    "completion": [
+      "四个目标槽位已提交",
+      "夹具已空",
+      "交接结果已核验"
+    ],
+    "escalateTo": "Supervisor",
+    "parameters": {
+      "groupId": "P01/L1/G1",
+      "boxesPerPick": 4
+    }
+  },
+  "observation": {
+    "sceneInstanceId": "S16-demo",
+    "runId": "fixture-session",
+    "instanceId": "ArmN",
+    "planVersion": 1,
+    "observedAtMs": 8400,
+    "version": 6,
+    "quality": "valid",
+    "evidenceRefs": [
+      "task-north",
+      "buffer-v8",
+      "bay-v3",
+      "arm-v6"
+    ],
+    "facts": {
+      "heldMembers": [],
+      "tool": "四吸盘",
+      "source": "BufferN1.pick",
+      "target": "P01.L1R1C1",
+      "graspFrames": [
+        "grip"
+      ],
+      "sourceMembers": [
+        "M01_01",
+        "M01_02",
+        "M01_03",
+        "M01_04"
+      ],
+      "requiredCount": 4,
+      "receiverReady": true,
+      "armClear": true
+    }
+  },
+  "memory": {
+    "sceneInstanceId": "S16-demo",
+    "runId": "fixture-session",
+    "instanceId": "ArmN",
+    "planVersion": 1,
+    "historyVersion": 3,
+    "openRequests": [],
+    "lastEvidenceRefs": [
+      "buffer-v8",
+      "bay-v3",
+      "arm-v6"
+    ],
+    "details": {
+      "openTransfer": null,
+      "lastGroup": null,
+      "lastProgressMs": 8400,
+      "pendingInquiry": null
+    }
+  },
+  "evidence": {
+    "buffer-v8": {
+      "source": "BufferN1.pick",
+      "groupId": "P01/L1/G1",
+      "members": [
+        "M01_01",
+        "M01_02",
+        "M01_03",
+        "M01_04"
+      ],
+      "atMs": 8400
+    },
+    "bay-v3": {
+      "bay": "BayN1",
+      "pallet": "P01",
+      "layer": 1,
+      "freeSlots": [
+        "P01.L1R1C1",
+        "P01.L1R1C2",
+        "P01.L1R2C1",
+        "P01.L1R2C2"
+      ],
+      "reservations": [],
+      "occupiedSlots": []
+    },
+    "arm-v6": {
+      "instanceId": "ArmN",
+      "heldMembers": [],
+      "activeAction": null
+    }
+  },
+  "availableReplies": [
+    "PROPOSE",
+    "WAIT",
+    "ESCALATE"
+  ],
+  "candidates": [
+    {
+      "candidateId": "pick-P01-L1-G1",
+      "version": 1,
+      "device": "ArmN",
+      "behavior": "pick_and_place",
+      "args": {
+        "material": "M01_01",
+        "source": "BufferN1.pick",
+        "target": "P01.L1R1C1",
+        "grasp": "grip"
+      },
+      "members": [
+        "M01_01",
+        "M01_02",
+        "M01_03",
+        "M01_04"
+      ],
+      "slots": [
+        "P01.L1R1C1",
+        "P01.L1R1C2",
+        "P01.L1R2C1",
+        "P01.L1R2C2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "升降台的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "heightM": {
+          "description": "平台相对基座高度，单位米",
+          "type": ["number", "null"]
+        },
+        "targetM": {
+          "description": "获准目标高度，单位米",
+          "type": ["number", "null"]
+        },
+        "heldMembers": {
+          "description": "平台持有的成员",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "aligned": {
+          "description": "对接位置已核实",
+          "type": ["boolean", "null"]
+        },
+        "clearanceOk": {
+          "description": "当前载荷满足净空",
+          "type": ["boolean", "null"]
+        },
+        "supported": {
+          "description": "支承成立",
+          "type": ["boolean", "null"]
+        },
+        "receiverReady": {
+          "description": "目标可接收",
+          "type": ["boolean", "null"]
+        },
+        "stopped": {
+          "description": "平台停稳",
+          "type": ["boolean", "null"]
+        }
+      },
+      "required": ["heightM", "targetM", "heldMembers", "aligned", "clearanceOk", "supported", "receiverReady", "stopped"],
+      "additionalProperties": false
+    }
+  }
+}

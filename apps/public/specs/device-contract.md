@@ -18,14 +18,15 @@
 | 文件 | 内容 | 谁使用 |
 | --- | --- | --- |
 | `apps/src/devices/<device_type>/contract.json` | 该类型的通用参数、空间接口、信号、行为和条件 | 设备库发布器 |
-| `apps/public/modles/<device_type>/default-template.json` | 从源模板发布的参数、行为、条件与逻辑信号。空间接口和型号几何留待设备作者填写 | 场景搭建模型按类型查找，入口见[模型库索引](../modles/scene-models.json) |
+| `apps/public/modles/<device_type>/contracts/<id>.json` | 单个独立 GLB 的完整 DeviceSpec 源文件，含型号参数、局部接口、节点绑定及运行条件 | [模型库索引](../modles/scene-models.json)逐型号登记契约和 GLB 的路径、修订及摘要，供编辑器与组合现场规划读取 |
+| `apps/public/modles/<device_type>/default-template.json` | 从类型模板发布的未绑定逻辑示例 | 设备作者查阅参数、行为、条件与信号，不参与已入库型号的加载 |
 | 同目录的 `behavior.ts`、`index.ts` | 设备的行为实现及工厂 | 引擎通过 `apps/src/devices/registry.ts` 查找受支持的执行签名 |
 | `apps/src/devices/catalog.json` 中的型号配置及其引用的 `contract-overrides.json` | 选择本型号支持的行为和信号，补充型号专用字段或裁剪能力 | 发布器展开继承和差量覆盖 |
 | `apps/public/scene/Sxx/contracts/*.json` 或 `apps/public/modles/<型号>/schema.json` | 可独立读取的发布快照。同型实例可复用一个定义 | 场景构建器、独立型号导入器 |
 | `apps/public/scene/Sxx/device/<实例>.json` | 将一个设备或预制体身份绑定到定义、模型节点、参数覆盖、空间位置和标定 | 场景构建器生成实例化后的数据 |
 | `scene.json`、`process.py`、`task-spec.json` | 分别描述现场装配、工艺调用及独立验收目标 | 引擎根据 DSL 调度动作，以指定目标验收 |
 
-修改所有型号共享的行为时编辑类型模板。修改一个型号时编辑其配置或覆盖源。仅位置、尺寸取值或节点变化时编辑实例。设备库构建后发布快照、契约锁与执行签名。手工编辑生成的快照会造成来源不一致，重新构建时也会被覆盖。可对读 [S06 滑轨发布契约](../scene/S06/contracts/linear_rail.json)、[T1 实例](../scene/S06/device/T1.json)及[装配连接](../scene/S06/scene.json)。
+修改共享行为时编辑类型模板并检查相关型号签名。场景搭建资产直接维护各自的 [contracts 目录与型号文件](../modles/README.md)，构建时校验并更新索引，保留作者的修改。整场设备包和旧独立包从配置与覆盖源发布，重新构建时会覆盖生成的快照。单次装配的位姿和参数覆盖写在实例中。可对读 [S06 滑轨发布契约](../scene/S06/contracts/linear_rail.json)、[T1 实例](../scene/S06/device/T1.json)及[装配连接](../scene/S06/scene.json)。
 
 ## 2. 新 DeviceSpec 的顶层结构
 

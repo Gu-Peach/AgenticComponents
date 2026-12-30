@@ -61,7 +61,7 @@ function catalogAssets(
     assets.set(entry.specId, {
       ...entry,
       entry,
-      status: "templateUrl" in entry ? entry.reference.split(".")[0] : "设备包",
+      status: "reference" in entry ? entry.reference.split(".")[0] : "设备包",
     });
   }
   return [...assets.values()];
@@ -207,10 +207,10 @@ export function AssetPanel() {
       ? matches.find((asset) => asset.specId === selectedAsset)
       : undefined;
   const models = matches.filter(
-    (asset) => asset.entry && "templateUrl" in asset.entry,
+    (asset) => asset.entry && "reference" in asset.entry,
   );
   const packages = matches.filter(
-    (asset) => asset.entry && !("templateUrl" in asset.entry),
+    (asset) => asset.entry && !("reference" in asset.entry),
   );
   const local = matches.filter((asset) => !asset.entry);
   function select(asset: Asset) {

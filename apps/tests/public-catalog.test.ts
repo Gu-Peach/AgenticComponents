@@ -1,6 +1,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
-import { catalogIndexSchema } from "../src/contracts/catalog";
+import {
+  catalogIndexSchema,
+  sceneModelIndexSchema,
+} from "../src/contracts/catalog";
 import {
   fetchPublicDefinition,
   fetchSceneModelCatalog,
@@ -10,8 +13,11 @@ import { useWorkspace } from "../src/stores/workspace";
 import {
   addPublicAsset,
   refreshPublicCatalog,
+  upgradeModelContract,
 } from "../src/commands/workspaceCommands";
 import { projectRepository } from "../src/services/BrowserProjectRepository";
+import { createEmptyProject, instantiate } from "@/domain/catalog";
+import { normalizeDeviceSpec } from "@/domain/normalizeDeviceSpec";
 const index = JSON.parse(readFileSync("public/modles/index.json", "utf8"));
 const entry = index.entries[0];
 function serve() {
@@ -114,7 +120,47 @@ describe("public model packages", () => {
 });
 
 describe("scene-building model catalog", () => {
-  it("loads the selected index and shares a type template without downloading GLBs on selection", async () => {
+  it("upgrades an old catalog placeholder as a unit and never drops incompatible overrides", async () => {
+    serve();
+    const entries = await fetchSceneModelCatalog();
+    const e = entries.find((m) => m.id === "flat-belt-1500x626")!;
+    const old = normalizeDeviceSpec(
+      JSON.parse(
+        readFileSync("public/modles/conveyor/default-template.json", "utf8"),
+      ),
+    );
+    old.specId = e.specId;
+    old.asset = {
+      sha256: e.modelSha256,
+      assetId: "sha256-" + e.modelSha256,
+      sourceUrl: e.modelUrl,
+    };
+    const p = createEmptyProject();
+    p.definitions = [old];
+    p.instances = [instantiate(old, 0), instantiate(old, 1)];
+    p.instances[0].paramOverrides = { speed_mps: 0.37 };
+    p.instances[1].paramOverrides = { length_m: 4 };
+    useWorkspace.getState().initialize(p);
+    useWorkspace.setState({ publicEntries: entries });
+    await expect(upgradeModelContract(old.specId)).rejects.toThrow("length_m");
+    expect(useWorkspace.getState().project).toBe(p);
+    useWorkspace
+      .getState()
+      .updateInstance(p.instances[1].instanceId, { paramOverrides: {} });
+    await upgradeModelContract(old.specId);
+    const next = useWorkspace.getState().project!;
+    expect(next.definitions[0].template).toBe(false);
+    expect(next.definitions[0].spatialInterfaces).toHaveLength(3);
+    expect(next.instances.map((i) => i.specRevision)).toEqual([
+      e.revision,
+      e.revision,
+    ]);
+    expect(next.instances.map((i) => i.transform)).toEqual(
+      p.instances.map((i) => i.transform),
+    );
+    expect(next.instances[0].paramOverrides.speed_mps).toBe(0.37);
+  });
+  it("loads a separate contract per model, without downloading GLBs on selection", async () => {
     serve();
     const models = await fetchSceneModelCatalog();
     const index = JSON.parse(
@@ -124,15 +170,55 @@ describe("scene-building model catalog", () => {
     const belts = models.filter((e) => e.deviceType === "conveyor").slice(0, 2);
     const [first, second] = await Promise.all(belts.map(fetchPublicDefinition));
     expect(first.specId).not.toBe(second.specId);
-    expect(first.template).toBe(true);
-    expect(first.source?.device_spec_id).toBe("default.conveyor");
-    expect(first.spatialInterfaces).toEqual([]);
+    expect(first.template).toBe(false);
+    expect(first.source?.device_spec_id).toBe(first.specId);
+    expect(first.spatialInterfaces?.map((p) => p.interface_id)).toEqual(
+      expect.arrayContaining([
+        "mount_base",
+        "end_negative_x",
+        "end_positive_x",
+      ]),
+    );
     expect(first.asset.sourceUrl).toBe(belts[0].modelUrl);
-    expect(first.paramsSchema).toEqual(second.paramsSchema);
+    expect(first.paramsSchema.width_m.default).not.toBe(
+      second.paramsSchema.width_m.default,
+    );
+    first.spatialInterfaces!.length = 0;
+    expect(
+      (await fetchPublicDefinition(belts[0])).spatialInterfaces,
+    ).toHaveLength(3);
     expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual([
       "/modles/scene-models.json",
-      "/modles/conveyor/default-template.json",
+      ...belts.map((b) => b.schemaUrl),
     ]);
+  });
+
+  it("rejects cross-wired contracts and retries failed reads without falling back to a type template", async () => {
+    serve();
+    const raw = JSON.parse(
+      readFileSync("public/modles/scene-models.json", "utf8"),
+    );
+    const [a, b] = raw.entries;
+    expect(() =>
+      sceneModelIndexSchema.parse({
+        ...raw,
+        entries: [{ ...a, schemaUrl: b.schemaUrl }],
+      }),
+    ).toThrow();
+    const [first, second] = await fetchSceneModelCatalog();
+    await expect(
+      fetchPublicDefinition({
+        ...first,
+        schemaUrl: second.schemaUrl,
+        schemaSha256: second.schemaSha256,
+      }),
+    ).rejects.toThrow("目录");
+    await expect(
+      fetchPublicDefinition({ ...first, modelSha256: second.modelSha256 }),
+    ).rejects.toThrow("目录");
+    vi.mocked(fetch).mockResolvedValueOnce(new Response("bad contract"));
+    await expect(fetchPublicDefinition(first)).rejects.toThrow("哈希");
+    expect((await fetchPublicDefinition(first)).specId).toBe(first.specId);
   });
 
   it("reuses the GLB for repeated drops and preserves different models and placement across serialization", async () => {

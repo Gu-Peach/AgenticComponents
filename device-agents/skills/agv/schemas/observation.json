@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "移动搬运车的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "group": {
+          "description": "运输组身份",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "members": {
+          "description": "本次应运成员",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "heldMembers": {
+          "description": "车辆实际持载成员",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "pickup": {
+          "description": "取货端点",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "destination": {
+          "description": "交货端点",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "emptyPathReady": {
+          "description": "空载路线可用",
+          "type": ["boolean", "null"]
+        },
+        "loadedPathReady": {
+          "description": "带载路线可用",
+          "type": ["boolean", "null"]
+        },
+        "receiverReady": {
+          "description": "目标接收许可",
+          "type": ["boolean", "null"]
+        },
+        "stopped": {
+          "description": "车辆停稳",
+          "type": ["boolean", "null"]
+        }
+      },
+      "required": ["group", "members", "heldMembers", "pickup", "destination", "emptyPathReady", "loadedPathReady", "receiverReady", "stopped"],
+      "additionalProperties": false
+    }
+  }
+}

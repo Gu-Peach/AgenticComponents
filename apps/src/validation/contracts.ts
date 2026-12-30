@@ -44,6 +44,10 @@ const deviceFields = z.object({
     rootNode: z.string().optional(),
     sourceUrl: z.string().optional(),
     sha256: z.string().optional(),
+    schemaSha256: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
     importTransform: z
       .object({
         position: z.tuple([

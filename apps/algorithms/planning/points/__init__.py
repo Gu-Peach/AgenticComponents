@@ -196,9 +196,12 @@ def transfer(p):
         .apply(s.position(material) - s.position(belt))
     )
     params = v["parameters"]
+    center = Rotation.from_quat(v["geometry"]["world_rotation"]).inv().apply(
+        np.subtract(s.point(belt + ".center"), s.position(belt))
+    )
     require(
-        abs(local[2]) + extent[2] / 2 <= params["width_m"] / 2 + 0.0001
-        and abs(local[0]) + extent[0] / 2 <= params["length_m"] / 2 + 0.001
+        abs(local[2] - center[2]) + extent[2] / 2 <= params["width_m"] / 2 + 0.0001
+        and abs(local[0] - center[0]) + extent[0] / 2 <= params["length_m"] / 2 + 0.001
         and local[0] <= hi,
         "SUPPORT",
         "工件初始位置或朝向超出有效带面",

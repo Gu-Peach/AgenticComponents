@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "物料只读核对结果",
+  "type": "object",
+  "required": ["subject", "status", "evidenceRefs", "missing", "summary"],
+  "properties": {
+    "subject": {"type": "string", "minLength": 1},
+    "status": {
+      "enum": ["verified", "unknown", "conflict"]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "missing": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": false
+}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Quaternion, Vector3, type Object3D } from "three";
+import { PropertyBinding, Quaternion, Vector3, type Object3D } from "three";
 import { useWorkspace } from "@/stores/workspace";
 import { runtimeController } from "@/services/RuntimeController";
 import { robotModelSchema } from "@/contracts/robot";
@@ -24,7 +24,10 @@ export function RobotSceneBridge({
     return robotModelSchema
       .parse(def.typeSpecificContract)
       .urdf.joints.map((j) => {
-        const n = model.getObjectByName(j.nodeName);
+        // GLTFLoader keeps the original CAD name in userData and sanitizes .name.
+        const n = model.getObjectByName(
+          PropertyBinding.sanitizeNodeName(j.nodeName),
+        );
         if (!n) throw new Error(`关节节点缺失 ${j.nodeName}`);
         return {
           node: n,

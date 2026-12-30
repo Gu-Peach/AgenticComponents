@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "主 Agent 每条职责单，运行身份由宿主核对",
+  "type": "object",
+  "required": ["sceneInstanceId", "runId", "instanceId", "planVersion", "taskId", "skill", "role", "subjects", "partners", "allowedActions", "preconditions", "completion", "escalateTo", "parameters"],
+  "properties": {
+    "sceneInstanceId": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "instanceId": {"type": "string", "minLength": 1},
+    "planVersion": {"type": "integer", "minimum": 0},
+    "taskId": {"type": "string", "minLength": 1},
+    "skill": {"type": "string", "minLength": 1},
+    "role": {"type": "string", "minLength": 1},
+    "subjects": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "partners": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "allowedActions": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "completion": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "escalateTo": {"type": "string", "minLength": 1},
+    "parameters": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

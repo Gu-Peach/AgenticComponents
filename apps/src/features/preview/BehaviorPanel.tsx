@@ -153,7 +153,9 @@ export function BehaviorPanel({
                 <p className="muted-note">
                   {registered
                     ? "校验模型、前置条件和完成观测后可预览。"
-                    : "真实动作执行器未接入，接口已预留。"}
+                    : definition.source?.calibration_source
+                      ? "此行为不支持独立预览。可用的仿真方式见设备明细顶部。"
+                      : "真实动作执行器未接入，接口已预留。"}
                 </p>
               )}
               <button
@@ -188,7 +190,9 @@ export function BehaviorPanel({
                   : mock
                     ? "启动演示预览"
                     : blocked
-                      ? "待接入动作实现"
+                      ? definition.source?.calibration_source
+                        ? "单动作预览不可用"
+                        : "待接入动作实现"
                       : "启动设备预览"}
               </button>
             </>

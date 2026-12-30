@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "滑轨的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "axisPositionM": {
+          "description": "局部轴实测位置，单位米",
+          "type": ["number", "null"]
+        },
+        "limitsM": {
+          "description": "有效行程上下界",
+          "type": ["array", "null"],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "mountedDevices": {
+          "description": "随动设备列表",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "carried": {
+          "description": "随动载荷列表",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "stopped": {
+          "description": "是否停稳",
+          "type": ["boolean", "null"]
+        },
+        "clearanceOk": {
+          "description": "本段带载通行条件",
+          "type": ["boolean", "null"]
+        },
+        "dock": {
+          "description": "当前已确认的对接点",
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "required": ["axisPositionM", "limitsM", "mountedDevices", "carried", "stopped", "clearanceOk", "dock"],
+      "additionalProperties": false
+    }
+  }
+}

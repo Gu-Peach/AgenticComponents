@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "设备观测，调用时由宿主提供，SimPy 时间单位为毫秒",
+  "type": "object",
+  "required": ["sceneInstanceId", "runId", "instanceId", "planVersion", "observedAtMs", "version", "quality", "evidenceRefs", "facts"],
+  "properties": {
+    "sceneInstanceId": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "instanceId": {"type": "string", "minLength": 1},
+    "planVersion": {"type": "integer", "minimum": 0},
+    "observedAtMs": {"type": "integer", "minimum": 0},
+    "version": {"type": "integer", "minimum": 0},
+    "quality": {
+      "enum": ["valid", "stale", "unknown", "conflict"]
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "facts": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

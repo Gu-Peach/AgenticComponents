@@ -88,6 +88,18 @@ def parse(scene, raw, ids):
             device=key,
         )
     kind = classify(scene)
+    if kind == "transfer":
+        for key, device in scene.devices.items():
+            contract = device["contract"]
+            required = {"conveyor": "1.3", "robot_arm": "1.4", "workpiece": "1.3"}.get(scene.type(key))
+            require(
+                required and contract.get("contract_version") == required
+                and (scene.type(key) != "robot_arm" or "pick_and_place" in scene.skills(key)),
+                "CAPABILITY",
+                key + " · 当前输送抓放工位需要水平输送带、可抓放机械臂和动态物料。"
+                + contract.get("runtime_execution_contract", {}).get("simulation_scope", ""),
+                device=key,
+            )
     quantity = requirements.get("count", requirements.get("pallet_count", requirements.get("material_count")))
     if quantity is not None:
         validate_order_count(quantity)

@@ -99,7 +99,12 @@ def builtin(snapshot):
 
 def catalog():
     folder = PUBLIC / "modles"
-    return {e["specId"]: e for e in read(folder / "index.json")["entries"]}
+    index = {e["specId"]: e for e in read(folder / "index.json")["entries"]}
+    for e in read(folder / "scene-models.json")["entries"]:
+        spec = e["specId"]
+        require(spec not in index, "DEFINITION", "重复发布的设备定义 · " + spec)
+        index[spec] = {**e, "modelSha256": e["sha256"]}
+    return index
 
 
 def model_bytes(asset, entry, store):
@@ -144,7 +149,7 @@ def params_for(contract, overrides, owner):
 
 def composed(snapshot, store, folder):
     index = catalog()
-    previews = {d["sha256"]: d for d in read(PUBLIC / "modles" / "scene-models.json")["entries"]}
+    previews = {d["modelSha256"]: d for d in index.values()}
     defs = {d["specId"]: d for d in snapshot["definitions"]}
     require(len(defs) == len(snapshot["definitions"]), "DEFINITION", "重复设备定义")
     scene = StaticModel()
@@ -164,18 +169,29 @@ def composed(snapshot, store, folder):
         )
         asset = definition["asset"]
         entry = index.get(spec)
+        if spec.startswith("model."):
+            require(entry, "STALE", owner + " · 型号已下架，请重新选择设备", device=owner)
         if entry:
             file = contained(PUBLIC, entry["schemaUrl"].lstrip("/"))
             contract = read(file)
             require(
                 digest(file.read_bytes()) == entry["schemaSha256"]
-                and entry["revision"] == item["specRevision"],
+                and asset.get("schemaSha256", entry["schemaSha256"]) == entry["schemaSha256"]
+                and entry["revision"] == item["specRevision"] == contract["version"]
+                and contract["device_spec_id"] == spec
+                and asset.get("sha256") == entry["modelSha256"]
+                and contract["asset"].get("sha256", entry["modelSha256"]) == entry["modelSha256"],
                 "STALE",
                 owner + " · 设备契约版本变化",
             )
             require(
                 definition["deviceType"] == contract["device_type"], "BINDING", owner + " · 设备类型不匹配"
             )
+            if "reference" in entry:
+                require(
+                    definition.get("spatialInterfaces", contract["interfaces"]) == contract["interfaces"],
+                    "STALE", owner + " · 设备接口与发布版本不一致", device=owner,
+                )
             expected = matrix(contract.get("asset", {}).get("import_transform", {}), owner)
             require(
                 np.allclose(expected, matrix(asset.get("importTransform", {}), owner)),
@@ -194,7 +210,7 @@ def composed(snapshot, store, folder):
                 "simulation_blocker": "NO_REGISTERED_SIGNATURE",
             }
             if view:
-                entry = {"modelSha256": view["sha256"], "modelUrl": view["modelUrl"]}
+                entry = view
             params = item.get("paramOverrides", {})
         pose = matrix(item["transform"], owner) @ expected
         require(
@@ -213,18 +229,27 @@ def composed(snapshot, store, folder):
             raws[spec] = model_bytes(asset, entry, store)
         binding = scene.add(owner, raws[spec], pose, spec)
         locations = {}
-        if contract["device_type"] == "conveyor" and not contract.get("simulation_blocker"):
-            for suffix, port in [("entry", "end_negative_x"), ("exit", "end_positive_x")]:
-                f = next(p["local_frame"] for p in contract["interfaces"] if p["interface_id"] == port)
-                locations[owner + "." + suffix] = {
-                    "position": (pose @ np.array([*f["position"], 1]))[:3].tolist(),
-                    "interface_id": port,
+        # Fixed frames are authored against the independent GLB, never the source scene.
+        for port in contract.get("interfaces", []):
+            frame = port.get("local_frame")
+            if frame:
+                name = port["interface_id"]
+                locations[owner + "." + name] = {
+                    "position": (pose @ np.array([*frame["position"], 1]))[:3].tolist(),
+                    "interface_id": name,
                     "frame": "scene_world_m",
                 }
-            locations[owner + ".center"] = {
-                "position": (pose @ np.array([0.0005, params["surface_height_m"], 0, 1]))[:3].tolist(),
-                "frame": "scene_world_m",
-            }
+        if contract["device_type"] == "conveyor" and not contract.get("simulation_blocker"):
+            for suffix, port in [("entry", "end_negative_x"), ("exit", "end_positive_x")]:
+                locations[owner + "." + suffix] = locations[owner + "." + port]
+            if contract["contract_version"] == "1.3":
+                bodies = contract["type_specific_contract"]["physics"]["bodies"]
+                support = next(b for b in bodies if b["role"] == "conveying_support")
+                x, _, z = support["local_pose"]["position"]
+                locations[owner + ".center"] = {
+                    "position": (pose @ np.array([x, params["surface_height_m"], z, 1]))[:3].tolist(),
+                    "frame": "scene_world_m",
+                }
         locations.update(
             {
                 k: v

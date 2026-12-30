@@ -1,0 +1,661 @@
+{
+  "schema_type": "DeviceSpec",
+  "contract_version": "1.1",
+  "schema_id": "model.rotary_table.rotary-axis-400",
+  "device_spec_id": "model.rotary_table.rotary-axis-400",
+  "version": "2.0.0",
+  "device_type": "rotary_table",
+  "display_name": "紧凑型旋转轴台 · 直径 400 mm",
+  "description": "小型回转轴，工作面与竖直回转中心同轴。 外形尺寸（X × Y × Z）0.4 × 0.199999 × 0.4 m。",
+  "asset": {
+    "model_format": "glb",
+    "model_key": "../rotary-axis-400.glb",
+    "path_base": "device_spec_directory",
+    "root_node_name": "rotary-axis-400",
+    "root_node_index": 0,
+    "scene_index": 0,
+    "sha256": "da7a2588a02c0b399cbecec81fe370d9248594b7bb540f07ae424d3500c43471",
+    "import_transform": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation_euler": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "params_schema": {
+    "rotate_speed_deg_s": {
+      "type": "number",
+      "required": true,
+      "default": 90,
+      "unit": "°/s",
+      "min": 0.1,
+      "max": 360,
+      "mutability": "runtime_setpoint",
+      "description": "角速度上限"
+    },
+    "rotate_accel_deg_s2": {
+      "type": "number",
+      "required": true,
+      "default": 180,
+      "unit": "°/s²",
+      "min": 0.1,
+      "max": 720,
+      "mutability": "stopped_only",
+      "description": "角加速度上限"
+    },
+    "angle_tolerance_deg": {
+      "type": "number",
+      "required": true,
+      "default": 1,
+      "unit": "°",
+      "min": 0.001,
+      "max": 5,
+      "mutability": "stopped_only",
+      "description": "定位误差阈值"
+    },
+    "settle_speed_deg_s": {
+      "type": "number",
+      "required": true,
+      "default": 0.1,
+      "unit": "°/s",
+      "min": 0,
+      "max": 5,
+      "mutability": "stopped_only",
+      "description": "到位稳定的角速度阈值"
+    },
+    "deck_radius_m": {
+      "type": "number",
+      "required": true,
+      "default": 0.2,
+      "unit": "m",
+      "min": 0.2,
+      "max": 0.2,
+      "mutability": "stopped_only",
+      "description": "转台支承面半径"
+    },
+    "max_payload_kg": {
+      "type": "number",
+      "required": true,
+      "default": 50,
+      "unit": "kg",
+      "min": 0.01,
+      "max": 5000,
+      "mutability": "stopped_only",
+      "description": "允许载荷"
+    },
+    "capacity": {
+      "type": "integer",
+      "required": true,
+      "default": 1,
+      "min": 1,
+      "max": 50,
+      "mutability": "stopped_only",
+      "description": "允许同时承载数量"
+    },
+    "position_mode": {
+      "type": "enum",
+      "required": true,
+      "default": "station",
+      "options": [
+        "station",
+        "angle"
+      ],
+      "mutability": "stopped_only",
+      "description": "工位号或角度设定"
+    },
+    "transfer_module": {
+      "type": "boolean",
+      "required": true,
+      "default": false,
+      "mutability": "stopped_only",
+      "description": "是否含台面输送"
+    },
+    "deck_speed_mps": {
+      "type": "number",
+      "required": false,
+      "default": 0.4,
+      "unit": "m/s",
+      "min": -3,
+      "max": 3,
+      "mutability": "runtime_setpoint",
+      "description": "台面输送速度",
+      "required_when": {
+        "parameter": "transfer_module",
+        "equals": true
+      }
+    }
+  },
+  "interfaces": [
+    {
+      "interface_id": "mount_base",
+      "name": "设备底部安装面",
+      "local_frame": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "forward": [
+          0,
+          -1,
+          0
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ]
+      },
+      "capabilities": {
+        "snap": {
+          "role": "mount_base",
+          "accepts": [
+            "carriage_mount"
+          ]
+        }
+      }
+    },
+    {
+      "interface_id": "work",
+      "name": "回转中心承载位",
+      "local_frame": {
+        "position": [
+          0,
+          0.2,
+          0
+        ],
+        "forward": [
+          0,
+          1,
+          0
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ]
+      },
+      "capabilities": {
+        "snap": {
+          "role": "fixture",
+          "accepts": [
+            "workpiece"
+          ]
+        }
+      }
+    }
+  ],
+  "type_specific_contract": {
+    "coordinate_system": {
+      "handedness": "right",
+      "length_unit": "m",
+      "up_axis": "Y",
+      "origin": "bottom_center",
+      "frame": "device_local",
+      "angle_unit": "deg"
+    },
+    "model_geometry": {
+      "size_m": [
+        0.4,
+        0.199999,
+        0.4
+      ],
+      "aabb_m": {
+        "min": [
+          -0.2,
+          0,
+          -0.2
+        ],
+        "max": [
+          0.2,
+          0.199999,
+          0.2
+        ]
+      },
+      "node_count": 9,
+      "mesh_count": 3
+    },
+    "node_bindings": [
+      {
+        "role": "device_root",
+        "gltf_node_index": 0,
+        "gltf_node_name": "rotary-axis-400"
+      },
+      {
+        "role": "cad_root",
+        "gltf_node_index": 1,
+        "gltf_node_name": "Rotational_Axis_02Kn"
+      },
+      {
+        "role": "rotor",
+        "gltf_node_index": 5,
+        "gltf_node_name": "Axis_02Ln",
+        "aabb_m": {
+          "min": [
+            -0.2,
+            0.02,
+            -0.1999989
+          ],
+          "max": [
+            0.2,
+            0.199999,
+            0.199999
+          ]
+        }
+      }
+    ],
+    "simulation": {
+      "pivot_local_m": [
+        0,
+        0.02,
+        0
+      ],
+      "axis_local": [
+        0,
+        1,
+        0
+      ],
+      "rotor_node": "Axis_02Ln"
+    },
+    "indexing_policy": {
+      "mode_param": "position_mode",
+      "speed_param": "rotate_speed_deg_s",
+      "acceleration_param": "rotate_accel_deg_s2",
+      "tolerance_param": "angle_tolerance_deg",
+      "settle_speed_param": "settle_speed_deg_s",
+      "angle_wrap": "minus180_to_180",
+      "direction": "positive",
+      "home_deg": 0,
+      "process_deg": 180,
+      "stations_deg": [
+        0,
+        180
+      ]
+    },
+    "rotation_axis": {
+      "direction": [
+        0,
+        1,
+        0
+      ],
+      "frame": "device_local",
+      "pivot_m": [
+        0,
+        0.02,
+        0
+      ]
+    },
+    "stations": [
+      {
+        "station_id": "station_1",
+        "angle_deg": 0
+      },
+      {
+        "station_id": "station_2",
+        "angle_deg": 180
+      }
+    ]
+  },
+  "signal_ports": [
+    {
+      "port_id": "angleTag",
+      "direction": "input",
+      "value_type": "number",
+      "plc_type": "REAL",
+      "description": "任意目标角度，°；配置选择工位或角度模式，两者不同时驱动",
+      "signal_role": "continuous_command",
+      "retention": "sampled_state",
+      "unit": "°"
+    },
+    {
+      "port_id": "rotate_to_station",
+      "direction": "input",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "原 command 的 PLC 投影；参数先写入，再请求一次定位，映射公共 execute 角色",
+      "signal_role": "request_latched",
+      "retention": "latched_until_ack_or_new_request"
+    },
+    {
+      "port_id": "request_id",
+      "direction": "input",
+      "value_type": "integer",
+      "plc_type": "DINT",
+      "description": "原 command 的 PLC 投影；参数先写入，再请求一次定位，映射公共 execute 角色",
+      "signal_role": "request_parameter",
+      "retention": "sampled_state"
+    },
+    {
+      "port_id": "actual_angle",
+      "direction": "output",
+      "value_type": "number",
+      "plc_type": "REAL",
+      "description": "当前实际角度，°，用于到位和交接检查",
+      "signal_role": "continuous_state",
+      "retention": "sampled_state",
+      "unit": "°"
+    },
+    {
+      "port_id": "occupied",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "当前台面／指定交接区是否存在物料；作用范围必须在配置中固定",
+      "signal_role": "continuous_state",
+      "retention": "sampled_state"
+    },
+    {
+      "port_id": "rotating",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "实际角速度是否超过静止容差",
+      "signal_role": "continuous_state",
+      "retention": "sampled_state"
+    },
+    {
+      "port_id": "at_station",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "台面达到所选目标且已稳定；这是状态，不单独代表某次请求成功",
+      "signal_role": "continuous_state",
+      "retention": "sampled_state"
+    },
+    {
+      "port_id": "accepted",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "公共任务反馈，done 关联当前定位请求",
+      "signal_role": "result_latched",
+      "retention": "latched_until_ack_or_new_request"
+    },
+    {
+      "port_id": "busy",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "公共任务反馈，done 关联当前定位请求",
+      "signal_role": "continuous_state",
+      "retention": "sampled_state"
+    },
+    {
+      "port_id": "done",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "公共任务反馈，done 关联当前定位请求",
+      "signal_role": "result_latched",
+      "retention": "latched_until_ack_or_new_request"
+    },
+    {
+      "port_id": "error",
+      "direction": "output",
+      "value_type": "boolean",
+      "plc_type": "BOOL",
+      "description": "公共任务反馈，done 关联当前定位请求",
+      "signal_role": "continuous_state",
+      "retention": "sampled_state"
+    },
+    {
+      "port_id": "result_id",
+      "direction": "output",
+      "value_type": "integer",
+      "plc_type": "DINT",
+      "description": "公共任务反馈，done 关联当前定位请求",
+      "signal_role": "result_latched",
+      "retention": "latched_until_ack_or_new_request"
+    }
+  ],
+  "transport_behaviors": [
+    {
+      "behavior_id": "rotate_to_station",
+      "display_name": "带载转位",
+      "behavior_type": "action",
+      "schedulable": true,
+      "executor_ref": "rotary_table.rotate_to_station@1",
+      "implementation_status": "implemented",
+      "arguments_schema": {
+        "angleTag": {
+          "type": "number",
+          "unit": "°",
+          "min": 0,
+          "max": 360,
+          "required": true,
+          "description": "正向旋转到的归一化角度",
+          "mutability": "stopped_only"
+        }
+      },
+      "trigger": {
+        "description": "冻结请求身份、动作参数和载荷后，由调度器提交一次请求。",
+        "authority": "single_gateway_or_declared_continuous_writer"
+      },
+      "input_signals": [
+        "rotate_to_station",
+        "angleTag",
+        "request_id"
+      ],
+      "output_signals": [
+        "accepted",
+        "busy",
+        "done",
+        "result_id",
+        "error",
+        "actual_angle",
+        "occupied",
+        "rotating",
+        "at_station"
+      ],
+      "condition_contract": {
+        "preconditions": [
+          {
+            "id": "ready",
+            "label": "轴台停稳，目标角已登记，回转区无干涉。",
+            "source": "observation",
+            "key": "rotate_to_station.ready",
+            "equals": true
+          },
+          {
+            "id": "authorized",
+            "label": "请求已获得转台及其载荷的控制权。",
+            "source": "authorization",
+            "key": "rotate_to_station.authorized",
+            "equals": true
+          }
+        ],
+        "sustaining_conditions": [
+          {
+            "id": "sustaining",
+            "label": "载荷与固定关系保持，回转区保持净空。",
+            "source": "observation",
+            "key": "rotate_to_station.sustaining",
+            "equals": true
+          }
+        ],
+        "missing_value_policy": "unknown_blocks_execution"
+      },
+      "completion_contract": {
+        "mode": "observed",
+        "description": "指定工位的实测角度进入容差且回转已停稳。",
+        "checks": [
+          {
+            "id": "completion",
+            "label": "指定工位的实测角度进入容差且回转已停稳。",
+            "source": "observation",
+            "key": "rotate_to_station.completion",
+            "equals": true
+          }
+        ],
+        "timer_or_progress_is_success": false
+      }
+    }
+  ],
+  "runtime_contract": {
+    "observation_definitions": {
+      "rotate_to_station.ready": {
+        "value_type": "boolean",
+        "provider": "behavior_adapter",
+        "implementation_status": "implemented",
+        "signal_refs": [
+          "rotate_to_station",
+          "angleTag",
+          "request_id",
+          "accepted",
+          "busy",
+          "done",
+          "result_id",
+          "error",
+          "actual_angle",
+          "occupied",
+          "rotating",
+          "at_station"
+        ],
+        "expression_ref": "rotate_to_station.ready"
+      },
+      "rotate_to_station.sustaining": {
+        "value_type": "boolean",
+        "provider": "behavior_adapter",
+        "implementation_status": "implemented",
+        "signal_refs": [
+          "rotate_to_station",
+          "angleTag",
+          "request_id",
+          "accepted",
+          "busy",
+          "done",
+          "result_id",
+          "error",
+          "actual_angle",
+          "occupied",
+          "rotating",
+          "at_station"
+        ],
+        "expression_ref": "rotate_to_station.sustaining"
+      },
+      "rotate_to_station.completion": {
+        "value_type": "boolean",
+        "provider": "behavior_adapter",
+        "implementation_status": "implemented",
+        "signal_refs": [
+          "rotate_to_station",
+          "angleTag",
+          "request_id",
+          "accepted",
+          "busy",
+          "done",
+          "result_id",
+          "error",
+          "actual_angle",
+          "occupied",
+          "rotating",
+          "at_station"
+        ],
+        "expression_ref": "rotate_to_station.completion"
+      }
+    },
+    "authorization_definitions": {
+      "rotate_to_station.authorized": {
+        "value_type": "boolean",
+        "provider": "authorization_service",
+        "implementation_status": "implemented",
+        "signal_refs": [
+          "rotate_to_station",
+          "angleTag",
+          "request_id",
+          "accepted",
+          "busy",
+          "done",
+          "result_id",
+          "error",
+          "actual_angle",
+          "occupied",
+          "rotating",
+          "at_station"
+        ],
+        "expression_ref": "rotate_to_station.authorized"
+      }
+    },
+    "condition_model": {
+      "schema_version": "ac-condition/0.1",
+      "execution_mode": "declaration_only",
+      "unknown_policy": "three_valued_fail_closed",
+      "bindings": {},
+      "expressions": {
+        "rotate_to_station.ready": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "rotate_to_station.ready"
+          }
+        },
+        "rotate_to_station.authorized": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "authorization",
+            "key": "rotate_to_station.authorized"
+          }
+        },
+        "rotate_to_station.sustaining": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "rotate_to_station.sustaining"
+          }
+        },
+        "rotate_to_station.completion": {
+          "status": "opaque",
+          "expr": {
+            "op": "opaque",
+            "source": "observation",
+            "key": "rotate_to_station.completion"
+          }
+        }
+      }
+    }
+  },
+  "runtime_execution_contract": {
+    "signal_management": {
+      "owner": "simulation_engine",
+      "status": "pending_engine",
+      "namespace": "instance_id/port_id",
+      "definition_source": "signal_ports",
+      "spatial_binding": false,
+      "write_policy": "single_writer_per_input",
+      "plc_mapping": "instance_bindings",
+      "sampling": "simulation_step_snapshot",
+      "unknown_policy": "invalid_until_provider_ready"
+    },
+    "protocol": {
+      "basis": "schema.md公共请求协议",
+      "acceptance": "same request identity and frozen parameters",
+      "completion": "matching result_id plus observed completion checks",
+      "single_command_entry": true
+    },
+    "execution_mode": "scene_profile",
+    "simulation_scope": "可用于装配定位。仿真初始工位为 0° 和 180°，需配套工装及分度驱动。"
+  },
+  "calibration_source": {
+    "reference": "S12.@Rotational_Axis_02Kn",
+    "scene_glb_sha256": "581e5848dfd854ffc18b93784af0839c8c0c0fa8cb11c692818739da58fe4b24",
+    "source_node": "Rotational_Axis_02Kn",
+    "coordinate_basis": "GLB POSITION · Y-up · m",
+    "parameters": "仿真初值，可调范围按当前执行器约束。",
+    "station_source": "原始 CAD 未附工艺，0° 和 180° 为仿真初始工位。",
+    "method": "小型回转轴，工作面与竖直回转中心同轴。"
+  }
+}

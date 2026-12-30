@@ -137,9 +137,10 @@ test("selection, parameters, preview, docking and persistence", async ({
     .getByRole("button", { name: "平带输送机 · 1500 × 626 mm", exact: true })
     .dblclick();
   await page.getByLabel("选择设备行为").selectOption("start_conveying");
-  await expect(
-    page.getByRole("button", { name: "待接入动作实现" }),
-  ).toBeVisible();
+  const preview = page.getByRole("button", { name: "单动作预览不可用" });
+  await expect(preview).toBeVisible();
+  await expect(preview).toBeDisabled();
+  await expect(page.getByText("接触式输送实验", { exact: true })).toBeVisible();
   await expect(page.locator("canvas")).toBeVisible();
   await page.getByLabel("capacity", { exact: true }).fill("0");
   await page.getByLabel("capacity", { exact: true }).press("Tab");

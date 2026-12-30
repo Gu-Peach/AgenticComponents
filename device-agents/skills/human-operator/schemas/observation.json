@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "仿真人员的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "handHeld": {
+          "description": "手部实际持有的工件",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "graspFrame": {
+          "description": "任务指定抓取接口",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "source": {
+          "description": "搬运来源",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "target": {
+          "description": "拟放置点",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "targetSupported": {
+          "description": "已确认目标支承",
+          "type": ["boolean", "null"]
+        },
+        "stationReady": {
+          "description": "工位可接收",
+          "type": ["boolean", "null"]
+        },
+        "withdrawn": {
+          "description": "人员已撤离关联作业区",
+          "type": ["boolean", "null"]
+        }
+      },
+      "required": ["handHeld", "graspFrame", "source", "target", "targetSupported", "stationReady", "withdrawn"],
+      "additionalProperties": false
+    }
+  }
+}

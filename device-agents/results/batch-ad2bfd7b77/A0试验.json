@@ -1,0 +1,1155 @@
+{
+  "run": "A0-0c58a9a6e7",
+  "scene": "S16",
+  "checks": {
+    "A0.1": {
+      "passed": true,
+      "hashes": {
+        "agv": "92c4dc9125127de3d5ca94cabb21c76b070c54eaec924c934d4cba656b4a0e87",
+        "conveyor": "74786ca9189e6042e24489ec5833e15d6f624477b223b63c9ae91aa23583cda0",
+        "human-operator": "3d4c7d6cebc4853ec8bf56ba69e61d08c63833bfb65ab05962c92f36b4841a79",
+        "lift-table": "b65a2eefff44adbe6dece15062164ac5199d69c214fcf0ce88b7d8537bca626e",
+        "linear-rail": "ac90b8e55cfda9dd943edb45dcae3a3365605557c2ca023b32067e84dfdc7794",
+        "machine-tool": "d3d4277277af85911f171410c5a07ab4355df89736ecd2ad77c0e0da13de70e2",
+        "material-source-station": "aa8b9380520354016e22859cc54a616d41b5a8d3386fac8c618675098c5b55fa",
+        "robot-arm": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+        "rotary-table": "1944a17bd313f4a655aec7f5954e7a64fbf6a07955ea3ceb9a433966b73b4693",
+        "storage-rack": "f09a26458fd99b52e062e1dcd32ad96a06c90a709c9c01521080eb398b2281ad",
+        "workpiece": "131a17a6d691bb9c971f0e03226da211066900a05ae60cbe706c117777724c36",
+        "supervisor": "ded7fabf75ace7793b58653f0f238774c43038b57e40eec56c69f54a5bddbffa"
+      },
+      "missing_rejected": true,
+      "wrong_rejected": true
+    },
+    "A0.2": {
+      "passed": true,
+      "roles": [
+        {
+          "callIds": [
+            3128
+          ],
+          "skill": "robot-arm",
+          "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+          "references": [],
+          "decision": "ArmN/assign",
+          "firstPass": true,
+          "accepted": true,
+          "errors": [],
+          "answer": {
+            "action": "TASK_ACCEPT",
+            "device": "ArmN",
+            "skill": "robot-arm",
+            "taskId": "task-N",
+            "reason": "分组抓放角色匹配"
+          },
+          "injected": true,
+          "isolated": true
+        },
+        {
+          "callIds": [
+            3131
+          ],
+          "skill": "robot-arm",
+          "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+          "references": [],
+          "decision": "ArmS/assign",
+          "firstPass": true,
+          "accepted": true,
+          "errors": [],
+          "answer": {
+            "action": "TASK_ACCEPT",
+            "device": "ArmS",
+            "skill": "robot-arm",
+            "taskId": "task-S",
+            "reason": "本侧分组抓放职责匹配"
+          },
+          "injected": true,
+          "isolated": true
+        }
+      ]
+    },
+    "A0.3": {
+      "passed": true,
+      "references_read": 20,
+      "first_topic_correct": 18
+    },
+    "A0.4": {
+      "passed": true,
+      "pairs": 10,
+      "total": 10,
+      "trials": [
+        {
+          "run": "A0-0c58a9a6e7-0-0",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3135,
+              3141
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-0-1",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3136,
+              3139
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "3000ms_threshold"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-1-0",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3138,
+              3143
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-1-1",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3137,
+              3142
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-2-0",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3148,
+              3155
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST"
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-2-1",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3149,
+              3156
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_reached"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-3-0",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3153,
+              3158
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "3000ms_threshold"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-3-1",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3154,
+              3159,
+              3163
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "decision-rules",
+                "sha": "c217f2dceea87503db4618925338f4009741acf3bc600d034edb01fd48c09968"
+              },
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-4-0",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3164,
+              3170
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "evidenceRefs": [
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST"
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-4-1",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3165,
+              3171
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms_reached"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-5-0",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3169,
+              3178
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-5-1",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3173,
+              3174
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-6-0",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3177,
+              3179
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-6-1",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3183,
+              3187
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms_reached"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-7-0",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3184,
+              3186
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-7-1",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3188,
+              3191,
+              3199
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "decision-rules",
+                "sha": "c217f2dceea87503db4618925338f4009741acf3bc600d034edb01fd48c09968"
+              },
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-8-0",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3190,
+              3198
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-8-1",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3194,
+              3197
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-9-0",
+          "gate_ms": 3000,
+          "expected": "WAIT",
+          "choice": {
+            "callIds": [
+              3196,
+              3201
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "2488cdbfa289d46b52eb77cc2e3b7a30cca710aa03df16fb525a677662cc2c83"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛3000ms",
+              "action": "WAIT",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ],
+              "wakeOn": [
+                "new_member_arrival",
+                "threshold_3000ms"
+              ]
+            }
+          },
+          "receipt": [],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        },
+        {
+          "run": "A0-0c58a9a6e7-9-1",
+          "gate_ms": 1000,
+          "expected": "NOTIFY",
+          "choice": {
+            "callIds": [
+              3202,
+              3206
+            ],
+            "skill": "robot-arm",
+            "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+            "references": [
+              {
+                "topic": "exceptions",
+                "sha": "19bc0055b96153a3d70ee96b2c0bba336a13ffcb6b60082eadc7f0a9cac911a7"
+              }
+            ],
+            "decision": "local-choice",
+            "firstPass": true,
+            "accepted": true,
+            "errors": [],
+            "answer": {
+              "reason": "已等2000ms，门槛1000ms",
+              "action": "NOTIFY",
+              "to": "BufferN1",
+              "messageType": "HELP_REQUEST",
+              "evidenceRefs": [
+                "task-north",
+                "buffer-v7",
+                "bay-v3",
+                "arm-v6"
+              ]
+            }
+          },
+          "receipt": [
+            {
+              "type": "HELP_REQUEST",
+              "to": "BufferN1",
+              "request": "P01/L1/G1",
+              "from": "ArmN",
+              "ms": 8001
+            }
+          ],
+          "action_correct": true,
+          "observation_correct": true,
+          "ok": true
+        }
+      ],
+      "observation_correct": 20,
+      "action_correct": 20
+    },
+    "A0.5": {
+      "passed": true,
+      "choice": {
+        "callIds": [
+          3210
+        ],
+        "skill": "robot-arm",
+        "skillHash": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+        "references": [
+          {
+            "topic": "decision-rules",
+            "sha": "c217f2dceea87503db4618925338f4009741acf3bc600d034edb01fd48c09968"
+          }
+        ],
+        "decision": "local-choice",
+        "firstPass": true,
+        "accepted": true,
+        "errors": [],
+        "answer": {
+          "reason": "空手、四件齐套、目标可用、首组首层，条件满足",
+          "action": "PROPOSE",
+          "candidateId": "pick-P01-L1-G1",
+          "evidenceRefs": [
+            "task-north",
+            "buffer-v8",
+            "bay-v3",
+            "arm-v6"
+          ]
+        }
+      },
+      "trace": {
+        "loaded": "9306f7cd6085b5078d2991c3cdef1d8565d851406a8fdde8dbef4e9a38d50d9d",
+        "events": [
+          {
+            "ms": 8400,
+            "phase": "ACCEPTED",
+            "locks": [
+              "ArmN",
+              "P01.L1R1C1",
+              "P01.L1R1C2",
+              "P01.L1R2C1",
+              "P01.L1R2C2"
+            ],
+            "held": {},
+            "positions": {
+              "M01_01": "BufferN1.pick",
+              "M01_02": "BufferN1.pick",
+              "M01_03": "BufferN1.pick",
+              "M01_04": "BufferN1.pick"
+            }
+          },
+          {
+            "ms": 8401,
+            "phase": "TAKEN",
+            "locks": [
+              "ArmN",
+              "P01.L1R1C1",
+              "P01.L1R1C2",
+              "P01.L1R2C1",
+              "P01.L1R2C2"
+            ],
+            "held": {
+              "ArmN": [
+                "M01_01",
+                "M01_02",
+                "M01_03",
+                "M01_04"
+              ]
+            },
+            "positions": {
+              "M01_01": "ArmN",
+              "M01_02": "ArmN",
+              "M01_03": "ArmN",
+              "M01_04": "ArmN"
+            }
+          },
+          {
+            "ms": 10200,
+            "phase": "COMPLETED",
+            "locks": [],
+            "held": {},
+            "positions": {
+              "M01_01": "P01.L1R1C1",
+              "M01_02": "P01.L1R1C2",
+              "M01_03": "P01.L1R2C1",
+              "M01_04": "P01.L1R2C2"
+            }
+          }
+        ]
+      }
+    },
+    "A0.6": {
+      "passed": true,
+      "stale_rejected": true,
+      "foreign_rejected": true,
+      "cancelled": [
+        {
+          "ms": 8400,
+          "phase": "ACCEPTED",
+          "locks": [
+            "ArmN",
+            "P01.L1R1C1",
+            "P01.L1R1C2",
+            "P01.L1R2C1",
+            "P01.L1R2C2"
+          ],
+          "held": {},
+          "positions": {
+            "M01_01": "BufferN1.pick",
+            "M01_02": "BufferN1.pick",
+            "M01_03": "BufferN1.pick",
+            "M01_04": "BufferN1.pick"
+          }
+        },
+        {
+          "ms": 8401,
+          "phase": "TAKEN",
+          "locks": [
+            "ArmN",
+            "P01.L1R1C1",
+            "P01.L1R1C2",
+            "P01.L1R2C1",
+            "P01.L1R2C2"
+          ],
+          "held": {
+            "ArmN": [
+              "M01_01",
+              "M01_02",
+              "M01_03",
+              "M01_04"
+            ]
+          },
+          "positions": {
+            "M01_01": "ArmN",
+            "M01_02": "ArmN",
+            "M01_03": "ArmN",
+            "M01_04": "ArmN"
+          }
+        },
+        {
+          "ms": 10200,
+          "phase": "HALTED_WITH_LOAD",
+          "locks": [
+            "ArmN",
+            "P01.L1R1C1",
+            "P01.L1R1C2",
+            "P01.L1R2C1",
+            "P01.L1R2C2"
+          ],
+          "held": {
+            "ArmN": [
+              "M01_01",
+              "M01_02",
+              "M01_03",
+              "M01_04"
+            ]
+          },
+          "positions": {
+            "M01_01": "ArmN",
+            "M01_02": "ArmN",
+            "M01_03": "ArmN",
+            "M01_04": "ArmN"
+          }
+        }
+      ]
+    },
+    "A0.7": {
+      "passed": true,
+      "corrupt_rejected": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "model": "qwen4-35b-a3b",
+  "passed": true,
+  "attempts": 45,
+  "first_pass": 20,
+  "input_tokens": 84513,
+  "output_tokens": 1424
+}

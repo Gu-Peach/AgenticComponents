@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "机械臂的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "heldMembers": {
+          "description": "当前夹持的主体或整组成员，夹具空闲时为空数组",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "tool": {
+          "description": "安装或握持的工具",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "source": {
+          "description": "候选来源端点",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "target": {
+          "description": "候选目标端点",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "graspFrames": {
+          "description": "本件和工具兼容的抓取帧",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "sourceMembers": {
+          "description": "同一组已确认就位的成员",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "requiredCount": {
+          "description": "从当前工艺取得的整组数量",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "receiverReady": {
+          "description": "目标是否允许接收",
+          "type": ["boolean", "null"]
+        },
+        "armClear": {
+          "description": "机械臂是否已退出关联作业区",
+          "type": ["boolean", "null"]
+        }
+      },
+      "required": ["heldMembers", "tool", "source", "target", "graspFrames", "sourceMembers", "requiredCount", "receiverReady", "armClear"],
+      "additionalProperties": false
+    }
+  }
+}

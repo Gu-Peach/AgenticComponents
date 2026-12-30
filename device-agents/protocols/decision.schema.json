@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "设备单轮决策，运行身份由宿主附加，不采纳模型自报的运行参数",
+  "type": "object",
+  "required": ["action", "reason", "evidenceRefs"],
+  "properties": {
+    "action": {
+      "enum": ["PROPOSE", "WAIT", "NOTIFY", "ESCALATE"]
+    },
+    "reason": {"type": "string", "minLength": 1},
+    "evidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "candidateId": {"type": "string", "minLength": 1},
+    "wakeOn": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "to": {"type": "string", "minLength": 1},
+    "messageType": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    }
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "action": {
+          "const": "PROPOSE"
+        }
+      },
+      "required": ["candidateId"],
+      "propertyNames": {
+        "enum": ["action", "reason", "evidenceRefs", "candidateId"]
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "WAIT"
+        }
+      },
+      "required": ["wakeOn"],
+      "propertyNames": {
+        "enum": ["action", "reason", "evidenceRefs", "wakeOn"]
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "NOTIFY"
+        }
+      },
+      "required": ["to", "messageType"],
+      "propertyNames": {
+        "enum": ["action", "reason", "evidenceRefs", "to", "messageType"]
+      }
+    },
+    {
+      "properties": {
+        "action": {
+          "const": "ESCALATE"
+        }
+      },
+      "required": ["code"],
+      "propertyNames": {
+        "enum": ["action", "reason", "evidenceRefs", "code"]
+      }
+    }
+  ]
+}

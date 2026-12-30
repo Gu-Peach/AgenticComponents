@@ -40,6 +40,10 @@ export type PackageCatalogEntry = z.infer<
 
 const sceneModel = z.object({
   id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  specId: z.string().min(1),
+  revision: z.string().min(1),
+  schemaUrl: url,
+  schemaSha256: hash,
   deviceType: z.enum(deviceTypes).exclude(["workpiece_carrier"]),
   name: z.string().min(1),
   modelUrl: url,
@@ -56,30 +60,30 @@ const sceneModel = z.object({
 export const sceneModelIndexSchema = z
   .object({
     version: z.literal(1),
-    defaultTemplates: z.record(z.string(), url),
     entries: z.array(sceneModel),
   })
-  .superRefine(({ defaultTemplates, entries }, ctx) => {
+  .superRefine(({ entries }, ctx) => {
     const seen = new Set<string>();
-    for (const { id, deviceType, modelUrl } of entries) {
+    for (const { id, deviceType, modelUrl, schemaUrl, specId } of entries) {
       if (modelUrl !== `/modles/${deviceType}/${id}.glb` || seen.has(modelUrl))
         ctx.addIssue({
           code: "custom",
           message: `型号路径错误或重复：${modelUrl}`,
         });
-      if (!Object.hasOwn(defaultTemplates, deviceType))
+      if (
+        specId !== `model.${deviceType}.${id}` ||
+        schemaUrl !== `/modles/${deviceType}/contracts/${id}.json`
+      )
         ctx.addIssue({
           code: "custom",
-          message: `缺少类型默认模板：${deviceType}`,
+          message: `型号契约路径或身份不匹配：${id}`,
         });
       seen.add(modelUrl);
     }
   });
 
 export type SceneModelEntry = Omit<z.infer<typeof sceneModel>, "sha256"> & {
-  specId: string;
   modelSha256: string;
-  templateUrl: string;
 };
 
 export type CatalogEntry = PackageCatalogEntry | SceneModelEntry;

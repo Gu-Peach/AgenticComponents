@@ -26,6 +26,7 @@ export function observeRegions(
       y <= scene.regionHeight[1]
     ),
     atExit,
-    fallen: y < 0.2,
+    // A short roller deck may itself be below the legacy 20 cm threshold.
+    fallen: !support && y < Math.min(0.2, scene.regionHeight[0]),
   };
 }

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "升降台的记忆",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/memory.schema.json",
+  "properties": {
+    "details": {
+      "type": "object",
+      "properties": {
+        "slotReservation": {
+          "description": "未提交的格位预留",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "dockReceipt": {
+          "description": "最近有效对接回执",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "pendingTransfer": {
+          "description": "接放料业务号",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "retainedLoad": {
+          "description": "中断时待核实成员",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      },
+      "required": ["slotReservation", "dockReceipt", "pendingTransfer", "retainedLoad"],
+      "additionalProperties": false
+    }
+  }
+}

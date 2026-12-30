@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "工件与载具的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "description": "本轮物料或载具身份",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "parent": {
+          "description": "承载该件的载具或总成",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "holder": {
+          "description": "当前持有者",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "support": {
+          "description": "现有支承",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "slot": {
+          "description": "实际槽位",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "members": {
+          "description": "组或承载成员",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "stage": {
+          "description": "工艺状态",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "delivered": {
+          "description": "已确认最终交付",
+          "type": ["boolean", "null"]
+        }
+      },
+      "required": ["subject", "parent", "holder", "support", "slot", "members", "stage", "delivered"],
+      "additionalProperties": false
+    }
+  }
+}

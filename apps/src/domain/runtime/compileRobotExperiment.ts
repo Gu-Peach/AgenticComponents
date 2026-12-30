@@ -24,6 +24,8 @@ export function compileRobotExperiment(
   const { i, d } = get(id),
     scene = compileRobotArm(d, i, project.revision);
   if (!options.materialId && !options.supportId) return scene;
+  if (!d.behaviors.some((b) => b.id === "pick_and_place" && b.schedulable))
+    throw new Error("当前工具未声明抓放能力，请选择带抓手的机械臂");
   if (!options.materialId || !options.supportId)
     throw new Error("物理抓放需同时选择物料和目标支承");
   const cargo = get(options.materialId),

@@ -76,6 +76,7 @@ export interface DeviceDefinition {
     rootNode?: string;
     sourceUrl?: string;
     sha256?: string;
+    schemaSha256?: string;
     importTransform?: Transform;
   };
   paramsSchema: Record<string, ParameterSpec>;

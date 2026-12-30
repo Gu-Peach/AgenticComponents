@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "供料站的观测",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/observation.schema.json",
+  "properties": {
+    "facts": {
+      "type": "object",
+      "properties": {
+        "prototype": {
+          "description": "本单物料原型",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "remaining": {
+          "description": "尚未供给的订单数量",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "capacity": {
+          "description": "缓存容量",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "nextMember": {
+          "description": "可供给的登记主体",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "branch": {
+          "description": "下一目标支路",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "available": {
+          "description": "接收方有余量",
+          "type": ["boolean", "null"]
+        },
+        "controller": {
+          "description": "供料控制者",
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "required": ["prototype", "remaining", "capacity", "nextMember", "branch", "available", "controller"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -10,6 +10,7 @@ import {
   fetchPublicCatalog,
   fetchPublicDefinition,
   fetchPublicModel,
+  fetchSceneModelCatalog,
 } from "./PublicModelCatalog";
 import { useWorkspace } from "@/stores/workspace";
 import { useDisplay } from "@/stores/display";
@@ -80,7 +81,17 @@ export async function openWorkcell(data: Workcell, current: () => boolean) {
     project.name = data.name;
     project.id = data.id;
     project.revision = data.revision;
-    const catalog = await fetchPublicCatalog();
+    const ids: string[] = snapshot.definitions.map(
+      (d: { specId: string }) => d.specId,
+    );
+    const catalog = [
+      ...(ids.some((id) => !id.startsWith("model."))
+        ? await fetchPublicCatalog()
+        : []),
+      ...(ids.some((id) => id.startsWith("model."))
+        ? await fetchSceneModelCatalog()
+        : []),
+    ];
     for (const d of snapshot.definitions) {
       const e = catalog.find(
         (a) =>

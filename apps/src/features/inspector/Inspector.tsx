@@ -15,10 +15,18 @@ import { useWorkspace } from "@/stores/workspace";
 import { DeviceIcon } from "@/components/ui/DeviceIcon";
 import { ParameterField } from "@/components/ui/ParameterField";
 import { BehaviorPanel } from "@/features/preview/BehaviorPanel";
-import { typeLabels, type Vec3 } from "@/contracts/device";
+import {
+  typeLabels,
+  type DeviceDefinition,
+  type Vec3,
+} from "@/contracts/device";
 import { resolveParameters, semanticIssues } from "@/validation/contracts";
 import { usePreview } from "@/hooks/usePreview";
 import { isActive } from "@/contracts/preview";
+import {
+  upgradeModelContract,
+  reportError,
+} from "@/commands/workspaceCommands";
 function Section({
   title,
   children,
@@ -43,6 +51,18 @@ function Section({
     </details>
   );
 }
+function ModelScope({ definition }: { definition: DeviceDefinition }) {
+  const execution = definition.source?.runtime_execution_contract;
+  const scope =
+    execution &&
+    typeof execution === "object" &&
+    "simulation_scope" in execution
+      ? execution.simulation_scope
+      : undefined;
+  return typeof scope === "string" ? (
+    <p className="muted-note">{scope}</p>
+  ) : null;
+}
 export function Inspector() {
   const {
     project,
@@ -53,7 +73,9 @@ export function Inspector() {
     sizes,
     inspectorTarget,
     selectedAsset,
+    publicEntries,
     catalogDefinitions,
+    definitionError,
     selectedInterface,
     documentLocked,
   } = useWorkspace();
@@ -63,39 +85,101 @@ export function Inspector() {
   const def = project?.definitions.find((d) => d.specId === instance?.specId);
   const locked = isActive(state.status) || documentLocked;
   if (inspectorTarget === "catalog") {
-    const asset =
-      catalogDefinitions[selectedAsset ?? ""] ??
-      project?.definitions.find((d) => d.specId === selectedAsset);
+    const entry = publicEntries.find((e) => e.specId === selectedAsset);
+    const asset = entry
+      ? catalogDefinitions[entry.specId]
+      : project?.definitions.find((d) => d.specId === selectedAsset);
     return (
       <aside className="panel inspector">
         <div className="panel-heading">资产定义 · 只读</div>
-        <div className="inspector-scroll">
-          {asset ? (
-            <>
-              <h3>{asset.name}</h3>
-              <p>
-                {asset.specId} · {asset.revision}
+        <div className="inspector-scroll" key={selectedAsset ?? "none"}>
+          {definitionError && entry ? (
+            <div className="section-content">
+              <p role="alert" className="error-text">
+                {definitionError}
               </p>
-              <p className="muted-note">{asset.description}</p>
-              {Object.entries(asset.paramsSchema).map(([key, spec]) => (
-                <div className="parameter-row" key={key}>
-                  <label title={spec.description}>
-                    {key}
-                    <small>{spec.description}</small>
-                  </label>
-                  <ParameterField
-                    name={`定义 ${key}`}
-                    spec={spec}
-                    value={spec.default}
-                    disabled
-                    onCommit={() => {}}
-                  />
-                </div>
-              ))}
-              <Section title="空间接口">
+              <p className="muted-note">请刷新资产目录后重新选择该型号。</p>
+            </div>
+          ) : asset ? (
+            <>
+              <div className="model-contract-summary">
+                <h3>{asset.name}</h3>
+                <code>
+                  {asset.specId} · {asset.revision}
+                </code>
+                <p className="muted-note">{asset.description}</p>
+                {entry && "sizeM" in entry && (
+                  <SizeDiagram size={entry.sizeM} />
+                )}
+                <ModelScope definition={asset} />
+                {entry && "reference" in entry && (
+                  <div className="row space-between">
+                    <span>来源 {entry.reference}</span>
+                    <a download={entry.id + ".json"} href={entry.schemaUrl}>
+                      下载型号契约
+                    </a>
+                  </div>
+                )}
+              </div>
+              <Section
+                title="空间接口"
+                badge={String(asset.spatialInterfaces?.length ?? 0)}
+                open={(asset.spatialInterfaces?.length ?? 0) <= 8}
+              >
                 {asset.spatialInterfaces?.map((p) => (
-                  <p key={p.interface_id}>
-                    {p.name} · {p.local_frame?.position.join(", ") ?? "待标定"}
+                  <details key={p.interface_id}>
+                    <summary>{p.name}</summary>
+                    <p className="muted-note">
+                      {p.interface_id} · {p.capabilities.snap.role}
+                    </p>
+                    {p.local_frame && (
+                      <p>局部位置 {p.local_frame.position.join(", ")} m</p>
+                    )}
+                    <p>可连接 {p.capabilities.snap.accepts.join("、")}</p>
+                  </details>
+                ))}
+              </Section>
+              <Section
+                title="设备参数"
+                badge={String(Object.keys(asset.paramsSchema).length)}
+              >
+                {Object.entries(asset.paramsSchema).map(([key, spec]) => (
+                  <div className="parameter-row" key={key}>
+                    <label title={spec.description}>
+                      {key}
+                      <small>{spec.description}</small>
+                    </label>
+                    <ParameterField
+                      name={`定义 ${key}`}
+                      spec={spec}
+                      value={spec.default}
+                      disabled
+                      onCommit={() => {}}
+                    />
+                  </div>
+                ))}
+              </Section>
+              <Section
+                title="设备行为"
+                badge={String(asset.behaviors.length)}
+                open={false}
+              >
+                {asset.behaviors.map((b) => (
+                  <details key={b.id}>
+                    <summary>{b.label}</summary>
+                    <code>{b.id}</code>
+                    <p className="muted-note">{b.completion}</p>
+                  </details>
+                ))}
+              </Section>
+              <Section
+                title="信号接口"
+                badge={String(asset.interfaces.length)}
+                open={false}
+              >
+                {asset.interfaces.map((p) => (
+                  <p key={p.id}>
+                    <code>{p.id}</code> · {p.direction} · {p.valueType}
                   </p>
                 ))}
               </Section>
@@ -146,17 +230,35 @@ export function Inspector() {
             {def.template ? "待配置模板" : "定义已加载"}
           </span>
         </div>
+        <ModelScope definition={def} />
+        {def.template && def.specId.startsWith("model.") && (
+          <Section title="旧版资产">
+            <p className="muted-note">
+              本场景仍使用旧的类型模板。可为本型号的全部实例加载契约，保留位姿和兼容的参数覆盖。
+            </p>
+            <button
+              disabled={locked}
+              onClick={() =>
+                void upgradeModelContract(def.specId).catch(reportError)
+              }
+            >
+              加载本型号契约
+            </button>
+          </Section>
+        )}
         {def.deviceType === "linear_rail" && !def.template && (
           <Section title="挂载定位">
             <MountedAxisPanel rail={instance.instanceId} />
           </Section>
         )}
-        {def.deviceType === "conveyor" && !def.template && (
-          <Section title="接触式运行">
-            <SimulationPanel />
-            <RuntimeSignalsPanel />
-          </Section>
-        )}
+        {def.deviceType === "conveyor" &&
+          !def.template &&
+          ["1.2", "1.3"].includes(String(def.source?.contract_version)) && (
+            <Section title="接触式运行">
+              <SimulationPanel />
+              <RuntimeSignalsPanel />
+            </Section>
+          )}
         {def.deviceType === "robot_arm" &&
           def.source?.contract_version === "1.4" && (
             <Section title="机械臂运行">
@@ -282,7 +384,9 @@ export function Inspector() {
                 name={key}
                 spec={spec}
                 value={values[key]}
-                disabled={locked}
+                disabled={
+                  locked || (spec.min !== undefined && spec.min === spec.max)
+                }
                 onCommit={(value) => {
                   const overrides = {
                     ...instance.paramOverrides,
@@ -380,6 +484,9 @@ export function Inspector() {
                           return `接口无法求解：${e instanceof Error ? e.message : String(e)}`;
                         }
                       })()}
+              </p>
+              <p className="muted-note">
+                可连接 {port.capabilities.snap.accepts.join("、")}
               </p>
             </details>
           ))}

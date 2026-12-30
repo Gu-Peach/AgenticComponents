@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "设备协作消息，身份和时间由通信服务填写",
+  "type": "object",
+  "required": ["type", "eventId", "serviceRequestId", "sceneInstanceId", "runId", "planVersion", "from", "to", "sentAtMs", "evidence"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "eventId": {"type": "string", "minLength": 1},
+    "serviceRequestId": {"type": "string", "minLength": 1},
+    "sceneInstanceId": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "planVersion": {"type": "integer", "minimum": 0},
+    "from": {"type": "string", "minLength": 1},
+    "to": {"type": "string", "minLength": 1},
+    "sentAtMs": {"type": "integer", "minimum": 0},
+    "source": {"type": "string", "minLength": 1},
+    "pallet": {"type": "string", "minLength": 1},
+    "material": {"type": "string", "minLength": 1},
+    "members": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "replyTo": {"type": "string", "minLength": 1},
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ACK"
+          }
+        }
+      },
+      "then": {
+        "required": ["replyTo"]
+      }
+    }
+  ]
+}

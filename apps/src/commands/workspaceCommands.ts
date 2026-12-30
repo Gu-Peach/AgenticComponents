@@ -1,4 +1,5 @@
-import { clearScene } from "./sceneCommands";
+import { clearScene, requireEditableScene } from "./sceneCommands";
+import { parseProject } from "@/validation/contracts";
 import { withModelMount } from "@/domain/spatial/modelMount";
 import { runtimeController } from "@/services/RuntimeController";
 import { sceneRuntimeController } from "@/services/SceneRuntimeController";
@@ -82,16 +83,20 @@ export async function associateGlb(file: File) {
     throw new Error("请先选择现场设备，GLB 将关联至其设备定义");
   const bytes = await file.arrayBuffer();
   validateGlb(bytes);
-  const measured = withModelMount(
-    p.definitions.find((d) => d.specId === instance.specId)!,
-    bytes,
-  );
+  const original = p.definitions.find((d) => d.specId === instance.specId)!;
+  const hash = await sha256(bytes);
+  const source = original.source?.asset as { sha256?: string } | undefined;
+  const bound = original.source?.calibration_source && source?.sha256;
+  if (bound && bound !== hash)
+    throw new Error(
+      "此 GLB 与型号契约的几何标定不匹配，请为新模型导入对应契约",
+    );
+  const measured = bound ? original : withModelMount(original, bytes);
   requireSceneReleased();
   runtimeController.reset();
   await preview.reset();
   if (useWorkspace.getState().project !== p)
     throw new Error("场景已改变，请重新关联");
-  const hash = await sha256(bytes);
   const id = "sha256-" + hash;
   await projectRepository.putAsset(
     id,
@@ -114,15 +119,18 @@ export async function associateGlb(file: File) {
           }
         : d,
     ),
-    connections: p.connections?.filter(
-      (link) =>
-        ![link.a, link.b].some((end) =>
-          p.instances.some(
-            (i) =>
-              i.specId === instance.specId && i.instanceId === end.instanceId,
-          ),
+    connections: bound
+      ? p.connections
+      : p.connections?.filter(
+          (link) =>
+            ![link.a, link.b].some((end) =>
+              p.instances.some(
+                (i) =>
+                  i.specId === instance.specId &&
+                  i.instanceId === end.instanceId,
+              ),
+            ),
         ),
-    ),
     assets: p.assets.some((a) => a.id === id)
       ? p.assets
       : [...p.assets, { id, name: file.name, kind: "glb", size: file.size }],
@@ -216,10 +224,10 @@ export async function refreshPublicCatalog() {
     publicEntries: [
       ...(models.status === "fulfilled"
         ? models.value
-        : publicEntries.filter((e) => "templateUrl" in e)),
+        : publicEntries.filter((e) => "reference" in e)),
       ...(packages.status === "fulfilled"
         ? packages.value
-        : publicEntries.filter((e) => !("templateUrl" in e))),
+        : publicEntries.filter((e) => !("reference" in e))),
     ],
     catalogStatus: errors.length ? "error" : "ready",
     catalogError: errors.join(" · "),
@@ -229,12 +237,66 @@ let selectionGeneration = 0;
 export async function selectPublicAsset(e: CatalogEntry) {
   const generation = ++selectionGeneration;
   useWorkspace.getState().selectAsset(e.specId);
-  const def = await fetchPublicDefinition(e);
+  const def = await fetchPublicDefinition(e).catch((error: unknown) => {
+    if (
+      generation === selectionGeneration &&
+      useWorkspace.getState().selectedAsset === e.specId
+    ) {
+      useWorkspace.setState({
+        definitionError: error instanceof Error ? error.message : String(error),
+      });
+    }
+    throw error;
+  });
   if (generation === selectionGeneration)
     useWorkspace.setState((s) => ({
       catalogDefinitions: { ...s.catalogDefinitions, [def.specId]: def },
     }));
 }
+/** Upgrade only an old catalog placeholder, preserving every instance and its saved pose. */
+export async function upgradeModelContract(specId: string) {
+  const { project, publicEntries, updateProject, log } =
+    useWorkspace.getState();
+  const old = project?.definitions.find((d) => d.specId === specId);
+  const entry = publicEntries.find((e) => e.specId === specId);
+  if (
+    !project ||
+    !old?.template ||
+    !entry ||
+    !("reference" in entry) ||
+    old.source?.device_spec_id !== "default." + entry.deviceType ||
+    old.asset.sha256 !== entry.modelSha256 ||
+    !old.asset.assetId ||
+    old.spatialInterfaces?.length
+  )
+    throw new Error("旧定义与当前型号不匹配，已保留原设备");
+  requireEditableScene(project);
+  const def = await fetchPublicDefinition(entry);
+  requireEditableScene(project);
+  const instances = project.instances.map((i) => {
+    if (i.specId !== specId) return i;
+    for (const key of Object.keys(i.bindings))
+      if (i.bindings[key] && !def.interfaces.some((p) => p.id === key))
+        throw new Error(`${i.name} 的信号绑定 ${key} 与新契约不兼容`);
+    return { ...i, specRevision: def.revision };
+  });
+  const next = {
+    ...project,
+    instances,
+    definitions: project.definitions.map((d) =>
+      d === old
+        ? { ...def, asset: { ...def.asset, assetId: old.asset.assetId } }
+        : d,
+    ),
+  };
+  // Check all overrides before changing even one member of the project.
+  parseProject(next);
+  updateProject(() => next);
+  log(
+    `已为现场所有「${def.name}」实例加载型号契约 ${def.revision}，保存后生效于新版本`,
+  );
+}
+
 const inserting = new Set<string>();
 export async function addPublicAsset(e: CatalogEntry, position?: Vec3) {
   if (useWorkspace.getState().addingAsset) return;
@@ -247,7 +309,17 @@ export async function addPublicAsset(e: CatalogEntry, position?: Vec3) {
     if (!initial || useWorkspace.getState().documentLocked)
       throw new Error("请先停止预览再添加设备");
     const def = await fetchPublicDefinition(e);
-    const existing = initial.definitions.find((d) => d.specId === def.specId);
+    const previous = initial.definitions.find((d) => d.specId === def.specId);
+    const obsolete =
+      previous?.template &&
+      previous.source?.device_spec_id === "default." + e.deviceType &&
+      previous.asset.sha256 === e.modelSha256 &&
+      !initial.instances.some((i) => i.specId === def.specId);
+    const existing = obsolete ? undefined : previous;
+    if (existing?.template && "reference" in e)
+      throw new Error(
+        "现场已有该型号的旧模板，请选中设备并点击「加载本型号契约」",
+      );
     if (
       existing &&
       (existing.revision !== def.revision ||
@@ -279,7 +351,9 @@ export async function addPublicAsset(e: CatalogEntry, position?: Vec3) {
     const p = initial;
     const inserted = {
       ...p,
-      definitions: existing ? p.definitions : [...p.definitions, definition],
+      definitions: existing
+        ? p.definitions
+        : [...p.definitions.filter((d) => d !== previous), definition],
       assets: p.assets.some((a) => a.id === id)
         ? p.assets
         : [

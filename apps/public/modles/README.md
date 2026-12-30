@@ -1,32 +1,61 @@
 # 场景搭建设备模型
 
-[场景模型索引](./scene-models.json)收录从 S01–S18 中保留的 102 个独立 GLB。模型按十一类设备存放，同类模型共用一份默认模板。托盘、周转箱和工件归入 `workpiece`。
+[场景模型索引](./scene-models.json)收录从 S01–S18 中提取的 102 个独立 GLB。每个型号有一份可独立编辑、直接加载的 DeviceSpec，文件名与 GLB 主文件名一致。托盘、周转箱和工件归入 `workpiece`。已有三个[独立设备包](./index.json)保持原有目录结构。
 
-| 模型类别 | 型号数 | 类型默认模板 |
+| 型号契约目录 | 型号数 | 代表型号与标定内容 |
 | --- | ---: | --- |
-| [输送机](./conveyor/) | 10 | [conveyor](./conveyor/default-template.json) |
-| [机械臂](./robot_arm/) | 16 | [robot_arm](./robot_arm/default-template.json) |
-| [直线轨道与推杆](./linear_rail/) | 6 | [linear_rail](./linear_rail/default-template.json) |
-| [升降机构](./lift_table/) | 5 | [lift_table](./lift_table/default-template.json) |
-| [转台](./rotary_table/) | 6 | [rotary_table](./rotary_table/default-template.json) |
-| [机床与检测设备](./machine_tool/) | 4 | [machine_tool](./machine_tool/default-template.json) |
-| [货架与料箱](./storage_rack/) | 6 | [storage_rack](./storage_rack/default-template.json) |
-| [供料站](./material_source_station/) | 9 | [material_source_station](./material_source_station/default-template.json) |
-| [移动搬运设备](./agv/) | 2 | [agv](./agv/default-template.json) |
-| [操作员](./human_operator/) | 2 | [human_operator](./human_operator/default-template.json) |
-| [物料与托盘](./workpiece/) | 36 | [workpiece](./workpiece/default-template.json) |
+| [输送机](./conveyor/contracts/) | 10 | [平带的端点、接触面与观测区](./conveyor/contracts/flat-belt-1500x626.json)、[弯道切向](./conveyor/contracts/curved-pallet-roller-90.json) |
+| [机械臂](./robot_arm/contracts/) | 16 | [UR10 关节链与 TCP](./robot_arm/contracts/ur10-pedestal.json)、[焊枪工具口](./robot_arm/contracts/fanuc-arc-2000i-weld-gun.json) |
+| [直线轨道与推杆](./linear_rail/contracts/) | 6 | [单轨安装面、轴向与行程](./linear_rail/contracts/stacker-single-rail-5062.json) |
+| [升降机构](./lift_table/contracts/) | 5 | [双叉平台、活动节点与支承基准](./lift_table/contracts/stacker-twin-fork-lift.json) |
+| [转台](./rotary_table/contracts/) | 6 | [分度角与夹具基准](./rotary_table/contracts/five-station-wheel-indexer.json) |
+| [机床与检测设备](./machine_tool/contracts/) | 4 | [车床主轴与卡盘](./machine_tool/contracts/prolathe-tending-centre.json) |
+| [货架与料箱](./storage_rack/contracts/) | 6 | [货架 16 个库位及对应支承节点](./storage_rack/contracts/warehouse-rack-4x4.json) |
+| [供料站](./material_source_station/contracts/) | 9 | [托架供料位置](./material_source_station/contracts/pallet-holder-magazine.json) |
+| [移动搬运设备](./agv/contracts/) | 2 | [KMP 200 载货与上装安装面](./agv/contracts/kuka-kmp-200.json) |
+| [操作员](./human_operator/contracts/) | 2 | [右手、肩、肘与抓取点](./human_operator/contracts/welding-cell-operator.json) |
+| [物料与托盘](./workpiece/contracts/) | 36 | [瓶件头尾抓取帧](./workpiece/contracts/sleeved-bottle.json)、[托盘承载位](./workpiece/contracts/euro-pallet-with-plate.json) |
 
-## 使用类型默认模板
+## 查看、装配与运行
 
-读取所选模型的 `deviceType`，即可从索引的 `defaultTemplates[deviceType]` 取得模板 URL。模板采用 DeviceSpec 1.1。`params_schema` 定义参数的类型、单位、默认值和修改时机。`signal_ports` 定义逻辑信号的方向、PLC 类型及保持方式。`transport_behaviors` 定义可选行为、请求参数、输入输出信号以及前置、持续和完成条件。条件引用的观测、授权及结构化请求载荷随模板提供。[设备契约](../docs/设备契约.md) · [参数契约](../docs/参数契约.md)
+单击资产可查看尺寸、空间接口、参数、行为、信号和仿真范围，也可以下载型号契约。拖入视口时模型底面中心对应落点。开启吸附后，两端角色须双向相容、未占用，距离不超过 0.15 m，相向角偏差不超过 30°。设备明细的「空间接口」显示已连接的实例和端点。
 
-型号配置时选用适合的行为和信号，核实类型默认参数。默认模板的 `interfaces` 和 `type_specific_contract` 均留空。安装口、进出料端点、TCP、抓取点、关节轴和槽位等物理信息由型号作者在对应 GLB 局部坐标系中定义。
+旧版场景保留原定义。选中仍使用空接口模板的设备，点击「加载本型号契约」，可一次更新同型号的所有实例。升级会核对模型摘要、参数覆盖和信号绑定，遇到冲突则保留原项目。确认后保存为新修订。
 
-公共参数、行为和信号统一维护在 `apps/src/devices/<类型>/contract.json`。在 `apps/` 下运行 `npm run catalog:models` 会同步上表的模板文件。[类型源文件目录](../../src/devices/catalog.json)
+- **输送**　8 款水平输送面提供接触刚体与进出口观测区。窄幅导向带的护栏高约 0.800 m，承载面高 0.700 m。弯道、爬坡段有各自的端点、方向和路径几何，独立水平单带实验不接收这两款。
+- **取放与加工**　16 款机械臂可检查关节链和工具位置。10 款支持虚拟抓放，6 款加工工具保留对应加工口与行为。关节链沿用代表场景的六节点运动学近似，包括四轴平行连杆和七轴机型的简化。36 款物料提供动态盒形碰撞代理，承载器还定义局部槽位。
+- **挂载**　滑座 `carriage_mount` 对接子设备 `mount_base`。滑轨目标是相对静止位置的有符号位移，升降台目标是相对本机基座的绝对支承面高度。实际可用行程受装配净空约束。
+- **配套场景**　AGV、人员、机床、供料、转台和库存服务仍需场景提供交接对象、任务、资源和互锁。空间对接不能替代整单验收。各型号的 `runtime_execution_contract.simulation_scope` 给出适用范围。
+
+### 可复现的三设备工位
+
+拖入以下三个普通资产，按表填写位置，旋转保持为零、缩放保持为一。选择「复位视角」，在订单面板用本地约束规划运行“输送这件工件至带尾，再抓取放回原带中心”。验收检查输送到位、机械臂持件与放回后的目标支承。
+
+| 型号 | X（m） | Y（m） | Z（m） |
+| --- | ---: | ---: | ---: |
+| `ur10-pedestal` | 0 | 0 | 0 |
+| `flat-belt-1500x626` | −0.27 | 0 | −0.56 |
+| `stepped-bored-lathe-part` | −0.42 | 0.7 | −0.56 |
+
+## 新增或修改型号
+
+1. 将独立模型放在 `<类型>/<id>.glb`。在 `<类型>/contracts/<id>.json` 维护完整的 [DeviceSpec](../specs/device-contract.md)。文件中的 `schema_id` 和 `device_spec_id` 均为 `model.<类型>.<id>`，`asset.model_key` 为 `../<id>.glb`。更新修订、模型 SHA-256、根节点与节点绑定。
+2. 在本机局部系标定接口，所有距离以米为单位。定位到活动部件时保存关节或随动节点与相对偏移。将原场景工位换算到独立资产坐标，避免把现场绝对位置带入其他布局。`calibration_source` 记录代表实例与取值依据。标注为仿真初值的质量、摩擦、速度和行程可按工况核对。
+3. 在索引登记型号、类别、名称、GLB 路径、尺寸、摘要和来源。在 `apps/` 运行 `npm run catalog:models`。发布器校验独立文件并更新 `specId`、`revision`、`schemaUrl`、`schemaSha256`，保留每一份手写契约。前端按型号读取，规划端从发布目录核对同一份文件。缺失或校验失败时拒绝加载。
+4. 类型文件 `default-template.json` 仅保留为编写新设备的逻辑参考。共享执行签名由[设备注册目录](../../src/devices/catalog.json)管理。变更行为或信号时同步检查对应型号与执行器的兼容性。
+
+在 `apps/` 下执行以下命令可复查契约、装配与网页流程。
+
+```powershell
+python -B scripts/lib/model_contracts.py --check
+npm test -- tests/model-contracts.test.ts tests/assembly/model-workcells.test.ts tests/public-catalog.test.ts
+npm run build
+npm run test:e2e -- e2e/model-contracts.spec.ts
+```
 
 ## 模型与来源
 
-左侧资产库按类型列出模型，可以搜索中文名称、型号 ID 或来源实例（如 `S03.C1`）。单击查看尺寸与类型默认参数，双击或点“添加到现场”创建实例。也可拖入三维视口，模型底面中心会放在鼠标对应的地面位置。“独立设备包”和“项目定义”分别提供已发布的型号契约和当前项目中的其他定义。
+左侧资产库可以搜索中文名称、型号 ID 或来源实例（如 `S03.C1`）。双击或点“添加到现场”创建实例。
 
 GLB 内嵌材质和贴图，采用米制、Y 轴向上。顶层节点的位置和旋转归零、缩放为一。`sizeM` 按 X、Y、Z 顺序给出外形尺寸，机械臂关节和随动部件保留代表实例的初始相对位姿。
 

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "供料站的记忆",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/memory.schema.json",
+  "properties": {
+    "details": {
+      "type": "object",
+      "properties": {
+        "lastAdmission": {
+          "description": "上次接纳回执",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "pendingPresentation": {
+          "description": "待接收的呈送",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "nextBranch": {
+          "description": "下一次获准支路",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "lastProgressMs": {
+          "description": "最近一次有效进展",
+          "type": ["integer", "null"],
+          "minimum": 0
+        }
+      },
+      "required": ["lastAdmission", "pendingPresentation", "nextBranch", "lastProgressMs"],
+      "additionalProperties": false
+    }
+  }
+}

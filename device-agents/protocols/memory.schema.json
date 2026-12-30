@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "设备工作记忆，仅由本机事件更新",
+  "type": "object",
+  "required": ["sceneInstanceId", "runId", "instanceId", "planVersion", "historyVersion", "openRequests", "lastEvidenceRefs", "details"],
+  "properties": {
+    "sceneInstanceId": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "instanceId": {"type": "string", "minLength": 1},
+    "planVersion": {"type": "integer", "minimum": 0},
+    "historyVersion": {"type": "integer", "minimum": 0},
+    "openRequests": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "lastEvidenceRefs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "details": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

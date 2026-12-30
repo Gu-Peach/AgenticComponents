@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "转台的记忆",
+  "description": "字段存在且值为 null 表示尚无可核验记录。空列表仅用于确认没有成员的情形。",
+  "$ref": "../../../protocols/memory.schema.json",
+  "properties": {
+    "details": {
+      "type": "object",
+      "properties": {
+        "motionId": {
+          "description": "在途分度请求",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "confirmedTravelDeg": {
+          "description": "本载荷已确认的累计行程角度",
+          "type": ["number", "null"]
+        },
+        "confirmedSegments": {
+          "description": "本件已完成的转动段回执",
+          "type": ["array", "null"],
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "pendingPartner": {
+          "description": "本拍待交接对象",
+          "type": ["string", "null"],
+          "minLength": 1
+        }
+      },
+      "required": ["motionId", "confirmedTravelDeg", "confirmedSegments", "pendingPartner"],
+      "additionalProperties": false
+    }
+  }
+}
