@@ -1,3 +1,4 @@
+import { openLegacyOrder } from "./legacy-order";
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { openProjectFolder } from "./scene-library";
@@ -114,6 +115,7 @@ test("runs a generated transfer with three ordinary catalog models and no device
   await page.getByRole("button", { name: "复位视角", exact: true }).click();
   await page.getByRole("button", { name: "订单", exact: true }).click();
   const agent = page.getByRole("region", { name: "订单与 Agent" });
+  await openLegacyOrder(agent);
   await agent
     .getByLabel("生产需求")
     .fill("输送这件工件至带尾，再抓取放回原带中心");
@@ -122,7 +124,9 @@ test("runs a generated transfer with three ordinary catalog models and no device
   await expect(state).toContainText("running", { timeout: 35000 });
   await page.getByLabel("组合播放速度").selectOption("4");
   await expect(state).toContainText("succeeded", { timeout: 75000 });
-  await expect(agent).toContainText("已交付 1/1");
+  await expect(
+    page.getByRole("status", { name: "任务交付进度" }),
+  ).toContainText("已交付 1/1");
   await page.screenshot({ path: "test-results/ordinary-model-transfer.png" });
   expect(errors).toEqual([]);
 });

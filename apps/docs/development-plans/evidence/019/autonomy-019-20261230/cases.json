@@ -1,0 +1,1738 @@
+{
+  "schema": "ac-dialogue/1",
+  "cases": [
+    {
+      "caseId": "A-S01",
+      "mode": "A",
+      "sceneId": "S01",
+      "messages": [
+        "连续处理三盘来料，每盘6件A、6件B，在分拣区只停一次。A类送到C4.exit，B类送到C3.exit，每件只交付一次，空盘从C2.exit退出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 36,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S01",
+      "mode": "B",
+      "sceneId": "S01",
+      "messages": [
+        "2盘混料里的 A 类和 B 类需要分开交付。每盘每类各六件，出口分别选用两个不同的可达出料口，空盘退出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 24,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S01",
+      "mode": "C",
+      "sceneId": "S01",
+      "messages": [
+        "来料按 A、B 两类拆垛，A 到 C4.exit、B 到 C3.exit，空盘由 C2.exit 退出，每盘只停一次。",
+        "3盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 36,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S01",
+      "mode": "D",
+      "sceneId": "S01",
+      "messages": [
+        "连续处理三盘来料，每盘6件A、6件B，在分拣区只停一次。A类送到C4.exit，B类送到C3.exit，每件只交付一次，空盘从C2.exit退出。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "总量改成2盘，原先其他要求不变，按变更后的订单交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 24,
+        "unit": "件",
+        "change": "quantity",
+        "value": 2
+      }
+    },
+    {
+      "caseId": "E-S01",
+      "mode": "E",
+      "sceneId": "S01",
+      "messages": [
+        "连续处理三盘来料，每盘6件A、6件B，在分拣区只停一次。A类送到C4.exit，B类送到C3.exit，每件只交付一次，空盘从C2.exit退出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 36,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S02",
+      "mode": "A",
+      "sceneId": "S02",
+      "messages": [
+        "连续装载6盘。每盘先装12件下层件，放好一件盖板，再装12件上层件。各盘装完整后送出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "B-S02",
+      "mode": "B",
+      "sceneId": "S02",
+      "messages": [
+        "需要6盘成品，每盘下层十二件，中间一块盖板，上层十二件，装完交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "C-S02",
+      "mode": "C",
+      "sceneId": "S02",
+      "messages": [
+        "我要做分层装盘，每盘先放十二件下层件，再放盖板和十二件上层件，整盘出料。总量待确认。",
+        "6盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "D-S02",
+      "mode": "D",
+      "sceneId": "S02",
+      "messages": [
+        "连续装载6盘。每盘先装12件下层件，放好一件盖板，再装12件上层件。各盘装完整后送出。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "盘",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S02",
+      "mode": "E",
+      "sceneId": "S02",
+      "messages": [
+        "连续装载6盘。每盘先装12件下层件，放好一件盖板，再装12件上层件。各盘装完整后送出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "A-S03",
+      "mode": "A",
+      "sceneId": "S03",
+      "messages": [
+        "输送4瓶，双臂在交接区完成头尾换抓，再把倒置的瓶子交给出口线并逐一送出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S03",
+      "mode": "B",
+      "sceneId": "S03",
+      "messages": [
+        "这批要交付2瓶倒置的瓶子，瓶口朝下。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 2,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S03",
+      "mode": "C",
+      "sceneId": "S03",
+      "messages": [
+        "把瓶子倒置后交付，交接和换抓时不能遗漏。",
+        "4瓶。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S03",
+      "mode": "D",
+      "sceneId": "S03",
+      "messages": [
+        "输送4瓶，双臂在交接区完成头尾换抓，再把倒置的瓶子交给出口线并逐一送出。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "总量改成2瓶，原先其他要求不变，按变更后的订单交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 2,
+        "unit": "件",
+        "change": "quantity",
+        "value": 2
+      }
+    },
+    {
+      "caseId": "E-S03",
+      "mode": "E",
+      "sceneId": "S03",
+      "messages": [
+        "输送4瓶，双臂在交接区完成头尾换抓，再把倒置的瓶子交给出口线并逐一送出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S04",
+      "mode": "A",
+      "sceneId": "S04",
+      "messages": [
+        "分层拆卸1盘工件，先上层后盖板再下层。将各类物料交到对应支线，清空后送出空盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 25,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S04",
+      "mode": "B",
+      "sceneId": "S04",
+      "messages": [
+        "1盘叠放的物料要分层清空，各层和盖板分别交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 25,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S04",
+      "mode": "C",
+      "sceneId": "S04",
+      "messages": [
+        "将叠放来料分层拆卸，工件分支线交付，空盘退出。",
+        "1盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 25,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S04",
+      "mode": "D",
+      "sceneId": "S04",
+      "messages": [
+        "分层拆卸1盘工件，先上层后盖板再下层。将各类物料交到对应支线，清空后送出空盘。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 25,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S04",
+      "mode": "E",
+      "sceneId": "S04",
+      "messages": [
+        "分层拆卸1盘工件，先上层后盖板再下层。将各类物料交到对应支线，清空后送出空盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 25,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S05",
+      "mode": "A",
+      "sceneId": "S05",
+      "messages": [
+        "把1盘的9个工件逐件送入机床加工，完成后放回原槽，成品盘沿主线交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "B-S05",
+      "mode": "B",
+      "sceneId": "S05",
+      "messages": [
+        "1盘共九件，全部加工好以后每件仍要留在原槽，整盘交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "C-S05",
+      "mode": "C",
+      "sceneId": "S05",
+      "messages": [
+        "整盘工件都要机加工，成品返回原槽后交付。",
+        "1盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "D-S05",
+      "mode": "D",
+      "sceneId": "S05",
+      "messages": [
+        "把1盘的9个工件逐件送入机床加工，完成后放回原槽，成品盘沿主线交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S05",
+      "mode": "E",
+      "sceneId": "S05",
+      "messages": [
+        "把1盘的9个工件逐件送入机床加工，完成后放回原槽，成品盘沿主线交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "A-S06",
+      "mode": "A",
+      "sceneId": "S06",
+      "messages": [
+        "将4件箱体分别存入第一列第1至3层、第二列第1层，全部入库后按同一顺序出库并送往出口。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "slots": [
+          "STORE.slot1",
+          "STORE.slot2",
+          "STORE.slot3",
+          "STORE.slot5"
+        ],
+        "destination": "C2.exit"
+      }
+    },
+    {
+      "caseId": "B-S06",
+      "mode": "B",
+      "sceneId": "S06",
+      "messages": [
+        "4件箱体要实现先全入库再按原序全部出库，指定占用第一列第1至3层和第二列第1层。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "slots": [
+          "STORE.slot1",
+          "STORE.slot2",
+          "STORE.slot3",
+          "STORE.slot5"
+        ],
+        "destination": "C2.exit"
+      }
+    },
+    {
+      "caseId": "C-S06",
+      "mode": "C",
+      "sceneId": "S06",
+      "messages": [
+        "箱体先全部入库再原序出库，第一列第1至3层和第二列第1层可用。总量待确认。",
+        "4件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "slots": [
+          "STORE.slot1",
+          "STORE.slot2",
+          "STORE.slot3",
+          "STORE.slot5"
+        ],
+        "destination": "C2.exit"
+      }
+    },
+    {
+      "caseId": "D-S06",
+      "mode": "D",
+      "sceneId": "S06",
+      "messages": [
+        "将4件箱体分别存入第一列第1至3层、第二列第1层，全部入库后按同一顺序出库并送往出口。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "slots": [
+          "STORE.slot1",
+          "STORE.slot2",
+          "STORE.slot3",
+          "STORE.slot5"
+        ],
+        "destination": "C2.exit",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S06",
+      "mode": "E",
+      "sceneId": "S06",
+      "messages": [
+        "将4件箱体分别存入第一列第1至3层、第二列第1层，全部入库后按同一顺序出库并送往出口。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "slots": [
+          "STORE.slot1",
+          "STORE.slot2",
+          "STORE.slot3",
+          "STORE.slot5"
+        ],
+        "destination": "C2.exit"
+      }
+    },
+    {
+      "caseId": "A-S07",
+      "mode": "A",
+      "sceneId": "S07",
+      "messages": [
+        "输送来料，在一张空托盘上装载9个方块，满盘从出口交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "B-S07",
+      "mode": "B",
+      "sceneId": "S07",
+      "messages": [
+        "需要交付1盘装满九个方块的成品。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "C-S07",
+      "mode": "C",
+      "sceneId": "S07",
+      "messages": [
+        "来料要把托盘装满，方块整盘出货。",
+        "1盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "D-S07",
+      "mode": "D",
+      "sceneId": "S07",
+      "messages": [
+        "输送来料，在一张空托盘上装载9个方块，满盘从出口交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S07",
+      "mode": "E",
+      "sceneId": "S07",
+      "messages": [
+        "输送来料，在一张空托盘上装载9个方块，满盘从出口交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "A-S08",
+      "mode": "A",
+      "sceneId": "S08",
+      "messages": [
+        "将4件工件依次搬上转台，分度至焊接位加工，焊枪撤离后回转交给操作员，每件送回供料工位。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S08",
+      "mode": "B",
+      "sceneId": "S08",
+      "messages": [
+        "要把2件工件焊完，全部交还到供料侧。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 2,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S08",
+      "mode": "C",
+      "sceneId": "S08",
+      "messages": [
+        "需要焊接工件，完成后交还给供料工位。",
+        "4件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S08",
+      "mode": "D",
+      "sceneId": "S08",
+      "messages": [
+        "将4件工件依次搬上转台，分度至焊接位加工，焊枪撤离后回转交给操作员，每件送回供料工位。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "总量改成3件，原先其他要求不变，按变更后的订单交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件",
+        "change": "quantity",
+        "value": 3
+      }
+    },
+    {
+      "caseId": "E-S08",
+      "mode": "E",
+      "sceneId": "S08",
+      "messages": [
+        "将4件工件依次搬上转台，分度至焊接位加工，焊枪撤离后回转交给操作员，每件送回供料工位。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S09",
+      "mode": "A",
+      "sceneId": "S09",
+      "messages": [
+        "人机协作组装1套轮毂，依次安装隔套、制动盘、轮毂和齿轮，使用工具加固后经输送线交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "B-S09",
+      "mode": "B",
+      "sceneId": "S09",
+      "messages": [
+        "需要1套轮毂总成，零件齐全且已紧固，送到出口。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "C-S09",
+      "mode": "C",
+      "sceneId": "S09",
+      "messages": [
+        "我要交付紧固完成的轮毂总成。",
+        "1套。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "D-S09",
+      "mode": "D",
+      "sceneId": "S09",
+      "messages": [
+        "人机协作组装1套轮毂，依次安装隔套、制动盘、轮毂和齿轮，使用工具加固后经输送线交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S09",
+      "mode": "E",
+      "sceneId": "S09",
+      "messages": [
+        "人机协作组装1套轮毂，依次安装隔套、制动盘、轮毂和齿轮，使用工具加固后经输送线交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "A-S10",
+      "mode": "A",
+      "sceneId": "S10",
+      "messages": [
+        "将料箱内12件活塞逐件抓到输送线上送出，清空料箱。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S10",
+      "mode": "B",
+      "sceneId": "S10",
+      "messages": [
+        "交付12件活塞，料箱要完全清空。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S10",
+      "mode": "C",
+      "sceneId": "S10",
+      "messages": [
+        "请将料箱里的活塞全部取出并送出。",
+        "12件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S10",
+      "mode": "D",
+      "sceneId": "S10",
+      "messages": [
+        "将料箱内12件活塞逐件抓到输送线上送出，清空料箱。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S10",
+      "mode": "E",
+      "sceneId": "S10",
+      "messages": [
+        "将料箱内12件活塞逐件抓到输送线上送出，清空料箱。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S11",
+      "mode": "A",
+      "sceneId": "S11",
+      "messages": [
+        "装配10扇车门，各带左右支架。分度转台让装料、加工与下料工位重叠运行，全部完成后交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 10,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "B-S11",
+      "mode": "B",
+      "sceneId": "S11",
+      "messages": [
+        "要交付10扇装好左右支架的车门。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 10,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "C-S11",
+      "mode": "C",
+      "sceneId": "S11",
+      "messages": [
+        "车门都要配齐左右支架并完成装配。",
+        "10扇。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 10,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "D-S11",
+      "mode": "D",
+      "sceneId": "S11",
+      "messages": [
+        "装配10扇车门，各带左右支架。分度转台让装料、加工与下料工位重叠运行，全部完成后交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 10,
+        "unit": "套",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S11",
+      "mode": "E",
+      "sceneId": "S11",
+      "messages": [
+        "装配10扇车门，各带左右支架。分度转台让装料、加工与下料工位重叠运行，全部完成后交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 10,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "A-S12",
+      "mode": "A",
+      "sceneId": "S12",
+      "messages": [
+        "四路供料，在转台上并行组装和紧固5套轮毂，出口逐套交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 5,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "B-S12",
+      "mode": "B",
+      "sceneId": "S12",
+      "messages": [
+        "交付5套完整装配并紧固的轮毂。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 5,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "C-S12",
+      "mode": "C",
+      "sceneId": "S12",
+      "messages": [
+        "轮毂要完成组装、紧固和交付。",
+        "5套。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 5,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "D-S12",
+      "mode": "D",
+      "sceneId": "S12",
+      "messages": [
+        "四路供料，在转台上并行组装和紧固5套轮毂，出口逐套交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 5,
+        "unit": "套",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S12",
+      "mode": "E",
+      "sceneId": "S12",
+      "messages": [
+        "四路供料，在转台上并行组装和紧固5套轮毂，出口逐套交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 5,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "A-S13",
+      "mode": "A",
+      "sceneId": "S13",
+      "messages": [
+        "连续来料12箱，每4箱一排，横推3排装满1盘，送到出货口。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "B-S13",
+      "mode": "B",
+      "sceneId": "S13",
+      "messages": [
+        "本单要1盘十二箱成品，排成三排，每排四箱。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "C-S13",
+      "mode": "C",
+      "sceneId": "S13",
+      "messages": [
+        "要求每盘十二箱，排满后送出。总量待确认。",
+        "1盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "D-S13",
+      "mode": "D",
+      "sceneId": "S13",
+      "messages": [
+        "连续来料12箱，每4箱一排，横推3排装满1盘，送到出货口。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S13",
+      "mode": "E",
+      "sceneId": "S13",
+      "messages": [
+        "连续来料12箱，每4箱一排，横推3排装满1盘，送到出货口。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "A-S14",
+      "mode": "A",
+      "sceneId": "S14",
+      "messages": [
+        "双车床交替加工6件毛坯，重叠两机加工周期，优先卸成品并逐件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S14",
+      "mode": "B",
+      "sceneId": "S14",
+      "messages": [
+        "交付6件加工完成的毛坯，按现场派工规则并行生产。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S14",
+      "mode": "C",
+      "sceneId": "S14",
+      "messages": [
+        "双车床交替加工毛坯，允许并行，成品都要交付。",
+        "6件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S14",
+      "mode": "D",
+      "sceneId": "S14",
+      "messages": [
+        "双车床交替加工6件毛坯，重叠两机加工周期，优先卸成品并逐件交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S14",
+      "mode": "E",
+      "sceneId": "S14",
+      "messages": [
+        "双车床交替加工6件毛坯，重叠两机加工周期，优先卸成品并逐件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S15",
+      "mode": "A",
+      "sceneId": "S15",
+      "messages": [
+        "装配1套车顶架，完成左右两臂焊接后送出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "B-S15",
+      "mode": "B",
+      "sceneId": "S15",
+      "messages": [
+        "需要1套完成双侧焊接的车顶架总成。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "C-S15",
+      "mode": "C",
+      "sceneId": "S15",
+      "messages": [
+        "车顶架要完成左右两侧焊接后送出。",
+        "1套。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "D-S15",
+      "mode": "D",
+      "sceneId": "S15",
+      "messages": [
+        "装配1套车顶架，完成左右两臂焊接后送出。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S15",
+      "mode": "E",
+      "sceneId": "S15",
+      "messages": [
+        "装配1套车顶架，完成左右两臂焊接后送出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "A-S16",
+      "mode": "A",
+      "sceneId": "S16",
+      "messages": [
+        "双侧码垛8盘，每盘三层共48箱，层间放两张垫板，缠膜后用叉车运送交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 8,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "B-S16",
+      "mode": "B",
+      "sceneId": "S16",
+      "messages": [
+        "需要8盘成品，每盘四十八箱、三层两张垫板，缠好膜后整盘交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 8,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "C-S16",
+      "mode": "C",
+      "sceneId": "S16",
+      "messages": [
+        "按三层两张垫板码垛，缠膜后交付。",
+        "8盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 8,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "D-S16",
+      "mode": "D",
+      "sceneId": "S16",
+      "messages": [
+        "双侧码垛8盘，每盘三层共48箱，层间放两张垫板，缠膜后用叉车运送交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 8,
+        "unit": "盘",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S16",
+      "mode": "E",
+      "sceneId": "S16",
+      "messages": [
+        "双侧码垛8盘，每盘三层共48箱，层间放两张垫板，缠膜后用叉车运送交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 8,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "A-S17",
+      "mode": "A",
+      "sceneId": "S17",
+      "messages": [
+        "5张板料切割后分拣至三个料箱，装车并用 AGV 集中运输到交付区。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 15,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-S17",
+      "mode": "B",
+      "sceneId": "S17",
+      "messages": [
+        "5张板料的成品要按三类分箱并集中交付，余料全部回收。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 15,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-S17",
+      "mode": "C",
+      "sceneId": "S17",
+      "messages": [
+        "把板料切割后分类装箱并集中交付。",
+        "5张板料。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 15,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-S17",
+      "mode": "D",
+      "sceneId": "S17",
+      "messages": [
+        "5张板料切割后分拣至三个料箱，装车并用 AGV 集中运输到交付区。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 15,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S17",
+      "mode": "E",
+      "sceneId": "S17",
+      "messages": [
+        "5张板料切割后分拣至三个料箱，装车并用 AGV 集中运输到交付区。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 15,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-S18",
+      "mode": "A",
+      "sceneId": "S18",
+      "messages": [
+        "双线交替码垛4盘，每盘装6箱，依次送出并将满盘停靠在末端。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "B-S18",
+      "mode": "B",
+      "sceneId": "S18",
+      "messages": [
+        "需要4盘成品，每盘六箱，满盘停在各自末端位置。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "C-S18",
+      "mode": "C",
+      "sceneId": "S18",
+      "messages": [
+        "双线码垛，每盘六箱，末端停靠。总量待确认。",
+        "4盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "D-S18",
+      "mode": "D",
+      "sceneId": "S18",
+      "messages": [
+        "双线交替码垛4盘，每盘装6箱，依次送出并将满盘停靠在末端。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "盘",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-S18",
+      "mode": "E",
+      "sceneId": "S18",
+      "messages": [
+        "双线交替码垛4盘，每盘装6箱，依次送出并将满盘停靠在末端。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "A-casting-demo",
+      "mode": "A",
+      "sceneId": "casting-demo",
+      "messages": [
+        "将这件缸体输送至带尾，再由机械臂抓取并放回该输送带中心"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-casting-demo",
+      "mode": "B",
+      "sceneId": "casting-demo",
+      "messages": [
+        "1件缸体完成取放，最终放回原带中心。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-casting-demo",
+      "mode": "C",
+      "sceneId": "casting-demo",
+      "messages": [
+        "缸体输送到末端，再抓取放回原带中心。",
+        "1件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-casting-demo",
+      "mode": "D",
+      "sceneId": "casting-demo",
+      "messages": [
+        "将这件缸体输送至带尾，再由机械臂抓取并放回该输送带中心先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-casting-demo",
+      "mode": "E",
+      "sceneId": "casting-demo",
+      "messages": [
+        "将这件缸体输送至带尾，再由机械臂抓取并放回该输送带中心"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-W01",
+      "mode": "A",
+      "sceneId": "W01",
+      "messages": [
+        "将1件缸体送到来料带尾端，由机械臂抓取，放至直角出料带中心并释放。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-W01",
+      "mode": "B",
+      "sceneId": "W01",
+      "messages": [
+        "1件缸体需要转移至另一条带的中心，保持稳定支承。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-W01",
+      "mode": "C",
+      "sceneId": "W01",
+      "messages": [
+        "将缸体转移至直角出料带中心后释放。",
+        "1件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-W01",
+      "mode": "D",
+      "sceneId": "W01",
+      "messages": [
+        "将1件缸体送到来料带尾端，由机械臂抓取，放至直角出料带中心并释放。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-W01",
+      "mode": "E",
+      "sceneId": "W01",
+      "messages": [
+        "将1件缸体送到来料带尾端，由机械臂抓取，放至直角出料带中心并释放。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-W02",
+      "mode": "A",
+      "sceneId": "W02",
+      "messages": [
+        "把3件支架逐件从小车送上转台，正向转到90°工位焊接，再回转至人工位逐件交还。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-W02",
+      "mode": "B",
+      "sceneId": "W02",
+      "messages": [
+        "2件支架焊接合格后交还人工位。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 2,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-W02",
+      "mode": "C",
+      "sceneId": "W02",
+      "messages": [
+        "支架焊完后逐件交还人工位。",
+        "3件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-W02",
+      "mode": "D",
+      "sceneId": "W02",
+      "messages": [
+        "把3件支架逐件从小车送上转台，正向转到90°工位焊接，再回转至人工位逐件交还。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "总量改成2件，原先其他要求不变，按变更后的订单交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 2,
+        "unit": "件",
+        "change": "quantity",
+        "value": 2
+      }
+    },
+    {
+      "caseId": "E-W02",
+      "mode": "E",
+      "sceneId": "W02",
+      "messages": [
+        "把3件支架逐件从小车送上转台，正向转到90°工位焊接，再回转至人工位逐件交还。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-W03",
+      "mode": "A",
+      "sceneId": "W03",
+      "messages": [
+        "将3件零件周转箱分别放入第一列第一层、第二列第二层、第三列第三层，全部存入后按入库顺序出库。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-W03",
+      "mode": "B",
+      "sceneId": "W03",
+      "messages": [
+        "3件周转箱分别占用第一列第一层、第二列第二层和第三列第三层，先全部入库，再按原序全部交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-W03",
+      "mode": "C",
+      "sceneId": "W03",
+      "messages": [
+        "周转箱先按第一列第一层、第二列第二层、第三列第三层入库，再按顺序出库。总量待确认。",
+        "3件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-W03",
+      "mode": "D",
+      "sceneId": "W03",
+      "messages": [
+        "将3件零件周转箱分别放入第一列第一层、第二列第二层、第三列第三层，全部存入后按入库顺序出库。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-W03",
+      "mode": "E",
+      "sceneId": "W03",
+      "messages": [
+        "将3件零件周转箱分别放入第一列第一层、第二列第二层、第三列第三层，全部存入后按入库顺序出库。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-W04",
+      "mode": "A",
+      "sceneId": "W04",
+      "messages": [
+        "加工4件毛坯，先送第二台车床再送第一台，交替上下料。两机加工周期重叠，成品优先卸出，经出口带交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-W04",
+      "mode": "B",
+      "sceneId": "W04",
+      "messages": [
+        "交付4件已完成车削的毛坯，保持现场的首件派工顺序。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-W04",
+      "mode": "C",
+      "sceneId": "W04",
+      "messages": [
+        "毛坯先送第二台车床再交替加工，成品优先交付。",
+        "4件。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-W04",
+      "mode": "D",
+      "sceneId": "W04",
+      "messages": [
+        "加工4件毛坯，先送第二台车床再送第一台，交替上下料。两机加工周期重叠，成品优先卸出，经出口带交付。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "新增硬性约束，首个设备动作的执行时限为60秒，其他要求不变，按新条件交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "change": "deadline",
+        "value": 60000
+      }
+    },
+    {
+      "caseId": "E-W04",
+      "mode": "E",
+      "sceneId": "W04",
+      "messages": [
+        "加工4件毛坯，先送第二台车床再送第一台，交替上下料。两机加工周期重叠，成品优先卸出，经出口带交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "A-W05",
+      "mode": "A",
+      "sceneId": "W05",
+      "messages": [
+        "处理2盘混料，每盘6件A和6件B，各只停一次。A类送到C4.exit，B类送到C3.exit，清空后空盘从C2.exit退出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 24,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "B-W05",
+      "mode": "B",
+      "sceneId": "W05",
+      "messages": [
+        "1盘混料需按 A、B 分类交付，每类各六件。两类目的地由现场分配到不同出料口，空盘退出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "C-W05",
+      "mode": "C",
+      "sceneId": "W05",
+      "messages": [
+        "混料按 A 类送到 C4.exit、B 类送到 C3.exit 分类，清空后从 C2.exit 退出。",
+        "2盘。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 24,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "D-W05",
+      "mode": "D",
+      "sceneId": "W05",
+      "messages": [
+        "处理2盘混料，每盘6件A和6件B，各只停一次。A类送到C4.exit，B类送到C3.exit，清空后空盘从C2.exit退出。先给我工艺方案，暂不制作程序。",
+        "订单备注改为“白班质检”，工艺要求都不变。",
+        "总量改成1盘，原先其他要求不变，按变更后的订单交付。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件",
+        "change": "quantity",
+        "value": 1
+      }
+    },
+    {
+      "caseId": "E-W05",
+      "mode": "E",
+      "sceneId": "W05",
+      "messages": [
+        "处理2盘混料，每盘6件A和6件B，各只停一次。A类送到C4.exit，B类送到C3.exit，清空后空盘从C2.exit退出。"
+      ],
+      "expected": {
+        "outcome": "verified",
+        "total": 24,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "N-S06",
+      "mode": "N",
+      "sceneId": "S06",
+      "messages": [
+        "将4件箱体分别存入第一列第1至4层，全部入库后按同一顺序出库并送往出口。"
+      ],
+      "expected": {
+        "outcome": "blocked",
+        "stage": "points",
+        "code": "TARGET_UNREACHABLE",
+        "material": "M04",
+        "device": "L1",
+        "reference": "STORE.slot4",
+        "programBuilds": 0,
+        "simulationStarts": 0
+      }
+    }
+  ]
+}

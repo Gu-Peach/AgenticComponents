@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:">
+<title>018 · 工业工作台 Agent 验收</title>
+<style>
+:root{--ink:#122f3b;--teal:#006961;--sub:#4b636d;--edge:#d5e2e4;--light:#f0f6f6;--bg:#f5f8f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102d39;color:white}
+main,.wrap{max-width:1250px;margin:auto;padding:24px 36px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:26px;letter-spacing:.025em}h2{font-size:19px}h3{font-size:14px}
+header p{color:#bed5dc}
+.eyebrow{letter-spacing:.13em;color:#86dfc7;font:bold 12px/2 Consolas,monospace}
+nav,.row,.tools,.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+nav{margin-bottom:18px}a{color:var(--teal);text-underline-offset:3px}
+header a{color:#a3e4da;font-size:13px}
+.push{margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 24px}
+.stats div,section,.panel{padding:18px 20px;background:white;border:1px solid var(--edge);border-radius:10px;min-width:0}
+section{margin-bottom:18px}
+.stats b{display:block;font-size:31px;font-weight:600;line-height:1.5}small,.muted{color:var(--sub);font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start;gap:14px;margin-bottom:18px}
+#detail{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto;overflow-wrap:anywhere}
+.panel{padding:16px}
+.scroll{overflow:auto}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px}
+td,th{padding:10px 8px;text-align:left;border-bottom:1px solid var(--edge)}
+th{font-weight:500;color:var(--sub);font-size:12px}
+thead{background:var(--light)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
+tbody tr.active{background:#e2f2f0;box-shadow:inset 3px 0 var(--teal)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:5px;padding:6px 8px;background:white}
+button{cursor:pointer}button:hover{color:var(--teal)}
+td button{padding:0;color:var(--teal);font-family:Consolas,monospace;background:transparent;border:none}
+#find{width:155px}
+.tools{margin:8px 0 14px}
+.badge{display:inline-block;font-weight:500;font-size:12px;padding:2px 7px;border-radius:5px;background:#e7edf1;color:#345663}
+.verified{background:#d9f5ea;color:#075947}
+.blocked{background:#fff1d9;color:#815100}
+.failed{background:#ffe6e6;color:#942a2a}
+.bar{display:inline-block;min-width:1px;height:5px;background:#1b8a88;border-radius:3px;vertical-align:middle;margin-left:5px}
+code,pre{font:12px/1.6 Consolas,monospace}code{overflow-wrap:anywhere}
+#detail h2{margin:3px 0 12px}
+#detail p{font-size:13px}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:7px;font-size:13px;margin-bottom:18px}
+dt{color:var(--sub)}dd{margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 16px}.steps code{background:var(--light);padding:3px 6px;border-radius:4px}
+summary{cursor:pointer;color:var(--teal);font-size:13px}li{margin-bottom:4px;font-size:13px}ul{padding-left:18px}
+hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
+#split{display:flex;height:9px;overflow:hidden;gap:2px;margin:13px 0 10px;border-radius:5px}
+.keys{display:flex;flex-wrap:wrap;gap:12px 24px}.keys i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}#detail{position:static;max-height:none}.stats{grid-template-columns:repeat(2,1fr)}main,.wrap{padding:18px}}
+@media(max-width:520px){main,.wrap{padding:12px}.stats{gap:8px}.stats div,.panel,section{padding:12px}.stats b{font-size:24px}.row{align-items:start}.push{margin-left:0}h1{font-size:22px}}
+</style>
+<header><div class="wrap"><nav><span class="eyebrow">AC　/　018　 ·　VALIDATION</span><div class="push links"><a href="cases.csv">逐场结果</a><a href="attempts.csv">请求明细</a><a href="summary.json">汇总数据</a><a href="evidence.zip">证据包</a></div></nav>
+<h1>工业工作台 Agent 全链路验收</h1><p id="subtitle"></p></div></header>
+<main>
+<div id="stats" class="stats"></div>
+<section><div class="row"><h2>模型请求分布</h2><small class="push" id="meter"></small></div><div id="split"></div><div class="keys" id="keys"></div>
+<p class="muted" id="usage"></p></section>
+<div class="grid">
+<div class="panel">
+<div class="row"><h2>验收清单</h2><small id="shown" class="push"></small></div>
+<div class="tools"><input id="find" aria-label="搜索场景" placeholder="编号或场景名称"><select aria-label="按状态筛选" id="filter"><option value="">所有结果</option><option value="verified">物理交付</option><option value="blocked">预期阻断</option><option value="unverified">未通过或待验证</option></select><button id="sort">按调用数排序</button></div>
+<div class="scroll"><table><thead><tr><th>用例</th><th>工业任务</th><th>结果</th><th>交付</th><th>模型请求</th><th>仿真步</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="muted">点选行查看订单、工具、两次运行以及独立核验。表中请求数只统计该用例本版最后一次执行。</p>
+</div>
+<aside class="panel" id="detail" aria-live="polite"></aside>
+</div>
+<section id="compare"></section>
+<section><h2>如何读这份报告</h2><p>每个正向用例都从工作台加载现场或拖放设备开始。助手通过真实模型选择工具，平台负责几何求解、DSL 生成与编译。调用许可由测试用户点击确认。浏览器按物理回执验收，随后独立 Jolt 世界重放同一版程序，核对任务书、点表、资源释放与交付。</p>
+<p>S06-P 将第四件放到第二列第一层。S06-N 保留原第四层订单，必须在求点时报告净空不足。两者共用一个现场，阻断单独核验。固定步长 1/60 秒，自动化浏览器可按批次推进，时长只反映该次测试环境。</p>
+<p class="muted" id="foot"></p></section>
+</main>
+<script id="data" type="application/json">__REPORT_JSON__</script>
+<script>
+const {summary:s,cases}=JSON.parse(document.getElementById("data").textContent),el=id=>document.getElementById(id);
+const fmt=n=>n===undefined||n===null?"—":n.toLocaleString("zh-CN");
+const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const status={verified:"核验通过",blocked:"正确阻断",running:"执行中",pending_audit:"待复验",failed:"未通过",not_run:"未执行"};
+const badge=r=>'<span class="badge '+r+'">'+status[r]+'</span>';
+const ok=x=>x.result==="verified"||x.result==="blocked";
+let selected=cases[0],sort=false;
+el("subtitle").textContent=s.model+"　·　"+(s.releasePass?"通过全部发布用例":"尚有用例待核验")+"　·　构建 "+s.release;
+el("stats").innerHTML=[["全链路交付",s.verified+" / 24","18 个内置、1 个自搭、5 个新增现场"],["阻断核验",s.blocked+" / 1","原始 S06 · 保留第四层目标"],["本版首次浏览器通过",s.firstPass+" / 25","本版复测 "+s.retriedTrials+" 次"],["模型请求总数",fmt(s.overall.calls),"含预检、开发试验、复测和协作组"]].map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b><small>'+a[2]+'</small></div>').join("");
+const parts=[["正式批次",s.byLevel.release.calls,"#0d736e"],["开发试验",s.byLevel.pilot.calls,"#5389bc"],["能力及交互测试",s.auxiliary.calls,"#9480ba"],["协作组（含试跑）",s.byLevel.specialist.calls,"#bc7728"],["待归属",s.unassigned,"#ae3131"]];
+el("keys").innerHTML=parts.filter(x=>x[1]).map(x=>'<span><i style="background:'+x[2]+'"></i>'+x[0]+'　<b>'+x[1]+'</b></span>').join("");
+el("split").innerHTML=parts.filter(x=>x[1]).map(x=>'<span style="flex:'+x[1]+';background:'+x[2]+'"></span>').join("");
+el("meter").textContent=fmt(s.overall.knownTokens)+" tokens 已记录 · "+s.overall.unknownTokens+" 次用量未知";
+el("usage").textContent="成功 "+s.overall.succeeded+"，失败 "+s.overall.failed+"，超时 "+s.overall.timeouts+"，已取消 "+s.overall.cancelled+"，待核对 "+s.overall.pending+"。发出后按 HTTP 请求计数，流分片、工具执行和回放不另计。";
+function show(x){
+ selected=x;const a=x.trial||{},r=a.proof?.replay,issue=a.proof?.error;
+ const props=[["程序作业",a.jobId],["浏览器运行",a.runId],["独立回放",r?.runId],["程序摘要",a.sourceHash],["点表摘要",a.pointsHash],["任务书摘要",a.goalHash],["本次模型耗时",a.modelMs===undefined?"—":(a.modelMs/1000).toFixed(2)+" s"],["本次用量",fmt(x.totalTokens)+" tokens"],["本版累计请求",x.releaseCalls],["含试验和对照",x.allCalls]];
+ el("detail").innerHTML='<div class="row">'+badge(x.result)+'<small class="push">'+esc(x.caseId)+'</small></div><h2>'+esc(x.name)+'</h2><p>'+esc(x.order)+'</p><div class="steps">'+(a.tools||[]).map(t=>'<code>'+esc(t)+'</code>').join("")+'</div>'+(issue?'<p>'+esc(issue.message)+'</p>':'')+(r?'<details><summary>独立核验 · '+r.checks.length+' 项</summary><ul>'+r.checks.map(q=>'<li>'+esc(q)+'</li>').join("")+'</ul></details>':'')+'<hr><dl>'+props.filter(p=>p[1]!==undefined).map(p=>'<dt>'+p[0]+'</dt><dd><code>'+esc(p[1])+'</code></dd>').join("")+'</dl>';
+ for(const src of x.previews){
+  const a=document.createElement("a"),img=document.createElement("img");
+  a.href=src;a.target="_blank";a.rel="noopener";
+  img.src=src;img.style="width:100%;border:1px solid var(--edge);border-radius:5px;margin:5px 0;cursor:zoom-in";img.alt=x.caseId+" 工作台现场 · "+(src.endsWith("-running.png")?"运行中":src.endsWith("-accepted.png")?"验收完成":"规划阻断");
+  a.title=img.alt;a.append(img);el("detail").append(a)
+ }
+ for(const row of el("rows").children)row.classList.toggle("active",row.dataset.id===x.caseId);
+}
+function render(){
+ const q=el("find").value.toLowerCase(),f=el("filter").value;
+ const list=cases.filter(x=>(x.caseId+x.name+x.order).toLowerCase().includes(q)&&(!f||(f==="unverified"?!ok(x):x.result===f)));
+ if(sort)list.sort((a,b)=>b.calls-a.calls);
+ el("shown").textContent="已显示 "+list.length+" 条 · 共 "+cases.length+" 条";
+ el("rows").replaceChildren();
+ for(const x of list){
+  const tr=document.createElement("tr");tr.dataset.id=x.caseId;
+  tr.innerHTML='<td><button>'+esc(x.caseId)+'</button></td><td>'+esc(x.name)+'</td><td>'+badge(x.result)+'</td><td>'+(x.trial?.deliveries===undefined?"—":x.trial.deliveries+"/"+x.expected.total+" "+x.expected.unit)+'</td><td>'+x.calls+' <i class="bar" style="width:'+Math.min(50,x.calls*7)+'px"></i></td><td>'+fmt(x.trial?.tick)+'</td>';
+  tr.onclick=()=>show(x);el("rows").append(tr)
+ }
+ if(list.length)show(list.includes(selected)?selected:list[0]);else el("detail").textContent="没有匹配的用例。";
+}
+el("find").oninput=render;el("filter").onchange=render;el("sort").onclick=()=>{sort=!sort;el("sort").textContent=sort?"恢复原顺序":"按调用数排序";render()};
+const pair=cases.filter(x=>x.comparison);
+el("compare").hidden=!pair.length;
+el("compare").innerHTML='<h2>同版专业协作对照</h2><p>相同模型和订单下分别运行。协作组的额外请求已计入总数。小样本只报告观测值。</p><div class="scroll"><table><thead><tr><th>用例</th><th>单助手</th><th>协作组</th><th>协作组核验</th><th>协作工具</th></tr></thead><tbody>'+pair.map(x=>'<tr><td>'+esc(x.caseId)+'</td><td>'+x.calls+' 次</td><td>'+x.comparison.trial.calls+' 次</td><td>'+(x.comparison.verified?'通过':'未通过')+'</td><td><code>'+esc(x.comparison.trial.tools?.join(" → "))+'</code></td></tr>').join("")+'</tbody></table></div>';
+el("foot").textContent=s.suite+"　·　报告生成于 "+new Date(s.generated).toLocaleString("zh-CN");
+render()
+</script>
+</html>

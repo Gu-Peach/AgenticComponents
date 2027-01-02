@@ -55,6 +55,7 @@ export type ProcessNode = Base &
       }
     | {
         kind: "invoke";
+        execution_limit_ms?: number;
         device: Expression;
         behavior: string;
         arguments: Record<string, Expression>;
@@ -185,6 +186,7 @@ export const processNodeSchema: z.ZodType<ProcessNode> = z.lazy(() =>
       .object({
         ...base,
         kind: z.literal("invoke"),
+        execution_limit_ms: z.number().int().min(1).max(86400000).optional(),
         device: expressionSchema,
         behavior: z.string().min(1),
         arguments: z.record(z.string(), expressionSchema),

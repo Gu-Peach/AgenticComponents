@@ -67,7 +67,6 @@ export async function replaceSceneContents(
     selectedInterface: null,
     inspectorTarget: "scene",
     sizes: {},
-    history: [],
     modelNodes: {},
     modelErrors: {},
     dirty: !next,

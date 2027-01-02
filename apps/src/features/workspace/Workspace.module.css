@@ -79,7 +79,7 @@
 .viewport :global(.scene-floatbar) {
   position: absolute;
   z-index: 42;
-  bottom: 20px;
+  top: 8px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -101,4 +101,16 @@
   position: static;
   transform: none;
   margin: 0;
+}
+.viewport:has(> [aria-label="任务交付进度"]) > :global(.viewport-top) {
+  top: 42px;
+}
+.viewport:has(> [aria-label="任务交付进度"]) :global(.scene-floatbar) {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (min-width: 1101px) {
+  .workspace :global(.topbar .transport-controls) {
+    left: calc(50% + var(--transport-shift));
+  }
 }

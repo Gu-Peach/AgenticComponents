@@ -55,7 +55,8 @@ import styles from "./Workspace.module.css";
 import { metadataOf } from "@/contracts/scene-document";
 import { FullscreenTools, useSceneFullscreen } from "./SceneFullscreen";
 import { useDisplay } from "@/stores/display";
-import { AgentPanel } from "@/features/agent/AgentPanel";
+import { ConversationPanel } from "@/features/agent/ConversationPanel";
+import { TaskProgress } from "@/features/runtime/TaskProgress";
 import { ProgramPane, ProgramTabs } from "@/features/program/ProgramPane";
 import { useActiveResult } from "@/stores/jobs";
 import { ProcessLegend } from "@/renderer/ProcessOverlay";
@@ -283,6 +284,7 @@ export default function WorkspaceClient() {
         {
           "--left-width": `${left}px`,
           "--right-width": `${right}px`,
+          "--transport-shift": `${((showLeft ? left + 4 : 0) - (showRight ? right + 4 : 0)) / 2}px`,
         } as CSSProperties
       }
     >
@@ -321,6 +323,7 @@ export default function WorkspaceClient() {
           <ProgramPane />
           <ScriptViewer />
           <ProcessLegend />
+          <TaskProgress />
           {full && <FullscreenTools leave={leave} fallback={fallback} />}
           <div className="viewport-top" data-view={view}>
             <ProgramTabs />
@@ -455,7 +458,7 @@ export default function WorkspaceClient() {
                 <Inspector key={selectedId} />
               </div>
               <div hidden={rightPane !== "agent"} className="pane-fill">
-                <AgentPanel />
+                <ConversationPanel />
               </div>
             </div>
           </>

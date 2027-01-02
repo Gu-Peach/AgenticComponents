@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>018 工作台助手 · 对话和工具示例</title>
+<style>
+:root{color-scheme:dark;--bg:#111820;--surface:#1b232d;--rise:#242f3c;--line:#334451;--ink:#e4edf4;--sub:#a8bbcb;--accent:#86d6ff;--soft:#203f53;--ok:#83dbaf;--trace:#ff8a00;--belt:#324657;--rim:#557389;--grid:#263746}
+:root.light{color-scheme:light;--bg:#f0f5f9;--surface:#fff;--rise:#f1f6fa;--line:#d3e0e8;--ink:#172738;--sub:#4e6678;--accent:#00689c;--soft:#def2ff;--ok:#08724d;--belt:#dae5ec;--rim:#8fa8bb;--grid:#dce7ef}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--rim) transparent}
+body{background:var(--bg);color:var(--ink);margin:0;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,textarea{font:inherit;color:inherit;background:none;border:0}
+button,summary{cursor:pointer}
+button{padding:5px 10px;border-radius:5px;white-space:nowrap;font-size:13px}
+button:hover,summary:hover{background:var(--rise)}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.bordered{border:1px solid var(--line)}
+.primary,.primary:hover{background:#12699a;color:white}
+.primary:hover{filter:brightness(1.18)}
+button[aria-pressed=true],.picked{background:var(--soft);color:var(--accent)}
+small,.muted{font-size:12px;color:var(--sub)}
+code,pre,.mono{font:12px/1.65 Consolas,monospace}
+header,.bar,.row,nav,.actions{display:flex;align-items:center;gap:10px}
+header,.bar,nav{border-bottom:1px solid var(--line)}
+header,.bar{padding:0 18px;height:54px;background:var(--surface)}
+header svg{color:var(--accent)}
+.push{margin-left:auto}
+header strong{letter-spacing:.5px}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--aside-width,clamp(344px,30vw,428px));height:calc(100dvh - 54px)}
+section,aside{min-width:0;min-height:0}
+section{display:flex;flex-direction:column;overflow:auto}
+aside{border-left:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;background:var(--surface)}
+nav{gap:18px;padding:0 18px;min-height:44px;background:var(--surface)}
+nav button{height:44px;border-bottom:2px solid transparent;border-radius:0;color:var(--sub);padding-inline:2px;font-weight:600}
+nav button.current{color:var(--accent);border-color:currentColor}
+#board{flex:1;display:flex;flex-direction:column;min-height:0}
+#plot{position:relative;flex:1;min-height:248px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,var(--rise),var(--bg))}
+#plot svg{width:100%;height:100%;position:absolute;inset:0}
+svg text{fill:var(--sub);font-size:13px;font-weight:600}
+svg .label{fill:var(--ink);font-size:14px}
+svg [data-step]{cursor:pointer}
+svg [data-step]:hover text{fill:var(--accent)}
+#legend{background:var(--bg);justify-content:center;gap:20px;padding:6px 10px;border-block:1px solid var(--line);font-size:12px;color:var(--sub);flex-wrap:wrap}
+#legend i{display:inline-block;width:20px;vertical-align:middle;margin-right:6px;border-top:2px solid var(--trace)}
+#legend i.dash{border-top-style:dashed}
+#selection{padding:8px 18px;flex-wrap:wrap;min-height:45px;gap:6px 14px;color:var(--accent);background:var(--surface)}
+#selection small{overflow-wrap:anywhere}
+#listing{overflow:auto;max-height:42%;min-height:158px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+th,td{text-align:left;padding:8px 17px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--rise);color:var(--sub);font-size:12px;font-weight:500}
+td button{padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+tr[data-step]{cursor:pointer}
+tr[data-step]:hover{background:var(--rise)}
+tr.picked td:first-child{box-shadow:inset 3px 0 var(--accent)}
+#wide{overflow:auto;flex:1}
+pre{width:max-content;min-width:100%;padding:16px 22px;line-height:2;font-size:13px;margin:0;color:var(--accent)}
+[hidden]{display:none!important}
+.dot{display:inline-block;background:var(--ok);width:7px;height:7px;border-radius:50%;margin-right:6px}
+#feed{min-height:0;overflow:auto;padding:16px 15px 2px;overflow-wrap:anywhere}
+#feed article{margin-bottom:16px}
+.user{background:var(--soft);border-radius:10px 10px 2px 10px;margin:0 0 14px auto;max-width:89%;padding:10px 13px;white-space:pre-wrap}
+.agent{font-weight:600;display:flex;align-items:center;gap:7px;color:var(--accent);font-size:13px;margin-bottom:6px}
+.answer{line-height:1.75}
+details{font-size:12px;color:var(--sub);margin:9px 0 0}
+summary{padding:5px 0}
+.trace{padding:4px 10px;margin-left:4px;border-left:2px solid var(--line)}
+.trace div{margin:6px 0}
+.trace b{color:var(--ink)}
+.card{margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card .row{padding:10px 11px}
+.tag{font-size:12px;color:var(--ok);font-weight:500}
+.card button.step,.card .caption{width:100%;display:grid;grid-template-columns:32px 1fr 40px;text-align:left;align-items:center;border-top:1px solid var(--line);padding:6px 10px;border-radius:0;white-space:normal}
+.card .caption{font-size:12px;background:var(--rise);color:var(--sub);padding-block:4px}
+.card .picked{box-shadow:inset 2px 0 var(--accent)}
+.card code{color:var(--sub)}
+.card .step :last-child,.caption :last-child{text-align:right}
+.actions{gap:6px;flex-wrap:wrap;margin-top:10px}
+.actions button{border:1px solid var(--line);flex:auto}
+#composer{background:var(--surface);padding:10px 14px 12px;border-top:1px solid var(--line)}
+#quick{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+#quick button,#newest{color:var(--accent);border:1px solid var(--line);font-size:12px;padding:4px 8px}
+#input{border:1px solid var(--rim);border-radius:8px;padding:8px;background:var(--bg)}
+#input:focus-within{border-color:var(--accent)}
+textarea{resize:none;border:0;outline:none;width:100%;padding:2px 4px 6px;display:block;min-height:56px}
+textarea::placeholder{color:var(--sub)}
+#input .row{gap:2px}
+#input button:not(.primary){font-size:12px;padding:4px 7px;border:1px solid var(--line)}
+#hint{display:block;margin-top:7px}
+#newest{display:block;margin:0 auto 8px}
+#progress{flex:none;margin:7px auto;width:min(460px,calc(100% - 20px));padding:6px 12px 9px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-variant-numeric:tabular-nums}
+#progress .row{gap:9px}
+#progress .toolbar{flex-wrap:wrap;row-gap:3px;justify-content:center;font-size:13px}
+#progress .toolbar button,#rate{font-size:12px;line-height:20px;padding:3px 7px;display:inline-flex;align-items:center;gap:5px}
+#progress button svg{fill:currentColor;width:12px;height:12px}
+#pause{color:var(--accent)}
+#stopArchive{color:#ff9494}
+.light #stopArchive{color:#a91f33}
+#progress .delivery{font-size:12px;margin-top:4px}
+#progress progress{height:6px;display:block;accent-color:var(--ok);flex:1;min-width:60px;appearance:none;border:0;border-radius:8px;background:var(--line);overflow:hidden}
+#progress progress::-webkit-progress-bar{background:var(--line)}
+#progress progress::-webkit-progress-value{background:var(--ok);border-radius:8px}
+#progress progress::-moz-progress-bar{background:var(--ok);border-radius:8px}
+#rate{background:var(--bg);border:1px solid var(--line);border-radius:4px;color:var(--ink)}
+#progress #outcome{font-size:12px;font-weight:600;color:var(--ok)}
+#progress[data-status="stopped"] progress::-webkit-progress-value{background:var(--sub)}
+#progress #outcome:empty{display:none}
+#progress[data-status="stopped"] #outcome{color:var(--sub)}
+@media(max-width:560px){#progress{padding:5px 8px 7px;margin:5px auto}#progress .row{gap:5px}#progress .toolbar{font-size:12px}#progress .toolbar button,#rate{padding:2px 4px}#progress .delivery{flex-wrap:wrap}}
+@media(max-height:760px){section:has(#progress) #plot{min-height:170px}section:has(#progress) #listing td{padding-block:4px}}
+@media(min-width:821px) and (max-height:780px){
+ #listing td{padding-block:6px}.bar{height:46px}#feed{font-size:13px;padding-top:10px}
+ .user{padding:6px 10px;margin-bottom:6px}.agent{margin-bottom:2px}
+ .card,details,.actions{margin-top:5px}.card .row{padding-block:5px}
+ .card button.step{padding-block:3px}#feed article{margin-bottom:8px}
+ #composer{padding-block:7px}textarea{height:44px;min-height:44px}
+}
+@media(max-width:820px){header{padding:0 12px;gap:7px}header .muted{display:none}main{height:auto;display:flex;flex-direction:column}aside{height:90dvh;border:0}section{height:78dvh;min-height:520px}nav{gap:16px;overflow:auto}#plot{min-height:180px}#legend{gap:8px;font-size:11px}#selection{padding:6px 12px}td,th{padding:6px 10px}.bar{padding:0 12px}#selection code{overflow-wrap:anywhere}}
+
+/* 对话栏，所有工具和开关只改变本地演示。 */
+aside{container-type:inline-size}
+#size{background:var(--surface);color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:6px 4px;font-size:12px}
+#quick{display:grid;grid-template-columns:repeat(4,1fr)}
+#quick button{padding-inline:2px}
+#input .row{gap:5px;flex-wrap:wrap}
+#input button:not(.primary){padding:4px 7px}
+#input button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+#hint{line-height:1.4}
+.answer:empty,.stages:empty{display:none}
+.temp{border-left:2px solid var(--accent);padding-left:9px;margin:5px 0 8px}
+.temp summary{color:var(--accent)}
+.temp span{display:block;padding:3px 0;line-height:1.7}
+.stages{border:1px solid var(--line);border-radius:6px;margin:7px 0;padding:5px 10px}
+.stages .row{padding:3px 0;flex-wrap:wrap;font-size:12px}
+.stages .row code{color:var(--accent)}
+.stages .row small{margin-left:auto}
+.stages .row.done small{color:var(--ok)}
+.source{background:var(--rise);padding:8px 11px;border-radius:6px}
+.source summary{font-weight:600;color:var(--ink)}
+.source a{color:var(--accent);display:inline-block;padding-block:4px}
+.source p{margin:5px 0}
+.user{font-size:13px}
+#state{font-size:12px}
+@media(max-width:360px){#listing td,#listing th{font-size:12px;padding-inline:5px}#selection code{font-size:11px}#legend{font-size:10px}nav{gap:12px}nav small{display:none}}
+@media(max-width:820px){#size{display:none}aside{height:95dvh}}
+@container (max-width:365px){
+ .bar{gap:6px;padding-inline:12px}#feed,#composer{padding-inline:10px}
+ #input .row{gap:3px}#input{padding:5px}
+ #input button:not(.primary){padding-inline:4px}#send{padding-inline:6px;font-size:12px}
+ .card .row{gap:4px}#quick{gap:3px}#feed article{margin-bottom:3px}
+}
+@container (max-width:300px){
+ .bar{gap:4px;padding-inline:7px}#state{font-size:11px}
+ #input button:not(.primary){padding-inline:3px}
+ #hint{font-size:11px}#quick button{font-size:11px}
+ .card button.step,.card .caption{grid-template-columns:32px 1fr 32px}
+}
+</style>
+</head>
+<body>
+<header>
+<svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M12 2 22 7.5v11L12 24 2 18.5v-11Z M2 7.5l10 6 10-6 M12 13.5V24 M7 5l10 5.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+<strong>Agentic Components</strong><span class="muted">/　S01　双臂分类拆垛</span>
+<small class="push">018 · 离线样机</small>
+<select id="size" aria-label="助手面板宽度"><option value="">自动宽度</option><option value="280px">280 px</option><option value="320px">320 px</option><option value="440px">440 px</option></select><button class="bordered" id="theme">浅色</button>
+</header>
+<main>
+<section aria-label="S01 归档工作区">
+<nav aria-label="查看产物">
+<button data-view="steps">工艺路线</button><button data-view="points">点表 · 23</button><button data-view="dsl">程序</button><button data-view="proof">交付回执</button>
+<small class="push">017 / S01 归档</small>
+</nav>
+<div id="board">
+<div id="plot"></div>
+<div class="row" id="legend"><span><i></i>带载段</span><span><i class="dash"></i>逻辑连线</span><span>XZ 投影 · 设备轮廓为示意</span></div>
+<div id="selection" class="row"></div>
+<div id="listing"></div>
+</div>
+<div id="wide" hidden></div>
+</section>
+<aside aria-label="工作台助手">
+<div class="bar"><strong>工作台助手</strong><small id="state" class="push"></small><button id="reset" class="bordered">新对话</button></div>
+<div id="feed" role="log" aria-label="助手消息" aria-live="off"></div>
+<div id="composer">
+<button hidden id="newest">有新进展 ↓</button>
+<div id="quick"><button data-action="hello">你好</button><button data-action="arms">查双臂</button><button data-action="plan">重播规划</button><button data-action="search">搜索额度</button></div>
+<div id="input">
+<textarea id="draft" rows="2" placeholder="询问 S01 工步，或输入“你好”…" aria-label="给工作台助手发消息"></textarea>
+<div class="row"><button aria-pressed="false" id="web" title="单次授权，仅演示">联网</button><button aria-pressed="false" id="deep" title="演示深度模式">深度思考</button><button aria-pressed="false" id="show" title="展示或清除本会话的公开临时文本">显示思考过程</button><button id="send" class="primary push">发送 ↑</button></div>
+</div>
+<small id="hint" role="status">离线样机 · 模型调用 0 次 · 仅回放记录</small>
+</div>
+</aside>
+</main>
+<script>
+// 只保留 evidence/017/dashscope-evidence.zip 中 S01 的展示字段。
+const db={"run":"1fecf126-5912-44e3-8f98-d5996aa6ac25","verified":true,"ticks":44874,"steps":[{"id":"s01","name":"入线并共享停靠","actor":"C2","after":[],
+"behavior":"transport_to_position"},
+{"id":"s02","name":"A 类逐槽抓放","actor":"R1","after":["s01"],
+"behavior":"pick_and_place"},
+{"id":"s03","name":"A 类出料","actor":"C4","after":["s02"],
+"behavior":"transport_to_exit"},
+{"id":"s04","name":"B 类逐槽抓放","actor":"R2","after":["s01"],
+"behavior":"pick_and_place"},
+{"id":"s05","name":"B 类出料","actor":"C3","after":["s04"],
+"behavior":"transport_to_exit"},
+{"id":"s06","name":"两支汇合，空盘退出","actor":"C2","after":["s03","s05"],
+"behavior":"transport_to_position"}],
+"points":[{"id":"p1","step":"s01","ref":"C1.entry","pos":[2.669077602466976,0.19988948375233662,-1.1967112722261262]},
+{"id":"p2","step":"s01","ref":"C1.exit","pos":[0.6680775037660931,0.19988948375233662,-1.1967112722261262]},
+{"id":"p3","step":"s01","ref":"scene.sorting","pos":[-0.3324265038139765,0.19988948375233662,-1.1967109759622407]},
+{"id":"p4","step":"s02","ref":"C4.entry","pos":[-1.042851031153053,0.799944745303435,-0.1728751736184527]},
+{"id":"p5","step":"s02","ref":"Pallet.slot1","pos":[-0.6224218950562385,0.549889475929227,-1.0076973211067934]},
+{"id":"p6","step":"s02","ref":"Pallet.slot2","pos":[-0.6224219115803388,0.549889475929227,-1.1967109953463886]},
+{"id":"p7","step":"s02","ref":"Pallet.slot4","pos":[-0.4224216038875402,0.549889475929227,-1.0076971669300012]},
+{"id":"p8","step":"s02","ref":"Pallet.slot5","pos":[-0.422421601338168,0.549889475929227,-1.1967109953463724]},
+{"id":"p9","step":"s02","ref":"Pallet.slot6","pos":[-0.2324216081343844,0.549889475929227,-1.0076973361282155]},
+{"id":"p10","step":"s02","ref":"Pallet.slot7","pos":[-0.04242190802023171,0.549889475929227,-1.0076971810771438]},
+{"id":"p11","step":"s03","ref":"C4.entry","pos":[-1.042851031153053,0.799944745303435,-0.1728751736184527]},
+{"id":"p12","step":"s03","ref":"C4.exit","pos":[-2.5438510885761403,0.799944745303435,-0.1728751736184527]},
+{"id":"p13","step":"s04","ref":"C3.entry","pos":[-1.0428520925230245,0.799944745303435,-2.234896095325697]},
+{"id":"p14","step":"s04","ref":"Pallet.slot3","pos":[-0.6224219090309853,0.549889475929227,-1.3857250378769437]},
+{"id":"p15","step":"s04","ref":"Pallet.slot8","pos":[-0.23242160558499658,0.549889475929227,-1.1967109847049464]},
+{"id":"p16","step":"s04","ref":"Pallet.slot9","pos":[-0.04242222972011933,0.549889475929227,-1.1967110013152196]},
+{"id":"p17","step":"s04","ref":"Pallet.slot10","pos":[-0.42242190396458873,0.549889475929227,-1.3857250362880136]},
+{"id":"p18","step":"s04","ref":"Pallet.slot11","pos":[-0.23242160303564519,0.549889475929227,-1.3857250528983673]},
+{"id":"p19","step":"s04","ref":"Pallet.slot12","pos":[-0.04242222717076666,0.549889475929227,-1.3857250504351544]},
+{"id":"p20","step":"s05","ref":"C3.entry","pos":[-1.0428520925230245,0.799944745303435,-2.234896095325697]},
+{"id":"p21","step":"s05","ref":"C3.exit","pos":[-2.5438521499461118,0.799944745303435,-2.234896095325697]},
+{"id":"p22","step":"s06","ref":"scene.sorting","pos":[-0.3324265038139765,0.19988948375233662,-1.1967109759622407]},
+{"id":"p23","step":"s06","ref":"C2.exit","pos":[-1.3329265531644179,0.19988948375233662,-1.1967109759622407]}],
+"edges":[["p1","p2","loaded"],["p2","p3","loaded"],["p5","p4","logical"],["p6","p4","logical"],["p7","p4","logical"],["p8","p4","logical"],["p9","p4","logical"],["p10","p4","logical"],["p11","p12","loaded"],["p14","p13","logical"],["p15","p13","logical"],["p16","p13","logical"],["p17","p13","logical"],["p18","p13","logical"],["p19","p13","logical"],["p20","p21","loaded"],["p22","p23","loaded"]],
+"program":"# 由当前工步与冻结点表生成 · 9efc5001577e84ab\nwith process('S01', version='ac-declarative/0.4', devices='./device',\n             task=production(carrier_template='Pallet', count=3), goal='./task-spec.json'):\n    with seq('op_0001_production'):\n        with repeat('op_0002_each_tray', over=task.pallets, bind='tray', limit=task.pallet_count):\n            with seq('op_0003_sequence'):\n                invoke('op_0004_transport_to_position', C2, 'transport_to_position', subject_id=subject_id(tray.id), target='scene.sorting')\n                with par('op_0005_parallel', join='all'):\n                    with repeat('op_0006_each_item', over=select(tray.items, category='A'), bind='item', limit=task.max_items_per_pallet):\n                        with seq('op_0007_sequence'):\n                            invoke('op_0008_pick_and_place', R1, 'pick_and_place', payload=payload('R1.pick_and_place', material=item.material, source=item.source, target=C4.entry))\n                            invoke('op_0009_move_to_pose', R1, 'move_to_pose', payload=payload('R1.move_to_pose', target=R1.home))\n                            invoke('op_0010_transport_to_exit', C4, 'transport_to_exit', subject_id=subject_id(item.material))\n                            invoke('op_0011_release_material', C4, 'release_material', subject_id=subject_id(item.material))\n                            invoke('op_0012_stop_conveying', C4, 'stop_conveying')\n                    with repeat('op_0013_each_item', over=select(tray.items, category='B'), bind='item', limit=task.max_items_per_pallet):\n                        with seq('op_0014_sequence'):\n                            invoke('op_0015_pick_and_place', R2, 'pick_and_place', payload=payload('R2.pick_and_place', material=item.material, source=item.source, target=C3.entry))\n                            invoke('op_0016_move_to_pose', R2, 'move_to_pose', payload=payload('R2.move_to_pose', target=R2.home))\n                            invoke('op_0017_transport_to_exit', C3, 'transport_to_exit', subject_id=subject_id(item.material))\n                            invoke('op_0018_release_material', C3, 'release_material', subject_id=subject_id(item.material))\n                            invoke('op_0019_stop_conveying', C3, 'stop_conveying')\n                invoke('op_0020_transport_to_position', C2, 'transport_to_position', subject_id=subject_id(tray.id), target='C2.exit')\n","events":[{"tick":3189,"subject":"M01_01","dest":"C4.exit","kind":"material_delivered"},
+{"tick":3190,"subject":"M01_03","dest":"C3.exit","kind":"material_delivered"},
+{"tick":5448,"subject":"M01_02","dest":"C4.exit","kind":"material_delivered"},
+{"tick":5504,"subject":"M01_08","dest":"C3.exit","kind":"material_delivered"},
+{"tick":7639,"subject":"M01_04","dest":"C4.exit","kind":"material_delivered"},
+{"tick":7908,"subject":"M01_09","dest":"C3.exit","kind":"material_delivered"},
+{"tick":9889,"subject":"M01_05","dest":"C4.exit","kind":"material_delivered"},
+{"tick":10093,"subject":"M01_10","dest":"C3.exit","kind":"material_delivered"},
+{"tick":12071,"subject":"M01_06","dest":"C4.exit","kind":"material_delivered"},
+{"tick":12282,"subject":"M01_11","dest":"C3.exit","kind":"material_delivered"},
+{"tick":14393,"subject":"M01_07","dest":"C4.exit","kind":"material_delivered"},
+{"tick":14693,"subject":"M01_12","dest":"C3.exit","kind":"material_delivered"},
+{"tick":14847,"subject":"P01","dest":null,"kind":"carrier_departed"},
+{"tick":18264,"subject":"M02_03","dest":"C3.exit","kind":"material_delivered"},
+{"tick":18266,"subject":"M02_01","dest":"C4.exit","kind":"material_delivered"},
+{"tick":20525,"subject":"M02_02","dest":"C4.exit","kind":"material_delivered"},
+{"tick":20578,"subject":"M02_08","dest":"C3.exit","kind":"material_delivered"},
+{"tick":22716,"subject":"M02_04","dest":"C4.exit","kind":"material_delivered"},
+{"tick":22981,"subject":"M02_09","dest":"C3.exit","kind":"material_delivered"},
+{"tick":24965,"subject":"M02_05","dest":"C4.exit","kind":"material_delivered"},
+{"tick":25166,"subject":"M02_10","dest":"C3.exit","kind":"material_delivered"},
+{"tick":27147,"subject":"M02_06","dest":"C4.exit","kind":"material_delivered"},
+{"tick":27355,"subject":"M02_11","dest":"C3.exit","kind":"material_delivered"},
+{"tick":29472,"subject":"M02_07","dest":"C4.exit","kind":"material_delivered"},
+{"tick":29692,"subject":"M02_12","dest":"C3.exit","kind":"material_delivered"},
+{"tick":29846,"subject":"P02","dest":null,"kind":"carrier_departed"},
+{"tick":33263,"subject":"M03_03","dest":"C3.exit","kind":"material_delivered"},
+{"tick":33265,"subject":"M03_01","dest":"C4.exit","kind":"material_delivered"},
+{"tick":35524,"subject":"M03_02","dest":"C4.exit","kind":"material_delivered"},
+{"tick":35577,"subject":"M03_08","dest":"C3.exit","kind":"material_delivered"},
+{"tick":37715,"subject":"M03_04","dest":"C4.exit","kind":"material_delivered"},
+{"tick":37973,"subject":"M03_09","dest":"C3.exit","kind":"material_delivered"},
+{"tick":39967,"subject":"M03_05","dest":"C4.exit","kind":"material_delivered"},
+{"tick":40158,"subject":"M03_10","dest":"C3.exit","kind":"material_delivered"},
+{"tick":42150,"subject":"M03_06","dest":"C4.exit","kind":"material_delivered"},
+{"tick":42347,"subject":"M03_11","dest":"C3.exit","kind":"material_delivered"},
+{"tick":44472,"subject":"M03_07","dest":"C4.exit","kind":"material_delivered"},
+{"tick":44718,"subject":"M03_12","dest":"C3.exit","kind":"material_delivered"},
+{"tick":44872,"subject":"P03","dest":null,"kind":"carrier_departed"}]};
+const $=id=>document.getElementById(id);
+const findStep=id=>db.steps.find(s=>s.id===id);
+const pointsOf=id=>db.points.filter(p=>p.step===id);
+const point=id=>db.points.find(p=>p.id===id);
+const selected=id=>id===step?'picked':'';
+const itemCount=36; // S01 任务书的三盘各十二件，独立于回放收到了多少条事件。
+const deliveredCount=()=>new Set(db.events.slice(0,count).filter(e=>e.kind==='material_delivered').map(e=>e.subject)).size;
+let view='steps',step='s02',pin='',count=0,playback,stream,follow=true;
+const xy=p=>[392+122*p.pos[0],164+108*(p.pos[2]+1.2)];
+function draw(){
+ const belt=(x,y,w,label,id)=>'<g data-step="'+id+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="54" fill="url(#rollers)" stroke="var(--rim)" stroke-width="2" rx="4"/><text x="'+(id==='s06'?x+44:x+w/2)+'" y="'+(y+16)+'" text-anchor="middle" class="label">'+label+'</text></g>';
+ const path=([from,to,kind])=>{
+   const a=point(from),b=point(to),[x,y]=xy(a),[u,v]=xy(b),active=step===a.step;
+   return '<line data-step="'+a.step+'" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="var(--trace)" stroke-width="'+(active?2.5:1.6)+'" opacity="'+(active?1:.52)+'" stroke-dasharray="'+(kind==='logical'?'5 4':'none')+'"/>';
+ };
+ const dot=p=>{
+   const [x,y]=xy(p),active=step===p.step;
+   return '<g data-step="'+p.step+'" data-pin="'+p.id+'"><title>'+p.id+' · '+p.ref+'</title>'+(active?'<circle cx="'+x+'" cy="'+y+'" r="9" fill="var(--trace)" fill-opacity=".22" stroke="var(--trace)"/>':'')+
+   '<circle cx="'+x+'" cy="'+y+'" r="'+(active?5:4)+'" fill="var(--trace)" stroke="#703500"/>'+(p.id===pin?'<circle cx="'+x+'" cy="'+y+'" r="12" fill="none" stroke="var(--accent)" stroke-width="2"/>':'')+'</g>';
+ };
+ const branch=(actor,y,id)=>'<g data-step="'+id+'"><rect x="429" y="'+(y-17)+'" width="138" height="34" rx="6" stroke="'+(step===id?'var(--accent)':'var(--line)')+'" fill="var(--surface)"/><text x="498" y="'+(y+5)+'" text-anchor="middle" class="label">'+actor+' · '+findStep(id).name+'</text></g>';
+ $('plot').innerHTML='<svg viewBox="0 0 800 328" aria-label="S01 俯视图，右侧入线，左侧两路出料">'+
+ '<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="var(--grid)" stroke-width="1" fill="none"/></pattern><pattern id="rollers" width="13" height="54" patternUnits="userSpaceOnUse"><rect width="13" height="54" fill="var(--belt)"/><path d="M0 0V54" stroke="var(--rim)" opacity=".45"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/>'+
+ belt(68,26,215,'C3　B 类出料','s05')+belt(68,248,215,'C4　A 类出料','s03')+belt(216,137,257,'C2','s06')+belt(476,137,257,'C1　来料','s01')+
+ '<rect x="304" y="133" width="94" height="64" rx="4" fill="var(--bg)" stroke="var(--rim)"/><text x="413" y="119">共享分拣位</text><text x="201" y="169" text-anchor="end">← 空盘退出</text><text x="715" y="216" text-anchor="end">← 3 盘 × 12 件</text>'+
+ branch('R2',55,'s04')+branch('R1',274,'s02')+db.edges.map(path).join('')+db.points.slice().sort((a,b)=>Number(a.step===step)-Number(b.step===step)).map(dot).join('')+'</svg>';
+}
+function table(headers,rows){
+ return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+}
+function tr(id,values,pt=''){
+ return '<tr class="'+(pt?(pt===pin?'picked':''):selected(id))+'" data-step="'+id+'" data-pin="'+pt+'">'+values.map((x,i)=>'<td>'+(i===0?'<button>'+x+'</button>':x)+'</td>').join('')+'</tr>';
+}
+function display(next=view,locate=false){
+ view=next;
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('current',view===b.dataset.view));
+ document.querySelectorAll('.step').forEach(b=>b.classList.toggle('picked',b.dataset.step===step));
+ const full=view==='dsl'||view==='proof';
+ $('board').hidden=full;$('wide').hidden=!full;
+ if(view==='dsl'){
+   $('wide').innerHTML='<div class="bar">process.py　<small>归档源码 · 只读</small></div><pre></pre>';
+   $('wide').querySelector('pre').textContent=db.program;return;
+ }
+ if(view==='proof'){
+   const events=db.events.slice(0,count);
+   const n=deliveredCount();
+   $('wide').innerHTML='<div class="bar">历史交付　'+n+' / '+itemCount+' 件 <small class="push">run '+db.run.slice(0,8)+'</small></div>'+
+   (count?table(['仿真步','对象','回执','目的地'],events.reverse().map(e=>'<tr><td>'+e.tick+'</td><td><code>'+e.subject+'</code></td><td>'+(e.dest?'物料交付':'空盘退出')+'</td><td>'+(e.dest||'—')+'</td></tr>')):'<div class="bar"><small>选择「回放归档」查看历史回执。</small><button data-action="ask" class="bordered">回放归档</button></div>');return;
+ }
+ const s=findStep(step),pts=pointsOf(step);
+ if(view==='points'&&!pin)pin=pts[0].id;
+ draw();
+ $('selection').innerHTML='<b>'+s.id+'　'+s.name+'</b><code>'+s.actor+'.'+s.behavior+'</code><small>'+pts.length+' 个逻辑点</small><button class="push bordered" data-view="'+(view==='steps'?'points':'steps')+'">'+(view==='steps'?'查看点位':'返回工步')+'</button>';
+ const scroll=$('listing').scrollTop;
+ $('listing').innerHTML=view==='steps'?table(['工步','动作','设备','前序','点数'],db.steps.map(s=>tr(s.id,[s.id,s.name,s.actor,s.after.join(' + ')||'—',pointsOf(s.id).length]))):
+ table(['点号','工步','参考位置','X / m','Y / m','Z / m'],db.points.map(p=>tr(p.step,[p.id,p.step,p.ref,...p.pos.map(v=>v.toFixed(3))],p.id)));
+ $('listing').scrollTop=scroll;
+ if(locate){
+   const row=$('listing').querySelector('.picked');
+   if(row)$('listing').scrollTop+=row.getBoundingClientRect().top-$('listing').getBoundingClientRect().top-42;
+ }
+}
+const feed=$('feed');
+const order='连续处理 3 盘来料，每盘 6 件 A、6 件 B。A 送 C4，B 送 C3，每盘只停一次。先给我方案。';
+const standardHint=$('hint').textContent;
+const actions=items=>'<div class="actions">'+items.map(([a,t])=>'<button data-action="'+a+'">'+t+'</button>').join('')+'</div>';
+const enabled=id=>$(id).getAttribute('aria-pressed')==='true';
+function bottom(force=false){
+ if(follow||force){feed.scrollTop=feed.scrollHeight;follow=true;$('newest').hidden=true}
+ else $('newest').hidden=false;
+}
+feed.onscroll=()=>{follow=feed.scrollHeight-feed.scrollTop-feed.clientHeight<32;if(follow)$('newest').hidden=true};
+$('newest').onclick=()=>bottom(true);
+function trace(label,rows,open=false){
+ return '<details'+(open?' open':'')+'><summary>'+label+'</summary><div class="trace">'+rows.map(([key,body])=>'<div><b>'+key+'</b><br>'+body+'</div>').join('')+'</div></details>';
+}
+function planCard(){
+ return '<div class="card"><div class="row"><b>3 盘 · 6 工步 · 23 点</b><span class="tag push">已核对计划</span></div><div class="caption"><span>序号</span><span>工步</span><span>设备</span></div>'+
+ db.steps.map(s=>'<button class="step '+selected(s.id)+'" data-step="'+s.id+'"><code>'+s.id.slice(1)+'</code><span>'+s.name+'</span><code>'+s.actor+'</code></button>').join('')+'</div>'+actions([['generate','仅生成代码'],['ask','回放归档']]);
+}
+let awaitingQuantity=false;
+function setSwitch(id,on){
+ $(id).setAttribute('aria-pressed',String(on));
+ if(id==='show'&&!on)feed.querySelectorAll('.temp').forEach(x=>x.remove());
+}
+function showHint(){
+ const web=enabled('web'),deep=enabled('deep'),show=enabled('show');
+ $('hint').textContent=web?'下条消息允许搜索 · 仅使用离线示例资料':
+   deep&&show?'公开文本展示示例 · 不调用实际模型':
+   show?'显示已开启 · 可开启深度思考体验样例':
+   deep?'深度模式示例 · 已隐藏思考过程':standardHint;
+}
+function status(){
+ $('state').textContent=stream?'回复中':'S01 · 归档';
+}
+function endReply(interrupted=false){
+ if(!stream)return;
+ clearInterval(stream.timer);
+ if(interrupted){
+   stream.stages.replaceChildren();
+   const note=document.createElement('small');note.textContent='已停止回复';
+   stream.el.after(note);
+ }
+ stream=null;$('send').textContent='发送 ↑';status();
+}
+// 演示预设事件的分栏和取消行为，不生成推理文本，不请求外部接口。
+function reply(user,answer,extra='',options={}){
+ const {instant=false,after=null,lead='',tasks=[]}=options;
+ endReply(true);
+ const a=document.createElement('article');feed.append(a);
+ a.innerHTML='<div class="user"></div><div class="agent">◇　工作台助手</div><div class="intro"></div><div class="stages"></div><div class="answer"></div><div class="result"></div>';
+ a.querySelector('.user').textContent=user;
+ const el=a.querySelector('.answer'),stages=a.querySelector('.stages'),intro=a.querySelector('.intro');
+ const complete=()=>{
+   stages.replaceChildren();
+   el.textContent=answer;a.querySelector('.result').innerHTML=extra;
+   endReply();if(after)after();bottom();
+ };
+ if(instant){complete();bottom(true);return}
+ setSwitch('web',false);showHint();
+ $('send').textContent='停止回复';
+ const visible=enabled('show')&&enabled('deep');
+ const preview='这里演示服务商公开文本的增量展示。离线样机未连接模型。';
+ if(visible){
+   intro.insertAdjacentHTML('beforebegin','<details class="temp" open><summary>模型思考过程 · 位置预览</summary><span></span></details>');
+ }
+ const taskFrames=tasks.reduce((n,task)=>Math.max(n,task[3]),0);
+ let frame=0;
+ stream={el,stages,timer:setInterval(()=>{
+   frame++;
+   const tmp=a.querySelector('.temp span');
+   const t=frame-(visible?Math.ceil(preview.length/2)+5:0);
+   if(t<=0){
+     if(tmp){tmp.textContent=preview.slice(0,frame*2);bottom()}
+     return;
+   }
+   const leadFrames=Math.ceil(lead.length/2);
+   if(t<=leadFrames){intro.textContent=lead.slice(0,Math.max(0,t)*2);bottom();return}
+   const age=t-leadFrames;
+   if(age<=taskFrames){
+     stages.innerHTML=tasks.filter(task=>task[2]<=age).map(([name,info,start,end])=>
+       '<div class="row '+(age>=end?'done':'')+'"><code>'+name+'</code>'+info+'<small>'+(age>=end?'已完成':'进行中')+'</small></div>'
+     ).join('');
+     bottom();return;
+   }
+   const n=2*(age-taskFrames);el.textContent=answer.slice(0,n);
+   if(n>=answer.length)complete();else bottom();
+ },44)};
+ status();bottom(true);
+}
+function plan(instant=false,user=order){
+ awaitingQuantity=false;
+ feed.querySelectorAll('[data-action="quantity"]').forEach(b=>b.parentElement.remove());
+ display('steps');
+ const info=trace('工具调用与依据 · 1 项',[
+  ['plan.create · 仅规划','输入 S01，每盘 A、B 各 6 件，共 3 盘。A → C4，B → C3。'],
+  ['归档结果','stage1/steps.json 提供 6 步依赖。points.json 提供 23 个逻辑点和 17 段连接，含 12 段逻辑连线。']
+ ]);
+ reply(user,'两台机械臂共用 C2 的分拣位。R1 处理 A 类，R2 处理 B 类，两路完成后再放行空盘。',info+planCard(),
+   {instant,lead:'我先核对三盘订单的工步和落点。',tasks:[['plan.create','规划并求点',1,24]]});
+}
+function arms(user){
+ const routeA=findStep('s02'),routeB=findStep('s04');
+ const info=trace('并行查询 · 3 项',[
+   ['device.describe · R1','设备动作 '+routeA.behavior],
+   ['device.describe · R2','设备动作 '+routeB.behavior],
+   ['plan.inspect · S01','按工步编号关联 s02、s03、s04、s05。没有重新规划。']
+ ]);
+ const rows=[routeA,routeB].map((s,i)=>'<button class="step '+selected(s.id)+'" data-step="'+s.id+'"><code>'+s.actor+'</code><span>'+s.name+'</span><code>'+findStep(i?'s05':'s03').actor+'</code></button>').join('');
+ reply(user||'R1、R2 分别负责什么，出口在哪？','R1 把 A 类送到 C4，R2 把 B 类送到 C3。点击设备行可查看对应工步。',info+
+   '<div class="card"><div class="caption"><span>设备</span><span>动作</span><span>出口</span></div>'+rows+'</div>'+actions([['why','为何只停一次？']]),
+   {lead:'我先核对两台机械臂和已有计划。',tasks:[['device.describe','R1',1,22],['device.describe','R2',1,16],['plan.inspect','S01',1,30]]});
+}
+function lookup(user,confirmed=false){
+ const q=user||'联网搜索有多少免费额度？';
+ if(!enabled('web')){
+   reply(q,'本轮联网已关闭。可以用离线资料预览授权和引用流程。',actions([['webExample','允许本轮演示']]));
+   return;
+ }
+ const sources=trace('web.search · 离线预览',[
+  ['查询词','Tavily Researcher 免费额度 基础搜索'],
+  ['来源','2026-12-30 核对的官方资料，未发出搜索请求。']
+ ])+
+ '<details class="source" open><summary>公开来源 · 2 项</summary>'+
+ '<a href="https://www.tavily.com/pricing" target="_blank" rel="noopener noreferrer">[1] Tavily 定价 ↗</a><p>Researcher 套餐每月 1,000 积分，无需绑卡。</p>'+
+ '<a href="https://help.tavily.com/articles/8298987937-billing-credits-usage-limits" target="_blank" rel="noopener noreferrer">[2] 免费额度与计费说明 ↗</a><p>基础搜索消耗 1 积分。保留免费方案并关闭按量付费。</p></details>';
+ reply(confirmed?'允许本轮演示':q,'Tavily 免费套餐每月有 1,000 积分 [1]，基础搜索每次 1 积分 [2]。这不包含对话模型费用。',sources,
+   {lead:'下面用已核查的公开资料演示引用。',tasks:[['web.search','离线示例',1,20]]});
+}
+function act(action,user){
+ switch(action){
+ case 'hello':reply(user||'你好','你好！我可以解释工艺问题，也可以帮你查设备、看方案和回放交付记录。',actions([['arms','查询双臂'],['clarify','试试补充订单']]));break;
+ case 'arms':arms(user);break;
+ case 'why':reply(user||'为什么每盘只停一次？','两条分支都从 s01 的同一个停位出发。s06 要等 s03 和 s05 都完成，空盘才从 C2 退出。',trace('查看依据 · plan.inspect',[
+  ['工步依赖','s01 → s02 → s03 与 s01 → s04 → s05 在 s06 汇合。'],
+  ['点表核对','p3 与 p22 共用 scene.sorting。它们是两个逻辑点，对应同一个世界位置。']
+ ])+actions([['focus','定位 s06'],['points','查看点表']]),{tasks:[['plan.inspect','工步与点位',1,12]]});break;
+ case 'search':lookup(user);break;
+ case 'webExample':setSwitch('web',true);lookup(null,true);break;
+ case 'clarify':
+   reply(user||'A 到 C4、B 到 C3，空盘到 C2，只规划。','这次一共处理多少盘？已保留分拣出口和“只规划”。样机提供三盘示例。',actions([['quantity','3 盘，只规划'],['dismiss','取消补充']]),{after:()=>{awaitingQuantity=true}});break;
+ case 'dismiss':feed.querySelectorAll('[data-action="quantity"]').forEach(b=>b.parentElement.remove());awaitingQuantity=false;reply('取消补充','已取消这份草稿，原计划保留。','',{instant:true});break;
+ case 'quantity':if(awaitingQuantity)plan(false,user||'3 盘，只规划');break;
+ case 'plan':plan();break;
+ case 'generate':reply(user||'仅生成代码，先不运行。','已打开对应的归档程序。两路分拣用 par 组织，汇合后再退出空盘。没有启动仿真。',trace('工具调用与依据 · 1 项',[['program.build · 仅生成','复用三盘方案，归档 process.py，语言版本 ac-declarative/0.4。'],['程序来源','017 / dashscope-evidence.zip / S01 / process.py']])+actions([['dsl','打开源码'],['ask','回放归档']]),{after:()=>display('dsl'),tasks:[['program.build','生成与编译',1,18]]});break;
+ case 'ask':
+   if($('pause')){display('proof');$('progress').scrollIntoView({block:'nearest'});return}
+   if(feed.querySelector('[data-action="play"]')){feed.querySelector('[data-action="play"]').focus();return}
+   reply(user||'查看这版程序的执行情况。','S01 · 3 盘共 36 件 · 记录 '+db.run.slice(0,8)+'。仅回放历史回执。',actions([['play','确认回放'],['cancel','暂不回放']]),{instant:true});break;
+ case 'play':play();break;
+ case 'pause':setPause(true);break;
+ case 'stopArchive':stopArchive('stopped');break;
+ case 'resume':play(true);break;
+ case 'dsl':display('dsl');break;
+ case 'points':pin='';display('points',true);break;
+ case 'focus':step='s06';pin='';display('steps',true);break;
+ case 'cancel':reply('暂不回放','已保留计划，可以继续查看工步和源码。','',{instant:true});break;
+ }
+}
+function updateProgress(state){
+ const el=$('progress'),n=deliveredCount();
+ const done=state==='finished',ok=done&&db.verified&&n===itemCount;
+ el.dataset.status=state;
+ $('phase').textContent=({running:'回放中',paused:'已暂停',stopped:'已停止',finished:'已结束'})[state];
+ $('tick').textContent='tick '+(done?db.ticks:db.events[count-1]?.tick??0);
+ $('meter').textContent='已交付 '+n+' / '+itemCount+' 件';
+ el.querySelector('progress').value=n;
+ $('outcome').textContent=done?(ok?'任务通过 · 交付已核对':'验收未通过'):state==='stopped'?'回放已停止':n===itemCount?'待核验':'';
+ if(view==='proof')display();
+ status();
+}
+function setPause(paused){
+ clearInterval(playback);playback=null;
+ $('pause').dataset.action=paused?'resume':'pause';
+ $('pause').innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="'+(paused?'M2 1L11 6L2 11Z':'M2 1h3v10H2zM7 1h3v10H7z')+'"/></svg>'+(paused?'继续':'暂停');
+ $('pause').setAttribute('aria-label',paused?'继续回放':'暂停回放');
+ if(!paused)playback=setInterval(advanceArchive,240/Number($('rate').value));
+ updateProgress(paused?'paused':'running');
+}
+function stopArchive(reason){
+ clearInterval(playback);playback=null;
+ $('pause').remove();$('rate').remove();$('stopArchive').remove();
+ updateProgress(reason);
+}
+function advanceArchive(){
+ count++;
+ if(count===db.events.length)stopArchive('finished');
+ else updateProgress('running');
+}
+function play(resume=false){
+ if(playback||(!resume&&$('pause')))return;
+ if(!resume){
+   count=0;$('progress')?.remove();
+   bottom(true);
+   const panel=document.createElement('div');
+   panel.id='progress';panel.setAttribute('role','group');panel.setAttribute('aria-label','S01 历史回放与任务进度');
+   panel.innerHTML='<div class="row toolbar"><strong>S01 · 归档</strong><span id="phase"></span>'+
+    '<button id="pause"></button><button id="stopArchive" data-action="stopArchive" aria-label="停止回放"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="1"/></svg>停止</button>'+
+    '<code id="tick"></code><select id="rate" aria-label="事件回放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>'+
+    '<button class="bordered" data-view="proof">回执</button></div>'+
+    '<div class="row delivery"><progress aria-label="任务交付进度" value="0" max="'+itemCount+'"></progress><span id="meter"></span><span id="outcome" role="status"></span></div>';
+   $('board').before(panel);
+   $('rate').onchange=()=>{if(playback)setPause(false)};
+   if(view==='dsl')display('steps');
+ }
+ setPause(false);
+ if(innerWidth<=820)$('progress').scrollIntoView({block:'start'});
+}
+function submit(){
+ if(stream){endReply(true);return}
+ const text=$('draft').value.trim();
+ if(!text){$('draft').focus();return}
+ $('draft').value='';
+ if(/搜索额度|免费额度|Tavily/i.test(text))act('search',text);
+ else if(/联网|搜索|查资料/.test(text))reply(text,enabled('web')?'离线样机未连接搜索服务，无法核实外部资料。':'本轮未允许联网。样机只能演示授权和浏览预置资料。',actions([['search','体验搜索额度示例']]));
+ else if(/你好|^hi$|能做什么/i.test(text))act('hello',text);
+ else if(/为什么|为何|停一次|共享|依赖/.test(text))act('why',text);
+ else if(/双臂|机械臂|R1.*R2/i.test(text))act('arms',text);
+ else if(awaitingQuantity&&/^[三3]\s*盘/.test(text))act('quantity',text);
+ else if(/C4/i.test(text)&&/C3/i.test(text)&&/只规划|仅规划/.test(text)&&!/[三3]\s*盘/.test(text))act('clarify',text);
+ else if(/^(仅生成代码|只生成代码|生成 DSL|DSL)$/i.test(text))act('generate',text);
+ else if(/^(查看代码|查看程序)$/.test(text)){display('dsl');reply(text,'已打开归档中的 process.py。')}
+ else if(/^(回放|回放归档|查看回执)$/.test(text))act('ask',text);
+ else if(/^s0[1-6]$/i.test(text)){
+   const s=findStep(text.toLowerCase());step=s.id;pin='';display('steps',true);
+   reply(text,s.actor+' 负责'+s.name+'，关联 '+pointsOf(s.id).length+' 个工艺点。',actions([['points','查看点位']]));
+ }else reply(text,'这是离线交互样机。可以输入 s01 至 s06，或选择下面的示例。',actions([['clarify','补充订单'],['why','解释共享停靠']]));
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-step],[data-action],[data-view]');if(!b)return;
+ const d=b.dataset;
+ if(d.action){
+   if(['play','cancel','webExample'].includes(d.action))b.parentElement.remove();
+   act(d.action);
+ }else if(d.view){display(d.view,true)}
+ else{
+   step=d.step;pin=d.pin||'';
+   const fromChat=b.classList.contains('step');
+   display(fromChat?'steps':view,fromChat||!!b.closest('svg'));
+   if(fromChat&&innerWidth<=820)$('plot').scrollIntoView({block:'start'});
+ }
+});
+
+$('reset').onclick=()=>{
+ endReply(true);awaitingQuantity=false;
+ feed.replaceChildren();
+ $('draft').value='';$('newest').hidden=true;
+ for(const id of ['web','deep','show'])setSwitch(id,false);
+ status();showHint();$('draft').focus();
+};
+$('theme').onclick=()=>{$('theme').textContent=document.documentElement.classList.toggle('light')?'深色':'浅色'};
+$('size').onchange=e=>document.documentElement.style.setProperty('--aside-width',e.target.value);
+for(const id of ['web','deep','show'])$(id).onclick=()=>{
+ setSwitch(id,!enabled(id));showHint();
+};
+$('send').onclick=submit;
+$('draft').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}};
+status();plan(true);
+</script>
+</body>
+</html>

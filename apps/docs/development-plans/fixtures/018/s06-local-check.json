@@ -1,0 +1,150 @@
+{
+  "scope": "local-precheck-only",
+  "agentAcceptance": false,
+  "modelCalls": 0,
+  "revision": 1,
+  "snapshotHash": "2c527e8115344ef66e39b37ebaeb7a545f6b6e314874ecdf5975e967488af119",
+  "positive": {
+    "caseId": "S06-P",
+    "order": "将4件箱体分别存入第一列第1至3层、第二列第1层，全部入库后按同一顺序出库并送往出口。",
+    "orderHash": "e49bb3afb511ddc72db3e771c773a71a8453cf33cc8f7a42b313e6e45b172a99",
+    "planStatus": "planned",
+    "programStatus": "ready",
+    "goalHash": "d464afa13a6359526f28cdedda380ba2dadccbd991056abf3d180c7e6f5b966a",
+    "runtimeStatus": "succeeded",
+    "verified": true,
+    "inventory": [
+      {
+        "kind": "stored",
+        "slot": "STORE.slot1",
+        "material": "M01",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/8",
+        "tick": 1654
+      },
+      {
+        "kind": "stored",
+        "slot": "STORE.slot2",
+        "material": "M02",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/16",
+        "tick": 3669
+      },
+      {
+        "kind": "stored",
+        "slot": "STORE.slot3",
+        "material": "M03",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/24",
+        "tick": 6044
+      },
+      {
+        "kind": "stored",
+        "slot": "STORE.slot5",
+        "material": "M04",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/32",
+        "tick": 8545
+      },
+      {
+        "kind": "retrieved",
+        "slot": "STORE.slot1",
+        "material": "M01",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/35",
+        "tick": 9288
+      },
+      {
+        "kind": "retrieved",
+        "slot": "STORE.slot2",
+        "material": "M02",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/44",
+        "tick": 12064
+      },
+      {
+        "kind": "retrieved",
+        "slot": "STORE.slot3",
+        "material": "M03",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/53",
+        "tick": 15200
+      },
+      {
+        "kind": "retrieved",
+        "slot": "STORE.slot5",
+        "material": "M04",
+        "request": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f/62",
+        "tick": 17850
+      }
+    ],
+    "receipts": [
+      {
+        "material": "M01",
+        "target": "C2.exit",
+        "request": "40",
+        "tick": 10728
+      },
+      {
+        "material": "M02",
+        "target": "C2.exit",
+        "request": "49",
+        "tick": 13684
+      },
+      {
+        "material": "M03",
+        "target": "C2.exit",
+        "request": "58",
+        "tick": 17000
+      },
+      {
+        "material": "M04",
+        "target": "C2.exit",
+        "request": "67",
+        "tick": 18984
+      }
+    ],
+    "resources": {},
+    "audit": {
+      "status": "passed",
+      "runId": "132b04cf-fb95-4e69-b969-fcbdbbdd2a8f",
+      "checks": [
+        "运行完成、资源释放",
+        "执行源码一致",
+        "独立任务书一致",
+        "冻结点表一致",
+        "路径摘要一致",
+        "路线与点表一致",
+        "ST 版本一致",
+        "源码行与 ST 节点同版",
+        "选中转移全部有点",
+        "包摘要一致",
+        "逐件核对交付位置",
+        "stored 顺序与库位",
+        "retrieved 顺序与库位",
+        "先存后取、清库、停稳",
+        "终端计数与实物一致",
+        "终端事件无重号、缺号或跨版本",
+        "交付事件与验收末态",
+        "源码索引覆盖全部工步",
+        "执行事件与源码索引同版"
+      ],
+      "delivered": 4,
+      "unit": "件",
+      "ticks": 18993,
+      "sourceHash": "894443b9938ad38e46f9b531537d5253f38ca5a183e5bb8c0618e7e007f9afa6",
+      "candidate": "470a180a38729f7946bdd85c76e498cfae48fc5fd9888fa15ddb412d63800d9d"
+    }
+  },
+  "negative": {
+    "caseId": "S06-N",
+    "order": "将4件箱体分别存入第一列第1至4层，全部入库后按同一顺序出库并送往出口。",
+    "orderHash": "71a217a4266b681309523c5b2287876123398b2a012c224e99f54cef74fdd30b",
+    "planStatus": "blocked",
+    "error": {
+      "available_m": 0.3100006034225089,
+      "code": "TARGET_UNREACHABLE",
+      "device": "L1",
+      "material": "M04",
+      "mesh": 80,
+      "message": "第 4 件 L1 带载升降至 STORE.slot4 与门架干涉，净空不足",
+      "reference": "STORE.slot4",
+      "required_m": 0.3999999910593034,
+      "stage": "points"
+    },
+    "programEmitted": false
+  }
+}

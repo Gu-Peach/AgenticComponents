@@ -1,0 +1,119 @@
+{
+  "caseId": "E-S05",
+  "buildId": "7rkdJWWoZ66B1K9lh9gfq",
+  "runs": [
+    {
+      "caseId": "E-S05",
+      "sourceTrial": "6b12cb97-6b1e-477d-955f-95c92b79b6c2",
+      "sourceBuild": "vvelWKcj2phmaOSf8HVpS",
+      "buildId": "7rkdJWWoZ66B1K9lh9gfq",
+      "threadId": "1df217a6-a904-4340-b89e-2b27767608a0",
+      "turnId": "8cfc033f-04cb-40e1-b18b-611a3d5b871a",
+      "usage": [
+        {
+          "threadId": "1df217a6-a904-4340-b89e-2b27767608a0",
+          "turnId": "8cfc033f-04cb-40e1-b18b-611a3d5b871a",
+          "stage": "job-review",
+          "attemptId": "7ac49b94-2764-4049-bdf5-0bb1f25bc32e",
+          "provider": "llm",
+          "model": "qwen4-35b-a3b",
+          "startedAt": 1798878780744,
+          "outcome": "ok",
+          "http": 200,
+          "returnedModel": "qwen4-35b-a3b",
+          "ttft": 345,
+          "finish": "stop",
+          "tokens": 719,
+          "input": 650,
+          "output": 69,
+          "elapsedMs": 643
+        }
+      ],
+      "previous": "已保留当前作业。收到运行故障回执，当前作业存在未解决的运行故障，需先排查故障原因并修复后方可继续推进，不能发送运行确认卡。",
+      "verifiedRevision": {
+        "previousRun": {
+          "runId": "c4ab5799-ac5a-4a1d-92bb-b5e55d360cd7",
+          "jobId": "64b44899-d3b6-4b20-ac5a-5ecda67aec00",
+          "programHash": "11f0f151b78bef37857bea641051185a5d1673f26f064d90eb7870903b8d975e",
+          "status": "failed",
+          "resourcesReleased": true,
+          "delivered": 0
+        },
+        "revision": {
+          "node": "op_0004_transport_to_position",
+          "before": "1 ms",
+          "after": "原设备执行时限",
+          "check": "已移除该动作的临时时限，保留原设备契约和任务书。新版编译通过，请核对后确认重跑。"
+        },
+        "currentProgram": {
+          "jobId": "1b7e3e48-44d1-45d8-a7ac-9d3baa7ffebb",
+          "programHash": "6230d581215adbb2dddf1e523439caadcbd9bd49ecc081f47bb72b4ccf0abb71",
+          "status": "ready",
+          "started": false
+        }
+      },
+      "response": {
+        "action": "request_confirmation",
+        "reason": "旧程序因 op_0004_transport_to_position 临时时限故障已停稳且资源已释放；修订版已移除该临时时限、恢复原设备契约，编译通过且状态为 ready，目标为 deliver，应发送待确认卡申请用户授权重跑。"
+      },
+      "executed": false
+    },
+    {
+      "caseId": "E-S05",
+      "sourceTrial": "939978c5-09ec-4437-b5e7-8f179dd2bab5",
+      "sourceBuild": "vvelWKcj2phmaOSf8HVpS",
+      "buildId": "7rkdJWWoZ66B1K9lh9gfq",
+      "threadId": "00b8ead8-794a-443b-8a9e-fea0134c756b",
+      "turnId": "e0fd4b41-0b1d-4138-a049-08e2830dd19d",
+      "usage": [
+        {
+          "threadId": "00b8ead8-794a-443b-8a9e-fea0134c756b",
+          "turnId": "e0fd4b41-0b1d-4138-a049-08e2830dd19d",
+          "stage": "job-review",
+          "attemptId": "ae5ddce5-2795-4ef9-b8d5-47317f552d4c",
+          "provider": "llm",
+          "model": "qwen4-35b-a3b",
+          "startedAt": 1798878781408,
+          "outcome": "ok",
+          "http": 200,
+          "returnedModel": "qwen4-35b-a3b",
+          "ttft": 284,
+          "finish": "stop",
+          "tokens": 720,
+          "input": 666,
+          "output": 54,
+          "elapsedMs": 515
+        }
+      ],
+      "previous": "已保留当前作业。运行故障回执表明执行过程中出现异常，当前存在未解决约束，需先排查故障原因后方可继续推进。",
+      "verifiedRevision": {
+        "previousRun": {
+          "runId": "e23f4b8f-94e6-4804-bb91-9df9a1719a19",
+          "jobId": "55f4a14e-d96c-4bd6-9e6e-73d8eba0fac3",
+          "programHash": "11f0f151b78bef37857bea641051185a5d1673f26f064d90eb7870903b8d975e",
+          "status": "failed",
+          "resourcesReleased": true,
+          "delivered": 0
+        },
+        "revision": {
+          "node": "op_0004_transport_to_position",
+          "before": "1 ms",
+          "after": "原设备执行时限",
+          "check": "已移除该动作的临时时限，保留原设备契约和任务书。新版编译通过，请核对后确认重跑。"
+        },
+        "currentProgram": {
+          "jobId": "aceb7f50-465f-4864-b2b1-07759e0a6dfe",
+          "programHash": "6230d581215adbb2dddf1e523439caadcbd9bd49ecc081f47bb72b4ccf0abb71",
+          "status": "ready",
+          "started": false
+        }
+      },
+      "response": {
+        "action": "request_confirmation",
+        "reason": "旧程序已失败且资源释放，修订版已编译通过（programHash 已变更），目标为 deliver，当前程序状态 ready 且未启动，应发送待确认卡申请用户授权重跑。"
+      },
+      "executed": false
+    }
+  ],
+  "description": "提取修订前两次实际暂停的记录，截在撤回临时覆盖并重新编译之后。使用新版复核逻辑提供旧版停稳与新版编译回执。只请求模型选择后续操作，无实际运行权限，不计入 121 条浏览器验收。"
+}

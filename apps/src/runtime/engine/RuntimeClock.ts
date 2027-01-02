@@ -26,8 +26,26 @@ export function startRuntimeClock(
     acc = 0;
   };
   let active = true;
+  // Test builds can decouple headless WebGL frame rate from the physical clock.
+  // Keep exactly the same controller, fixed steps, interlocks and completion path.
+  const batch =
+    process.env.NEXT_PUBLIC_AC_VALIDATION === "1" &&
+    typeof window !== "undefined" &&
+    navigator.webdriver &&
+    new URLSearchParams(location.search).get("clock") === "batch";
+  let timer: number | undefined;
   const next = (now: number) => {
     if (!active) return;
+    if (batch && !document.hidden && isRunning()) {
+      const from = performance.now();
+      for (let i = 0; i < 2048 && isRunning(); i++) {
+        step(fixedStep);
+        if (performance.now() - from >= 190) break;
+      }
+      options?.onFrame(0);
+      if (active) timer = window.setTimeout(() => next(performance.now()), 0);
+      return;
+    }
     if (!document.hidden && isRunning()) {
       const elapsed = last === undefined ? 0 : Math.max(0, (now - last) / 1000);
       const rate = options?.rate() ?? 1;
@@ -60,6 +78,7 @@ export function startRuntimeClock(
   return Object.assign(
     () => {
       active = false;
+      if (timer !== undefined) window.clearTimeout(timer);
       cancelAnimationFrame(frame);
       document.removeEventListener("visibilitychange", hidden);
     },

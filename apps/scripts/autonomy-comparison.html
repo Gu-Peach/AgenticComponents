@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'unsafe-inline';img-src 'self' data:;"
+    />
+    <title>019 · 工作台助手两轮验收</title>
+    <style>
+      :root {
+        --page: #f1f5f8;
+        --text: #162f43;
+        --soft: #405b6e;
+        --paper: #fff;
+        --line: #d9e4e9;
+        --go: #006857;
+        --link: #005b91;
+        --tint: #eaf5f3;
+        color-scheme: light dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--text);
+        font:
+          15px/1.7 "Segoe UI",
+          "Microsoft YaHei",
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      .head {
+        margin: auto;
+        width: min(1100px, 93%);
+      }
+      header {
+        color: #fff;
+        background: #102f43;
+        padding: 36px 0 32px;
+        border-bottom: 4px solid #108379;
+      }
+      .head span {
+        color: #86e4d0;
+        letter-spacing: 0.09em;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .head p {
+        color: #d2e6f1;
+        margin-top: 8px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 3vw, 34px);
+        margin-top: 8px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      a {
+        color: var(--link);
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid #4dabed;
+        outline-offset: 4px;
+      }
+      a.cta {
+        display: inline-block;
+        color: #10374a;
+        background: #a9f1dd;
+        text-decoration: none;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 6px;
+        margin-top: 18px;
+      }
+      .cta:hover {
+        background: white;
+      }
+      main {
+        padding: 6px 0 38px;
+      }
+      section,
+      article,
+      figure {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 20px 22px;
+        margin: 16px 0;
+      }
+      .stats,
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .stats article,
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      strong {
+        display: block;
+        color: var(--go);
+        font-size: 30px;
+        line-height: 1.35;
+      }
+      small,
+      p,
+      li,
+      figcaption {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      p {
+        margin-top: 7px;
+      }
+      .shots {
+        grid-template-columns: 1fr 1fr;
+      }
+      figure {
+        padding: 10px;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 5px;
+      }
+      figcaption {
+        margin: 9px 4px 2px;
+      }
+      .scroll {
+        overflow: auto;
+        margin: 12px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+      }
+      td,
+      th {
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+        padding: 9px 12px;
+        font-size: 14px;
+      }
+      th {
+        background: var(--page);
+        font-weight: 600;
+        color: var(--soft);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      td:nth-child(5) {
+        font-weight: 600;
+        color: var(--go);
+        background: var(--tint);
+      }
+      ul {
+        padding-left: 23px;
+        margin-bottom: 0;
+      }
+      li {
+        margin: 8px 0;
+      }
+      .meta {
+        overflow-wrap: anywhere;
+        font-size: 13px;
+      }
+      nav {
+        display: flex;
+        gap: 8px 18px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page: #101d27;
+          --text: #e7f0f6;
+          --soft: #bbced8;
+          --paper: #1d2c37;
+          --line: #354957;
+          --go: #8ce6cb;
+          --link: #96d7ff;
+          --tint: #163b39;
+        }
+      }
+      @media (max-width: 800px) {
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .shots {
+          grid-template-columns: 1fr;
+        }
+        section,
+        article {
+          padding: 14px;
+        }
+        strong {
+          font-size: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="head">
+        <span>AGENTIC COMPONENTS　/　019　·　两轮实测</span>
+        <h1>普通发送能否完成生产委托？</h1>
+        <p>
+          在同一组 24 个三维现场，用 {{model}} 独立执行两轮。每轮包含 120
+          条交付任务和 1 条不可达订单。测试脚本只代用户发送原话并逐版确认运行。
+        </p>
+        <a class="cta" href="{{after}}/index.html">查阅修正版逐场记录　→</a>
+      </div>
+    </header>
+    <main>
+      <div class="stats">
+        <article>
+          修正版通过<strong>{{verified}} / 121</strong
+          ><small>含 1 条预期阻断</small>
+        </article>
+        <article>
+          修正版首试通过<strong>{{first}} / 121</strong
+          ><small>追加 {{retry}} 个独立试次</small>
+        </article>
+        <article>
+          对照版通过<strong>{{previous_passed}} / 121</strong
+          ><small>首试 {{previous_first}} 条通过</small>
+        </article>
+        <article>
+          修正版请求<strong>{{new_count}}</strong
+          ><small>含失败和复测请求</small>
+        </article>
+      </div>
+      <section>
+        <h2>同一组订单，两次独立验收</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>交互方式</th>
+                <th>对照首试</th>
+                <th>对照最终</th>
+                <th>修正首试</th>
+                <th>修正最终</th>
+                <th>对照请求</th>
+                <th>修正请求</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{rows}}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          每次整例复测都从空白会话开始。一次会话内可以有多次模型决策与请求重试。交付通过须核对程序、回执、交付身份、数量和单位，并在新物理世界中独立复验。S06
+          不可达订单要求阻断且没有生成或启动记录。
+        </p>
+        <p>
+          修正版最终纳入的会话共收到 {{sends}} 条用户消息，故障回执另触发
+          {{fault_turns}} 个回合。用户逐版确认 {{confirmed_runs}}
+          次，独立物理回放 {{replay_runs}} 次。修正版共涉及 {{review_cases}}
+          条作业复核用例。模型在核对已有作业后，另作出 {{reviews}}
+          次有效工具选择。若用户只需要计划，或模型选择保留现场，系统不会自行启动。
+        </p>
+        <nav>
+          <a href="comparison.csv">下载逐例对比</a
+          ><a href="comparison.json">查看对比数据</a
+          ><a href="{{after}}/cases.json">查看原始输入</a
+          ><a href="{{before}}/baseline.json">对照批次结果</a>
+        </nav>
+      </section>
+      <section>
+        <h2>首试未通过的用例</h2>
+        <ul>
+          {{notes}}
+        </ul>
+        <h3>摘要与实物交付</h3>
+        <ul>
+          {{differences}}
+        </ul>
+        <p>
+          执行验收检查真实委托、工具调用、程序和物理回执。另对最终意图摘要中明确写出的同单位总数做抽查。此项只覆盖可提取的总数，其他自然语言表述仍需核对。
+        </p>
+        <p>
+          两批运行时间和服务响应可能不同。首试差异反映本次测量，不能直接推断其他现场或模型的成功率。
+        </p>
+      </section>
+      <div class="shots">
+        <figure>
+          <a href="{{after}}/screens/C-S08.png"
+            ><img
+              src="{{after}}/screens/C-S08.png"
+              alt="现场焊接订单补量前的追问"
+          /></a>
+          <figcaption>
+            C-S08　总量缺失时先追问，补量前不创建工艺作业。
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="{{after}}/screens/E-S03.png"
+            ><img
+              src="{{after}}/screens/E-S03.png"
+              alt="双臂交接失败后申请修订版运行许可"
+          /></a>
+          <figcaption>
+            E-S03　诊断失败动作并撤回临时时限，修订版重新申请许可。
+          </figcaption>
+        </figure>
+      </div>
+      <section>
+        <h2>模型请求如何计数</h2>
+        <p>
+          本轮累计 {{total}} 次，包括对照版 {{previous_count}} 次、修正版
+          {{new_count}} 次、对照版前期试跑 {{pilot_count}} 次、修正版前期试跑
+          {{revision_pilot_count}} 次、普通生产构建的时限对照 {{prod_count}}
+          次、分类与故障复核专项检查 {{diag_count}} 次。未成功响应 {{failed}}
+          次，已计入总数。工具调用、本地编译和物理回放不增加模型请求数。
+        </p>
+        <p>
+          服务返回的用量累计 {{tokens}} tokens。另有 {{missing}}
+          次缺少用量记录，未做推算。调用编号逐条核对，两个批次没有共用会话或运行编号。
+        </p>
+        <nav>
+          <a href="all-requests.csv">全部请求 CSV</a
+          ><a href="{{before}}/trials.csv">对照版所有试次</a
+          ><a href="{{after}}/trials.csv">修正版所有试次</a
+          ><a href="{{before}}/revisions.json">测试清单勘误</a
+          ><a href="{{before}}/production/intake.json">S04 分类诊断</a>
+          <a href="{{after}}/production/intake.json">S18 数量单位诊断</a>
+          <a href="{{after}}/production/repair-review.json">S05 复核对照</a>
+        </nav>
+      </section>
+      <section>
+        <h2>故障恢复的适用范围</h2>
+        <p>
+          故障组在首个真实设备动作上设置过短的临时时限。必须由调度器实际报错、停稳、释放资源且零交付，才可撤回这项临时覆盖。修订保留原任务书、几何和工艺点，经再次确认后从初始状态重跑。此次测试没有验证任意故障的自动修复或部分交付后的续跑。
+        </p>
+        <p>
+          另在普通生产构建使用 S08
+          做时限对照，不注入测试参数。用户允许撤回的临时时限可被修订，明确要求的硬性时限则保留并停止。
+        </p>
+        <nav>
+          <a href="{{before}}/production/bounds.json">生产构建对照</a
+          ><a href="{{before}}/production/bounds.zip">对照证据包</a
+          ><a href="{{before}}/baseline-evidence.zip">旧版试次证据包</a
+          ><a href="{{after}}/index.html">修正版证据与逐场明细</a
+          ><a href="manifest.json">文件摘要</a>
+        </nav>
+        <p class="meta">对照版 {{before_build}}　·　修正版 {{after_build}}</p>
+      </section>
+    </main>
+  </body>
+</html>

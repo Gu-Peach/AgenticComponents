@@ -14,6 +14,7 @@ export const jobRequest = z
     resume: z.string().uuid().optional(),
     parentJobId: z.string().uuid().optional(),
     controlCall: z.boolean().default(false),
+    trialLimitMs: z.number().int().positive().max(86400000).optional(),
   })
   .strict();
 export type JobRequest = z.infer<typeof jobRequest>;
@@ -81,7 +82,9 @@ export interface DraftProgram {
   kind: string;
 }
 export interface JobResult {
+  orderHash?: string;
   jobId: string;
+  parentJobId?: string;
   sceneId: string;
   revision: number;
   snapshotHash: string;

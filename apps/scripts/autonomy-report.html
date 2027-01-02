@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:;"
+    />
+    <title>019 · 普通对话订单验收</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f5f8;
+        --sheet: #fff;
+        --ink: #142a39;
+        --sub: #465f70;
+        --line: #d8e1e7;
+        --tone: #075993;
+        --on: #096246;
+        --tint: #e6f5ee;
+        --note: #865000;
+        --warm: #fef1d9;
+        --head: #102d3e;
+        --mint: #6ce1c3;
+        --strong: #036b77;
+        --dim: #607382;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.62 "Segoe UI",
+          "Microsoft YaHei UI",
+          "PingFang SC",
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--sheet);
+        padding: 7px 11px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--tone);
+        color: var(--tone);
+      }
+      :focus-visible {
+        outline: 3px solid #3496d5;
+        outline-offset: 2px;
+      }
+      main,
+      header > div {
+        width: min(1240px, 94%);
+        margin: auto;
+      }
+      header {
+        background: var(--head);
+        color: white;
+        padding: 32px 0 30px;
+        border-bottom: 4px solid #159b89;
+      }
+      header p {
+        color: #c4dae4;
+        max-width: 960px;
+      }
+      header small {
+        color: var(--mint);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(22px, 3vw, 33px);
+        font-weight: 650;
+        margin: 5px 0 8px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      main {
+        padding: 20px 0 40px;
+      }
+      article,
+      section,
+      footer {
+        background: var(--sheet);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      section,
+      footer {
+        padding: 18px 20px;
+        margin: 16px 0;
+      }
+      section > p,
+      footer p,
+      .sub {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      article {
+        padding: 16px 18px;
+        display: grid;
+        gap: 3px;
+      }
+      article strong {
+        font-size: 30px;
+        color: var(--strong);
+        line-height: 1.28;
+      }
+      article span {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      nav,
+      .bar,
+      .chips,
+      .links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      nav {
+        margin: 0 0 13px;
+      }
+      .bar {
+        justify-content: space-between;
+        margin-bottom: 9px;
+      }
+      a {
+        color: var(--tone);
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--tone) 48%, transparent);
+        text-underline-offset: 3px;
+      }
+      .links {
+        margin: 8px 0 0;
+      }
+      .links a {
+        display: inline-block;
+        padding: 4px 0;
+        margin-right: 9px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      th {
+        font-weight: 550;
+        color: var(--sub);
+        background: var(--bg);
+        font-size: 13px;
+      }
+      tbody tr:hover {
+        background: var(--bg);
+      }
+      .scroll {
+        overflow: auto;
+        margin: 12px 0;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: var(--tint);
+        color: var(--on);
+        font-weight: 550;
+      }
+      .warn {
+        color: var(--note);
+        background: var(--warm);
+      }
+      .chip {
+        font:
+          13px/1.6 Consolas,
+          monospace;
+        padding: 3px 6px;
+        border-radius: 4px;
+        background: var(--bg);
+        overflow-wrap: anywhere;
+      }
+      .chips {
+        gap: 5px;
+        margin: 6px 0;
+      }
+      #matrix th,
+      #matrix td {
+        text-align: center;
+        padding: 7px;
+      }
+      #matrix th:first-child,
+      #matrix td:first-child {
+        text-align: left;
+        padding-left: 12px;
+      }
+      #matrix td:first-child b {
+        display: inline-block;
+        min-width: 54px;
+        padding-right: 8px;
+        color: var(--tone);
+      }
+      #matrix td:first-child span {
+        color: var(--sub);
+      }
+      #matrix button {
+        min-width: 105px;
+        border: 1px solid transparent;
+        justify-content: center;
+        font-weight: 500;
+        gap: 6px;
+      }
+      #matrix button:hover {
+        border-color: var(--tone);
+      }
+      #query {
+        width: min(285px, 100%);
+      }
+      details {
+        margin: 10px 0;
+      }
+      summary {
+        font-weight: 600;
+        color: var(--tone);
+      }
+      dialog {
+        margin: auto 0 auto auto;
+        max-width: 100%;
+        max-height: 100%;
+        height: 100%;
+        width: 645px;
+        border: 0;
+        background: var(--sheet);
+        color: var(--ink);
+        padding: 0;
+        box-shadow: 0 0 30px #0002;
+      }
+      dialog::backdrop {
+        background: #06162577;
+      }
+      #titlebar {
+        padding: 13px 20px;
+        background: var(--sheet);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        margin: 0;
+      }
+      #detail {
+        padding: 0 20px 24px;
+        overflow-wrap: anywhere;
+      }
+      #detail section {
+        padding: 12px 14px;
+        margin: 12px 0;
+      }
+      #detail h3 {
+        margin: 6px 0 4px;
+      }
+      #detail p {
+        margin: 6px 0;
+      }
+      #detail li {
+        margin-bottom: 5px;
+      }
+      ol,
+      ul {
+        padding-left: 22px;
+        margin: 6px 0;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 6px 10px;
+        margin: 10px 0;
+      }
+      dt {
+        color: var(--sub);
+      }
+      dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+        font:
+          13px/1.62 Consolas,
+          monospace;
+      }
+      #detail img {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin: 6px 0;
+      }
+      #detail .chat {
+        background: var(--bg);
+        padding: 9px 12px;
+        border-radius: 7px;
+      }
+      #detail .ask {
+        border-left: 3px solid var(--strong);
+        padding-left: 10px;
+        color: var(--strong);
+      }
+      #detail .issue {
+        padding: 9px 12px;
+        color: var(--note);
+        background: var(--warm);
+        border-radius: 6px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 820px) {
+        #stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        section,
+        footer {
+          padding: 13px 12px;
+        }
+        article {
+          padding: 12px;
+        }
+        article strong {
+          font-size: 24px;
+        }
+        #matrix td:first-child span {
+          display: none;
+        }
+        #matrix td:first-child,
+        #matrix th:first-child {
+          position: sticky;
+          left: 0;
+          background: var(--sheet);
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111c24;
+          --sheet: #1c2a34;
+          --ink: #eaf2f7;
+          --sub: #b6c9d5;
+          --line: #364956;
+          --tone: #8acbff;
+          --on: #7ee4bb;
+          --tint: #143c37;
+          --note: #ffd18a;
+          --warm: #4e361d;
+          --strong: #68dbd2;
+          --head: #0a2130;
+        }
+      }
+      @media print {
+        body {
+          font-size: 11px;
+        }
+        nav,
+        dialog,
+        footer .links {
+          display: none;
+        }
+        section,
+        article {
+          padding: 8px;
+        }
+        article strong {
+          font-size: 18px;
+        }
+        #matrix button {
+          min-width: auto;
+        }
+        #matrix td,
+        #matrix th {
+          padding: 3px;
+        }
+        #matrix td:first-child span {
+          display: none;
+        }
+        .scroll {
+          overflow: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small>AGENTIC COMPONENTS　/　019　·　场景验收</small>
+        <h1>从普通对话到仿真交付</h1>
+        <p id="intro"></p>
+      </div>
+    </header>
+    <main>
+      <div id="stats"></div>
+      <section>
+        <div class="bar">
+          <h2>交互方式与模型调用</h2>
+          <span class="sub" id="model"></span>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>测试组</th>
+                <th>首试通过</th>
+                <th>最终通过</th>
+                <th>追加试次</th>
+                <th>入选试次请求</th>
+                <th>请求中位数</th>
+                <th>同版全部请求</th>
+              </tr>
+            </thead>
+            <tbody id="modes"></tbody>
+          </table>
+        </div>
+        <p id="account"></p>
+        <details>
+          <summary>计数口径与服务响应</summary>
+          <div id="billing"></div>
+        </details>
+        <details id="controls" hidden>
+          <summary>补充核查与本轮全部请求</summary>
+          <div id="additional"></div>
+        </details>
+      </section>
+      <section>
+        <div class="bar">
+          <h2>逐场验收</h2>
+          <span class="sub" id="filtered" aria-live="polite"></span>
+        </div>
+        <nav aria-label="查找用例">
+          <input
+            id="query"
+            type="search"
+            aria-label="搜索场景或订单"
+            placeholder="搜索场景、订单或设备编号"
+          />
+          <select id="mode" aria-label="交互方式">
+            <option value="">全部交互方式</option>
+          </select>
+          <select id="filter" aria-label="结果分类">
+            <option value="">全部结果</option>
+            <option value="retry">经过整例复测</option>
+            <option value="fault">故障与阻断</option>
+            <option value="http">入选试次有请求失败</option>
+          </select>
+          <button id="clear">重置筛选</button>
+        </nav>
+        <p>
+          点击单元格查看原话、追问、设备选择、工具调用、程序版本和交付凭证。格内次数包括同一构建的整例复测。横线表示该场景没有安排此类用例。
+        </p>
+        <div class="scroll">
+          <table id="matrix">
+            <thead id="titles"></thead>
+            <tbody id="scenes"></tbody>
+          </table>
+        </div>
+        <p id="empty" hidden>没有找到符合条件的用例。</p>
+      </section>
+      <section>
+        <h2>结果适用范围</h2>
+        <p id="choice"></p>
+        <ul>
+          <li>
+            每个现场使用独立会话。普通消息都由“发送”按钮提交，试验没有预选“仅规划”“仅生成代码”或“规划并运行”。由浏览器测试脚本代用户逐版点击“确认运行”。
+          </li>
+          <li>
+            以生产目标委托时，模型先读现场并选择关键执行设备。领域工具负责工艺路线、几何求点、生成与编译。两处分拣任务另由模型选择分类出口。复验核对实际调度请求。
+          </li>
+          <li>
+            缺项用例以总量为变量。改单先只改备注，再更改数量或增加首动作执行时限。复用和重排均须有可核实的作业引用。
+          </li>
+          <li>
+            故障组在首次生成时注入 1 ms
+            临时执行时限。由调度器真实触发超时，停稳、释放资源且零交付后，允许撤回这一项覆盖。复核动作源码、任务书和工艺点，重新授权后从初始现场再运行。结果仅支持这一类恢复。
+          </li>
+          <li>
+            独立复验使用新建的 Jolt 物理世界和同一平台引擎，按 1/60
+            秒逐步推进。S06 原始订单必须触发净空不足阻断，单独计为负向通过。
+          </li>
+        </ul>
+      </section>
+      <footer>
+        <h2>原始记录与复核</h2>
+        <div class="links">
+          <a href="cases.json">测试输入</a><a href="results.csv">逐例结果 CSV</a
+          ><a href="trials.csv">逐次记录 CSV</a
+          ><a href="attempts.csv">模型请求 CSV</a
+          ><a href="summary.json">汇总 JSON</a>
+        </div>
+        <div id="archives" class="links"></div>
+        <p id="fingerprint"></p>
+      </footer>
+    </main>
+    <dialog id="panel" aria-labelledby="heading">
+      <div id="titlebar" class="bar">
+        <h2 id="heading"></h2>
+        <button id="close">关闭</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <script type="application/json" id="data">
+      __AC_REPORT__
+    </script>
+    <script>
+      const d = JSON.parse(document.getElementById("data").textContent);
+      const get = (id) => document.getElementById(id);
+      const el = (parent, tag, text, cls) => {
+        const node = document.createElement(tag);
+        if (text != null) node.textContent = text;
+        if (cls) node.className = cls;
+        parent.append(node);
+        return node;
+      };
+      const n = (v) => v.toLocaleString("zh-CN");
+      get("intro").textContent =
+        (d.preview ? "阶段预览 · " : "") +
+        d.scenes.length +
+        " 个现场，5 种普通对话方式。" +
+        d.positive +
+        " 条交付链路已由浏览器和独立物理回放核对，" +
+        d.negative +
+        " 条不可达订单按预期阻断。";
+      const final = d.phases.final,
+        release = d.releaseUsage;
+      get("choice").textContent =
+        "B 组中，首次观测包含多台候选执行设备的现场有 " +
+        d.selection.multi +
+        " 个，仅有一台的有 " +
+        d.selection.single +
+        " 个。另有 " +
+        d.selection.split +
+        " 个现场核对了分类出口。候选数量来自设备类型筛选，不能据此推断设备间可以互换。";
+      const cards = [
+        ["同版验收", d.completed + " / 121", d.first + " 条首试通过"],
+        [
+          "正向交付",
+          d.positive + " / 120",
+          "阻断另计 · " + d.negative + " / 1",
+        ],
+        [
+          "故障修订",
+          d.groups.find((g) => g.mode === "E").passed + " / 24",
+          "逐版授权，失败与修订版均复验",
+        ],
+        [
+          "同版模型请求",
+          n(release.calls),
+          n(d.overall.calls) + " 次含试跑与补充核查",
+        ],
+      ];
+      for (const [title, num, hint] of cards) {
+        const c = el(get("stats"), "article");
+        el(c, "span", title);
+        el(c, "strong", num);
+        el(c, "span", hint);
+      }
+      get("model").textContent = d.model + " · 每次 HTTP 请求计一次";
+      if (d.additional.production || d.additional.diagnostic) {
+        get("controls").hidden = false;
+        const parent = get("additional"),
+          controls = d.additional.production,
+          diag = d.additional.diagnostic;
+        el(
+          parent,
+          "p",
+          "主矩阵及各版开发试跑 " +
+            n(d.all.calls) +
+            (controls ? " 次，生产构建对照 " + controls.usage.calls : "") +
+            " 次，分类与故障复核专项检查 " +
+            (diag?.calls || 0) +
+            " 次。本批累计 " +
+            n(d.overall.calls) +
+            " 次。",
+        );
+        if (controls) {
+          el(
+            parent,
+            "p",
+            "生产构建的 S08 对照只使用普通消息和正常仿真时钟。以下两条独立统计，不纳入 121 条主矩阵。",
+          );
+          for (const c of controls.controls) {
+            el(
+              parent,
+              "p",
+              (c.type === "hard" ? "硬性时限" : "用户允许撤回的临时时限") +
+                " · 首次均在第 " +
+                c.failure.tick +
+                " 步停下。" +
+                (c.type === "hard"
+                  ? "助手完成诊断，未改写硬性要求，也未申请重跑。"
+                  : "撤回临时覆盖，经第二次确认后在第 " +
+                    n(c.accepted.tick) +
+                    " 步交付 " +
+                    c.accepted.delivered +
+                    " 件。"),
+            );
+          }
+          if (controls.trials.length > 2)
+            el(
+              parent,
+              "p",
+              "对照含 " +
+                (controls.trials.length - 2) +
+                " 次额外浏览器试验，未完成试次的请求也已记账。",
+            );
+        }
+        if (!d.preview) {
+          const links = el(parent, "div", null, "links");
+          for (const [url, title] of [
+            ["additional-attempts.csv", "补充请求明细"],
+            ...(controls
+              ? [
+                  ["production/bounds.json", "对照记录"],
+                  ["production/bounds.zip", "对照证据"],
+                ]
+              : []),
+            ...(diag ? [["production/intake.json", "分类诊断记录"]] : []),
+            ...(d.additional.repairReview
+              ? [["production/repair-review.json", "S05 修订前后决策对照"]]
+              : []),
+          ]) {
+            el(links, "a", title).href = url;
+          }
+        }
+      }
+      for (const g of d.groups) {
+        const tr = el(get("modes"), "tr");
+        for (const t of [
+          g.mode + "　" + g.title,
+          g.first + " / " + g.target,
+          g.passed + " / " + g.target,
+          g.retries,
+          g.calls,
+          g.median,
+          g.allCalls,
+        ])
+          el(tr, "td", t);
+        const opt = el(get("mode"), "option", g.mode + " · " + g.title);
+        opt.value = g.mode;
+        if (!d.preview) {
+          const a = el(get("archives"), "a", g.mode + " · " + g.title + "证据");
+          a.href = "evidence-" + g.mode + ".zip";
+        }
+      }
+      if (!d.preview) {
+        const a = el(get("archives"), "a", "开发、复测前与中断试次");
+        a.href = "prior-trials.zip";
+      }
+      if (d.fixtureRevisions.length) {
+        const link = el(get("archives"), "a", "验收清单勘误");
+        link.href = "revisions.json";
+        for (const note of d.fixtureRevisions)
+          el(
+            get("account").parentElement,
+            "p",
+            note.caseId + " · " + note.reason,
+          );
+      }
+      get("account").textContent =
+        "正式构建共 " +
+        d.releaseTrials +
+        " 个浏览器试次，合计 " +
+        n(release.calls) +
+        " 次请求。其中入选试次 " +
+        n(final.calls) +
+        " 次，之前未入选的同版试次 " +
+        n(d.phases.superseded.calls) +
+        " 次。开发阶段其他构建另计 " +
+        n(d.phases.development.calls) +
+        " 次。";
+      for (const t of [
+        "首试按正式构建每条用例第一次独立会话计。服务或工具在会话内重试仍属于同一试次，所有重新请求都进入账本。最后一次完整验收须通过浏览器和独立复验。",
+        "正式构建响应成功 " +
+          n(release.outcomes.ok || 0) +
+          " 次，失败、取消或超时 " +
+          n(release.calls - (release.outcomes.ok || 0)) +
+          " 次。意图识别占 " +
+          n(release.intake) +
+          " 次请求，故障后自动回合占 " +
+          n(d.groups.find((g) => g.mode === "E").recoveryCalls) +
+          " 次入选请求。",
+        "正式构建收到服务用量 " +
+          n(release.tokens) +
+          " tokens，含输入 " +
+          n(release.input) +
+          "、输出 " +
+          n(release.output) +
+          "。" +
+          release.missingTokens +
+          " 次未返回用量，不估算缺失值。工具调用和本地物理步不增加模型请求数。",
+      ])
+        el(get("billing"), "p", t);
+      get("fingerprint").textContent =
+        "批次 " +
+        d.suite +
+        "　·　构建 " +
+        d.release +
+        "　·　" +
+        d.from +
+        " 至 " +
+        d.to;
+      const labels = {
+        scene_inspect: "查询现场",
+        device_describe: "查询设备",
+        plan_inspect: "检查工艺",
+        plan_create: "创建计划",
+        program_build: "生成编译",
+        runtime_diagnose: "诊断回执",
+        order_amend: "处理变更",
+        program_revise: "修订程序",
+        request_confirmation: "申请确认",
+        program_inspect: "检查程序",
+        clarify: "追问",
+      };
+      const byId = new Map(d.cases.map((r) => [r.caseId, r]));
+      function render() {
+        const query = get("query").value.trim().toLowerCase(),
+          mode = get("mode").value,
+          filter = get("filter").value;
+        const groups = d.groups.filter((g) => !mode || mode === g.mode);
+        get("titles").replaceChildren();
+        get("scenes").replaceChildren();
+        const head = el(get("titles"), "tr");
+        el(head, "th", "现场");
+        groups.forEach((g) => el(head, "th", g.mode + " " + g.title));
+        let count = 0;
+        for (const id of d.scenes) {
+          const rows = groups
+            .map((g) => byId.get(g.mode + "-" + id))
+            .map((r) =>
+              r &&
+              [r.caseId, r.sceneId, r.name, ...r.messages, r.actor, r.fault]
+                .join(" ")
+                .toLowerCase()
+                .includes(query) &&
+              (!filter ||
+                (filter === "retry" && r.trials > 1) ||
+                (filter === "fault" && ["E", "N"].includes(r.mode)) ||
+                (filter === "http" && r.apiFailures))
+                ? r
+                : null,
+            );
+          const first = rows.find(Boolean);
+          if (!first) continue;
+          const tr = el(get("scenes"), "tr"),
+            cell = el(tr, "td");
+          el(cell, "b", id);
+          el(cell, "span", first.name);
+          for (const r of rows) {
+            const td = el(tr, "td");
+            if (!r) {
+              td.textContent = "—";
+              continue;
+            }
+            count++;
+            const label =
+              r.outcome === "blocked"
+                ? "已阻断"
+                : r.trials > 1
+                  ? "复测通过"
+                  : "通过";
+            const btn = el(
+              td,
+              "button",
+              label + " · " + r.allCalls + " 次",
+              "badge" + (r.trials > 1 || r.mode === "N" ? " warn" : ""),
+            );
+            btn.setAttribute("aria-label", r.caseId + " " + label + " 详情");
+            btn.addEventListener("click", () => show(r));
+          }
+        }
+        get("filtered").textContent =
+          "显示 " + count + " / " + d.cases.length + " 条";
+        get("empty").hidden = count > 0;
+      }
+      function show(r) {
+        const box = get("detail");
+        box.replaceChildren();
+        get("heading").textContent =
+          r.caseId + " · " + d.groups.find((g) => g.mode === r.mode).title;
+        const title = (text) => el(box, "h3", text);
+        const facts = (parent, pairs) => {
+          const dl = el(parent, "dl");
+          for (const [k, v] of pairs)
+            if (v != null && v !== "") {
+              el(dl, "dt", k);
+              el(dl, "dd", v);
+            }
+        };
+        el(
+          box,
+          "p",
+          r.name +
+            " · " +
+            (r.blocked
+              ? "已按预期阻断"
+              : r.delivered +
+                " / " +
+                r.expected.total +
+                " " +
+                r.unit +
+                " 已交付 · 仿真步 " +
+                n(r.tick)),
+          "badge" + (r.blocked ? " warn" : ""),
+        );
+        if (!r.firstPassed)
+          el(
+            box,
+            "p",
+            "该用例共 " + r.trials + " 个独立试次。首试未通过，" + r.firstIssue,
+            "issue",
+          );
+        const chat = el(box, "section");
+        el(chat, "h3", "普通发送与模型决策");
+        r.messages.forEach((m, i) => {
+          el(chat, "p", m, "chat");
+          const v = r.intents[i];
+          if (v) el(chat, "p", v.summary, "sub");
+          if (i === r.messages.length - 1)
+            for (const warning of r.differences)
+              el(chat, "p", warning, "issue");
+          if (i === 0 && r.question)
+            el(chat, "p", "助手追问　" + r.question, "ask");
+        });
+        facts(chat, [
+          ["关键设备", r.actor],
+          ["选择依据", r.reason],
+          [
+            "出口选择",
+            r.outlets && "A → " + r.outlets.A + "　B → " + r.outlets.B,
+          ],
+          ["本次工艺", r.steps + " 工步 · " + r.points + " 个工艺点"],
+        ]);
+        if (r.mode === "B" && r.initialPool.length)
+          facts(chat, [
+            [
+              "首次候选",
+              r.initialPool.map((x) => x.id + " · " + x.type).join("，"),
+            ],
+          ]);
+        if (r.edits.length)
+          for (const edit of r.edits)
+            el(
+              chat,
+              "p",
+              (edit.kind === "reuse" ? "沿用原计划　" : "重新规划　") +
+                edit.reason,
+              "ask",
+            );
+        if (r.blocked)
+          el(
+            chat,
+            "p",
+            [
+              r.blocked.code,
+              r.blocked.material,
+              r.blocked.device,
+              r.blocked.reference,
+              r.blocked.message,
+            ].join(" · "),
+            "issue",
+          );
+        if (r.repair) {
+          const sec = el(box, "section");
+          el(sec, "h3", "故障回执触发 · 无新增用户指令");
+          el(
+            sec,
+            "p",
+            r.fault + " · 第 " + r.faultTick + " 步 · 停稳且零交付",
+            "issue",
+          );
+          el(sec, "p", r.repair.reason);
+          facts(sec, [
+            ["修订节点", r.repair.node],
+            ["故障后请求", r.recoveryCalls],
+            ["原运行", r.oldRun],
+            ["故障复现", r.reproducedRun],
+            ["旧程序", r.oldHash],
+          ]);
+        }
+        title("已完成的工具调用");
+        const tools = el(box, "div", null, "chips");
+        for (const t of r.tools) {
+          const tag = el(tools, "span", labels[t] || t, "chip");
+          tag.title = t;
+        }
+        for (const review of r.reviews)
+          el(
+            box,
+            "p",
+            "作业复核 · " +
+              (labels[review.tool] || review.tool) +
+              " · " +
+              review.reason,
+            "ask",
+          );
+        for (const x of r.toolIssues) el(box, "p", x, "issue");
+        facts(box, [
+          [
+            "模型请求",
+            r.calls +
+              " 次，逐轮 " +
+              r.perTurn.join(" + ") +
+              "，含 " +
+              r.apiFailures +
+              " 次未成功响应",
+          ],
+          ["启动确认", r.confirmations + " 次"],
+          ["本次耗时", r.seconds + " s"],
+        ]);
+        const checks = el(box, "details");
+        el(
+          checks,
+          "summary",
+          "查看 " + (r.checks.length + r.physicalChecks.length) + " 项核对记录",
+        );
+        for (const [caption, arr] of [
+          ["会话、作业及回执", r.checks],
+          ["独立物理复验", r.physicalChecks],
+        ]) {
+          if (!arr.length) continue;
+          el(checks, "h3", caption);
+          const ul = el(checks, "ul");
+          arr.forEach((x) => el(ul, "li", x));
+        }
+        if (!d.preview) {
+          if (
+            [
+              "A-S04",
+              "B-W05",
+              "B-W01",
+              "C-S08",
+              "D-S03",
+              "D-S04",
+              "E-S03",
+              "N-S06",
+            ].includes(r.caseId)
+          ) {
+            const shot = el(box, "a");
+            shot.href = "screens/" + r.caseId + ".png";
+            shot.target = "_blank";
+            shot.rel = "noopener";
+            const img = el(shot, "img");
+            img.src = shot.href;
+            img.alt = r.caseId + " 浏览器验收截图";
+          }
+          const link = el(box, "a", "下载 " + r.mode + " 组证据压缩包");
+          link.href = "evidence-" + r.mode + ".zip";
+          el(box, "p", "压缩包中按 " + r.caseId + " 查找记录。", "sub");
+        }
+        title("来源与版本");
+        facts(box, [
+          ["试次", r.trialId],
+          ["会话", r.threadId],
+          ...r.jobs.map((x) => [x.status, x.jobId]),
+          ["运行", r.runId],
+          ["独立复验", r.replayId],
+          ["程序 SHA256", r.sourceHash],
+          ["点表 SHA256", r.pointsHash],
+          ["任务书 SHA256", r.goalHash],
+          ["订单 SHA256", r.orderHash],
+          ["场景 SHA256", r.snapshotHash],
+        ]);
+        const panel = get("panel");
+        panel.showModal();
+        panel.scrollTop = 0;
+      }
+      for (const id of ["mode", "filter", "query"])
+        get(id).addEventListener("input", render);
+      get("clear").onclick = () => {
+        for (const id of ["mode", "filter", "query"]) get(id).value = "";
+        render();
+      };
+      get("close").onclick = () => get("panel").close();
+      get("panel").addEventListener("click", (e) => {
+        if (e.clientX < get("panel").getBoundingClientRect().left)
+          get("panel").close();
+      });
+      render();
+    </script>
+  </body>
+</html>

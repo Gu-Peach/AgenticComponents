@@ -1,3 +1,4 @@
+import { openLegacyOrder } from "./legacy-order";
 import { expect, test } from "@playwright/test";
 import { importSceneFromLibrary, openProjectFolder } from "./scene-library";
 import { readFile } from "node:fs/promises";
@@ -99,6 +100,7 @@ test("S01 displays an exact point inventory and S06 is stopped before generation
   await importSceneFromLibrary(page, "S01");
   await page.getByRole("button", { name: "订单", exact: true }).click();
   const agent = page.getByRole("region", { name: "订单与 Agent" });
+  await openLegacyOrder(agent);
   const input = agent.getByLabel("生产需求");
   await expect(input).toHaveValue(/三盘/);
   const planned = page.waitForResponse(
@@ -259,6 +261,7 @@ test("editing an order while a result is in flight cannot replace the new input 
   await importSceneFromLibrary(page, "S08");
   await page.getByRole("button", { name: "订单", exact: true }).click();
   const agent = page.getByRole("region", { name: "订单与 Agent" });
+  await openLegacyOrder(agent);
   let arrive!: () => void, release!: () => void;
   const intercepted = new Promise<void>((resolve) => (arrive = resolve));
   const hold = new Promise<void>((resolve) => (release = resolve));

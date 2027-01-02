@@ -45,7 +45,6 @@ interface WorkspaceState {
   documentLocked: boolean;
   logs: LogEntry[];
   focusToken: number;
-  history: { id: string; sceneId?: string }[];
   sizes: Record<string, number[]>;
   modelNodes: Record<string, string[]>;
   modelErrors: Record<string, string>;
@@ -93,7 +92,6 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
   documentLocked: false,
   logs: [],
   focusToken: 0,
-  history: [],
   sizes: {},
   modelNodes: {},
   modelErrors: {},
@@ -113,7 +111,6 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
       selectedAsset: project.definitions[0]?.specId ?? null,
       dirty: false,
       modelErrors: {},
-      history: [],
       sizes: {},
       modelNodes: {},
     });
@@ -123,17 +120,6 @@ export const useWorkspace = create<WorkspaceState>((set, get) => ({
     set((s) => ({
       selectedId: id,
       selectedSceneDeviceId: sceneDeviceId ?? null,
-      history:
-        id &&
-        (sceneDeviceId || s.project?.instances.some((i) => i.instanceId === id))
-          ? [
-              {
-                id: sceneDeviceId ?? id,
-                sceneId: sceneDeviceId ? id : undefined,
-              },
-              ...s.history.filter((h) => h.id !== (sceneDeviceId ?? id)),
-            ].slice(0, 4)
-          : s.history,
       inspectorTarget: "scene",
       selectedInterface: null,
       activeSceneId:

@@ -289,7 +289,15 @@ export class ProcessScheduler {
         return;
       }
     }
-    this.timed(a, this.process.deadlines.execution, a.submitted);
+    // A program may impose a tighter execution bound, never relax the device limit.
+    const maxTicks =
+      n.kind === "invoke" && n.execution_limit_ms !== undefined
+        ? Math.min(
+            this.process.deadlines.execution,
+            Math.ceil((n.execution_limit_ms * 60) / 1000),
+          )
+        : this.process.deadlines.execution;
+    this.timed(a, maxTicks, a.submitted);
   }
   private visit(a: Activation) {
     if (a.state === "succeeded" || this.status === "stopping") return;

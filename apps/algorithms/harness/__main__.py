@@ -34,6 +34,7 @@ def start():
         config.get("controlCall", False),
         submission_hash=config["snapshotHash"],
         parent_job_id=config.get("parentJobId"),
+        trial_limit_ms=config.get("trialLimitMs"),
     )
 
 

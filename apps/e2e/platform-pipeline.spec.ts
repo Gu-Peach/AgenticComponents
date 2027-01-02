@@ -1,3 +1,4 @@
+import { openLegacyOrder } from "./legacy-order";
 import { expect, test, type Page } from "@playwright/test";
 import { assetModel } from "./asset-library";
 import { importSceneFromLibrary, openProjectFolder } from "./scene-library";
@@ -39,6 +40,7 @@ test("builds a physical workcell and executes only the job's verified DSL", asyn
   await expect(page.getByLabel("项目名称")).toHaveValue("缸体输送与取放");
   await page.getByRole("button", { name: "订单", exact: true }).click();
   const agent = page.getByRole("region", { name: "订单与 Agent" });
+  await openLegacyOrder(agent);
   await agent.getByRole("button", { name: "仅规划", exact: true }).click();
   await expect(agent).toContainText("规划完成", { timeout: 25000 });
   await expect(agent).toContainText("4 个落点");
@@ -83,6 +85,7 @@ test("a generated welding program drives the original scene and can be stopped",
   await importSceneFromLibrary(page, "S08");
   await page.getByRole("button", { name: "订单", exact: true }).click();
   const agent = page.getByRole("region", { name: "订单与 Agent" });
+  await openLegacyOrder(agent);
   await agent
     .getByLabel("生产需求")
     .fill("将1件工件上料并在分度转台完成焊接后卸料");

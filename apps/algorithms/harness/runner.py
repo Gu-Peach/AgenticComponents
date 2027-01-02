@@ -24,6 +24,7 @@ def run(
     control_call=False,
     submission_hash=None,
     parent_job_id=None,
+    trial_limit_ms=None,
 ):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -101,6 +102,12 @@ def run(
         result["order"] = task
         emit(stage, "解析物料和目标，编排设备动作")
         network = plan_routes(scene, task, sag)
+        selected = task["requirements"].get("required_actor")
+        if selected is not None:
+            require(isinstance(selected, str) and any(
+                selected == t["actor"] for step in network.steps for t in step["transitions"]
+            ), "ACTOR_MISMATCH", f"{selected} 未承担本单可调度的工步，请核对设备选择")
+            network.meta["required_actor"] = selected
         if resume:
             schedule = read(resume / "proposal.json")
             require(schedule == prior["proposal"], "STALE", "原调度提案已变化")
@@ -197,7 +204,8 @@ def run(
             control = schedule
         from algorithms.generation import generate, compile_program
 
-        program = generate(scene, network, plan, execution, points, control, folder, goal_hash)
+        program = generate(scene, network, plan, execution, points, control, folder, goal_hash,
+                           trial_limit_ms=trial_limit_ms)
         result["program"] = program
         emit(stage, "已生成确定性工艺程序 · " + program["hash"][:12], done=True)
         stage = "compile"

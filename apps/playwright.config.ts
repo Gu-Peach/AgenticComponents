@@ -5,7 +5,10 @@ export default defineConfig({
   workers: 1,
   timeout: 45000,
   use: {
-    baseURL: "http://127.0.0.1:3011",
+    baseURL:
+      process.env.AC_VALIDATION_BUILD === "1"
+        ? "http://127.0.0.1:3028"
+        : "http://127.0.0.1:3011",
     viewport: { width: 1440, height: 900 },
     channel: "msedge",
     trace: "retain-on-failure",

@@ -425,6 +425,7 @@ export function AgentPanel() {
                 onClick={() =>
                   void submitOrder(
                     result?.status === "planned" ? "generate" : "plan-and-run",
+                    true,
                   )
                 }
               >

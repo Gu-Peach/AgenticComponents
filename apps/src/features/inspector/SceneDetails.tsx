@@ -20,7 +20,7 @@ import styles from "./SceneDetails.module.css";
 
 export function SceneSummary() {
   const job = useActiveResult();
-  const { project, sceneMeta, history, modelErrors } = useWorkspace();
+  const { project, sceneMeta, modelErrors } = useWorkspace();
   if (!project) return null;
   const items = members(project);
   const list = project.scenePackages ?? [];
@@ -113,25 +113,6 @@ export function SceneSummary() {
               </button>
             ),
         )}
-        {history.length > 0 && <h4>最近选择</h4>}
-        {history.map(({ id, sceneId }) => {
-          const found = items.find(
-            (i) => i.id === id && i.scene?.id === sceneId,
-          );
-          return found ? (
-            <button
-              key={id + sceneId}
-              className="text-button"
-              onClick={() =>
-                useWorkspace
-                  .getState()
-                  .select(sceneId ?? id, sceneId ? id : undefined)
-              }
-            >
-              {found.name} · {id}
-            </button>
-          ) : null;
-        })}
       </div>
     </aside>
   );

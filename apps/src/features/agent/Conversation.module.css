@@ -1,0 +1,478 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  container-type: inline-size;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.shell button {
+  font-size: 12px;
+  white-space: normal;
+  padding: 5px 8px;
+  gap: 4px;
+  min-height: 26px;
+}
+.shell button:hover:not(:disabled) {
+  background: var(--raised);
+}
+.shell button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.shell small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.shell summary {
+  cursor: pointer;
+  list-style: revert;
+  display: list-item;
+}
+.shell summary:hover {
+  color: var(--accent);
+}
+.shell a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  gap: 3px;
+}
+.shell p {
+  margin: 6px 0;
+}
+.head,
+.context,
+.actions,
+.switches,
+.quick,
+.speaker,
+.caption,
+.call > div,
+.filter,
+.hrow,
+.evidence,
+.busy,
+.report,
+.ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.head {
+  padding: 8px 10px;
+}
+.head b {
+  margin-right: auto;
+}
+.head button,
+.switches button:not(:global(.primary)) {
+  background: transparent;
+  padding: 5px 6px;
+}
+.head button:not(:last-child) {
+  border-color: transparent;
+}
+.context {
+  border-block: 1px solid var(--border);
+  padding: 6px 10px;
+  min-height: 34px;
+  flex-wrap: wrap;
+}
+.context button {
+  font-size: 11px;
+  padding: 2px 5px;
+  min-height: 22px;
+  max-width: 100%;
+  overflow: hidden;
+}
+.context button[aria-pressed="true"] {
+  border-color: transparent;
+}
+.list {
+  min-height: 60px;
+  overflow: auto;
+  overflow-anchor: none;
+  flex: 1;
+  padding: 12px 11px;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.legacy {
+  min-height: 0;
+  flex: 1;
+}
+.back {
+  margin: 5px;
+}
+.welcome {
+  display: grid;
+  gap: 6px;
+  align-items: start;
+  margin: 8% 2px;
+  color: var(--accent);
+}
+.welcome > b {
+  font-size: 15px;
+  color: var(--text);
+}
+.welcome p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+.welcome button {
+  justify-content: flex-start;
+  padding-block: 8px;
+  text-align: left;
+  background: transparent;
+}
+.turn {
+  margin: 0 0 18px;
+}
+.user {
+  background: var(--accent-soft);
+  padding: 9px 12px;
+  border-radius: 9px 9px 2px 9px;
+  margin: 0 0 12px auto;
+  max-width: 92%;
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 150px;
+}
+.speaker {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.speaker small,
+.caption small,
+.call small {
+  margin-left: auto;
+  font-weight: 400;
+}
+.answer {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.thinking,
+.calls {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 6px 0;
+}
+.thinking div {
+  white-space: pre-wrap;
+  max-height: 160px;
+  overflow: auto;
+}
+.thinking,
+.call {
+  padding: 4px 9px;
+  border-left: 2px solid var(--line);
+}
+.call {
+  margin-block: 6px;
+}
+.call b {
+  color: var(--text);
+}
+.calls code {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.calls summary,
+.thinking summary {
+  padding: 4px 0;
+}
+.busy {
+  color: var(--muted);
+  font-size: 12px;
+}
+.busy svg {
+  flex: none;
+  animation: spin 1.3s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy svg {
+    animation: none;
+  }
+}
+.ask,
+.approval,
+.fault {
+  margin-block: 8px;
+  padding: 9px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  border-left: 2px solid var(--accent);
+}
+.fault {
+  border-color: var(--error);
+  color: var(--error);
+  background: var(--error-soft);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.approval small {
+  display: block;
+}
+.approval p {
+  font-size: 12px;
+  max-height: 128px;
+  overflow: auto;
+}
+.table {
+  margin-block: 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  font-size: 12px;
+}
+.caption {
+  padding: 8px 9px;
+  background: var(--raised);
+}
+.filter {
+  padding: 4px 8px;
+}
+.filter input {
+  width: 100%;
+  font-size: 12px;
+}
+.table .line,
+.columns {
+  display: grid;
+  grid-template-columns: minmax(35px, auto) minmax(0, 1fr) minmax(20%, auto);
+  gap: 5px;
+  text-align: left;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+  align-items: center;
+  justify-content: initial;
+  padding: 6px 8px;
+  background: transparent;
+}
+.table[data-block="steps"] .line,
+.table[data-block="steps"] .columns {
+  grid-template-columns: 32px minmax(0, 1fr) 24%;
+}
+.table[data-block="program"] .line,
+.table[data-block="program"] .columns {
+  grid-template-columns: 1fr 1fr;
+}
+.table[data-block="devices"] .line,
+.table[data-block="devices"] .columns {
+  grid-template-columns: 20% minmax(0, 1fr) 34%;
+}
+.line span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.line span:first-child,
+.line span:last-child {
+  font: 11px var(--mono);
+  color: var(--accent);
+}
+.line span:last-child,
+.columns button:last-child {
+  text-align: right;
+  justify-content: flex-end;
+}
+.columns {
+  padding-block: 1px;
+}
+.columns button {
+  background: transparent;
+  min-height: 22px;
+  color: var(--muted);
+  border: 0;
+  padding: 0;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 11px;
+}
+.rowInfo,
+.source {
+  padding: 6px 9px;
+  background: var(--raised);
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+}
+.actions,
+.quick,
+.evidence,
+.switches {
+  flex-wrap: wrap;
+}
+.actions button {
+  flex: 1;
+}
+.evidence {
+  padding: 7px 9px;
+  gap: 11px;
+}
+.ok,
+.report {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ok {
+  color: var(--success);
+}
+.more {
+  width: 100%;
+  border: 0;
+}
+.hrow > button:first-child {
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  background: transparent;
+  border: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.hrow {
+  border-bottom: 1px solid var(--border);
+  padding: 5px 0;
+}
+.hrow b {
+  font-weight: 500;
+}
+.newer {
+  margin: 0 auto 4px;
+}
+.footer {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 7px;
+  max-height: 65%;
+  overflow-y: auto;
+  min-height: 0;
+}
+.quick {
+  gap: 4px;
+}
+.quick button {
+  flex: auto;
+  background: transparent;
+  padding: 4px;
+  font-size: 11px;
+}
+.input {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--workspace);
+  padding: 6px;
+}
+.input:focus-within {
+  border-color: var(--accent);
+}
+.input textarea {
+  display: block;
+  border: none;
+  background: none;
+  width: 100%;
+  font: inherit;
+  min-height: 56px;
+  resize: vertical;
+  padding: 3px 4px 7px;
+  max-height: 180px;
+  outline: none !important;
+}
+.switches {
+  gap: 4px;
+}
+.switches button:last-child {
+  margin-left: auto;
+  min-width: 29px;
+  padding: 5px;
+}
+.usage {
+  color: var(--muted);
+  font-size: 11px;
+}
+.usage div {
+  padding-top: 4px;
+}
+@container (max-width:310px) {
+  .shell button {
+    font-size: 11px;
+  }
+  .list {
+    padding: 10px 8px;
+  }
+  .head,
+  .footer {
+    padding: 7px;
+  }
+  .head,
+  .switches {
+    gap: 3px;
+  }
+  .switches button:not(:global(.primary)) {
+    padding: 4px;
+  }
+  .table[data-block="devices"] .line,
+  .table[data-block="devices"] .columns {
+    grid-template-columns: 25% 1fr;
+  }
+  .table[data-block="devices"] :is(.line, .columns) > :nth-child(3) {
+    display: none;
+  }
+}
+
+.answerTable {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-block: 6px;
+  max-width: 100%;
+}
+.answerTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+.answerTable th {
+  background: var(--raised);
+  white-space: nowrap;
+}
+.answerTable td,
+.answerTable th {
+  padding: 4px 7px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  min-width: 5.5em;
+}
+.answerTable tr:last-child td {
+  border-bottom: none;
+}
+.answer code {
+  font: 12px var(--mono);
+  color: var(--accent);
+}
+.answer hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}

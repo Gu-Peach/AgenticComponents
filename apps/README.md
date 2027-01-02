@@ -1,5 +1,9 @@
 # Agentic Components 工作台
 
+[019 普通对话订单与故障修订](docs/development-plans/019-2026-12-30-autonomous-order-dialogue-and-recovery.md) 支持从「发送」直接下单。可只给生产目标，让助手查询现场并选设备。补充数量、修改订单和故障修订均在同一会话内进行，每次启动仿真单独确认。见[使用示例](docs/workbench-assistant.md)和[逐场验收](docs/development-plans/evidence/019/index.html)。
+
+[018 工作台助手](docs/workbench-assistant.md) 支持多轮流式问答、场景与设备查询、工艺工具、程序编译、启动确认和按物理回执更新的任务进度。可查看[全场景验收报告](docs/development-plans/evidence/018/agent018-llm-20261230/index.html)和[逐项输入](docs/development-plans/fixtures/018/cases.json)。
+
 工作台把设备 GLB、行为契约与订单组合成可回放的三维生产现场。项目入口是 `AgenticComponents/apps`。可先看 [017 实施记录](docs/development-plans/017-2026-12-28-web-scene-planning-and-agent-simulation.md) 和[离线验收报告](docs/development-plans/evidence/017/index.html)。
 
 [24 场景双模型对比](docs/model-evaluations/2026-12-29/index.html)提供无序工步规划、模型直写 DSL、一次修复与平台工具生成的独立结果，可按场景并排查看模型源码与诊断。[查看评测口径](docs/model-evaluations/2026-12-29/README.md)。
@@ -23,7 +27,7 @@ Agentic Components 面向工业设备的结构化建模、三维场景搭建和�
 
 ## 界面预览
 
-![W05 双臂拆分的工艺落点与订单](docs/development-plans/evidence/017/screens/W05-plan.png)
+![S01 生成版与中央任务进度](docs/development-plans/evidence/018/agent018-llm-20261230/previews/S01-accepted.png)
 
 三维区域用 React Three Fiber 和 Three.js 渲染已绑定的 GLB。可以选择设备，在「文件」菜单中关联模型。
 
@@ -47,12 +51,12 @@ npm run dev
 ## 从场景到交付
 
 1. 初次打开时，在左下「可导入场景」单击 W01。可在左上「场景 BOM」核对机械臂、两台输送带和缸体。W02 至 W05 依次对应分度焊接、周转箱存取、双车床和双出口分拣。[工业案例、装配调整与实测](workcells/README.md)。
-2. 在右侧「订单与 Agent」查看订单，选择「仅规划」。橙色圆点代表工艺点，实线代表带载路径，虚线和点线分别用于空载与示意。勾选「透视」可查被遮挡的点。青色空心标记对应选中设备的空间接口。
-3. 选择「生成并运行」复用当前点表。也可从订单直接选择「规划并运行」。点击生成的 `process.py` 查看源码。切换中央页签查看行为控制树、PLC ST 树和所选迭代。打开底部终端查看实测交付、等待、停稳和故障。
+2. 在「订单与 Agent」中可以直接提问，也可用「填入订单」选择样例，再点「仅规划」。橙色圆点代表工艺点，实线代表带载路径，虚线和点线分别用于空载与示意。勾选「透视」可查被遮挡的点。青色空心标记对应选中设备的空间接口。
+3. 选「仅生成代码」查看程序，或「生成并运行」复用当前点表。也可直接「规划并运行」。新版助手生成程序后会要求确认启动。点击 `process.py` 查看源码，切换中央页签查看行为控制树、PLC ST 树和所选迭代。中央进度条与终端显示实测交付，故障可定位到设备和源码。
 4. S01–S18 自带参考程序，加载后可以直接播放。检查生成版时，先重置当前运行再下单。S06 原四件订单的第四层净空不足，预期在求点时阻断，直接播放参考程序会受控停止。
 5. 自搭场景从空白现场开始，拖入资产后用数值或三维操纵器调整位置和旋转，在「文件」中保存、另存或导出。顶栏可以切换明暗主题或进入只显示三维现场的全局模式，按 Esc 恢复原布局。
 
-默认使用本地约束规划。选择外部模型会发送订单、候选工步和标注双视图，会产生调用费用。密钥仅放在服务端，参见[平台算法、调用预算和复核命令](algorithms/README.md)。
+新助手使用服务端 `LLM_*` 配置，对话和工具摘要会发给已选服务，可能产生费用。现场规划、生成和编译由本地工具完成。没有外部模型时可打开右上角「工单」，默认使用本地约束规划。原工单的远程提案会发送订单、候选工步或双视图，见[平台算法与旧版额度](algorithms/README.md)。
 
 ## 可用功能
 

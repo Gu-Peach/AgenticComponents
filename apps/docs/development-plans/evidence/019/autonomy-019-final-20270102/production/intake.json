@@ -1,0 +1,81 @@
+{
+  "caseId": "C-S18",
+  "input": "双线码垛，每盘六箱，末端停靠。总量待确认。",
+  "buildId": "7rkdJWWoZ66B1K9lh9gfq",
+  "runs": [
+    {
+      "threadId": "d912592b-8097-4b83-9d76-2e09247cbe26",
+      "turnId": "6da376dc-17c3-4024-a175-70a378e0b48d",
+      "info": [
+        {
+          "intent": "clarify",
+          "target": "none",
+          "decision": "none",
+          "question": "请问本次码垛的总量是多少箱？",
+          "fields": [
+            "intent",
+            "target",
+            "decision",
+            "summary",
+            "question"
+          ],
+          "summaryLength": 26,
+          "correction": "成盘作业需核对盘数与件数，请问清批量的计量单位。"
+        },
+        {
+          "intent": "clarify",
+          "target": "none",
+          "decision": "none",
+          "question": "请问本次一共需要码垛几盘？",
+          "fields": [
+            "intent",
+            "target",
+            "decision",
+            "summary",
+            "question"
+          ],
+          "summaryLength": 40
+        }
+      ],
+      "usage": [
+        {
+          "threadId": "d912592b-8097-4b83-9d76-2e09247cbe26",
+          "turnId": "6da376dc-17c3-4024-a175-70a378e0b48d",
+          "stage": "intake",
+          "attemptId": "7ef2a2f4-e8cc-42f8-a845-81fe37e038bb",
+          "provider": "llm",
+          "model": "qwen4-35b-a3b",
+          "startedAt": 1798876505254,
+          "outcome": "ok",
+          "http": 200,
+          "returnedModel": "qwen4-35b-a3b",
+          "ttft": 3527,
+          "finish": "stop",
+          "tokens": 572,
+          "input": 525,
+          "output": 47,
+          "elapsedMs": 4752
+        },
+        {
+          "threadId": "d912592b-8097-4b83-9d76-2e09247cbe26",
+          "turnId": "6da376dc-17c3-4024-a175-70a378e0b48d",
+          "stage": "intake",
+          "attemptId": "db90ff73-e530-48da-a488-31fea5e1a54b",
+          "provider": "llm",
+          "model": "qwen4-35b-a3b",
+          "startedAt": 1798876510015,
+          "outcome": "ok",
+          "http": 200,
+          "returnedModel": "qwen4-35b-a3b",
+          "ttft": 301,
+          "finish": "stop",
+          "tokens": 621,
+          "input": 564,
+          "output": 57,
+          "elapsedMs": 613
+        }
+      ]
+    }
+  ],
+  "description": "独立诊断追问单位。首次询问箱数，校验后改为询问盘数。仅记录分类对象的公开字段，不替代浏览器验收。"
+}

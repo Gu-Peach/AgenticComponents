@@ -1,3 +1,4 @@
+import { openLegacyOrder } from "./legacy-order";
 import { test, expect } from "@playwright/test";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { installViewportProbe, expectVisiblePackage } from "./viewport-probe";
@@ -28,6 +29,7 @@ for (const [id, count] of [
         "true",
       );
       const panel = page.getByRole("region", { name: "订单与 Agent" });
+      await openLegacyOrder(panel);
       await expect(panel).toBeVisible();
       if (id !== "W01") await expectVisiblePackage(page);
       else {
@@ -75,8 +77,9 @@ for (const [id, count] of [
         timeout: 2130000,
       });
       await expect(state).toContainText("succeeded");
-      await expect(panel).toContainText("任务通过");
-      await expect(panel).toContainText("已交付 " + count + "/" + count);
+      const progress = page.getByRole("status", { name: "任务交付进度" });
+      await expect(progress).toContainText("任务通过");
+      await expect(progress).toContainText("已交付 " + count + "/" + count);
       await capture("accepted");
       const exportLog = page.waitForEvent("download");
       await page.getByLabel("导出日志").click();

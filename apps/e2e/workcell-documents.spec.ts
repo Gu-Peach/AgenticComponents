@@ -1,3 +1,4 @@
+import { openLegacyOrder } from "./legacy-order";
 import { expect, test, type Page } from "@playwright/test";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { openProjectFolder } from "./scene-library";
@@ -67,6 +68,7 @@ test("all five unprogrammed workcell files load and replan in a new browser stor
         .getByRole("button", { name: "订单", exact: true })
         .click();
       const panel = other.getByRole("region", { name: "订单与 Agent" });
+      await openLegacyOrder(panel);
       await expect(panel.getByLabel("生产需求")).toHaveValue(
         JSON.parse(documents[index].toString()).sampleOrder.instruction,
       );

@@ -20,7 +20,7 @@ def load_compiler():
     return module
 
 
-def generate(scene, network, plan, execution, points, control, folder, goal_hash):
+def generate(scene, network, plan, execution, points, control, folder, goal_hash, trial_limit_ms=None):
     require(
         points["geometry_feasible"]
         and points["input_hashes"]["steps"] == digest(plan)
@@ -46,6 +46,22 @@ def generate(scene, network, plan, execution, points, control, folder, goal_hash
         task, root, aliases = cell(network, points["bindings"], rank)
     sid = scene.manifest["id"]
     source, line_map, details = emit(root, sid, task, network, points["candidate_sha256"], aliases)
+    # One optional, stricter limit on the first invocation. Never change the goal.
+    requested = network.order["requirements"].get("first_action_ms")
+    for limit in (requested, trial_limit_ms):
+        require(limit is None or type(limit) is int and 1 <= limit <= 86400000,
+                "DEADLINE", "执行时限超出范围")
+    if requested is not None or trial_limit_ms is not None:
+        limit = min(i for i in (requested, trial_limit_ms) if i is not None)
+        node_id = min(details, key=lambda k: details[k]["line"])
+        index = details[node_id]["line"] - 1
+        lines = source.splitlines(keepends=True)
+        require(lines[index].strip().startswith("invoke(") and lines[index].endswith(")\n"),
+                "MAPPING", "无法定位首个动作")
+        lines[index] = lines[index][:-2] + f", execution_limit_ms={limit})\n"
+        source = "".join(lines)
+        save(folder / "execution-bound.json", {"node":node_id, "line":index+1,
+              "trialMs":trial_limit_ms,"contractMs":requested,"effectiveMs":limit})
     save(folder / "process.py", source.encode())
     flow = load_compiler().SceneParser(source, "process.py").compile()
     save(folder / "tree.json", flow)

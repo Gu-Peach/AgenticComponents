@@ -1,0 +1,56 @@
+.progress {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 41;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  padding: 5px 12px;
+  width: min(408px, 96%);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.progress progress {
+  height: 6px;
+  appearance: none;
+  border: none;
+  flex: 1;
+  min-width: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  accent-color: var(--success);
+  background: var(--border);
+}
+.progress progress::-webkit-progress-bar {
+  background: var(--border);
+}
+.progress progress::-webkit-progress-value {
+  background: var(--success);
+}
+.progress strong {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+.progress[data-state="succeeded"] strong {
+  color: var(--success);
+}
+.progress[data-state="failed"] strong,
+.progress[data-state="attention_required"] strong {
+  color: var(--error);
+}
+:global([data-scene-only="true"]) .progress {
+  top: 62px;
+}

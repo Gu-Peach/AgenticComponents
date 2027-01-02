@@ -3,7 +3,7 @@ import { useWorkspace } from "@/stores/workspace";
 import { useDisplay } from "@/stores/display";
 import { focusActor, showGenerated, useJobs } from "@/stores/jobs";
 import { showProcess } from "@/services/programSources";
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import styles from "./AgentPanel.module.css";
 
 export function locateRecord(row: LogRecord, source = false) {
@@ -86,20 +86,8 @@ export function RunFeedback() {
         )}{" "}
         运行 {r.runId.slice(0, 8)} · tick {r.tick} · {r.status}
       </small>
-      {r.total > 0 && (
-        <div>
-          <progress max={r.total} value={r.delivered} /> 已交付 {r.delivered}/
-          {r.total} {r.unit}
-        </div>
-      )}
       {offline && (
         <div className="warning-text">事件回传暂时中断，记录保存在本机。</div>
-      )}
-      {r.verified && (
-        <b className={styles.ok}>
-          <CheckCircle2 size={14} />
-          任务通过 · 交付已核对
-        </b>
       )}
       {fault && (
         <div className={styles.problem} role="alert">

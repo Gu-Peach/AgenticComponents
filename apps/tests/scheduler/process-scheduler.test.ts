@@ -85,6 +85,30 @@ const feedback = (
   status: ActionFeedback["status"],
 ): ActionFeedback => ({ ...e.request, status });
 describe("process scheduler", () => {
+  it.each([
+    [1, 1],
+    [34, 3],
+    [1000, 6],
+  ])(
+    "uses the tighter of %i ms and the device execution deadline",
+    (ms, lastTick) => {
+      const node = invoke("bounded");
+      if (node.kind !== "invoke") throw Error("expected invoke");
+      node.execution_limit_ms = ms;
+      const f = fixture(node);
+      const [req] = f.advance();
+      expect(req.kind).toBe("submit");
+      for (let tick = 1; tick <= lastTick; tick++) {
+        const effects = f.advance(
+          tick === 1 ? [feedback(req, "accepted")] : [],
+        );
+        if (tick < lastTick) expect(effects).toHaveLength(0);
+        else expect(effects.map((x) => x.kind)).toEqual(["cancel"]);
+      }
+      expect(f.scheduler.snapshot().status).toBe("stopping");
+      expect(f.scheduler.snapshot().resources).not.toEqual({});
+    },
+  );
   it("submits once and advances seq only after matching accepted completion", () => {
     const f = fixture({
       kind: "seq",

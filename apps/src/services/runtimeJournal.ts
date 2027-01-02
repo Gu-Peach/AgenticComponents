@@ -46,6 +46,7 @@ export interface RunLog {
   events: LogRecord[];
   fault?: LogRecord;
   verified?: boolean;
+  resourcesReleased?: boolean;
 }
 interface Journal {
   runs: RunLog[];
@@ -483,6 +484,7 @@ export function watchProgram(
     if (empty.has(s.status) && !program.needsStep()) {
       finished = true;
       const clean = Object.keys(s.process.resources).length === 0;
+      run.resourcesReleased = clean;
       run.verified =
         s.status === "succeeded" &&
         clean &&

@@ -18,6 +18,7 @@ import {
   jobRequest,
   type JobEvent,
   type JobRequest,
+  type JobResult,
 } from "@/contracts/jobs";
 
 const root = path.join(/* turbopackIgnore: true */ process.cwd(), ".agentic");
@@ -425,7 +426,7 @@ async function create(input: JobRequest) {
   } else launch(job);
   return job;
 }
-export async function submit(raw: unknown) {
+async function submitJob(raw: unknown) {
   const input = jobRequest.parse(raw);
   const key = input.clientRequestId;
   const known = registry.requests.get(key);
@@ -439,10 +440,65 @@ export async function submit(raw: unknown) {
   }
   if (JSON.stringify(input) !== JSON.stringify(job.input))
     throw Error("同一请求标识不可重复提交不同的内容");
+  return job;
+}
+export async function submit(raw: unknown) {
+  const job = await submitJob(raw);
   return Response.json({
     jobId: job.id,
     status: job.done ? "finished" : "running",
   });
+}
+
+/** The web assistant shares the validated one-shot worker path. It cannot select a remote worker. */
+export async function domainJob(
+  input: JobRequest,
+  onStart: (id: string) => void,
+  progress: (event: JobEvent) => void,
+) {
+  if (
+    input.provider !== "local" ||
+    input.controlCall ||
+    !["plan", "generate"].includes(input.mode)
+  )
+    throw Error("助手只可调用本地规划和编译");
+  const job = await submitJob(input);
+  onStart(job.id);
+  await new Promise<void>((resolve) => {
+    let seen = 0;
+    const send = () => {
+      while (seen < job.events.length) {
+        const e = job.events[seen++];
+        if (e.type === "end") {
+          job.listeners.delete(send);
+          resolve();
+          return;
+        }
+        progress(e);
+      }
+      if (job.done) {
+        job.listeners.delete(send);
+        resolve();
+      }
+    };
+    job.listeners.add(send);
+    send();
+  });
+  return domainResult(job.id);
+}
+export async function domainResult(id: string): Promise<JobResult> {
+  const job = await get(id);
+  if (!job.done || job.input.provider !== "local")
+    throw Error("作业尚未完成或来源不匹配");
+  const result = (await (await artifact(id, "result")).json()) as JobResult;
+  if (
+    result.jobId !== id ||
+    result.snapshotHash !== job.input.snapshotHash ||
+    result.revision !== job.input.revision ||
+    result.sceneId !== job.input.sceneId
+  )
+    throw Error("作业版本失效");
+  return result;
 }
 async function get(id: string) {
   z.string().uuid().parse(id);

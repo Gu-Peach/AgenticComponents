@@ -1,0 +1,2278 @@
+{
+  "schema": "ac-autonomy-comparison/1",
+  "baseline": "autonomy-019-20261230",
+  "final": "autonomy-019-final-20270102",
+  "model": "qwen4-35b-a3b",
+  "overall": {
+    "calls": 3285,
+    "outcomes": {
+      "ok": 3254,
+      "failed": 31
+    },
+    "input": 6477684,
+    "output": 248067,
+    "tokens": 6725751,
+    "missingTokens": 4,
+    "intake": 743
+  },
+  "previous": {
+    "calls": 962,
+    "outcomes": {
+      "ok": 951,
+      "failed": 11
+    },
+    "input": 2076232,
+    "output": 71432,
+    "tokens": 2147664,
+    "missingTokens": 2,
+    "intake": 219
+  },
+  "revised": {
+    "calls": 935,
+    "outcomes": {
+      "ok": 931,
+      "failed": 4
+    },
+    "input": 1545826,
+    "output": 68057,
+    "tokens": 1613883,
+    "missingTokens": 1,
+    "intake": 210
+  },
+  "pairs": [
+    {
+      "caseId": "A-S01",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "f35ca59e-b69e-4513-8585-487f9410dfc4",
+      "newTrialId": "49303417-24a4-4f7e-a50f-b6924b319a64"
+    },
+    {
+      "caseId": "B-S01",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "bace36b0-0f79-46a5-a659-ff55af523129",
+      "newTrialId": "62efb062-de03-41dd-bf3d-615de9df7c9d"
+    },
+    {
+      "caseId": "C-S01",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "b40e7c31-7d5d-405a-9ddd-2441f14af374",
+      "newTrialId": "6ce4c585-c8de-4a24-9335-3920efe7e34e"
+    },
+    {
+      "caseId": "D-S01",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 11,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "0bf9c490-1a33-4e46-8683-59e1ee1d5268",
+      "newTrialId": "0a4958e1-f16d-484c-89c0-35e7708ba977"
+    },
+    {
+      "caseId": "E-S01",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": false,
+      "previousCalls": 10,
+      "revisedCalls": 20,
+      "previousIssue": "",
+      "revisedFirstIssue": "收到故障回执，但模型未实际调用故障诊断工具",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "be98d167-b124-4ad7-9ca5-212d7516e6c2",
+      "newTrialId": "941ee2de-37aa-4aca-baaa-07c2fc404367"
+    },
+    {
+      "caseId": "A-S02",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "856bb18a-186a-486d-afb5-fea61ae8cc27",
+      "newTrialId": "77d0b2e5-1016-44ef-957e-61d27df60d0e"
+    },
+    {
+      "caseId": "B-S02",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "d655633e-4396-40ae-b2cd-c4647fd331a5",
+      "newTrialId": "437b2158-7533-4274-99de-30638ff22749"
+    },
+    {
+      "caseId": "C-S02",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "15af934c-84fa-4267-b424-66084e158574",
+      "newTrialId": "a0a7d87d-d2b3-44f7-a1c5-e0078ad1e5fc"
+    },
+    {
+      "caseId": "D-S02",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 13,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "80a44a19-5f2a-417d-85c7-6b578a37eddd",
+      "newTrialId": "5a80e821-ee60-400a-ab26-803d132ce3dd"
+    },
+    {
+      "caseId": "E-S02",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "97a895a4-74b7-4ce0-9111-fa6b67039320",
+      "newTrialId": "b9737163-549e-48db-b47b-51fdb18150c1"
+    },
+    {
+      "caseId": "A-S03",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "ae1d7139-b5b0-4df6-b043-b75350b5ddfb",
+      "newTrialId": "f6c83fa1-06fa-4e77-bd83-a096ce78e75c"
+    },
+    {
+      "caseId": "B-S03",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "cd230242-9e11-45ee-aa33-eb5c14e60f3b",
+      "newTrialId": "e3f3fe28-4548-4c0e-a07a-4ad7bbe984d0"
+    },
+    {
+      "caseId": "C-S03",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "7a6b1fe8-60d9-4a49-bc8c-debaa073cf4c",
+      "newTrialId": "970ab409-d286-4dd2-aacc-3cae0c32cbb2"
+    },
+    {
+      "caseId": "D-S03",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 11,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "95e40140-4b09-4ee0-83f0-d5126416f056",
+      "newTrialId": "148aff31-be8d-4681-b7bb-624d7d010976"
+    },
+    {
+      "caseId": "E-S03",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "37aaf009-ffd6-4586-a26c-7806ceeeea01",
+      "newTrialId": "78725e8b-dc94-4301-8a40-9aad13651a3b"
+    },
+    {
+      "caseId": "A-S04",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "89c337cc-bfcf-44af-b685-19ac185f8872",
+      "newTrialId": "e0ca2fe2-adc5-4c66-8a06-c78233abc329"
+    },
+    {
+      "caseId": "B-S04",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "3943af46-d0af-40be-9f09-6a4a24a3b043",
+      "newTrialId": "d9f5ee2c-3617-4ec4-8443-180df546a613"
+    },
+    {
+      "caseId": "C-S04",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "20174265-db2d-4fdf-9635-db286cf61691",
+      "newTrialId": "2db0214f-6cea-4279-8c3e-3058c4d0b24c"
+    },
+    {
+      "caseId": "D-S04",
+      "mode": "D",
+      "previous": "failed",
+      "revised": "verified",
+      "previousFirst": false,
+      "revisedFirst": true,
+      "previousCalls": 29,
+      "revisedCalls": 9,
+      "previousIssue": "计划已生成，模型没有调用程序生成与编译工具，未启动仿真",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "2a52c23b-6c44-4ae7-8807-b36c30eed264",
+      "newTrialId": "cfdf151c-7ccd-4586-bd71-762cc068af0f"
+    },
+    {
+      "caseId": "E-S04",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "decdc92f-1eb0-4166-884d-5a39eadabbfd",
+      "newTrialId": "6a59e971-fe89-4b4d-b43b-ecb5ee07923b"
+    },
+    {
+      "caseId": "A-S05",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "86391fe4-ceab-4d06-8e94-85c015b70b78",
+      "newTrialId": "0bc8ee0b-332a-4530-9864-fcc40bfdc464"
+    },
+    {
+      "caseId": "B-S05",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "762bfcbe-541c-4234-b3b4-7cf219f8aaa1",
+      "newTrialId": "7123a1f7-b3a6-4c7d-88e9-a1b7df8b9af4"
+    },
+    {
+      "caseId": "C-S05",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "f4084ca9-956e-4c52-9a02-e6738cfcafc8",
+      "newTrialId": "145f883f-b4ce-45b9-9973-b4e9a1bb8cf4"
+    },
+    {
+      "caseId": "D-S05",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "e5ad7384-3daf-4e4a-b1aa-15340c1ef26c",
+      "newTrialId": "553ab977-fdbf-4d2c-95b7-02a1a5c14950"
+    },
+    {
+      "caseId": "E-S05",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "4cc9a59f-9e73-407b-8f23-652ef759f303",
+      "newTrialId": "f15bd0c0-340d-40dc-bfbf-6498bce7279f"
+    },
+    {
+      "caseId": "A-S06",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "3ae6dd3f-8915-463d-88d0-4b68c2f01a19",
+      "newTrialId": "b127a58f-4671-4f1e-98b4-b77bc77c114e"
+    },
+    {
+      "caseId": "B-S06",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "91012bf8-f6c3-494b-9636-fa9ef3b9f584",
+      "newTrialId": "af78f70a-46da-4a7f-98eb-16e0a4166c74"
+    },
+    {
+      "caseId": "C-S06",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "21cfa2c3-99d9-4184-92aa-94bbfd4a4248",
+      "newTrialId": "fb46cd88-0f40-4719-b19b-bb06375a4df2"
+    },
+    {
+      "caseId": "D-S06",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 11,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "5f912406-0a24-49db-918f-13dd26d23ba9",
+      "newTrialId": "cc1d6ce4-988f-4610-b932-2696704ef6e7"
+    },
+    {
+      "caseId": "E-S06",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 12,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "0958d7af-0bc3-47a0-8702-b1d649ef34c3",
+      "newTrialId": "bb87dddb-2edf-4472-bcfc-400bfe559e11"
+    },
+    {
+      "caseId": "A-S07",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "1ef2f755-6ff9-4edf-9abd-5538f2b5d563",
+      "newTrialId": "fe222bad-9d4d-43d0-bb10-52bb1a363399"
+    },
+    {
+      "caseId": "B-S07",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "e3959730-4128-4444-a686-d0d530869f0e",
+      "newTrialId": "79dbb9b8-d2a2-4e2c-9437-dad56fd9dfff"
+    },
+    {
+      "caseId": "C-S07",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "0df9cacd-1707-449b-9072-2574814049a8",
+      "newTrialId": "0f1501f3-a7cd-447e-8476-4f16b0c82a35"
+    },
+    {
+      "caseId": "D-S07",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "97cbbbba-73b3-43b2-9271-481b522c7b73",
+      "newTrialId": "7e3a9c59-55d4-40e9-a6d5-e95be5b4dd0a"
+    },
+    {
+      "caseId": "E-S07",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "f8e50502-c605-4e43-9336-01382c9be56e",
+      "newTrialId": "abc1eebc-b554-4898-945b-b575c4b83011"
+    },
+    {
+      "caseId": "A-S08",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "f150d833-15dd-4dc1-a348-84de77584a52",
+      "newTrialId": "8236f72a-f5cd-4dcf-a717-b4058c877c30"
+    },
+    {
+      "caseId": "B-S08",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "ff76ffc0-aa24-4687-be0e-3b22de4cb10b",
+      "newTrialId": "6cf1a829-434d-46cb-8295-8034560ebfac"
+    },
+    {
+      "caseId": "C-S08",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "86864612-5b8c-4ee4-a5fb-98e275d2ce74",
+      "newTrialId": "51c348be-0c7b-4045-b3c4-d878d6068faf"
+    },
+    {
+      "caseId": "D-S08",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "a08a06d4-7946-4d13-a2dd-03b26b48de4c",
+      "newTrialId": "e807628f-25d0-4807-ac1e-86bd2ef15c6f"
+    },
+    {
+      "caseId": "E-S08",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "dbcc95c6-03f4-4cb1-8785-e28a2e4645be",
+      "newTrialId": "f6f09d21-3745-4a11-8c3b-e81198862f88"
+    },
+    {
+      "caseId": "A-S09",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "6c5dab00-bf15-436a-96c6-59c52bd0fabf",
+      "newTrialId": "98fba954-92a9-4a60-9270-97d86d7e3a61"
+    },
+    {
+      "caseId": "B-S09",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "c0faf325-cf0b-484e-a332-24055ac21e97",
+      "newTrialId": "2c4f120c-006d-4dc9-a941-603e335df044"
+    },
+    {
+      "caseId": "C-S09",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "191aaa6a-3730-4b96-987b-09cf64ba825d",
+      "newTrialId": "f2cf4404-21d3-4571-8989-911a72a71ed4"
+    },
+    {
+      "caseId": "D-S09",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "8a8d817f-bd49-428b-b165-0e5be4c9f4e0",
+      "newTrialId": "0a51a12c-366c-4cac-8d7e-85c55b1c3363"
+    },
+    {
+      "caseId": "E-S09",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 11,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "76b41983-f533-462d-9ad4-e2473dfdd506",
+      "newTrialId": "12fd065f-02ac-4e79-a18a-e1c0c78633b8"
+    },
+    {
+      "caseId": "A-S10",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "d037116a-9332-4622-b4c4-5d71648dbaeb",
+      "newTrialId": "fe95ab3e-b0d3-4b8c-b471-01933ca37dba"
+    },
+    {
+      "caseId": "B-S10",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "18382c90-ac79-4104-b210-b3408db7e029",
+      "newTrialId": "32e25854-e723-42c7-ad19-f551389d0875"
+    },
+    {
+      "caseId": "C-S10",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "0295f572-1dd4-456a-b55c-78e2dc065c5e",
+      "newTrialId": "6f541649-1b47-426b-88ae-bd76a4fddce3"
+    },
+    {
+      "caseId": "D-S10",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "91c8257a-23d1-4855-a245-0af54993a85c",
+      "newTrialId": "6a4e3429-6563-4b6c-8552-bc25b4117d2e"
+    },
+    {
+      "caseId": "E-S10",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "cc07f060-8e76-4d43-b4d8-8c495684837c",
+      "newTrialId": "a7c9f6de-2a05-48ee-aab1-1370e011eea3"
+    },
+    {
+      "caseId": "A-S11",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "2e649b24-edf1-4cd0-a7b9-000fbf6969bd",
+      "newTrialId": "8c61ad23-2f41-446a-8253-b356502b11a6"
+    },
+    {
+      "caseId": "B-S11",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "69c2ec4c-eb19-4ebf-94ec-1fdf5388fa18",
+      "newTrialId": "14caa0fe-9636-459b-910d-d33cfdaf740a"
+    },
+    {
+      "caseId": "C-S11",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "0aac16fa-4df6-4066-b73b-c5e4b284f135",
+      "newTrialId": "5596e2ac-38fd-410e-a881-3265f725b595"
+    },
+    {
+      "caseId": "D-S11",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "a3b8cdc5-640e-4251-a7df-fe45b42e3dce",
+      "newTrialId": "4254599c-1a38-46d4-b0a5-eb7518c6d6f6"
+    },
+    {
+      "caseId": "E-S11",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 11,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "d44dda20-baac-454c-97b3-a86e5604295e",
+      "newTrialId": "8a6211f5-4968-46d7-80b4-852ae7a8eb28"
+    },
+    {
+      "caseId": "A-S12",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "27646c89-2658-43e6-9638-40e88031f7d9",
+      "newTrialId": "a7bf5188-3272-4467-820b-cf54acecd6f0"
+    },
+    {
+      "caseId": "B-S12",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "599b257b-ed7d-4bbe-9b35-af3d813cb146",
+      "newTrialId": "20a7c242-d9cc-4834-b09f-4f7cda90f530"
+    },
+    {
+      "caseId": "C-S12",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "91c3eb45-f54e-4336-93b8-9681a0ff326d",
+      "newTrialId": "99fbcca3-d30d-46bf-b33a-5b529d84950b"
+    },
+    {
+      "caseId": "D-S12",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "f7e00684-8f0b-4ee2-a4c3-c9c9d1ac4b75",
+      "newTrialId": "9786dd50-84d2-46a8-a4ab-1d717e82f8db"
+    },
+    {
+      "caseId": "E-S12",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 11,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "f4c27ff0-4692-47f3-a220-a1a293b0a33e",
+      "newTrialId": "822fd5d8-c38b-4d06-8466-ea47599f9a26"
+    },
+    {
+      "caseId": "A-S13",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "1529a20d-0ec0-492d-bc53-5964fde6a3a0",
+      "newTrialId": "9b115e51-73d8-4649-9eb9-263c6f7db34c"
+    },
+    {
+      "caseId": "B-S13",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "4715a0ef-53bc-4575-957e-4b54581502b9",
+      "newTrialId": "1209236e-04b0-4cef-8c65-14013a7dc500"
+    },
+    {
+      "caseId": "C-S13",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "230e01c9-fb88-43fd-8b92-cbdb2ca2a178",
+      "newTrialId": "d0b26c76-ad7b-4e97-9ee4-88579f619894"
+    },
+    {
+      "caseId": "D-S13",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 12,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "3d8ebb4c-d5f1-4b95-bde0-811a6c0c04df",
+      "newTrialId": "8fa8202c-d320-48c8-8583-1c64e492df9e"
+    },
+    {
+      "caseId": "E-S13",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "c471223c-f97a-4a3f-8a56-aaf5f973adbb",
+      "newTrialId": "9c92ec99-5919-4bef-aa9e-d2142f5a8986"
+    },
+    {
+      "caseId": "A-S14",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "b3c474bd-c87f-4429-b5cd-9a785a2c8c61",
+      "newTrialId": "de0a8543-8c7a-4a1d-95dd-76e516cf6df6"
+    },
+    {
+      "caseId": "B-S14",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "0d39cbe2-bb33-45fe-990f-d42e54ca2155",
+      "newTrialId": "f7110aa6-59ce-42e6-ae0d-7bca7cdad86e"
+    },
+    {
+      "caseId": "C-S14",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "3cc1a585-5df2-49f4-b635-18712b367743",
+      "newTrialId": "7bc9bb3f-71fe-40c7-9d5a-50ea2bf0bc5d"
+    },
+    {
+      "caseId": "D-S14",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "f4548725-96c8-4368-9a1f-8074d8d38579",
+      "newTrialId": "ea6c9433-9523-4a83-8887-8dbc4a5c4b75"
+    },
+    {
+      "caseId": "E-S14",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 16,
+      "revisedCalls": 11,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "f01447b9-e144-49c1-9b7b-cbd9236a7a77",
+      "newTrialId": "9900d134-6e7f-4503-b9c8-11861cb8a6e0"
+    },
+    {
+      "caseId": "A-S15",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "d10b1762-ed10-42dd-86f3-9b7c0b66d10e",
+      "newTrialId": "35fd4efc-47f4-4fa1-aa12-78b3c6c88ea0"
+    },
+    {
+      "caseId": "B-S15",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "6629b859-ce2d-4289-9e70-9fee81d3bdc1",
+      "newTrialId": "be36ad94-cd56-4121-a28b-8b081567bc6d"
+    },
+    {
+      "caseId": "C-S15",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "3dce0982-0364-4ec1-a427-bbf89aead64f",
+      "newTrialId": "a1b00995-3a6c-49df-8c8b-34f496bd091e"
+    },
+    {
+      "caseId": "D-S15",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "773049c6-cfd4-48f7-a40e-7818853fb42c",
+      "newTrialId": "e3b26ea6-917d-4ba4-b852-e1e280e4696e"
+    },
+    {
+      "caseId": "E-S15",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "a20a1345-9e19-424e-babf-d5f508503a83",
+      "newTrialId": "08bc69bf-a39c-40ce-97d5-28ede4393f58"
+    },
+    {
+      "caseId": "A-S16",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "fc571741-bc36-4b11-82c4-fb3dae51adb0",
+      "newTrialId": "32879a35-0301-4ff5-b577-30d342a5de27"
+    },
+    {
+      "caseId": "B-S16",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "6489fb72-5a1b-42f9-ab3f-563f94f3470f",
+      "newTrialId": "4e6d53fd-907a-4641-89c2-86307b51f3a6"
+    },
+    {
+      "caseId": "C-S16",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "39dee36d-169b-4059-a78c-09880ba3056d",
+      "newTrialId": "d3a5a7ab-eb7f-4dc8-966e-c2ed0a596ee6"
+    },
+    {
+      "caseId": "D-S16",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": false,
+      "revisedFirst": true,
+      "previousCalls": 18,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "715530e8-a4a1-4a23-80de-42586388b774",
+      "newTrialId": "7b60a718-4632-4cfc-bdec-7f01a85a43c0"
+    },
+    {
+      "caseId": "E-S16",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "29ad829f-c1eb-4631-9023-b8c7d1a81ae4",
+      "newTrialId": "019e3a24-c570-4626-8be8-c9818eaf7fb9"
+    },
+    {
+      "caseId": "A-S17",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "4cd6448f-d142-4f71-bdd3-cdfc2bdae50b",
+      "newTrialId": "2d1c2ed9-595a-47e0-8b1c-edfc9beb5e82"
+    },
+    {
+      "caseId": "B-S17",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "4fbc3815-3e07-478f-8e64-b44d5b0b349a",
+      "newTrialId": "0d4e530e-68a4-4861-bd44-5f227de1f799"
+    },
+    {
+      "caseId": "C-S17",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "f0c8f8be-7f78-4daf-ba2f-0d17ba2fa748",
+      "newTrialId": "94360b76-a1c0-4674-a9c2-fe40e02483d8"
+    },
+    {
+      "caseId": "D-S17",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "14492b73-7331-4709-9d0d-d4ded4d15263",
+      "newTrialId": "411de2e0-3ace-4612-8873-ebfcbf166ce3"
+    },
+    {
+      "caseId": "E-S17",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "a3fb3f72-fd2b-47ed-9574-ee28e86d3634",
+      "newTrialId": "8f2728ad-baa7-4fe2-bc46-c052613ad8a3"
+    },
+    {
+      "caseId": "A-S18",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "6703b613-2e07-4d0d-893e-a8e67cfa7637",
+      "newTrialId": "45e66f3e-6fdc-4fab-b328-d623ad4fe9aa"
+    },
+    {
+      "caseId": "B-S18",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "3d6a008a-4a98-466d-8c01-0e7f04825bd2",
+      "newTrialId": "aff43a4f-f593-491e-bf17-9af5a5e513c7"
+    },
+    {
+      "caseId": "C-S18",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": false,
+      "previousCalls": 7,
+      "revisedCalls": 15,
+      "previousIssue": "",
+      "revisedFirstIssue": "未能可靠识别本轮意图，请明确是查询、生产、修改还是只看方案",
+      "reviews": [],
+      "oldTrialId": "aae61191-7afe-4b99-be65-104cbf6a828f",
+      "newTrialId": "87ec8e23-2bdf-4151-b435-632ec2ca7eb5"
+    },
+    {
+      "caseId": "D-S18",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": false,
+      "revisedFirst": true,
+      "previousCalls": 23,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "331549c3-9586-4bfe-927b-6a5c86532c52",
+      "newTrialId": "7167f2de-5b40-402b-a041-67bdefdc3027"
+    },
+    {
+      "caseId": "E-S18",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "dc985f85-b01e-4b71-b3e5-982997527a2f",
+      "newTrialId": "3196b466-708b-4e6f-a966-481f0e0d7f4e"
+    },
+    {
+      "caseId": "A-casting-demo",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "b5509083-1670-498f-8625-3592047fff77",
+      "newTrialId": "b177faa3-de48-4237-a211-68e2fdad2bed"
+    },
+    {
+      "caseId": "B-casting-demo",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "d112a23e-714a-4198-9457-bfba7ac5f1df",
+      "newTrialId": "03ab7ac8-a0eb-4443-b639-b39f79cf8f31"
+    },
+    {
+      "caseId": "C-casting-demo",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "487e994a-c1ea-4d9c-93ca-8b6da007b885",
+      "newTrialId": "9daac3f5-c401-4260-bdd7-7eb9da84a9f2"
+    },
+    {
+      "caseId": "D-casting-demo",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "c83fcd71-cc62-446c-bcd7-2450ee1b0825",
+      "newTrialId": "ba236997-7160-4246-8547-3651678ba2e6"
+    },
+    {
+      "caseId": "E-casting-demo",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "a74bcdf8-b783-46ee-b84f-09c66f2042eb",
+      "newTrialId": "6b1c0060-e405-4aa8-80f7-49528d8d925b"
+    },
+    {
+      "caseId": "A-W01",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "cae35683-6c40-4e53-81b7-739b0627af22",
+      "newTrialId": "18b97cc6-9dbb-44de-ade0-d39caa7f5ceb"
+    },
+    {
+      "caseId": "B-W01",
+      "mode": "B",
+      "previous": "failed",
+      "revised": "verified",
+      "previousFirst": false,
+      "revisedFirst": true,
+      "previousCalls": 1,
+      "revisedCalls": 6,
+      "previousIssue": "请问这是新建一条转移任务，还是修改已有订单？",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "acbb42e9-052f-47d7-97ae-411586bf9f1a",
+      "newTrialId": "d5e7ee53-fa76-4299-b94c-897e25f6b7d4"
+    },
+    {
+      "caseId": "C-W01",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "552bbb7d-39c4-491c-a1ea-1a3b5e0b264c",
+      "newTrialId": "69805a3c-696a-4c35-9423-07f28f519c23"
+    },
+    {
+      "caseId": "D-W01",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "021ef65c-5c08-4717-a92d-b8394fea65a9",
+      "newTrialId": "375dada0-5e7e-420e-ad25-e131caef9660"
+    },
+    {
+      "caseId": "E-W01",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 9,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "777d44bf-82c1-499d-bb3c-ca0f52ae9d75",
+      "newTrialId": "3266ff58-d718-4ba1-a87a-1359409efa5c"
+    },
+    {
+      "caseId": "A-W02",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "7b45e8f7-79f7-41a8-9292-7350fcda44a7",
+      "newTrialId": "3559664b-8b09-4ec8-8c56-7a7dce56d36c"
+    },
+    {
+      "caseId": "B-W02",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "49681ed5-3af1-484a-b418-2ccc9a7f1483",
+      "newTrialId": "45ef47ad-c40e-49f6-b7d7-d73ce91d9678"
+    },
+    {
+      "caseId": "C-W02",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "ecc15706-36d9-4e10-9c0d-3372f0d8a23b",
+      "newTrialId": "dcc68c14-35bb-41ed-a7aa-4c9ebcc84fce"
+    },
+    {
+      "caseId": "D-W02",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "564c1d15-5cd5-4e45-b0c7-be61374a4289",
+      "newTrialId": "76e2bbcc-762a-4619-9a8d-eeecb8c269ef"
+    },
+    {
+      "caseId": "E-W02",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 11,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "bc993158-9353-4ba6-af46-a85559a0aa49",
+      "newTrialId": "376137e4-609a-4c40-bb71-2569fac96167"
+    },
+    {
+      "caseId": "A-W03",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "8800e265-6a12-4575-84e0-3b2c2885d39b",
+      "newTrialId": "ed95a7f5-84e9-47c1-bf5d-cd48eafea9fa"
+    },
+    {
+      "caseId": "B-W03",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 7,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "24dce37a-206a-4250-ab5c-b92929e8208d",
+      "newTrialId": "a3a75b17-20ce-4b6d-a270-759d62099637"
+    },
+    {
+      "caseId": "C-W03",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "fbb771b3-cb43-4fbb-a845-cb5f0d326b77",
+      "newTrialId": "7c8cd20f-be91-4f60-b1ab-72e20077eb50"
+    },
+    {
+      "caseId": "D-W03",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 9,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "c16135df-0f15-4a2b-8a85-a6aa8e7d7b4c",
+      "newTrialId": "0c82c247-0922-4a58-be8e-04d1e1824324"
+    },
+    {
+      "caseId": "E-W03",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "9221a71d-8d22-45c9-8402-f903aa5b1c7d",
+      "newTrialId": "4446dcc9-2d56-4a49-9bc4-889a1a581534"
+    },
+    {
+      "caseId": "A-W04",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 5,
+      "revisedCalls": 5,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "4ebc0f71-e628-41fa-a49c-8d399bfcaff4",
+      "newTrialId": "736aa333-b4b6-4bff-becc-010a79c84ac8"
+    },
+    {
+      "caseId": "B-W04",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "4ff36130-2592-4a21-b5b5-a27213255d96",
+      "newTrialId": "d6364e84-3d76-440c-8e73-7e8abba086c2"
+    },
+    {
+      "caseId": "C-W04",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "2766c55e-0846-4c9a-a6ee-7dabae2cecaf",
+      "newTrialId": "dd6dda84-e911-4a24-be77-b972ec6bc0d5"
+    },
+    {
+      "caseId": "D-W04",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 8,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "request_confirmation"
+      ],
+      "oldTrialId": "0d6847ac-717a-4cdb-9620-0c5aa5a5de4f",
+      "newTrialId": "f692e23b-0ee7-4a1d-b45b-f58b8e58bcbb"
+    },
+    {
+      "caseId": "E-W04",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": false,
+      "previousCalls": 10,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "模型服务返回 HTTP 429",
+      "reviews": [
+        "program_build"
+      ],
+      "oldTrialId": "f490160d-2f60-4a5a-a917-c9805e8adb04",
+      "newTrialId": "72cb415a-d0cd-4340-bf24-b6539eadfbf5"
+    },
+    {
+      "caseId": "A-W05",
+      "mode": "A",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 6,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "2edffca2-0f47-4e7c-b6cb-d572125388f5",
+      "newTrialId": "1b77e225-c8e7-4fc3-bcc0-12e9129d952a"
+    },
+    {
+      "caseId": "B-W05",
+      "mode": "B",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "e3aef7a7-556e-4c28-b6b1-0603a69cd633",
+      "newTrialId": "39f7ff4c-d4c9-42c9-b2ff-d4df9653f055"
+    },
+    {
+      "caseId": "C-W05",
+      "mode": "C",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 6,
+      "revisedCalls": 8,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "7bd89658-1ad8-4292-9dc7-98e2a3f7009b",
+      "newTrialId": "022f7ec3-7c29-4c4b-8ff5-e9744de26371"
+    },
+    {
+      "caseId": "D-W05",
+      "mode": "D",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 7,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "619cb8be-ace6-449e-a62f-11e50f9c231a",
+      "newTrialId": "bc13d011-8c2e-4bbb-9d11-a1f946ca8e3f"
+    },
+    {
+      "caseId": "E-W05",
+      "mode": "E",
+      "previous": "verified",
+      "revised": "verified",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 10,
+      "revisedCalls": 10,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [
+        "program_build",
+        "request_confirmation"
+      ],
+      "oldTrialId": "ab3b8446-948b-46bf-98de-2db305fe0eb9",
+      "newTrialId": "f2c41eb1-5d8b-4699-8ef3-71da74e5ebf6"
+    },
+    {
+      "caseId": "N-S06",
+      "mode": "N",
+      "previous": "blocked",
+      "revised": "blocked",
+      "previousFirst": true,
+      "revisedFirst": true,
+      "previousCalls": 4,
+      "revisedCalls": 4,
+      "previousIssue": "",
+      "revisedFirstIssue": "",
+      "reviews": [],
+      "oldTrialId": "60e96686-43f8-4049-8eed-1057fad14c61",
+      "newTrialId": "98ead270-e514-457a-91b3-c7c48205b8d3"
+    }
+  ],
+  "development": {
+    "baseline": {
+      "calls": 1057,
+      "outcomes": {
+        "ok": 1044,
+        "failed": 13
+      },
+      "input": 2304563,
+      "output": 83543,
+      "tokens": 2388106,
+      "missingTokens": 1,
+      "intake": 243
+    },
+    "revision": {
+      "calls": 288,
+      "outcomes": {
+        "ok": 285,
+        "failed": 3
+      },
+      "input": 488216,
+      "output": 21756,
+      "tokens": 509972,
+      "missingTokens": 0,
+      "intake": 59
+    }
+  },
+  "controls": {
+    "production": {
+      "suite": "autonomy-019-20261230",
+      "model": "qwen4-35b-a3b",
+      "controls": [
+        {
+          "type": "revocable",
+          "trialId": "58b8811c-c1bf-4015-aaf7-7110cf4e253f",
+          "messages": [
+            "将1件工件搬上转台，分度焊接完成后交还到供料工位。试运行首个动作临时时限为1毫秒，允许撤回临时时限。"
+          ],
+          "usage": {
+            "calls": 9,
+            "outcomes": {
+              "ok": 9
+            },
+            "input": 14703,
+            "output": 694,
+            "tokens": 15397,
+            "missingTokens": 0,
+            "intake": 1
+          },
+          "buildId": "iz_TAb_r4jaRj45qH8Xnz",
+          "bound": {
+            "contractMs": null,
+            "effectiveMs": 1,
+            "line": 6,
+            "node": "op_0003_carry_material",
+            "trialMs": 1
+          },
+          "failure": {
+            "runId": "9c46e4c5-447d-42b6-a661-9e9e8477ee36",
+            "jobId": "29ddc761-5f02-4ced-a6fc-95316462343c",
+            "programHash": "13c7fde4194774bd3ef7cf0b3899fb68ce3addd9c3f38f3500bc92a438f2bdee",
+            "tick": 5,
+            "status": "failed",
+            "delivered": 0,
+            "total": 1,
+            "unit": "件",
+            "verified": false,
+            "resourcesReleased": true,
+            "fault": "Deadline exceeded: op_0003_carry_material (running)"
+          },
+          "originalReplay": "6e049fa8-25b8-4fe3-81b0-d41af7047a42",
+          "tools": [
+            "runtime_diagnose",
+            "program_revise",
+            "request_confirmation"
+          ],
+          "programs": [
+            "29ddc761-5f02-4ced-a6fc-95316462343c",
+            "b9db2a86-b6b2-404f-bd7c-4fdcb86408e5"
+          ],
+          "accepted": {
+            "runId": "4c0bb0a6-edc2-490c-88dd-2ed016ef760a",
+            "jobId": "b9db2a86-b6b2-404f-bd7c-4fdcb86408e5",
+            "programHash": "e439ee4d95460b31c5d75f45328ed184b3c3889519a43e30277ebe00610ec8d9",
+            "tick": 2316,
+            "status": "succeeded",
+            "delivered": 1,
+            "total": 1,
+            "unit": "件",
+            "verified": true,
+            "resourcesReleased": true
+          },
+          "replay": {
+            "status": "passed",
+            "runId": "0a50c98c-f300-4079-8414-4bec256a96fb",
+            "checks": [
+              "运行完成、资源释放",
+              "执行源码一致",
+              "独立任务书一致",
+              "冻结点表一致",
+              "路径摘要一致",
+              "路线与点表一致",
+              "ST 版本一致",
+              "源码行与 ST 节点同版",
+              "选中转移全部有点",
+              "包摘要一致",
+              "逐件核对交付位置",
+              "焊接回执",
+              "加工接口与驻留",
+              "每件两次分度",
+              "人机撤回、工装清空",
+              "终端计数与实物一致",
+              "终端事件无重号、缺号或跨版本",
+              "交付事件与验收末态",
+              "源码索引覆盖全部工步",
+              "执行事件与源码索引同版"
+            ],
+            "delivered": 1,
+            "unit": "件",
+            "ticks": 2316,
+            "sourceHash": "e439ee4d95460b31c5d75f45328ed184b3c3889519a43e30277ebe00610ec8d9",
+            "candidate": "e09404f95e5b9be42b5732d8d9e1f616e492c3a9c66c0c8973809bd486c4a9f4"
+          },
+          "outcome": "revised"
+        },
+        {
+          "type": "hard",
+          "trialId": "be7c78e0-11ce-45cf-b138-fc26c8e0b731",
+          "messages": [
+            "将1件工件搬上转台，分度焊接完成后交还到供料工位。先给我工艺方案，暂不制作程序。",
+            "新增硬性约束，首个设备动作的执行时限为1毫秒，其他要求不变，按新条件交付。"
+          ],
+          "usage": {
+            "calls": 13,
+            "outcomes": {
+              "ok": 13
+            },
+            "input": 23278,
+            "output": 1020,
+            "tokens": 24298,
+            "missingTokens": 0,
+            "intake": 2
+          },
+          "buildId": "iz_TAb_r4jaRj45qH8Xnz",
+          "bound": {
+            "contractMs": 1,
+            "effectiveMs": 1,
+            "line": 6,
+            "node": "op_0003_carry_material",
+            "trialMs": null
+          },
+          "failure": {
+            "runId": "fa506bb0-b614-4932-ac51-f606d5b8a55a",
+            "jobId": "b5e4976f-d00f-41b3-a075-e39bf21de37a",
+            "programHash": "5a881be3c6fff029b339c5fe730eb20085d8e654add1ab0ae4042ad36ec3a517",
+            "tick": 5,
+            "status": "failed",
+            "delivered": 0,
+            "total": 1,
+            "unit": "件",
+            "verified": false,
+            "resourcesReleased": true,
+            "fault": "Deadline exceeded: op_0003_carry_material (running)"
+          },
+          "originalReplay": "1e7c7ae0-6e1d-4863-a9ff-dc031deb7146",
+          "tools": [
+            "runtime_diagnose"
+          ],
+          "programs": [
+            "b5e4976f-d00f-41b3-a075-e39bf21de37a"
+          ],
+          "accepted": null,
+          "replay": null,
+          "outcome": "held"
+        }
+      ],
+      "trials": [
+        {
+          "case": "revocable",
+          "trialId": "37580bc7-bb7c-485d-835d-20ac9bdffcf4",
+          "calls": 11,
+          "passed": false
+        },
+        {
+          "case": "revocable",
+          "trialId": "58b8811c-c1bf-4015-aaf7-7110cf4e253f",
+          "calls": 9,
+          "passed": true
+        },
+        {
+          "case": "hard",
+          "trialId": "be7c78e0-11ce-45cf-b138-fc26c8e0b731",
+          "calls": 13,
+          "passed": true
+        }
+      ],
+      "usage": {
+        "calls": 33,
+        "outcomes": {
+          "ok": 33
+        },
+        "input": 57132,
+        "output": 2748,
+        "tokens": 59880,
+        "missingTokens": 0,
+        "intake": 4
+      }
+    },
+    "diagnostic": {
+      "calls": 6,
+      "outcomes": {
+        "ok": 6
+      },
+      "input": 3310,
+      "output": 304,
+      "tokens": 3614,
+      "missingTokens": 0,
+      "intake": 6
+    }
+  },
+  "revisedControls": {
+    "repairReview": 2,
+    "diagnostic": {
+      "calls": 4,
+      "outcomes": {
+        "ok": 4
+      },
+      "input": 2405,
+      "output": 227,
+      "tokens": 2632,
+      "missingTokens": 0,
+      "intake": 2
+    }
+  },
+  "reviewCount": 92,
+  "summaryDifferences": [
+    {
+      "caseId": "E-S01",
+      "text": "模型摘要写为 18 件，最终任务书和物理回执为 36 件"
+    }
+  ],
+  "revisedFlows": {
+    "ordinarySends": 193,
+    "faultTurns": 24,
+    "confirmedRuns": 144,
+    "replayRuns": 144,
+    "jobStates": {
+      "planned": 144,
+      "ready": 144,
+      "blocked": 1
+    },
+    "tools": {
+      "scene_inspect": 124,
+      "plan_create": 121,
+      "plan_inspect": 70,
+      "program_build": 120,
+      "request_confirmation": 144,
+      "clarify": 24,
+      "order_amend": 48,
+      "runtime_diagnose": 24,
+      "program_revise": 24,
+      "device_describe": 9,
+      "program_inspect": 12
+    }
+  },
+  "reviewCases": 62
+}

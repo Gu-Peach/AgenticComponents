@@ -73,6 +73,10 @@ class Parser:
    out['body']=self.one_child(body,n,depth)
   elif name=='invoke':
    self.need(len(args)==3,n,'invoke需要ID/设备/行为')
+   if 'execution_limit_ms' in kw:
+    limit=self.literal(kw.pop('execution_limit_ms'),int)
+    self.need(type(limit) is int and 1<=limit<=86400000,n,'动作执行时限须为正整数毫秒且不超过一天')
+    out['execution_limit_ms']=limit
    if 'payload' in kw:
     self.need(self.language in ('ac-declarative/0.2','ac-declarative/0.3'),n,'payload需要ac-declarative/0.2及以上')
     value=self.expr(kw.pop('payload'));self.need(value['kind']=='payload',n,'payload必须引用已登记命令绑定');out['payload']=value

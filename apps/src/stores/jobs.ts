@@ -259,7 +259,91 @@ export function focusActor(actor: string) {
   useDisplay.setState({ left: "bom", right: "device" });
 }
 
-export async function submitOrder(mode: JobRequest["mode"]) {
+export async function freezeScene(active: () => boolean) {
+  const snapshot = requestScene();
+  const { snapshotHash, missing } = await post<{
+    snapshotHash: string;
+    missing: string[];
+  }>("/api/scene-snapshots", snapshot);
+  for (const hash of missing) {
+    if (!active()) throw Error("现场已变化，快照已失效");
+    const d =
+      "definitions" in snapshot &&
+      snapshot.definitions?.find((d) => d.asset.sha256 === hash);
+    const blob =
+      d &&
+      d.asset.assetId &&
+      (await projectRepository.getAsset(d.asset.assetId));
+    if (!blob || (await sha256(await blob.arrayBuffer())) !== hash)
+      throw Error("模型缺失或摘要不符 · " + hash.slice(0, 12));
+    const res = await fetch("/api/scene-snapshots", {
+      method: "PUT",
+      headers: { "X-AC-Snapshot": snapshotHash, "X-AC-Model": hash },
+      body: blob,
+    });
+    if (!res.ok) throw Error("模型上传校验失败 · " + hash.slice(0, 12));
+  }
+  if (!active()) throw Error("现场已变化，快照已失效");
+
+  return { snapshot, snapshotHash };
+}
+
+export async function attachResult(
+  key: string,
+  order: string,
+  result: JobResult,
+  active: () => boolean,
+) {
+  const jobId = result.jobId;
+  const provider = result.provider as Provider;
+  remember(key, order, result);
+  if (!active()) return;
+  if (result.program && result.compiled) {
+    const design = await designHash();
+    if (!active()) return;
+    useWorkspace.setState((s) =>
+      s.sceneMeta
+        ? {
+            dirty: true,
+            sceneMeta: {
+              ...s.sceneMeta,
+              artifacts: [
+                {
+                  kind: "generated",
+                  jobId,
+                  design,
+                  order,
+                  provider,
+                  hash: result.program!.hash,
+                  time: Date.now(),
+                },
+                ...s.sceneMeta.artifacts.filter((a) => a.jobId !== jobId),
+              ].slice(0, 32),
+            },
+          }
+        : {},
+    );
+  }
+  set({
+    key,
+    jobId,
+    order,
+    provider,
+    result,
+    busy: false,
+    error: undefined,
+    pointId: undefined,
+    stepId: undefined,
+  });
+  useDisplay.setState({ version: result.program ? "generated" : "existing" });
+  if (result.points && !useWorkspace.getState().selectedSceneDeviceId)
+    useWorkspace.getState().select(null);
+}
+
+export async function submitOrder(
+  mode: JobRequest["mode"],
+  start = mode === "plan-and-run" || mode === "run-existing",
+) {
   const key = projectKey(),
     state = get();
   if (
@@ -285,29 +369,7 @@ export async function submitOrder(mode: JobRequest["mode"]) {
   });
   useDisplay.setState({ script: null, view: "scene" });
   try {
-    const snapshot = requestScene();
-    const { snapshotHash, missing } = await post<{
-      snapshotHash: string;
-      missing: string[];
-    }>("/api/scene-snapshots", snapshot);
-    for (const hash of missing) {
-      if (!active()) return;
-      const d =
-        "definitions" in snapshot &&
-        snapshot.definitions?.find((d) => d.asset.sha256 === hash);
-      const blob =
-        d &&
-        d.asset.assetId &&
-        (await projectRepository.getAsset(d.asset.assetId));
-      if (!blob || (await sha256(await blob.arrayBuffer())) !== hash)
-        throw Error("模型缺失或摘要不符 · " + hash.slice(0, 12));
-      const res = await fetch("/api/scene-snapshots", {
-        method: "PUT",
-        headers: { "X-AC-Snapshot": snapshotHash, "X-AC-Model": hash },
-        body: blob,
-      });
-      if (!res.ok) throw Error("模型上传校验失败 · " + hash.slice(0, 12));
-    }
+    const { snapshot, snapshotHash } = await freezeScene(active);
     if (!active()) return;
     const initial = useWorkspace.getState().sceneMeta?.sampleOrder;
     const submitted =
@@ -357,39 +419,8 @@ export async function submitOrder(mode: JobRequest["mode"]) {
       result.revision !== snapshot.revision
     )
       throw Error("任务版本不匹配");
-    remember(key, order, result);
-    if (!active()) return;
-    if (result.program && result.compiled) {
-      const design = await designHash();
-      if (!active()) return;
-      useWorkspace.setState((s) =>
-        s.sceneMeta
-          ? {
-              dirty: true,
-              sceneMeta: {
-                ...s.sceneMeta,
-                artifacts: [
-                  {
-                    kind: "generated",
-                    jobId,
-                    design,
-                    order,
-                    provider,
-                    hash: result.program!.hash,
-                    time: Date.now(),
-                  },
-                  ...s.sceneMeta.artifacts.filter((a) => a.jobId !== jobId),
-                ].slice(0, 32),
-              },
-            }
-          : {},
-      );
-    }
-    set({ result, busy: false });
-    useDisplay.setState({ version: result.program ? "generated" : "existing" });
-    if (result.points && !useWorkspace.getState().selectedSceneDeviceId)
-      useWorkspace.getState().select(null);
-    if (result.status === "ready" && active()) {
+    await attachResult(key, order, result, active);
+    if (start && result.status === "ready" && active()) {
       if (mode !== "run-existing") {
         await runGenerated(result);
         return;
@@ -426,7 +457,12 @@ export async function cancelOrder() {
     runtimeController.stop();
     return;
   }
-  set({ token: "", busy: false, error: "已取消任务" });
+  return cancelPlanning(jobId);
+}
+
+export async function cancelPlanning(jobId: string) {
+  if (get().jobId === jobId)
+    set({ token: "", busy: false, error: "已取消任务" });
   if (jobId)
     await post("/api/jobs/" + jobId + "/actions", { action: "cancel" });
 }

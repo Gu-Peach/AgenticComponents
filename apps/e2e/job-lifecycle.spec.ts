@@ -64,7 +64,10 @@ test("cancellation, retry and clarification preserve the original attempts and i
 
 test("production route traces do not collect workspace jobs or model credentials", async () => {
   const { readdir } = await import("node:fs/promises");
-  const root = ".next/server/app/api";
+  const root =
+    process.env.AC_VALIDATION_BUILD === "1"
+      ? ".next-acceptance/server/app/api"
+      : ".next/server/app/api";
   const traces = (await readdir(root, { recursive: true })).filter((file) =>
     file.endsWith(".nft.json"),
   );

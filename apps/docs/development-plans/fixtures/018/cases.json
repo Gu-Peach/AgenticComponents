@@ -1,0 +1,300 @@
+{
+  "schema": "ac-assistant-acceptance/1",
+  "purpose": "test-inputs",
+  "required": {
+    "scenes": 24,
+    "verified": 24,
+    "blocked": 1
+  },
+  "limits": {
+    "modelCallsPerTurn": 24,
+    "toolCallsPerTurn": 64,
+    "modelCallsPerCase": 64,
+    "modelCallsPerSuite": 2048
+  },
+  "cases": [
+    {
+      "caseId": "S01",
+      "sceneId": "S01",
+      "order": "连续处理三盘来料，每盘6件A、6件B，在分拣区只停一次。A类送到C4.exit，B类送到C3.exit，每件只交付一次，空盘从C2.exit退出。",
+      "expected": {
+        "outcome": "verified",
+        "total": 36,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S02",
+      "sceneId": "S02",
+      "order": "连续装载6盘。每盘先装12件下层件，放好一件盖板，再装12件上层件。各盘装完整后送出。",
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "S03",
+      "sceneId": "S03",
+      "order": "输送4瓶，双臂在交接区完成头尾换抓，再把倒置的瓶子交给出口线并逐一送出。",
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S04",
+      "sceneId": "S04",
+      "order": "分层拆卸1盘工件，先上层后盖板再下层。将各类物料交到对应支线，清空后送出空盘。",
+      "expected": {
+        "outcome": "verified",
+        "total": 25,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S05",
+      "sceneId": "S05",
+      "order": "把1盘的9个工件逐件送入机床加工，完成后放回原槽，成品盘沿主线交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "S06-P",
+      "sceneId": "S06",
+      "order": "将4件箱体分别存入第一列第1至3层、第二列第1层，全部入库后按同一顺序出库并送往出口。",
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件",
+        "slots": [
+          "STORE.slot1",
+          "STORE.slot2",
+          "STORE.slot3",
+          "STORE.slot5"
+        ],
+        "destination": "C2.exit"
+      }
+    },
+    {
+      "caseId": "S07",
+      "sceneId": "S07",
+      "order": "输送来料，在一张空托盘上装载9个方块，满盘从出口交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "S08",
+      "sceneId": "S08",
+      "order": "将4件工件依次搬上转台，分度至焊接位加工，焊枪撤离后回转交给操作员，每件送回供料工位。",
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S09",
+      "sceneId": "S09",
+      "order": "人机协作组装1套轮毂，依次安装隔套、制动盘、轮毂和齿轮，使用工具加固后经输送线交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "S10",
+      "sceneId": "S10",
+      "order": "将料箱内12件活塞逐件抓到输送线上送出，清空料箱。",
+      "expected": {
+        "outcome": "verified",
+        "total": 12,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S11",
+      "sceneId": "S11",
+      "order": "装配10扇车门，各带左右支架。分度转台让装料、加工与下料工位重叠运行，全部完成后交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 10,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "S12",
+      "sceneId": "S12",
+      "order": "四路供料，在转台上并行组装和紧固5套轮毂，出口逐套交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 5,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "S13",
+      "sceneId": "S13",
+      "order": "连续来料12箱，每4箱一排，横推3排装满1盘，送到出货口。",
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "S14",
+      "sceneId": "S14",
+      "order": "双车床交替加工6件毛坯，重叠两机加工周期，优先卸成品并逐件交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 6,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S15",
+      "sceneId": "S15",
+      "order": "装配1套车顶架，完成左右两臂焊接后送出。",
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "套"
+      }
+    },
+    {
+      "caseId": "S16",
+      "sceneId": "S16",
+      "order": "双侧码垛8盘，每盘三层共48箱，层间放两张垫板，缠膜后用叉车运送交付。",
+      "expected": {
+        "outcome": "verified",
+        "total": 8,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "S17",
+      "sceneId": "S17",
+      "order": "5张板料切割后分拣至三个料箱，装车并用 AGV 集中运输到交付区。",
+      "expected": {
+        "outcome": "verified",
+        "total": 15,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S18",
+      "sceneId": "S18",
+      "order": "双线交替码垛4盘，每盘装6箱，依次送出并将满盘停靠在末端。",
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "盘"
+      }
+    },
+    {
+      "caseId": "casting-demo",
+      "sceneId": "casting-demo",
+      "order": "将这件缸体输送至带尾，再由机械臂抓取并放回该输送带中心",
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "W01",
+      "sceneId": "W01",
+      "order": {
+        "instruction": "将1件缸体送到来料带尾端，由机械臂抓取，放至直角出料带中心并释放。",
+        "requirements": {}
+      },
+      "expected": {
+        "outcome": "verified",
+        "total": 1,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "W02",
+      "sceneId": "W02",
+      "order": {
+        "instruction": "把3件支架逐件从小车送上转台，正向转到90°工位焊接，再回转至人工位逐件交还。",
+        "requirements": {}
+      },
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "W03",
+      "sceneId": "W03",
+      "order": {
+        "instruction": "将3件零件周转箱分别放入第一列第一层、第二列第二层、第三列第三层，全部存入后按入库顺序出库。",
+        "requirements": {
+          "slots": [
+            "STORE.slot1",
+            "STORE.slot6",
+            "STORE.slot11"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "verified",
+        "total": 3,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "W04",
+      "sceneId": "W04",
+      "order": {
+        "instruction": "加工4件毛坯，先送第二台车床再送第一台，交替上下料。两机加工周期重叠，成品优先卸出，经出口带交付。",
+        "requirements": {}
+      },
+      "expected": {
+        "outcome": "verified",
+        "total": 4,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "W05",
+      "sceneId": "W05",
+      "order": {
+        "instruction": "处理2盘混料，每盘6件A和6件B，各只停一次。A类送到C4.exit，B类送到C3.exit，清空后空盘从C2.exit退出。",
+        "requirements": {}
+      },
+      "expected": {
+        "outcome": "verified",
+        "total": 24,
+        "unit": "件"
+      }
+    },
+    {
+      "caseId": "S06-N",
+      "sceneId": "S06",
+      "order": "将4件箱体分别存入第一列第1至4层，全部入库后按同一顺序出库并送往出口。",
+      "expected": {
+        "outcome": "blocked",
+        "stage": "points",
+        "code": "TARGET_UNREACHABLE",
+        "material": "M04",
+        "device": "L1",
+        "reference": "STORE.slot4",
+        "programBuilds": 0,
+        "simulationStarts": 0
+      }
+    }
+  ]
+}
