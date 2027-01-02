@@ -83,6 +83,7 @@ function Calls({ events }: { events: Frame[] }) {
             {c.args && Object.values(c.args).join(" · ").slice(0, 250)}
           </code>
           {c.origin === "job-review" && <span>作业复核 · {c.text}</span>}
+          {c.origin === "search-review" && <span>检索复核 · {c.text}</span>}
           {end?.text && <span>{end.text}</span>}
         </div>
       ))}
@@ -95,6 +96,31 @@ function Calls({ events }: { events: Frame[] }) {
         </details>
       )}
     </details>
+  );
+}
+
+function SearchStatus({ rows }: { rows: Frame[] }) {
+  const mode = rows[0].webMode;
+  if (!mode || rows[0].type !== "user") return null;
+  const result = rows.find((f) => f.block?.kind === "sources")?.block;
+  const last = rows.findLast((f) => f.tool === "web_search");
+  const ended = rows.some((f) => f.type === "turn.ended");
+  const title = {
+    off: "本轮未授权联网",
+    auto: "本轮允许按需检索",
+    required: "本轮要求先检索",
+  }[mode];
+  let status = mode === "off" ? "联网关闭" : ended ? "未检索" : "允许联网";
+  if (result)
+    status = result.rows.length
+      ? "已检索 · " + result.rows.length + " 条"
+      : "未找到来源";
+  else if (last?.type === "tool.failed") status = "检索失败";
+  else if (last) status = ended ? "检索中止" : "检索中…";
+  return (
+    <small data-search={mode} title={title}>
+      {status}
+    </small>
   );
 }
 
@@ -139,6 +165,7 @@ export function Turn({ rows, latest }: { rows: Frame[]; latest: boolean }) {
       <div className={css.speaker}>
         <Bot size={15} /> 工作台助手
         {!current && <small>其他场景修订</small>}
+        <SearchStatus rows={rows} />
         {!!usage.length && (
           <small
             title={usage

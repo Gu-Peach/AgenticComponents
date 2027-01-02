@@ -24,6 +24,7 @@ import { useJournal } from "@/services/runtimeJournal";
 import { defaultOrder, projectKey, useJobs } from "./jobs";
 import { useWorkspace } from "./workspace";
 
+export type WebMode = "off" | "auto" | "required" | "session";
 interface Store {
   specialists?: boolean;
   id: string;
@@ -33,7 +34,7 @@ interface Store {
   events: Frame[];
   temp: Record<string, string>;
   history: ThreadInfo[];
-  web: boolean;
+  web: WebMode;
   show: boolean;
   deep: boolean;
   attach: boolean;
@@ -46,7 +47,7 @@ export const useConversation = create<Store>(() => ({
   events: [],
   temp: {},
   history: [],
-  web: false,
+  web: "off",
   show: false,
   deep: false,
   attach: true,
@@ -80,7 +81,7 @@ export function newThread() {
     id,
     events: [],
     temp: {},
-    web: false,
+    web: "off",
     show: false,
     deep: false,
     draft: "",
@@ -113,7 +114,7 @@ export async function openThread(id: string) {
       id,
       events: data.events,
       active: data.active,
-      web: false,
+      web: "off",
       show: false,
       temp: {},
       draft: "",
@@ -243,6 +244,15 @@ export async function send(
     (scope === "plan" || scope === "run" ? defaultOrder() : "");
   if (!text) return;
   const scene = sceneContext();
+  // Only user-authored chat messages can use search. A running job, a
+  // shortcut, or an automatic failure report never inherits the permission.
+  const web =
+    !failureRun &&
+    !override &&
+    (scope === "auto" || scope === "read") &&
+    s.web !== "off" &&
+    !!s.features?.web &&
+    (s.features.tools || s.features.structured);
   if (scope !== "auto" && scope !== "read" && (!scene.loaded || !s.attach)) {
     set({ error: "请先加载场景并开启现场引用" });
     return;
@@ -255,7 +265,8 @@ export async function send(
     reuse: !!override && ["run", "build"].includes(scope),
     turnId: crypto.randomUUID(),
     threadId: s.id,
-    web: failureRun ? false : s.web,
+    web,
+    ...(web && s.web === "required" ? { webRequired: true } : {}),
     show: s.show,
     deep: s.deep,
     attach: s.attach,
@@ -266,7 +277,7 @@ export async function send(
   try {
     const res = await assistantApi("turns", "POST", p);
     set((now) => ({
-      web: false,
+      web: now.id === s.id && now.web === "session" ? "session" : "off",
       draft: !override && now.draft === s.draft ? "" : now.draft,
     }));
     await receive(s.id, p.turnId, res);

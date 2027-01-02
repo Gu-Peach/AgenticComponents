@@ -8,6 +8,7 @@ import {
   Plus,
   Trash2,
   Globe,
+  ChevronDown,
   Brain,
   FileUp,
   Eye,
@@ -23,6 +24,7 @@ import { useWorkspace } from "@/stores/workspace";
 import { defaultOrder, projectKey, useJobs } from "@/stores/jobs";
 import {
   useConversation,
+  type WebMode,
   bootAssistant,
   openThread,
   removeThread,
@@ -103,6 +105,17 @@ export function ConversationPanel() {
   const actionsDisabled =
     !c?.configured || busy || locked || !loaded || !s.attach;
   const noTools = !!c && !c.tools && !c.structured;
+  const webDisabled = !c?.web
+    ? "未配置 Tavily 免费搜索"
+    : noTools
+      ? "当前模型仅支持文本，无法使用搜索工具"
+      : "";
+  const webLabel = {
+    off: "联网",
+    auto: "本轮联网",
+    required: "本轮必搜",
+    session: "会话联网",
+  }[s.web];
   return (
     <section
       className={css.shell}
@@ -360,15 +373,41 @@ export function ConversationPanel() {
               }}
             />
             <div className={css.switches}>
-              <button
-                aria-pressed={s.web}
-                disabled={!c?.web}
-                title={c?.web ? "本轮允许联网检索" : "未配置 Tavily 免费搜索"}
-                onClick={() => update({ web: !s.web })}
+              <div
+                className={css.web}
+                title={
+                  webDisabled ||
+                  (s.web === "off"
+                    ? "允许本轮按需检索公开资料"
+                    : "点击关闭联网，右侧切换模式")
+                }
               >
-                <Globe size={12} />
-                联网
-              </button>
+                <button
+                  aria-label="联网"
+                  aria-pressed={s.web !== "off"}
+                  disabled={!!webDisabled || busy}
+                  onClick={() =>
+                    update({ web: s.web === "off" ? "auto" : "off" })
+                  }
+                >
+                  <Globe size={12} />
+                  {webLabel}
+                </button>
+                <label title={webDisabled || "选择联网模式"}>
+                  <ChevronDown size={13} />
+                  <select
+                    aria-label="联网模式"
+                    value={s.web}
+                    disabled={!!webDisabled || busy}
+                    onChange={(e) => update({ web: e.target.value as WebMode })}
+                  >
+                    <option value="off">关闭联网</option>
+                    <option value="auto">本轮按需检索</option>
+                    <option value="required">本轮必须检索</option>
+                    <option value="session">本会话按需检索</option>
+                  </select>
+                </label>
+              </div>
               <button
                 aria-pressed={s.deep}
                 disabled={!c?.thinking}
@@ -430,11 +469,9 @@ export function ConversationPanel() {
               {noTools ? "当前仅支持文本。" : ""}
             </div>
             <div>
-              {c?.web ? "联网按轮授权，仅使用免费积分。" : "未配置免费搜索。"}
-              累计已知 {usage.reduce(
-                (n, x) => n + (x.usage?.tokens || 0),
-                0,
-              )}{" "}
+              {webDisabled ||
+                "每轮最多检索一次，仅用免费积分。会话联网在切换会话或刷新时关闭。"}
+              累计已知 {usage.reduce((n, x) => n + (x.usage?.tokens || 0), 0)}{" "}
               tokens。
             </div>
           </details>

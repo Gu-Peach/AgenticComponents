@@ -185,7 +185,12 @@ export function begin(s: Session, page: string, p: Prompt): Turn {
   if (!s.events.length) s.name = p.text.slice(0, 42);
   s.turn = turn;
   s.active = p.turnId;
-  turn.emit({ type: p.failureRun ? "runtime.failure" : "user", text: p.text });
+  turn.emit({
+    type: p.failureRun ? "runtime.failure" : "user",
+    text: p.text,
+    webMode:
+      !p.web || p.failureRun ? "off" : p.webRequired ? "required" : "auto",
+  });
   return turn;
 }
 export function finish(t: Turn, reason?: string) {

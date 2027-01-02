@@ -6,6 +6,7 @@ import { domainJob, domainResult } from "@/server/jobs";
 import { askBrowser, type Turn } from "./history";
 import type { ToolDef } from "./model";
 import { search } from "./search";
+import { publicLookup } from "./searchReview";
 import {
   amendment,
   bindSelection,
@@ -80,13 +81,17 @@ const registry = {
     { question: "一个具体问题" },
   ],
   web_search: [
-    "检索外部公开资料，每轮至多一次。查询只包含通用公开词，不含工程信息。",
-    { query: "公开技术关键词" },
+    "检索人物、机构、公司、专业术语、设备型号和最新公开资料。对不认识、无法确定或要求查证的对象先检索。每轮至多一次。",
+    {
+      query:
+        "只选取本条问题中的公开关键词，保留人名或型号，不补充猜测的身份、单位或现场信息",
+    },
   ],
 } as const;
 export type Name = keyof typeof registry;
 export function scopeOf(p: Prompt): Prompt["scope"] {
   if (p.scope !== "auto") return p.scope;
+  if (publicLookup(p)?.priority) return "read";
   if (
     /只(?:需)?规划|仅规划|不要生成|暂不制作程序|先给.{0,4}方案|仅求点/.test(
       p.text,
@@ -117,7 +122,15 @@ export function available(t: Turn) {
       return ["program_revise", "program_inspect"] as Name[];
     return ["runtime_diagnose", "program_inspect"] as Name[];
   }
-  if (p.web && process.env.TAVILY_API_KEY) result.push("web_search");
+  const lookup = publicLookup(p);
+  if (
+    lookup &&
+    process.env.TAVILY_API_KEY?.trim() &&
+    (!t.interpretation || t.interpretation.intent === "read")
+  ) {
+    result.push("web_search");
+    if (lookup.priority) return result;
+  }
   if (p.scene.loaded && p.attach) {
     result.push(
       "scene_inspect",
@@ -134,7 +147,6 @@ export function available(t: Turn) {
       !p.scene.locked
     ) {
       const safe: Name[] = ["scene_inspect", "device_describe"];
-      if (p.web && process.env.TAVILY_API_KEY) safe.push("web_search");
       const latest = s.events.findLast(
         (f) => f.turnId === p.turnId && f.job,
       )?.job;
@@ -402,8 +414,10 @@ export async function invoke(t: Turn, n: Name, args: Record<string, string>) {
       count: result.rows.length,
     };
   };
-  if (n === "web_search")
+  if (n === "web_search") {
+    if (!available(t).includes(n)) throw Error("本轮未允许检索公开资料");
     return block(await search(args.query, t.abort.signal));
+  }
   if (n === "clarify") {
     s.work = {
       key,

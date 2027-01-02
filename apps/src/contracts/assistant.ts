@@ -23,6 +23,8 @@ export const promptSchema = z
     deep: z.boolean().default(false),
     show: z.boolean().default(false),
     web: z.boolean().default(false),
+    // A preference within an authorized turn. This flag alone never grants access.
+    webRequired: z.boolean().optional(),
     attach: z.boolean().default(false),
     caseId: z
       .string()
@@ -99,7 +101,8 @@ export type Report = {
   fault?: string;
 };
 export type Frame = {
-  origin?: "job-review";
+  origin?: "job-review" | "search-review";
+  webMode?: "off" | "auto" | "required";
   intent?: {
     intent: string;
     target: string;

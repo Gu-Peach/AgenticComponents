@@ -1,8 +1,25 @@
 # 工作台助手与真实场景验收
 
+[020 联网检索与答复复核](development-plans/020-2027-01-02-assistant-web-search.md) · [真实检索回执](development-plans/evidence/020/search-receipts.json)
+
 [019 普通发送与自主决策](development-plans/019-2026-12-30-autonomous-order-dialogue-and-recovery.md) · [五组对话输入](development-plans/fixtures/019/cases.json) · [交互验收报告](development-plans/evidence/019/index.html) · [修正版逐场明细](development-plans/evidence/019/autonomy-019-final-20270102/index.html)
 
 [018 设计与验收表](development-plans/018-2026-12-30-conversational-agent-and-tool-orchestration.md) · [验收输入](development-plans/fixtures/018/cases.json) · [本批报告](development-plans/evidence/018/agent018-llm-20261230/index.html)
+
+## 020 联网搜索
+
+打开「订单与 Agent」，单击输入框下方的地球图标，再用普通「发送」提问。可以试试“你认不认识钱学 森”。不必先加载三维场景，也不需要开启深度思考。地球按钮右侧的小箭头可切换模式。
+
+| 模式 | 行为 |
+| --- | --- |
+| 关闭联网 | 默认选项。提问中写“请联网”也不会越过开关。 |
+| 本轮按需检索 | 单击地球按钮即可开启。优先核实公开人物、机构、专业术语、设备型号和近期信息。普通问候可直接回答。 |
+| 本轮必须检索 | 对可公开检索的问题先查再答。关键词不明确、包含受限内容或没有可用来源时，工作台会说明原因。 |
+| 本会话按需检索 | 连续追问时保持开启。再次点击地球、切换会话、新建会话或刷新页面后关闭。 |
+
+单轮选项在发送后复位。看**该条回复**上方的状态确认是否搜过。展开「工具与依据 → 检索公开资料」可查关键词和耗时，出现「检索复核」说明模型首轮漏搜，工作台在答复前补查了资料。正文中的编号对应下方来源链接。切换模式不会改变已发送消息的权限。
+
+检索只取本条提问中的公开词。查询人物时如有重名，请同时写出公开的单位或研究方向。避免在提问中附带工程数据、订单、联系人隐私或密钥。若模型仅支持文本，或未配置搜索服务，联网控件会禁用。每轮至多一次基础搜索，免费额度不足或状态无法核实时会停止。
 
 ## 019 普通发送
 
@@ -47,7 +64,7 @@
 
 已验证能力按服务地址和模型版本保存在 `.agentic/assistant/capabilities`。更换服务后要重新检查联合能力。能力检测脚本当前限定本轮用户选定的服务及模型，执行时会消耗真实请求。未验证的工具与思考选项保持关闭。不能使用工具时仍可在「工单」使用本地功能。支持思考的端点可以点“眼睛”切换供应商公开输出，关闭时清除，原文不写入历史、证据或重放流。
 
-可选联网需要配置服务端 `TAVILY_API_KEY` 和独立的 Researcher 免费账户，关闭按量付费。更新 `apps/.env` 后刷新页面。若仍未识别密钥，重启 Next.js。联网逐轮授权，缺少配置、无法确认免费或余额不足会阻止搜索。可查 [Tavily 计费说明](https://help.tavily.com/articles/8298987937-billing-credits-usage-limits)。工具只读取搜索结果摘要，来源链接由用户主动打开。模型回答的费用独立计算。
+可选联网需要配置服务端 `TAVILY_API_KEY` 和独立的 Researcher 免费账户，关闭按量付费。更新 `apps/.env` 后刷新页面。若仍未识别密钥，重启 Next.js。可查 [Tavily 计费说明](https://help.tavily.com/articles/8298987937-billing-credits-usage-limits)。工具只读取搜索结果摘要，来源链接由用户主动打开。模型回答的费用独立计算。
 
 `AC_ASSISTANT_TURN_LIMIT`、`AC_ASSISTANT_TOOL_LIMIT`、`AC_ASSISTANT_CASE_LIMIT`、`AC_ASSISTANT_SUITE_LIMIT` 的默认值分别为 24、64、64、2048。额度由服务端检查。失败、超时和已发出后取消的请求依然计数。`AC_ASSISTANT_SPECIALISTS=1` 才显示可选的「专业协作」，新助手的默认模式保持单助手。每个角色沿用同一模型与批次额度。
 

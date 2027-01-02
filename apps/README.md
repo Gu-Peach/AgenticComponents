@@ -1,5 +1,7 @@
 # Agentic Components 工作台
 
+[020 联网搜索](docs/workbench-assistant.md#020-联网搜索) 支持单轮按需检索、本轮必搜和会话内按需检索。助手会复核需要公开依据的答复，并在对话中显示实际检索状态、来源和工具记录。[联调记录](docs/development-plans/020-2027-01-02-assistant-web-search.md)
+
 [019 普通对话订单与故障修订](docs/development-plans/019-2026-12-30-autonomous-order-dialogue-and-recovery.md) 支持从「发送」直接下单。可只给生产目标，让助手查询现场并选设备。补充数量、修改订单和故障修订均在同一会话内进行，每次启动仿真单独确认。见[使用示例](docs/workbench-assistant.md)和[逐场验收](docs/development-plans/evidence/019/index.html)。
 
 [018 工作台助手](docs/workbench-assistant.md) 支持多轮流式问答、场景与设备查询、工艺工具、程序编译、启动确认和按物理回执更新的任务进度。可查看[全场景验收报告](docs/development-plans/evidence/018/agent018-llm-20261230/index.html)和[逐项输入](docs/development-plans/fixtures/018/cases.json)。

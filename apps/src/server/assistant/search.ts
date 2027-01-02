@@ -57,11 +57,18 @@ const clean = (s: string) =>
     .slice(0, 340)
     .trim();
 export function safeQuery(q: string) {
-  const s = q.trim();
+  const s = q.normalize("NFKC").trim();
+  // Keep instance IDs (S01, R1, C4.exit) out of the service. Only recognize
+  // specific public product families, never a generic letter+number code.
+  const identifiers = s.replace(
+    /\b(?:UR(?:3|5|10|12|16|18|20|30)e?|IRB\s?\d{3,4}|S7-(?:1200|1500))\b/gi,
+    "",
+  );
   if (
     !s ||
     s.length > 180 ||
-    /[/\\@#=]|https?:|[\w-]{24,}|\b[A-Za-z]{1,6}\d+(\.\w+)?\b|(?:订单|工单|密钥|凭据|token|password|api[_-]?key|sk-)|\d{7,}/i.test(
+    /\b[A-Za-z]{1,6}\d+(?:[._]\w+)?\b/.test(identifiers) ||
+    /[\r\n/\\@#={}<>]|https?:|[\w-]{24,}|(?:订单|工单|密钥|凭据|密码|口令|手机号|身份证|家庭住址|联系方式|token|password|api[_ -]?key|sk-|tvly-)|\d{7,}/i.test(
       s,
     )
   )
@@ -73,11 +80,12 @@ export async function search(
   q: string,
   signal: AbortSignal,
 ): Promise<ResultBlock> {
-  const token = process.env.TAVILY_API_KEY;
+  const token = process.env.TAVILY_API_KEY?.trim();
   if (!token) throw Error("尚未配置 Tavily 免费搜索");
   const query = safeQuery(q);
   if (searching) throw Error("另一个免费查询正在进行，请稍后再试");
   const request = async (query?: string) => {
+    signal.throwIfAborted();
     const response = await fetch(
       "https://api.tavily.com/" + (query ? "search" : "usage"),
       {

@@ -42,7 +42,7 @@ function features(): Features {
     specialists: process.env.AC_ASSISTANT_SPECIALISTS === "1",
     enabled: process.env.AC_ASSISTANT_V2 !== "0",
     limits: limits(),
-    web: !!process.env.TAVILY_API_KEY,
+    web: !!process.env.TAVILY_API_KEY?.trim(),
     suiteId: process.env.AC_ASSISTANT_SUITE,
   };
 }
@@ -205,6 +205,7 @@ export async function handle(req: Request, parts: string[]) {
         p.text = "运行故障回执 " + last.runId;
         p.scope = "auto";
         p.web = false;
+        p.webRequired = false;
         p.specialists = false;
       }
       const cursor = s.events.length,
